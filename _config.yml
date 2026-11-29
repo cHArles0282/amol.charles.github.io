@@ -18,7 +18,7 @@ minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt"
 locale                   : "en-US"
 title                    : "Clever Engineer"
 title_separator          : "-"
-name                     : "Charles"
+name                     : "Amol Charles"
 description              : "Practical notes on fiber networks, outside plant and telecom project delivery."
 url                      : "https://charles0282.github.io"
 baseurl                  : "/datascientist.github.io" # repo is a project site; set to "" if renamed to <user>.github.io or given a custom domain
@@ -106,7 +106,7 @@ analytics:
 
 # Site Author
 author:
-  name             : "Charles"
+  name             : "Amol Charles"
   avatar           : # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
   bio              : "Telecom project manager, 10+ years in fiber and outside plant."
   location         : "India"

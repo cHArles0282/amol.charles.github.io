@@ -4,7 +4,8 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const HANDLE = process.env.IG_HANDLE || '@muyarchi_edu';
+const SERIES = process.env.SERIES_NAME || '100 Days of Fiber';
+const SITE = process.env.SITE_URL || 'https://charles0282.github.io/datascientist.github.io';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = p => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, p)).toString('base64');
 
@@ -59,8 +60,8 @@ li:before{content:counter(n);color:var(--ac);font-weight:800;min-width:48px}
 .cta h1{font-size:96px}
 `;
 
-function slideHtml(s, i, n, data) {
-  const foot = `<div class="foot"><b>${esc(HANDLE)}</b><span>${i + 1}/${n}</span></div>`;
+function slideHtml(s, i, n, data, channel = 'instagram') {
+  const foot = `<div class="foot"><b>${esc(SERIES)}</b><span>${i + 1}/${n}</span></div>`;
   const tag = `<div class="tag">Day ${data.post} · ${esc(data.day_label)}</div>`;
   switch (s.type) {
     case 'cover':
@@ -79,24 +80,47 @@ function slideHtml(s, i, n, data) {
     case 'recap':
       return `<div class="s">${tag}<h1>${esc(s.title)}</h1><ol>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${foot}</div>`;
     case 'cta':
-      return `<div class="s cta">${tag}<h1>${esc(s.title)}</h1><div class="bar"></div><p>${esc(s.body || '')}</p><p>Follow ${esc(HANDLE)} for 100 days of fiber.</p>${foot}</div>`;
+      return `<div class="s cta">${tag}<h1>${esc(s.title)}</h1><div class="bar"></div><p>${esc(channel === 'linkedin' ? 'Full article: link in the post' : (s.body || ''))}</p><p>Follow along for all 100 days.</p>${foot}</div>`;
     default:
       return `<div class="s">${tag}<h1>${esc(s.title)}</h1><div class="bar"></div><p>${esc(s.body)}</p>${foot}</div>`;
   }
 }
 
+// Article URL for post N, from its file name in _queue/ or _posts/.
+function articleUrl(n) {
+  for (const dir of ['_posts', '_queue'].filter(d => fs.existsSync(path.join(ROOT, d)))) {
+    for (const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.md'))) {
+      const txt = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
+      if (new RegExp(`^queue_number: ${n}$`, 'm').test(txt))
+        return `${SITE}/blog/${f.replace(/^(\d{4}-\d{2}-\d{2}|\d{3})-/, '').replace(/\.md$/, '')}/`;
+    }
+  }
+  return SITE;
+}
+
+// Instagram: one JPEG per slide + caption.txt. LinkedIn: one PDF (one slide per page) + linkedin.txt.
 (async () => {
   const id = process.argv[2]; const out = path.resolve(process.argv[3] || path.join(ROOT, '_site_carousels', id));
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, '_carousels', `${id}.json`), 'utf8'));
   fs.mkdirSync(out, { recursive: true });
   const group = Number(process.env.PALETTE || data.group || Math.ceil(data.post / 10));
+  const head = `<!doctype html><meta charset="utf-8"><style>${paletteCss(group)}${CSS}</style>`;
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
   const files = [];
   for (const [i, s] of data.slides.entries()) {
-    await page.setContent(`<!doctype html><meta charset="utf-8"><style>${paletteCss(group)}${CSS}</style>${slideHtml(s, i, data.slides.length, data)}`, { waitUntil: 'networkidle' });
+    await page.setContent(head + slideHtml(s, i, data.slides.length, data), { waitUntil: 'networkidle' });
     const f = path.join(out, `${id}-${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 88 }); files.push(f);
   }
   fs.writeFileSync(path.join(out, 'caption.txt'), data.caption);
+
+  const pages = data.slides.map((s, i) => slideHtml(s, i, data.slides.length, data, 'linkedin')).join('');
+  await page.setContent(head + '<style>@page{size:1080px 1350px;margin:0}body{height:auto}.s{page-break-after:always;overflow:hidden}</style>' + pages, { waitUntil: 'networkidle' });
+  const pdf = path.join(out, `${id}-linkedin.pdf`);
+  await page.pdf({ path: pdf, width: '1080px', height: '1350px', printBackground: true }); files.push(pdf);
+  const url = articleUrl(data.post);
+  const li = data.caption.replace(/Full article: link in bio\./g, `Full article: ${url}`)
+    .replace(/\n\n#[^\n]*$/, '\n\n#FiberOptics #OutsidePlant #Telecom #100DaysOfFiber');
+  fs.writeFileSync(path.join(out, 'linkedin.txt'), li);
   await browser.close(); console.log(files.join('\n'));
 })();

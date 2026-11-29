@@ -22,8 +22,8 @@ Telecom and fiber blog, built with Jekyll (Minimal Mistakes) and deployed to Git
 
 GitHub → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
-## Instagram carousels (@muyarchi_edu)
+## Instagram carousels and LinkedIn PDFs
 
 - `_carousels/NNN.json` holds the slide copy and caption for post NNN (cover, stake, one idea per slide, recap, CTA).
-- `node scripts/render_carousel.js 012` renders 1080x1350 JPEG slides plus `caption.txt` into `_site_carousels/012/`.
+- `node scripts/render_carousel.js 012` renders 1080x1350 JPEG slides plus `caption.txt` (Instagram), and `NNN-linkedin.pdf` plus `linkedin.txt` (LinkedIn document post), into `_site_carousels/012/`.
 - Automatic posting to Instagram is not wired up yet: it needs a Business/Creator account linked to a Facebook Page.
