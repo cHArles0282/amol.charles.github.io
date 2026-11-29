@@ -108,6 +108,10 @@ A suggested bio (Instagram allows 150 characters):
 
 Put her website address in the profile's link field so "link in bio" works.
 
+## Portfolio home page
+
+The home page (`index.html`) is a standalone animated portfolio. The theme's article list moved to `/articles/`. Edit the text directly in `index.html`. Instagram, LinkedIn and email buttons come from `_data/profile.yml`: a blank value hides its button. When `avatar:` is set in `_config.yml`, her photo replaces the "K" monogram.
+
 ## Still to do
 
 - Add her photo: save it as `assets/images/bio-photo.jpg` and set `avatar: "/assets/images/bio-photo.jpg"` in `_config.yml`.

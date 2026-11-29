@@ -1,6 +1,8 @@
 main:
-  - title: "Articles"
+  - title: "Home"
     url: /
+  - title: "Articles"
+    url: /articles/
   - title: "Topics"
     url: /categories/
   - title: "About"
