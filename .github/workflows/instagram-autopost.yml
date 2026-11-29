@@ -1,0 +1,64 @@
+# Publishes the day's Instagram carousel from instagram/schedule.json.
+# Setup (see PUBLISHING.md):
+#   Settings → Secrets and variables → Actions
+#     Secrets:   IG_USER_ID, IG_ACCESS_TOKEN
+#     Variables: SITE_URL (her GitHub Pages address), optional GRAPH_BASE
+# Scheduled workflows only run from the default branch.
+name: Instagram autopost
+
+on:
+  schedule:
+    - cron: "10 4 * * *"   # 04:10 UTC = 09:40 IST, after the daily site rebuild
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Post this topic id now (leave empty to post whatever is due)"
+        required: false
+      dry_run:
+        description: "Dry run: show what would be posted without posting"
+        type: boolean
+        default: false
+      check:
+        description: "Only check the token and account"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish due carousel
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          GRAPH_BASE: ${{ vars.GRAPH_BASE || 'https://graph.facebook.com/v21.0' }}
+          TOPIC: ${{ inputs.topic }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHECK: ${{ inputs.check }}
+        run: |
+          args=""
+          [ -n "$TOPIC" ] && args="$args --topic $TOPIC"
+          [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
+          [ "$CHECK" = "true" ] && args="$args --check"
+          python3 tools/instagram_post.py $args
+
+      - name: Record what was published
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain instagram/posted.json)" ]; then
+            git config user.name "instagram-autopost"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add instagram/posted.json
+            git commit -m "Record Instagram post(s) $(date -u +%F)"
+            git push
+          fi

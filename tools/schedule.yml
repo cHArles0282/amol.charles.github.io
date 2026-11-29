@@ -2,9 +2,9 @@
 start_date: 2026-12-01
 weekdays: [1, 4]          # 0 = Monday ... 6 = Sunday. [1, 4] = Tuesday and Friday
 post_time: "09:00:00 +0530"
-site_url: https://charles0282.github.io/datascientist.github.io
-brand: "Kousalya · Global Trade Ops"   # footer text on every slide
-handle: ""                              # e.g. "@yourhandle" once the Instagram account is set up
+site_url: https://charles0282.github.io/datascientist.github.io   # change to her new GitHub Pages address (see PUBLISHING.md)
+brand: "Global Trade Ops"               # footer text on every slide
+handle: "@kousalya_official"            # shown first in the slide footer
 
 # Categories are interleaved in this order so consecutive posts cover different subjects.
 category_order:

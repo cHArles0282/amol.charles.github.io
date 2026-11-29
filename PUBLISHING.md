@@ -33,25 +33,82 @@ node tools/render-slides.mjs 12 45      # only topics 12 and 45
 
 Then commit and push.
 
-## Automating Instagram
+## Instagram autoposting
 
-Each row in `instagram/schedule.json` has everything a scheduler needs:
+`.github/workflows/instagram-autopost.yml` runs every day at 09:40 IST. It runs `tools/instagram_post.py`, which posts whatever carousel is due from `instagram/schedule.json` through Instagram's official API, then records it in `instagram/posted.json` so nothing is ever posted twice. If a day is missed, it catches up one post per day. If anything fails (expired token, site not live, Instagram error) it posts nothing for that topic and the workflow run fails, and GitHub emails the repo owner.
 
-```json
-{
-  "topic_id": 1,
-  "date": "2026-12-01",
-  "time": "09:00:00 +0530",
-  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/rolling-cargo-crisis/",
-  "image_urls": ["https://charles0282.github.io/datascientist.github.io/assets/carousels/001/01.jpg", "..."],
-  "caption": "..."
-}
-```
+Test it without any account: `python3 tools/test_instagram_post.py`
 
-The image URLs are public once the site is live on GitHub Pages, which is what the Instagram Graph API needs for carousel posts (create one media container per image with `is_carousel_item=true`, then a `CAROUSEL` container with the caption, then publish). Tools like Buffer, Later or Meta Business Suite can also import the CSV.
+### One-time setup
 
-## Before going live
+**1. Move the site to her GitHub account**
 
-- Set your name, bio, avatar and social links in `_config.yml` (the `author:` block) and in `_pages/about.md`.
-- Set your Instagram handle in `tools/schedule.yml` (`handle:`) if you want it on every slide, then re-render.
-- In the repository's **Settings → Pages**, publish from the `master` branch, root folder (`/`), not `/docs`.
+1. Create her GitHub account, then a **public** repository named `<her-username>.github.io`. The site will then live at `https://<her-username>.github.io`.
+2. Copy this repository's files into it and push to its default branch (`main` or `master`).
+3. Edit the address in two places:
+   - `_config.yml`: `url: "https://<her-username>.github.io"` and `baseurl: ""`
+   - `tools/schedule.yml`: `site_url: https://<her-username>.github.io`
+   Then run `python3 tools/build.py`, commit and push.
+4. **Settings → Pages**: source "Deploy from a branch", the default branch, folder `/ (root)`.
+5. **Settings → Actions → General**: allow GitHub Actions, and under "Workflow permissions" choose **Read and write**, so the workflow can save `posted.json`.
+
+**2. Prepare the Instagram account**
+
+1. In the Instagram app, switch **@kousalya_official** to a **Professional account** (Creator or Business). The API can't post to personal accounts.
+2. Recommended: create a Facebook Page for her and link it to the Instagram account (Instagram → Settings → Accounts Center, or from the Page's settings).
+
+**3. Get API credentials**
+
+Meta's screens change often; the steps below are the general flow.
+
+*Option A, recommended (token doesn't expire):*
+1. Go to business.facebook.com, create a Business portfolio, and add her Facebook Page and Instagram account to it.
+2. At developers.facebook.com, create an app of type **Business** and connect it to that Business portfolio.
+3. In Business settings → **System users**, create an admin system user, assign it the app, the Page and the Instagram account, and **generate a token** with these permissions: `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`, `business_management`.
+4. Find the Instagram account ID: open `https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account&access_token=TOKEN` in a browser. The number under `instagram_business_account.id` is `IG_USER_ID`.
+
+*Option B, simpler, no Facebook Page needed:* create an app with the **Instagram API with Instagram Login** product, add @kousalya_official as an Instagram tester, and generate a token with `instagram_business_basic` and `instagram_business_content_publish`. Set the repository variable `GRAPH_BASE` to `https://graph.instagram.com/v21.0`. These tokens last **60 days** and must be refreshed and the secret updated before then. Put a calendar reminder in.
+
+**4. Add them to her repository**
+
+Settings → Secrets and variables → Actions:
+
+| Kind | Name | Value |
+|---|---|---|
+| Secret | `IG_USER_ID` | the Instagram account ID |
+| Secret | `IG_ACCESS_TOKEN` | the token |
+| Variable | `SITE_URL` | `https://<her-username>.github.io` |
+| Variable (Option B only) | `GRAPH_BASE` | `https://graph.instagram.com/v21.0` |
+
+Never paste the token into a file in the repository.
+
+**5. Test before the first scheduled day**
+
+Actions → **Instagram autopost** → Run workflow:
+1. Tick **check**: it should print `OK: connected to @kousalya_official`.
+2. Tick **dry run**: it shows what would be posted.
+3. Optionally, enter a topic number to post one carousel immediately as a real test.
+
+### Day to day
+
+- **Change a post:** edit `content/NNN-*.md`, run `python3 tools/build.py` and `node tools/render-slides.mjs NNN`, commit, push. Do it before the post's date.
+- **Skip a post:** add its topic id to `instagram/posted.json` with any value, e.g. `"12": {"skipped": true}`.
+- **Pause everything:** Actions → Instagram autopost → ⋯ → Disable workflow.
+- **Change the schedule:** edit `tools/schedule.yml`, run `python3 tools/build.py`, commit, push.
+
+Instagram API posts can't include music or product tags, and Instagram allows a limited number of API posts per day (far more than this schedule needs).
+
+## Instagram profile bio
+
+A suggested bio (Instagram allows 150 characters):
+
+> Sea export docs · LC & UCP 600 · Incoterms · Customs
+> Ex-UPS Supply Chain Solutions
+> Practical trade ops tips every Tue & Fri 👇
+
+Put her website address in the profile's link field so "link in bio" works.
+
+## Still to do
+
+- Add her photo: save it as `assets/images/bio-photo.jpg` and set `avatar: "/assets/images/bio-photo.jpg"` in `_config.yml`.
+- Social links: fill the `url:` lines in the `author:` and `footer:` blocks of `_config.yml`.

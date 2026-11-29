@@ -66,7 +66,7 @@ function slideHTML(t, s, i, n) {
   const list = s.list ? `<${s.ordered ? 'ol' : 'ul'}>${s.list.map((x, k) =>
     `<li><span class="mk${s.ordered ? '' : ' dot'}">${s.ordered ? k + 1 : ''}</span><span>${esc(x)}</span></li>`).join('')}</${s.ordered ? 'ol' : 'ul'}>` : '';
   const right = kind === 'cover' ? `<span class="swipe">Swipe →</span>` : kind === 'cta' ? `<span>Full article · link in bio</span>` : `<span>${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>`;
-  const left = [data.brand, data.handle].filter(Boolean).map(esc).join(' · ');
+  const left = [data.handle, data.brand].filter(Boolean).map(esc).join(' · ');
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head>
 <body><div class="s ${kind}">${kind === 'cover' ? '<div class="stripes"></div>' : ''}
 <div class="top"><span class="pill">${esc(t.category)}</span><span class="num">#${t.num}</span></div>
