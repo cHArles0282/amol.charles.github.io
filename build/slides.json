@@ -388,6 +388,67 @@
    ]
   },
   {
+   "id": 47,
+   "num": "047",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Invoice says 480. Packing list says 482.",
+     "b": "Small mismatches between export documents trigger big customs delays."
+    },
+    {
+     "h": "Why customs cares",
+     "b": "Officers compare the invoice, packing list and declaration. Differences suggest misdeclaration, so they hold and inspect."
+    },
+    {
+     "h": "Most common mismatches",
+     "list": [
+      "Number of packages",
+      "Gross and net weights",
+      "Quantities per line",
+      "Marks and numbers",
+      "Product descriptions"
+     ]
+    },
+    {
+     "h": "Where they come from",
+     "list": [
+      "Documents typed separately",
+      "Last-minute loading changes",
+      "Copied from old templates",
+      "Different units (kg vs MT, pcs vs sets)"
+     ]
+    },
+    {
+     "h": "The cost",
+     "list": [
+      "Customs queries and holds",
+      "Physical examination and destuffing",
+      "Missed vessels",
+      "LC discrepancies"
+     ]
+    },
+    {
+     "h": "One source of truth",
+     "b": "Generate the invoice, packing list and shipping instructions from one data sheet, updated from the actual load."
+    },
+    {
+     "h": "Pre-filing check",
+     "ordered": true,
+     "list": [
+      "Package count matches",
+      "Weights add up correctly",
+      "Line quantities agree",
+      "Marks and descriptions match"
+     ]
+    },
+    {
+     "h": "Type it once. Use it everywhere.",
+     "b": "Save this for your documentation team. Follow for more export compliance tips."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -547,6 +608,61 @@
     {
      "h": "Same letters. Different cover.",
      "b": "Save this before your next CIF/CIP quote. Follow for more Incoterms tips."
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "num": "048",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Zero duty… if you qualify.",
+     "b": "Free trade agreements reduce duties only when goods meet the rules of origin."
+    },
+    {
+     "h": "Preferential vs non-preferential",
+     "b": "Non-preferential COOs show where goods come from. Preferential COOs claim lower duty under a specific agreement."
+    },
+    {
+     "h": "How goods qualify",
+     "list": [
+      "Wholly obtained (e.g. crops, minerals)",
+      "Change in tariff classification (CTC)",
+      "Regional value content (RVC)",
+      "Specific process rules"
+     ]
+    },
+    {
+     "h": "Product-specific rules",
+     "b": "Each agreement lists rules by HS code. The right rule depends on the product's classification."
+    },
+    {
+     "h": "Why claims get rejected",
+     "list": [
+      "Wrong rule applied",
+      "Value calculation can't be supported",
+      "Wrong HS code",
+      "Wrong certificate form or issuer"
+     ]
+    },
+    {
+     "h": "Verification can come later",
+     "b": "Importing customs can query origin months or years after import. The exporter must prove it."
+    },
+    {
+     "h": "Origin file per product",
+     "ordered": true,
+     "list": [
+      "HS code and applicable rule",
+      "Bill of materials with origins",
+      "Cost and value calculations",
+      "Supplier declarations"
+     ]
+    },
+    {
+     "h": "Prove origin before you claim it.",
+     "b": "Save this for your FTA shipments. Follow for more trade compliance tips."
     }
    ]
   },
@@ -721,6 +837,71 @@
    ]
   },
   {
+   "id": 49,
+   "num": "049",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "The goods were fine. The pallets weren't.",
+     "b": "How wood packaging can get a whole shipment rejected, and how ISPM 15 prevents it."
+    },
+    {
+     "h": "What ISPM 15 is",
+     "b": "An international standard requiring wood packaging to be treated to kill pests, and marked to prove it."
+    },
+    {
+     "h": "What it covers",
+     "list": [
+      "Pallets and skids",
+      "Crates and boxes",
+      "Dunnage and blocking",
+      "Cable drums and wooden spools"
+     ]
+    },
+    {
+     "h": "What it doesn't cover",
+     "list": [
+      "Plywood, particle board, OSB",
+      "Wood thinner than 6 mm",
+      "Wood wool and sawdust",
+      "Barrels for wine or spirits (processed)"
+     ]
+    },
+    {
+     "h": "The mark",
+     "list": [
+      "IPPC symbol",
+      "Country code (e.g. IN)",
+      "Producer/treatment provider code",
+      "Treatment: HT or MB"
+     ]
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Unmarked dunnage",
+      "Repaired pallets with untreated boards",
+      "Mark faded or missing",
+      "Bark or live insects found"
+     ]
+    },
+    {
+     "h": "Stay compliant",
+     "ordered": true,
+     "list": [
+      "Buy from registered providers",
+      "Check every piece for the mark",
+      "Mark and treat dunnage too",
+      "Consider plastic or paper pallets"
+     ]
+    },
+    {
+     "h": "Check the wood, not just the goods.",
+     "b": "Save this for your packing team. Follow for more export compliance tips."
+    }
+   ]
+  },
+  {
    "id": 5,
    "num": "005",
    "category": "Sea Export Operations",
@@ -888,6 +1069,61 @@
    ]
   },
   {
+   "id": 50,
+   "num": "050",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Incentive received. Audit pending.",
+     "b": "How to keep India's Duty Drawback and RoDTEP claims defensible."
+    },
+    {
+     "h": "Duty Drawback",
+     "b": "Refund of customs and certain central excise duties on inputs used in exported goods, administered by customs (CBIC)."
+    },
+    {
+     "h": "RoDTEP",
+     "b": "Remission of Duties and Taxes on Exported Products: refunds embedded taxes not otherwise refunded, credited as transferable e-scrips."
+    },
+    {
+     "h": "Why claims get recovered",
+     "list": [
+      "Export proceeds not realised in time",
+      "Wrong tariff item or rate",
+      "Ineligible exports or categories",
+      "Duplicate or overlapping benefits"
+     ]
+    },
+    {
+     "h": "The audit trail",
+     "list": [
+      "Shipping bill with correct claim",
+      "Bill of lading / EGM",
+      "Bank realisation (e-BRC)",
+      "Invoices and input records"
+     ]
+    },
+    {
+     "h": "Watch the rules",
+     "b": "Rates, eligible items and scheme conditions change by notification. Check current rules for every claim."
+    },
+    {
+     "h": "Keep it clean",
+     "ordered": true,
+     "list": [
+      "Classify products correctly",
+      "Check eligibility before filing",
+      "Track realisation dates",
+      "File one folder per shipping bill"
+     ]
+    },
+    {
+     "h": "Claim it right. Keep the proof.",
+     "b": "Save this for your compliance team. Follow for more India export tips."
+    }
+   ]
+  },
+  {
    "id": 6,
    "num": "006",
    "category": "Sea Export Operations",
@@ -1049,6 +1285,66 @@
     {
      "h": "Same letters. Different rules.",
      "b": "Save this for your next US contract. Follow for more trade term tips."
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "num": "051",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Fumigated… with the wrong gas.",
+     "b": "Why the fumigant you choose can decide whether your cargo is accepted at destination."
+    },
+    {
+     "h": "Methyl bromide (MB)",
+     "list": [
+      "Fast: usually 24 hours or less",
+      "Effective on many pests",
+      "Ozone-depleting, restricted",
+      "Still used for quarantine treatments"
+     ]
+    },
+    {
+     "h": "Phosphine (PH3)",
+     "list": [
+      "Slower: several days",
+      "Common for stored grain and commodities",
+      "Not ozone-depleting",
+      "Can corrode copper and electronics"
+     ]
+    },
+    {
+     "h": "What the importer decides",
+     "b": "Each importing country sets which treatments it accepts, and at what dose, temperature and exposure time."
+    },
+    {
+     "h": "Why cargo gets rejected",
+     "list": [
+      "Fumigant not accepted",
+      "Dose or temperature too low",
+      "Provider not approved",
+      "Certificate details wrong"
+     ]
+    },
+    {
+     "h": "Safety matters",
+     "b": "Fumigated containers must be ventilated and declared correctly. Undeclared fumigated units are a hazard to workers."
+    },
+    {
+     "h": "Before you fumigate",
+     "ordered": true,
+     "list": [
+      "Check the import requirements",
+      "Use an approved provider",
+      "Confirm dose, time and temperature",
+      "Ventilate and certify correctly"
+     ]
+    },
+    {
+     "h": "The importer's rules decide the gas.",
+     "b": "Save this for your agri shipments. Follow for more export compliance tips."
     }
    ]
   },
