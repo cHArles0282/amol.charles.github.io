@@ -1,7 +1,7 @@
 ---
 title: 'Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They
   Spoil Cargo'
-date: 2027-02-09 09:00:00 +0530
+date: 2027-02-26 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

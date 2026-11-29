@@ -728,6 +728,61 @@
    ]
   },
   {
+   "id": 22,
+   "num": "022",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Insured… but a day too late.",
+     "b": "Why an insurance certificate dated after the BL gets your LC documents refused."
+    },
+    {
+     "h": "The date rule",
+     "b": "Article 28(e): the insurance document's date must be no later than the shipment date, unless it shows cover from that date or earlier."
+    },
+    {
+     "h": "The amount rule",
+     "b": "Article 28(f): if the LC doesn't say, cover must be at least 110% of the CIF or CIP value, in the LC's currency."
+    },
+    {
+     "h": "Other common discrepancies",
+     "list": [
+      "Cover note instead of a policy or certificate",
+      "Risks don't match the LC",
+      "Wrong currency",
+      "Not endorsed where required"
+     ]
+    },
+    {
+     "h": "What the bank accepts",
+     "list": [
+      "Insurance policy",
+      "Insurance certificate",
+      "Declaration under an open cover",
+      "NOT a broker's cover note"
+     ]
+    },
+    {
+     "h": "The fix: an open cover",
+     "b": "An annual open policy covers every shipment automatically. Certificates are issued from it, with cover starting before shipment."
+    },
+    {
+     "h": "Insurance checklist",
+     "ordered": true,
+     "list": [
+      "Dated on or before the BL date",
+      "At least 110% (or LC amount)",
+      "Risks match the LC wording",
+      "Signed and endorsed as required"
+     ]
+    },
+    {
+     "h": "Insure before it sails. Prove it on paper.",
+     "b": "Save this for your LC presentations. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
    "id": 8,
    "num": "008",
    "category": "Sea Export Operations",
@@ -783,6 +838,61 @@
    ]
   },
   {
+   "id": 23,
+   "num": "023",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Discrepancy found. Expiry tomorrow.",
+     "b": "When you can't fix the documents in time, a buyer waiver may be your best option."
+    },
+    {
+     "h": "What a waiver is",
+     "b": "The buyer (LC applicant) tells its bank it accepts the discrepant documents and agrees to pay."
+    },
+    {
+     "h": "UCP 600 Article 16(b)",
+     "b": "When documents are discrepant, the issuing bank may, at its own discretion, approach the applicant for a waiver."
+    },
+    {
+     "h": "The risks",
+     "list": [
+      "The LC payment guarantee is gone",
+      "Buyer may ask for a discount",
+      "Delay while the buyer decides",
+      "Buyer may refuse altogether"
+     ]
+    },
+    {
+     "h": "Ways to present discrepant docs",
+     "list": [
+      "Ask the nominated bank to seek approval first",
+      "Send 'on approval' to the issuing bank",
+      "Send on collection terms",
+      "Ask the buyer to pre-agree a waiver"
+     ]
+    },
+    {
+     "h": "Talk to the buyer first",
+     "b": "Explain the discrepancy before the bank does. Get the buyer's agreement in writing."
+    },
+    {
+     "h": "Waiver checklist",
+     "ordered": true,
+     "list": [
+      "Identify every discrepancy",
+      "Agree waiver with the buyer early",
+      "Ask your bank for the best route",
+      "Track the documents' status"
+     ]
+    },
+    {
+     "h": "Prevention beats waiver.",
+     "b": "Save this for the next difficult presentation. Follow for more LC tips."
+    }
+   ]
+  },
+  {
    "id": 9,
    "num": "009",
    "category": "Sea Export Operations",
@@ -829,6 +939,56 @@
     {
      "h": "Control the paper. Control the cargo.",
      "b": "Save this release matrix for your team. Follow for more trade documentation tips."
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "num": "024",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Two containers = partial shipment?",
+     "b": "Not necessarily. What UCP 600 really says about partial shipments and transshipment."
+    },
+    {
+     "h": "Partial shipments are allowed by default",
+     "b": "Article 31(a): unless the LC prohibits them, partial drawings or shipments are allowed. (LC Field 43P)"
+    },
+    {
+     "h": "Same vessel, same voyage = one shipment",
+     "b": "Article 31(b): several BLs for goods on the same ship, same journey, same destination are NOT a partial shipment."
+    },
+    {
+     "h": "Transshipment: Field 43T",
+     "b": "Transshipment means unloading from one vessel and reloading onto another between loading and discharge ports."
+    },
+    {
+     "h": "The container exception",
+     "b": "Article 20(c): even if the LC prohibits transshipment, a BL saying goods WILL or MAY be transshipped is accepted if the goods are in containers on one BL."
+    },
+    {
+     "h": "Where problems still arise",
+     "list": [
+      "Partial shipments prohibited, two vessels used",
+      "Different shipment dates on multiple BLs",
+      "Ports don't match the LC",
+      "Instalment schedule missed (Art. 32)"
+     ]
+    },
+    {
+     "h": "Before you ship",
+     "ordered": true,
+     "list": [
+      "Read 43P and 43T",
+      "Plan containers on one vessel/voyage",
+      "Check BL routing and ports",
+      "Watch instalment dates"
+     ]
+    },
+    {
+     "h": "Read the rule before you split the load.",
+     "b": "Save this for LC shipment planning. Follow for more trade finance tips."
     }
    ]
   },
@@ -898,6 +1058,60 @@
    ]
   },
   {
+   "id": 25,
+   "num": "025",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "The ship's in. The originals aren't.",
+     "b": "Why letters of indemnity are used, and why they're riskier than they look."
+    },
+    {
+     "h": "The problem",
+     "b": "Original BLs are still with the banks. The cargo is at destination running up demurrage."
+    },
+    {
+     "h": "What an LOI does",
+     "b": "The receiver promises to compensate the carrier for any loss if it releases cargo without the original BL."
+    },
+    {
+     "h": "Who carries the risk",
+     "list": [
+      "Carrier: may have to pay the real BL holder",
+      "LOI giver: liable for all carrier losses",
+      "Bank: may lose its security over the cargo"
+     ]
+    },
+    {
+     "h": "When it goes wrong",
+     "b": "If the wrong party collects, the true BL holder can claim against the carrier, which then claims under the LOI."
+    },
+    {
+     "h": "Make it safer",
+     "list": [
+      "Use the standard P&I Club wording",
+      "Get a bank countersignature",
+      "Confirm the receiver is the true buyer",
+      "Get originals surrendered ASAP"
+     ]
+    },
+    {
+     "h": "Better options",
+     "ordered": true,
+     "list": [
+      "Send documents earlier",
+      "Use sea waybills where payment allows",
+      "Use eBLs where possible",
+      "Present LC docs faster"
+     ]
+    },
+    {
+     "h": "An LOI is a promise. Make sure it's backed.",
+     "b": "Save this before your next urgent release. Follow for more shipping and trade finance tips."
+    }
+   ]
+  },
+  {
    "id": 11,
    "num": "011",
    "category": "Sea Export Operations",
@@ -944,6 +1158,61 @@
     {
      "h": "Quote the whole journey.",
      "b": "Save this before your next LCL booking. Follow for more freight cost tips."
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "num": "026",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "One wrong detail. Cargo held.",
+     "b": "Why phytosanitary and fumigation certificates cause so many problems for agri and timber exporters."
+    },
+    {
+     "h": "Phytosanitary certificate",
+     "b": "Issued by the exporting country's plant protection authority. Certifies plants or plant products meet the importing country's requirements."
+    },
+    {
+     "h": "Fumigation certificate",
+     "b": "Issued by an approved treatment provider. Records the fumigant, dose, exposure time and temperature."
+    },
+    {
+     "h": "Common mismatches",
+     "list": [
+      "Container numbers differ from the BL",
+      "Quantity or weight differs from the invoice",
+      "Botanical name missing or wrong",
+      "Treatment not accepted by the importer"
+     ]
+    },
+    {
+     "h": "Check the importer's rules",
+     "list": [
+      "Import permit conditions",
+      "Required treatments and doses",
+      "Approved treatment providers",
+      "Additional declarations"
+     ]
+    },
+    {
+     "h": "Under an LC",
+     "b": "Banks check certificates against the LC and other documents. A mismatch is a discrepancy, even if the cargo is fine."
+    },
+    {
+     "h": "Certificate checklist",
+     "ordered": true,
+     "list": [
+      "Import permit conditions met",
+      "Approved provider used",
+      "Draft certificate checked",
+      "Details match BL and invoice"
+     ]
+    },
+    {
+     "h": "Match the permit. Match the paperwork.",
+     "b": "Save this for your agri and timber shipments. Follow for more export compliance tips."
     }
    ]
   },

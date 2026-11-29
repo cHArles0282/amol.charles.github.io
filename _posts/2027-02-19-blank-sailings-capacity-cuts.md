@@ -1,6 +1,6 @@
 ---
 title: 'Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages'
-date: 2027-02-02 09:00:00 +0530
+date: 2027-02-19 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

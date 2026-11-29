@@ -1,6 +1,6 @@
 ---
 title: 'AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time'
-date: 2027-01-15 09:00:00 +0530
+date: 2027-01-19 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

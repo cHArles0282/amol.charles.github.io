@@ -1,6 +1,6 @@
 ---
 title: 'Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right'
-date: 2027-02-05 09:00:00 +0530
+date: 2027-02-23 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

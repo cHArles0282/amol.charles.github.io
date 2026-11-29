@@ -260,8 +260,28 @@
   "words": 745
  },
  {
-  "topic_id": 8,
+  "topic_id": 22,
   "date": "2027-01-15",
+  "time": "09:00:00 +0530",
+  "title": "Insurance Documents Under LCs: Avoiding Date and Coverage Discrepancies (UCP 600 Article 28)",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/insurance-document-date-ucp-600-article-28/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/022/08.jpg"
+  ],
+  "caption": "The cargo was insured, but the certificate was dated a day after the bill of lading. Refused. 📅\n\nUCP 600 Article 28: the insurance date must be no later than the shipment date (unless cover is shown to start earlier), and cover must be at least 110% of CIF/CIP value unless the LC says otherwise.\n\nAn open cover policy solves most of these problems.\n\n#marineinsurance #UCP600 #letterofcredit #tradefinance #CIF\n\nFull article: link in bio",
+  "words": 736
+ },
+ {
+  "topic_id": 8,
+  "date": "2027-01-19",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -280,8 +300,28 @@
   "words": 704
  },
  {
+  "topic_id": 23,
+  "date": "2027-01-22",
+  "time": "09:00:00 +0530",
+  "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/discrepant-documents-applicant-waiver/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/023/08.jpg"
+  ],
+  "caption": "The documents are discrepant and the LC expires tomorrow. What now? ⏰\n\nA buyer waiver can get you paid, but once you rely on it, you no longer have the bank's guarantee. You're relying on the buyer's willingness to pay.\n\nTalk to the buyer before the bank does, get agreement in writing, and ask your bank for the safest way to present.\n\n#letterofcredit #tradefinance #UCP600 #exportdocumentation #banking\n\nFull article: link in bio",
+  "words": 719
+ },
+ {
   "topic_id": 9,
-  "date": "2027-01-19",
+  "date": "2027-01-26",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -300,8 +340,28 @@
   "words": 708
  },
  {
+  "topic_id": 24,
+  "date": "2027-01-29",
+  "time": "09:00:00 +0530",
+  "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/partial-shipments-transshipment-lc/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/024/08.jpg"
+  ],
+  "caption": "Shipping an LC order in more than one container? That's not automatically a partial shipment. 📦📦\n\nUCP 600 Article 31: several BLs on the same vessel, same voyage, same destination count as one shipment. And Article 20(c) means \"transshipment prohibited\" usually doesn't block containerised cargo on one BL.\n\nRead Fields 43P and 43T before you plan the load.\n\n#letterofcredit #UCP600 #tradefinance #shipping #exportdocumentation\n\nFull article: link in bio",
+  "words": 725
+ },
+ {
   "topic_id": 10,
-  "date": "2027-01-22",
+  "date": "2027-02-02",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -320,8 +380,28 @@
   "words": 727
  },
  {
+  "topic_id": 25,
+  "date": "2027-02-05",
+  "time": "09:00:00 +0530",
+  "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/letter-of-indemnity-delivery-without-original-bl/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/025/08.jpg"
+  ],
+  "caption": "The ship has arrived but the original bills of lading are still with the banks. Enter the letter of indemnity. ✍️\n\nAn LOI lets the carrier release cargo without the originals, but if the wrong person collects, the person who signed the LOI pays for it.\n\nUse standard P&I wording, get a bank countersignature, and fix the document flow so you need fewer LOIs.\n\n#billoflading #LOI #shipping #tradefinance #logistics\n\nFull article: link in bio",
+  "words": 736
+ },
+ {
   "topic_id": 11,
-  "date": "2027-01-26",
+  "date": "2027-02-09",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -340,8 +420,28 @@
   "words": 709
  },
  {
+  "topic_id": 26,
+  "date": "2027-02-12",
+  "time": "09:00:00 +0530",
+  "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/phytosanitary-fumigation-certificates/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/026/08.jpg"
+  ],
+  "caption": "Agri and timber exports live or die by their certificates. 🌾🪵\n\nPhytosanitary certificates come from the national plant protection authority. Fumigation certificates come from approved treatment providers. Both must match the import permit, the BL and the invoice.\n\nCheck the draft against the import conditions before the vessel sails.\n\n#phytosanitary #fumigation #agriexports #timber #exportcompliance\n\nFull article: link in bio",
+  "words": 744
+ },
+ {
   "topic_id": 12,
-  "date": "2027-01-29",
+  "date": "2027-02-16",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -361,7 +461,7 @@
  },
  {
   "topic_id": 13,
-  "date": "2027-02-02",
+  "date": "2027-02-19",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -381,7 +481,7 @@
  },
  {
   "topic_id": 14,
-  "date": "2027-02-05",
+  "date": "2027-02-23",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -401,7 +501,7 @@
  },
  {
   "topic_id": 15,
-  "date": "2027-02-09",
+  "date": "2027-02-26",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
