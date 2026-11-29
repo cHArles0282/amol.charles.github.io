@@ -109,6 +109,8 @@ Measure the full process time, not just extraction speed. If review takes nearly
 
 The danger with automation is that people stop checking. A field that's right 98% of the time can lead teams to approve without looking, and the 2% includes a wrong consignee or a misplaced decimal point in a value. Keep spot checks on auto-approved documents, and review a sample regularly even after accuracy looks good.
 
+Feed confirmed corrections back to the tool, so it keeps improving.
+
 ## SOP Tip
 
 Keep a sample of 50 real documents, with their correct data, as a test set. Run every new tool or model version against it before going live. It's the quickest way to compare options and spot regressions.

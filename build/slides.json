@@ -614,6 +614,71 @@
    ]
   },
   {
+   "id": 77,
+   "num": "077",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "Ships waiting outside the port.",
+     "b": "How port congestion hits your cargo, and what you can do about it."
+    },
+    {
+     "h": "Why congestion happens",
+     "list": [
+      "Demand surges and peak seasons",
+      "Vessels arriving bunched together",
+      "Labour or equipment shortages",
+      "Weather, strikes, system outages"
+     ]
+    },
+    {
+     "h": "The impact",
+     "list": [
+      "Days or weeks of waiting at anchor",
+      "Congestion surcharges",
+      "Containers stuck in yards",
+      "Equipment shortages elsewhere"
+     ]
+    },
+    {
+     "h": "Route around it",
+     "list": [
+      "Secondary ports nearby",
+      "Rail-linked inland depots (ICDs)",
+      "Different carrier services",
+      "Transshipment hubs with capacity"
+     ]
+    },
+    {
+     "h": "Book smarter",
+     "list": [
+      "Book earlier in peak season",
+      "Spread volume across services",
+      "Confirm terminal and port of discharge",
+      "Ask about congestion surcharges upfront"
+     ]
+    },
+    {
+     "h": "Clear and collect fast",
+     "b": "Pre-file customs, have documents ready and book trucks before the ship arrives."
+    },
+    {
+     "h": "Plan ahead",
+     "ordered": true,
+     "list": [
+      "Watch congestion indicators",
+      "Build buffer stock before peaks",
+      "Agree flexible delivery dates",
+      "Keep customers informed"
+     ]
+    },
+    {
+     "h": "You can't clear the queue. You can avoid joining it.",
+     "b": "Save this for your peak season plan. Follow for more supply chain insights."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -888,6 +953,61 @@
     {
      "h": "Trust the EDI. Verify the result.",
      "b": "Save this for your ops and IT teams. Follow for more freight tech insights."
+    }
+   ]
+  },
+  {
+   "id": 78,
+   "num": "078",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "Your cargo is fine. You still have to pay.",
+     "b": "That's general average, one of shipping's oldest rules."
+    },
+    {
+     "h": "What GA is",
+     "b": "When sacrifices or expenses are made to save the ship and cargo, all parties share the cost in proportion to their value."
+    },
+    {
+     "h": "Typical triggers",
+     "list": [
+      "Fire on board",
+      "Grounding and refloating",
+      "Engine failure and towage",
+      "Jettison to save the ship"
+     ]
+    },
+    {
+     "h": "The rules",
+     "b": "GA is usually adjusted under the York-Antwerp Rules, incorporated in the bill of lading."
+    },
+    {
+     "h": "To get your cargo released",
+     "list": [
+      "Sign a GA bond",
+      "Provide a GA guarantee from your insurer",
+      "OR pay a cash deposit",
+      "Plus salvage security if salvors were used"
+     ]
+    },
+    {
+     "h": "Without insurance",
+     "b": "Uninsured cargo owners may have to pay a large cash deposit before their goods are released, often a share of the cargo's value."
+    },
+    {
+     "h": "What to do",
+     "ordered": true,
+     "list": [
+      "Notify your insurer immediately",
+      "Insurer issues the GA guarantee",
+      "Sign the GA bond",
+      "Collect your cargo"
+     ]
+    },
+    {
+     "h": "Insure your cargo. GA can happen to any ship.",
+     "b": "Save this before your next uninsured shipment. Follow for more shipping risk insights."
     }
    ]
   },
@@ -1182,6 +1302,66 @@
    ]
   },
   {
+   "id": 79,
+   "num": "079",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "The carrier went bankrupt. Your cargo is on its ship.",
+     "b": "What the Hanjin collapse taught shippers, and how to prepare."
+    },
+    {
+     "h": "What happened in 2016",
+     "b": "Hanjin Shipping, then one of the world's largest carriers, filed for receivership. Ships were stranded and cargo was stuck."
+    },
+    {
+     "h": "The fallout",
+     "list": [
+      "Ports refused Hanjin ships",
+      "Ships arrested by creditors",
+      "Terminals held containers for unpaid fees",
+      "Cargo owners paid extra to get goods"
+     ]
+    },
+    {
+     "h": "Who paid?",
+     "b": "Often the cargo owners: terminal charges, trucking, storage and rerouting costs to recover their own goods."
+    },
+    {
+     "h": "Warning signs",
+     "list": [
+      "Heavy losses and debt",
+      "Rating downgrades",
+      "Delayed payments to terminals",
+      "Sudden service cuts"
+     ]
+    },
+    {
+     "h": "Protect your cargo",
+     "list": [
+      "Spread volume across carriers",
+      "Monitor carrier financial health",
+      "Check insurance for insolvency costs",
+      "Know your forwarder's exposure"
+     ]
+    },
+    {
+     "h": "If it happens",
+     "ordered": true,
+     "list": [
+      "Locate every container",
+      "Talk to your forwarder and insurer",
+      "Get legal advice on release",
+      "Rebook future cargo quickly"
+     ]
+    },
+    {
+     "h": "Diversify before you need to.",
+     "b": "Save this for your carrier risk review. Follow for more supply chain insights."
+    }
+   ]
+  },
+  {
    "id": 5,
    "num": "005",
    "category": "Sea Export Operations",
@@ -1455,6 +1635,76 @@
     {
      "h": "Visibility is only useful if someone acts on it.",
      "b": "Save this for your visibility planning. Follow for more freight tech insights."
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "num": "080",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "Strike called. Port closed.",
+     "b": "How to keep freight moving when port, rail or trucking workers walk out."
+    },
+    {
+     "h": "Where strikes hit",
+     "list": [
+      "Port terminals and dock labour",
+      "Rail networks to inland depots",
+      "Trucking and drayage",
+      "Customs and government staff"
+     ]
+    },
+    {
+     "h": "The impact",
+     "list": [
+      "Ships waiting or diverting",
+      "Exports missing vessels",
+      "Imports stuck in terminals",
+      "Congestion long after the strike ends"
+     ]
+    },
+    {
+     "h": "Watch the signals",
+     "list": [
+      "Contract expiry dates for unions",
+      "Strike ballots and notices",
+      "Go-slows and overtime bans",
+      "Government intervention talks"
+     ]
+    },
+    {
+     "h": "Contingency options",
+     "list": [
+      "Divert to unaffected ports",
+      "Move cargo before the deadline",
+      "Bonded drayage to inland depots",
+      "Switch modes for urgent items"
+     ]
+    },
+    {
+     "h": "Contract terms",
+     "list": [
+      "Diversion and extra cost clauses",
+      "Force majeure definitions",
+      "Who pays storage during strikes",
+      "Delivery date flexibility"
+     ]
+    },
+    {
+     "h": "Strike plan",
+     "ordered": true,
+     "list": [
+      "Know your exposure by port",
+      "Pre-agree alternatives",
+      "Move urgent cargo early",
+      "Communicate with customers"
+     ]
+    },
+    {
+     "h": "Plan before the picket line.",
+     "b": "Save this for your risk planning. Follow for more supply chain insights."
     }
    ]
   },
@@ -1741,6 +1991,76 @@
     {
      "h": "Report the exceptions. Fix the exceptions.",
      "b": "Save this for your customer service team. Follow for more logistics insights."
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "num": "081",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "Systems down. Cargo still moving?",
+     "b": "How cyberattacks have stopped shipping operations, and how to keep running when systems fail."
+    },
+    {
+     "h": "It's happened before",
+     "list": [
+      "2017: NotPetya hits Maersk worldwide",
+      "2023: Cyber incident halts DP World Australia ports",
+      "Forwarders and ports hit by ransomware",
+      "Phishing and payment fraud daily"
+     ]
+    },
+    {
+     "h": "What stops",
+     "list": [
+      "Bookings and documentation",
+      "Terminal gate systems",
+      "Cargo release and delivery orders",
+      "Invoicing and payments"
+     ]
+    },
+    {
+     "h": "Common entry points",
+     "list": [
+      "Phishing emails",
+      "Weak or reused passwords",
+      "Unpatched systems",
+      "Third-party connections"
+     ]
+    },
+    {
+     "h": "Protect the basics",
+     "list": [
+      "Multi-factor authentication",
+      "Regular patching",
+      "Staff phishing training",
+      "Tested offline backups"
+     ]
+    },
+    {
+     "h": "Plan to keep working",
+     "list": [
+      "Offline contact lists",
+      "Manual release procedures",
+      "Paper document templates",
+      "Alternative communication channels"
+     ]
+    },
+    {
+     "h": "Business continuity",
+     "ordered": true,
+     "list": [
+      "Identify critical processes",
+      "Write manual fallbacks",
+      "Test the plan",
+      "Know who to call"
+     ]
+    },
+    {
+     "h": "Assume it will happen. Plan to keep working.",
+     "b": "Save this for your IT and ops teams. Follow for more supply chain risk insights."
     }
    ]
   },
