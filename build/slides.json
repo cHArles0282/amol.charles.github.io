@@ -739,6 +739,71 @@
    ]
   },
   {
+   "id": 87,
+   "num": "087",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "Fumigated at origin. Live insects at destination.",
+     "b": "Why agri cargo fails quarantine, and how to prevent it."
+    },
+    {
+     "h": "Why it happens",
+     "list": [
+      "Eggs and larvae survive weak treatment",
+      "Container not sealed well during fumigation",
+      "Re-infestation after treatment",
+      "Infested containers or packaging"
+     ]
+    },
+    {
+     "h": "The consequences",
+     "list": [
+      "Quarantine holds",
+      "Re-treatment at destination",
+      "Re-export or destruction",
+      "Damaged reputation with the buyer"
+     ]
+    },
+    {
+     "h": "Start in storage",
+     "b": "Clean, pest-controlled warehouses and fast turnover reduce infestation before treatment."
+    },
+    {
+     "h": "Treat properly",
+     "list": [
+      "Correct dose, time and temperature",
+      "Gas-tight sealing",
+      "Approved provider",
+      "Ventilation before shipping (unless declared)"
+     ]
+    },
+    {
+     "h": "Check the container",
+     "list": [
+      "Clean and free of residues",
+      "No holes or gaps",
+      "Dry floor",
+      "No previous infestation"
+     ]
+    },
+    {
+     "h": "Protect after treatment",
+     "ordered": true,
+     "list": [
+      "Load soon after treatment",
+      "Use hermetic bags if suitable",
+      "Keep cargo cool and dry",
+      "Record everything"
+     ]
+    },
+    {
+     "h": "Kill the pests. Keep them out.",
+     "b": "Save this for your agri shipments. Follow for more specialised cargo tips."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -1068,6 +1133,71 @@
     {
      "h": "Insure your cargo. GA can happen to any ship.",
      "b": "Save this before your next uninsured shipment. Follow for more shipping risk insights."
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "num": "088",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "Straight to the shop floor, if it arrives right.",
+     "b": "How to ship garments on hangers without damage."
+    },
+    {
+     "h": "What GOH is",
+     "b": "Garments hang on rails or strings inside the container, so they arrive ready for display without folding."
+    },
+    {
+     "h": "GOH systems",
+     "list": [
+      "String (rope) systems",
+      "Bar (rail) systems",
+      "Fixed or removable fittings",
+      "Single or double-tier hanging"
+     ]
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Rails or strings collapse",
+      "Garments fall and crush",
+      "Moisture and mildew",
+      "Wrinkling and soiling"
+     ]
+    },
+    {
+     "h": "Inspect the fittings",
+     "list": [
+      "Load rating of rails/strings",
+      "Secure fixing points",
+      "Correct spacing and height",
+      "No sharp edges or rust"
+     ]
+    },
+    {
+     "h": "Control moisture",
+     "list": [
+      "Dry garments before packing",
+      "Desiccants sized for the voyage",
+      "Container liners",
+      "Clean, dry container floor"
+     ]
+    },
+    {
+     "h": "GOH checklist",
+     "ordered": true,
+     "list": [
+      "Fittings inspected and rated",
+      "Weight per bar within limits",
+      "Garments bagged and dry",
+      "Desiccants in place"
+     ]
+    },
+    {
+     "h": "Hang it right. Keep it dry.",
+     "b": "Save this for your apparel shipments. Follow for more specialised cargo tips."
     }
    ]
   },
@@ -1422,6 +1552,71 @@
    ]
   },
   {
+   "id": 89,
+   "num": "089",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "One carton missing. Assembly line stopped.",
+     "b": "How CKD and SKD supply chains keep overseas plants running."
+    },
+    {
+     "h": "CKD vs SKD",
+     "list": [
+      "CKD: completely knocked down, all parts",
+      "SKD: semi-knocked down, major sub-assemblies",
+      "Assembled at a plant abroad",
+      "Often for local tariffs or content rules"
+     ]
+    },
+    {
+     "h": "Why it's demanding",
+     "list": [
+      "Thousands of parts per kit",
+      "Strict production sequences",
+      "Long lead times by sea",
+      "Little buffer stock at the plant"
+     ]
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Missing or short-shipped parts",
+      "Wrong labels or part numbers",
+      "Damage in transit",
+      "Cases in the wrong container"
+     ]
+    },
+    {
+     "h": "Pack in sequence",
+     "b": "Pack cases in the order the plant will use them, and load containers to match."
+    },
+    {
+     "h": "Label and track",
+     "list": [
+      "Barcodes or RFID on every case",
+      "Case-level packing lists",
+      "Scan at packing and at loading",
+      "Electronic advance shipping notices"
+     ]
+    },
+    {
+     "h": "Kit completeness check",
+     "ordered": true,
+     "list": [
+      "Bill of materials vs packed parts",
+      "Case scans vs loading plan",
+      "Container seal and photos",
+      "ASN sent before departure"
+     ]
+    },
+    {
+     "h": "Every part. Every case. Every time.",
+     "b": "Save this for your automotive logistics team. Follow for more specialised cargo tips."
+    }
+   ]
+  },
+  {
    "id": 5,
    "num": "005",
    "category": "Sea Export Operations",
@@ -1765,6 +1960,66 @@
     {
      "h": "Plan before the picket line.",
      "b": "Save this for your risk planning. Follow for more supply chain insights."
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "num": "090",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "Refused at the port: contaminated scrap.",
+     "b": "Why scrap and waste paper shipments get rejected, and how to comply."
+    },
+    {
+     "h": "Why rules are strict",
+     "list": [
+      "Hidden hazardous waste",
+      "Radioactive contamination",
+      "Plastics and mixed waste",
+      "Environmental protection laws"
+     ]
+    },
+    {
+     "h": "What importers check",
+     "list": [
+      "Radiation levels",
+      "Contamination percentage",
+      "Prohibited materials",
+      "Licences and registrations"
+     ]
+    },
+    {
+     "h": "Big rule changes",
+     "list": [
+      "China's restrictions on solid waste imports",
+      "Basel Convention plastic waste amendments",
+      "Stricter rules in many Asian importers",
+      "Export controls in some origin countries"
+     ]
+    },
+    {
+     "h": "Pre-shipment inspection",
+     "b": "Many importing countries require an inspection certificate from an approved agency before loading."
+    },
+    {
+     "h": "Radiation screening",
+     "b": "Scrap is screened for radioactive sources at origin and destination ports. One alarm can stop a shipment."
+    },
+    {
+     "h": "Compliance checklist",
+     "ordered": true,
+     "list": [
+      "Check destination rules and licences",
+      "Sort and grade properly",
+      "Get PSI and radiation certificates",
+      "Photograph loading"
+     ]
+    },
+    {
+     "h": "Sell recyclables, not problems.",
+     "b": "Save this for your recycling exports. Follow for more specialised cargo tips."
     }
    ]
   },
@@ -2121,6 +2376,71 @@
     {
      "h": "Assume it will happen. Plan to keep working.",
      "b": "Save this for your IT and ops teams. Follow for more supply chain risk insights."
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "num": "091",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "24,000 litres in a 20' box.",
+     "b": "Flexitanks are efficient, until one leaks. Here's how to ship them safely."
+    },
+    {
+     "h": "What a flexitank is",
+     "b": "A large, single-use bag fitted inside a standard 20ft container to carry non-hazardous bulk liquids."
+    },
+    {
+     "h": "What it carries",
+     "list": [
+      "Edible oils",
+      "Wine and juice concentrates",
+      "Latex and glycerine",
+      "Non-hazardous chemicals"
+     ]
+    },
+    {
+     "h": "Why ruptures happen",
+     "list": [
+      "Weak or damaged container",
+      "Poor installation",
+      "Overfilling or underfilling",
+      "Sharp objects in the container"
+     ]
+    },
+    {
+     "h": "Choose the container",
+     "list": [
+      "Structurally sound, recent build",
+      "Clean, dry, no protrusions",
+      "Strong side walls and doors",
+      "Carrier-approved for flexitanks"
+     ]
+    },
+    {
+     "h": "Install it right",
+     "list": [
+      "Trained, accredited installer",
+      "Bulkhead at the doors",
+      "Correct fill level",
+      "Labels and warning signs"
+     ]
+    },
+    {
+     "h": "Flexitank checklist",
+     "ordered": true,
+     "list": [
+      "Cargo is suitable and non-hazardous",
+      "Carrier approval received",
+      "Container inspected",
+      "Flexitank liability insurance in place"
+     ]
+    },
+    {
+     "h": "One leak can cost more than the cargo.",
+     "b": "Save this for your bulk liquid shipments. Follow for more specialised cargo tips."
     }
    ]
   },

@@ -104,6 +104,8 @@ Because green timber is heavy and its weight changes as it dries, getting the VG
 
 Timber bundles should be properly strapped, marked and loaded to prevent shifting. Use dunnage that meets ISPM 15 (see topic #49) and allow for ventilation where moisture is a concern.
 
+Keep tally records for at least as long as the contract's claim period.
+
 ## SOP Tip
 
 Photograph each bundle's marking and tally label before loading, and store the photos with the tally sheet. If the buyer disputes a bundle's contents, you can show exactly what was loaded.

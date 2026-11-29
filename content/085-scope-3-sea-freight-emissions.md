@@ -101,6 +101,8 @@ Forwarders hold the shipment data customers need, such as weights, routes, carri
 
 Customers increasingly check emissions claims, and regulators are acting against misleading environmental statements. Report the method used, the data sources and any assumptions. Avoid claiming shipments are "carbon neutral" unless you can fully support the claim, including the quality of any offsets or fuel programmes involved.
 
+Update your factors annually as carriers publish new data.
+
 ## SOP Tip
 
 Add three fields to every shipment record: origin and destination locations, gross weight and carrier/service. With those, you can calculate GLEC-aligned estimates for every shipment, and answer customer requests in minutes instead of days.

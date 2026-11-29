@@ -106,6 +106,8 @@ Gate and warehouse staff are the last line of defence. Train them to spot warnin
 3. **Preserve evidence**: CCTV, gate logs, emails and documents
 4. **Alert partners**, as the same group may target others
 
+Review every incident and near-miss with partners to tighten controls.
+
 ## SOP Tip
 
 Make one rule non-negotiable: carrier or driver changes received by email must be confirmed by phone to a known number before cargo is released. It's simple, and it stops many of the most common fraud methods.
