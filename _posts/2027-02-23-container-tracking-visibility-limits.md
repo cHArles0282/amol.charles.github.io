@@ -84,7 +84,7 @@ Visibility tools rely on correct container numbers, booking references and BL nu
 
 ## Predicted vs Promised
 
-Predicted ETAs from visibility platforms are estimates. Treat them as early warnings, not commitments.
+Predicted ETAs from visibility platforms are estimates. Treat them as early warnings, not commitments. Before telling a customer about a new arrival date, confirm it with the carrier.
 
 ## Share the View With Customers
 

@@ -1911,6 +1911,70 @@
    ]
   },
   {
+   "id": 67,
+   "num": "067",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Air rules on a sea job?",
+     "b": "How multimodal teams mix up HAWB and HBL workflows, and how to stop it."
+    },
+    {
+     "h": "Document of title?",
+     "b": "A negotiable bill of lading can be a document of title. An air waybill is not; it's a receipt and evidence of the contract."
+    },
+    {
+     "h": "Different conventions",
+     "list": [
+      "Air: Montreal/Warsaw Conventions",
+      "Sea: Hague, Hague-Visby or Hamburg Rules",
+      "Different liability limits",
+      "Different claim time limits"
+     ]
+    },
+    {
+     "h": "Different weight rules",
+     "list": [
+      "Air: chargeable weight (volume vs actual)",
+      "Sea FCL: per container",
+      "Sea LCL: W/M (per cbm or tonne)"
+     ]
+    },
+    {
+     "h": "Different cutoffs",
+     "list": [
+      "Air: hours before flight",
+      "Sea: days before vessel",
+      "Air security screening times",
+      "VGM and SI deadlines for sea"
+     ]
+    },
+    {
+     "h": "Security and DG",
+     "list": [
+      "Air: known consignor / regulated agent screening",
+      "Air: IATA DGR",
+      "Sea: IMDG Code",
+      "Different DG declarations"
+     ]
+    },
+    {
+     "h": "Keep them separate",
+     "ordered": true,
+     "list": [
+      "Mode-specific checklists",
+      "Mode-specific templates",
+      "Train on differences",
+      "Check mode before quoting"
+     ]
+    },
+    {
+     "h": "Same customer. Different rules.",
+     "b": "Save this for your multimodal team. Follow for more freight ops tips."
+    }
+   ]
+  },
+  {
    "id": 8,
    "num": "008",
    "category": "Sea Export Operations",
@@ -2132,6 +2196,61 @@
    ]
   },
   {
+   "id": 68,
+   "num": "068",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Still couriering bills of lading?",
+     "b": "Electronic bills of lading can replace paper. Here's why adoption has been slow, and what's changing."
+    },
+    {
+     "h": "What an eBL does",
+     "b": "Replicates the functions of a paper BL (receipt, contract evidence and document of title) electronically."
+    },
+    {
+     "h": "The benefits",
+     "list": [
+      "No courier delays",
+      "No lost or forged originals",
+      "Faster cargo release",
+      "Fewer LOIs"
+     ]
+    },
+    {
+     "h": "Why adoption was slow",
+     "list": [
+      "Legal recognition unclear",
+      "Many incompatible platforms",
+      "Every party must participate",
+      "Banks and customs not ready"
+     ]
+    },
+    {
+     "h": "What's changing: law",
+     "b": "UNCITRAL's MLETR and laws like the UK's Electronic Trade Documents Act 2023 give electronic documents legal equivalence."
+    },
+    {
+     "h": "What's changing: standards",
+     "b": "DCSA eBL standards and carrier commitments aim to make platforms interoperable."
+    },
+    {
+     "h": "How to start",
+     "ordered": true,
+     "list": [
+      "Pick a lane with willing partners",
+      "Use an established platform",
+      "Check P&I and bank acceptance",
+      "Pilot, then scale"
+     ]
+    },
+    {
+     "h": "Paper made trade possible. Data will make it faster.",
+     "b": "Save this for your digital trade plans. Follow for more freight tech insights."
+    }
+   ]
+  },
+  {
    "id": 9,
    "num": "009",
    "category": "Sea Export Operations",
@@ -2345,6 +2464,62 @@
     {
      "h": "If you can't find it, you can't defend it.",
      "b": "Save this for your compliance team. Follow for more customs tips."
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "num": "069",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Paying what you agreed?",
+     "b": "Carrier invoices often contain errors. Automated matching catches them before payment."
+    },
+    {
+     "h": "Common billing errors",
+     "list": [
+      "Wrong GRI or surcharge applied",
+      "Outdated BAF or currency factor",
+      "Duplicate charges",
+      "D&D days miscounted",
+      "Charges for services not used"
+     ]
+    },
+    {
+     "h": "Three-way match",
+     "b": "Compare: the contract or quote → the expected cost on the job → the carrier's invoice."
+    },
+    {
+     "h": "Set tolerances",
+     "b": "Auto-approve small differences. Send anything above the threshold to someone to review."
+    },
+    {
+     "h": "What the system checks",
+     "list": [
+      "Rate vs contract",
+      "Surcharges valid on that date",
+      "Container count and type",
+      "Duplicate invoice numbers"
+     ]
+    },
+    {
+     "h": "Disputes",
+     "b": "Raise disputes quickly with evidence. Carriers often have time limits for invoice queries."
+    },
+    {
+     "h": "Getting started",
+     "ordered": true,
+     "list": [
+      "Load contract rates into the system",
+      "Accrue expected costs per job",
+      "Match invoices automatically",
+      "Track savings and error types"
+     ]
+    },
+    {
+     "h": "Check every invoice. Pay only what's due.",
+     "b": "Save this for your finance team. Follow for more freight tech insights."
     }
    ]
   },
@@ -2582,6 +2757,66 @@
    ]
   },
   {
+   "id": 70,
+   "num": "070",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Fast documents. Wrong documents?",
+     "b": "How documentation shared service centres keep quality high while working at volume."
+    },
+    {
+     "h": "Why SSCs exist",
+     "list": [
+      "Lower cost per document",
+      "Standard processes",
+      "24-hour coverage across time zones",
+      "Scalable capacity"
+     ]
+    },
+    {
+     "h": "The risk",
+     "b": "SSC staff are far from the ports and customers. They may miss country-specific rules and local practices."
+    },
+    {
+     "h": "Typical errors",
+     "list": [
+      "Country-specific document requirements",
+      "Customer special instructions",
+      "LC wording missed",
+      "Local customs formats"
+     ]
+    },
+    {
+     "h": "Quality gates",
+     "b": "Maker–checker ('four eyes') review for high-risk documents: LC shipments, DG, new customers, special lanes."
+    },
+    {
+     "h": "Knowledge on hand",
+     "list": [
+      "Country rule sheets in the system",
+      "Customer instruction profiles",
+      "Escalation contacts at origin and destination",
+      "Error log shared weekly"
+     ]
+    },
+    {
+     "h": "Measure both",
+     "ordered": true,
+     "list": [
+      "Turnaround time",
+      "First-time-right rate",
+      "Amendments per 100 docs",
+      "Customer complaints"
+     ]
+    },
+    {
+     "h": "Speed only counts if it's right.",
+     "b": "Save this for your operations leaders. Follow for more freight ops insights."
+    }
+   ]
+  },
+  {
    "id": 11,
    "num": "011",
    "category": "Sea Export Operations",
@@ -2788,6 +3023,61 @@
     {
      "h": "Every border. Every stamp.",
      "b": "Save this before your next exhibition. Follow for more customs tips."
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "num": "071",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Five suppliers. One container.",
+     "b": "How buyer's consolidation saves freight, and how to stop one late supplier delaying everyone."
+    },
+    {
+     "h": "What it is",
+     "b": "A forwarder collects cargo from several suppliers at an origin CFS and loads it into shared FCL containers for one buyer."
+    },
+    {
+     "h": "The benefits",
+     "list": [
+      "FCL rates instead of LCL",
+      "Fewer shipments to clear",
+      "Better container use",
+      "One arrival to manage"
+     ]
+    },
+    {
+     "h": "The challenge",
+     "b": "The container can only sail when all the cargo is ready. One late supplier holds up the rest."
+    },
+    {
+     "h": "PO management",
+     "b": "Track each purchase order's milestones (production, inspection, cargo ready) so problems show up early."
+    },
+    {
+     "h": "Set the rules",
+     "list": [
+      "Cargo cutoff at the CFS",
+      "What happens to late suppliers",
+      "Who pays storage and re-handling",
+      "Booking release only when ready"
+     ]
+    },
+    {
+     "h": "Weekly rhythm",
+     "ordered": true,
+     "list": [
+      "Review PO readiness",
+      "Plan container loads",
+      "Confirm bookings",
+      "Report exceptions to the buyer"
+     ]
+    },
+    {
+     "h": "Consolidate the cargo. Coordinate the suppliers.",
+     "b": "Save this for your next consolidation programme. Follow for more supply chain tips."
     }
    ]
   },

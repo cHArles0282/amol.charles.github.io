@@ -99,7 +99,7 @@ The biggest benefit isn't the dashboard. It's the time released. Staff who spent
 
 ## Avoid Dashboard Overload
 
-It's tempting to add every available metric. Resist it. A dashboard with thirty charts is as hard to read as a 200-row spreadsheet. Start with five or six measures that the customer has agreed matter, and add more only when someone asks a question the dashboard can't answer.
+It's tempting to add every available metric. Resist it. A dashboard with thirty charts is as hard to read as a 200-row spreadsheet. Start with five or six measures that both you and the customer have agreed matter, and add more only when someone asks a question the dashboard can't answer.
 
 ## SOP Tip
 
