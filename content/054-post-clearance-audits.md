@@ -100,6 +100,10 @@ When an audit notice arrives:
 
 If you find an error in past declarations before customs does, many countries allow, or encourage, **voluntary disclosure**: correcting the error and paying any duty owed. Penalties are often lower, or waived, compared with errors found in an audit. Take advice before disclosing, but don't ignore a known problem in the hope that it won't be found.
 
+## Include Your Service Providers
+
+Customs brokers and forwarders often hold copies of key documents and filing records. Agree how long they keep them and how quickly they can provide them if you're audited. If you change broker, make sure you get a full copy of your historical records before the relationship ends.
+
 ## Test Yourself
 
 Every quarter, pick five random shipping bills from the past year and try to assemble the full file within an hour. If anything is missing or slow to find, fix the process now, not during an audit.

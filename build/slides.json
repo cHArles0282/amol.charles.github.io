@@ -224,6 +224,56 @@
    ]
   },
   {
+   "id": 61,
+   "num": "061",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "CargoWise as a typewriter?",
+     "b": "Many forwarders use CW1 mainly to produce bills of lading. Its workflow tools can do much more."
+    },
+    {
+     "h": "The cost of manual work",
+     "b": "Every manual email, status update and document request adds time, and a chance for error, to each job."
+    },
+    {
+     "h": "Milestones",
+     "b": "Track key events (booking confirmed, SI sent, VGM filed, gated in, sailed) on every job, with planned vs actual dates."
+    },
+    {
+     "h": "Workflow tasks",
+     "b": "Templates that create the right tasks for each job type, assigned to the right person, due at the right time."
+    },
+    {
+     "h": "Document automation",
+     "list": [
+      "Generate SIs and BL drafts from job data",
+      "Store docs against the job (eDocs)",
+      "Send documents automatically at milestones",
+      "Standard templates per customer"
+     ]
+    },
+    {
+     "h": "Exception management",
+     "b": "Instead of checking every job, the team works the list of jobs where something is late or missing."
+    },
+    {
+     "h": "Where to start",
+     "ordered": true,
+     "list": [
+      "Map your export process",
+      "Define milestones and owners",
+      "Automate the most repeated task",
+      "Measure touches per job"
+     ]
+    },
+    {
+     "h": "Let the system chase. Let people solve.",
+     "b": "Save this for your ops team. Follow for more freight tech insights."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -2626,6 +2676,66 @@
    ]
   },
   {
+   "id": 57,
+   "num": "057",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "'Made in…' Missing? Goods held.",
+     "b": "Why origin marking mistakes stop goods at destination, and how to prevent them."
+    },
+    {
+     "h": "Marking ≠ certificate",
+     "b": "A certificate of origin is a document. Origin marking is a physical label on the goods or packaging."
+    },
+    {
+     "h": "Typical requirements",
+     "list": [
+      "Legible and easy to find",
+      "Permanent (survives handling)",
+      "In the required language",
+      "On the item and/or retail package"
+     ]
+    },
+    {
+     "h": "Example: United States",
+     "b": "Most imports must be marked with the English name of the country of origin, so the ultimate purchaser can see it."
+    },
+    {
+     "h": "Common mistakes",
+     "list": [
+      "Marking on outer carton only",
+      "Removable stickers",
+      "Abbreviations not accepted",
+      "Wrong country after processing"
+     ]
+    },
+    {
+     "h": "What happens",
+     "list": [
+      "Goods held at the border",
+      "Re-marking under supervision",
+      "Additional duties or penalties",
+      "Re-export in some cases"
+     ]
+    },
+    {
+     "h": "Pre-production sign-off",
+     "ordered": true,
+     "list": [
+      "Check destination marking rules",
+      "Confirm the true country of origin",
+      "Approve artwork before printing",
+      "Photograph marked samples"
+     ]
+    },
+    {
+     "h": "Label it right before you print it.",
+     "b": "Save this for your packaging team. Follow for more customs compliance tips."
+    }
+   ]
+  },
+  {
    "id": 13,
    "num": "013",
    "category": "Sea Export Operations",
@@ -2787,6 +2897,71 @@
     {
      "h": "Name the Incoterm. Name the liner terms.",
      "b": "Save this for your next project shipment. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "num": "058",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Fewer inspections. Faster clearance.",
+     "b": "What Authorised Economic Operator status really offers exporters and logistics providers."
+    },
+    {
+     "h": "What AEO is",
+     "b": "A WCO-based programme where customs certifies businesses with secure, compliant supply chains as trusted traders."
+    },
+    {
+     "h": "India's AEO tiers",
+     "list": [
+      "AEO-T1, T2, T3 for importers/exporters",
+      "AEO-LO for logistics operators",
+      "Higher tiers = more benefits",
+      "Validation includes site checks"
+     ]
+    },
+    {
+     "h": "Typical benefits",
+     "list": [
+      "Lower examination rates",
+      "Faster clearance",
+      "Deferred duty payment (higher tiers)",
+      "Recognition abroad via MRAs"
+     ]
+    },
+    {
+     "h": "What customs checks",
+     "list": [
+      "Compliance history",
+      "Record-keeping systems",
+      "Financial solvency",
+      "Safety and security standards"
+     ]
+    },
+    {
+     "h": "Security requirements",
+     "list": [
+      "Premises and access control",
+      "Container and seal integrity",
+      "Partner and staff vetting",
+      "IT and data security"
+     ]
+    },
+    {
+     "h": "Getting ready",
+     "ordered": true,
+     "list": [
+      "Self-assess against the criteria",
+      "Fix gaps and document procedures",
+      "Train staff",
+      "Apply and prepare for validation"
+     ]
+    },
+    {
+     "h": "Build trust once. Benefit every shipment.",
+     "b": "Save this for your compliance plan. Follow for more customs insights."
     }
    ]
   },
@@ -2960,6 +3135,61 @@
    ]
   },
   {
+   "id": 59,
+   "num": "059",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Same price. Two sets of questions.",
+     "b": "Why intercompany trade prices get questioned by both customs and tax authorities."
+    },
+    {
+     "h": "Opposite pressures",
+     "b": "Tax authorities may suspect prices are too HIGH (shifting profit). Customs may suspect import prices are too LOW (reducing duty)."
+    },
+    {
+     "h": "Customs valuation",
+     "b": "Based on the WTO Valuation Agreement: transaction value is accepted if the relationship didn't influence the price."
+    },
+    {
+     "h": "How to show it's fair",
+     "list": [
+      "Circumstances of sale test",
+      "Comparison with test values",
+      "Transfer pricing studies (as evidence)",
+      "Consistent pricing to unrelated buyers"
+     ]
+    },
+    {
+     "h": "Trouble spots",
+     "list": [
+      "Year-end TP adjustments",
+      "Royalties and licence fees",
+      "Assists (tools, moulds, designs)",
+      "Free or discounted goods"
+     ]
+    },
+    {
+     "h": "In India",
+     "b": "Related-party imports may be examined by customs' Special Valuation Branch. Exports are valued under separate export valuation rules."
+    },
+    {
+     "h": "Stay aligned",
+     "ordered": true,
+     "list": [
+      "Share TP policy with customs team",
+      "Document how prices are set",
+      "Plan for TP adjustments",
+      "Disclose relationships correctly"
+     ]
+    },
+    {
+     "h": "One price. One story. Both authorities.",
+     "b": "Save this for your finance and trade teams. Follow for more compliance insights."
+    }
+   ]
+  },
+  {
    "id": 15,
    "num": "015",
    "category": "Sea Export Operations",
@@ -3121,6 +3351,62 @@
     {
      "h": "Cover follows risk.",
      "b": "Save this for your next contract review. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "num": "060",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Query raised. Cutoff tomorrow.",
+     "b": "How to clear ICEGATE shipping bill queries fast, before they cost you the vessel."
+    },
+    {
+     "h": "Why queries arise",
+     "list": [
+      "Classification or description doubts",
+      "Valuation questions",
+      "Incentive claim checks",
+      "Licence or permit linkage",
+      "Document mismatches"
+     ]
+    },
+    {
+     "h": "Why speed matters",
+     "b": "Until queries are cleared and customs gives the Let Export Order, the container may not be allowed to sail."
+    },
+    {
+     "h": "Have documents ready",
+     "list": [
+      "Invoice and packing list",
+      "Technical literature and photos",
+      "Purchase orders and contracts",
+      "Licences and certificates"
+     ]
+    },
+    {
+     "h": "Upload once, use often",
+     "b": "Supporting documents can be uploaded digitally (e-Sanchit) and referenced in replies."
+    },
+    {
+     "h": "A fast response framework",
+     "ordered": true,
+     "list": [
+      "Monitor ICEGATE continuously",
+      "Assign a named owner",
+      "Reply with a full document pack",
+      "Escalate if no response"
+     ]
+    },
+    {
+     "h": "Prevent repeat queries",
+     "b": "Log every query by type and fix the cause: descriptions, codes or missing documents."
+    },
+    {
+     "h": "Answer fast. Fix the cause.",
+     "b": "Save this for your export desk. Follow for more India export tips."
     }
    ]
   }
