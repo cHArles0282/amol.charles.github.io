@@ -1,0 +1,62 @@
+{
+ "brand": "Kousalya · Global Trade Ops",
+ "handle": "",
+ "topics": [
+  {
+   "id": 1,
+   "num": "001",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "\"Your container has been rolled.\"",
+     "b": "Why carriers bump confirmed bookings, and how to make sure yours isn't next."
+    },
+    {
+     "h": "Confirmed ≠ guaranteed",
+     "b": "Carriers overbook vessels on purpose, expecting some cargo to cancel. When fewer bookings fall through than expected, someone's container stays on the quay."
+    },
+    {
+     "h": "Who gets rolled first",
+     "list": [
+      "Low-rate spot bookings",
+      "Small or occasional shippers",
+      "Files with a missing SI or VGM",
+      "Cargo with open customs queries"
+     ]
+    },
+    {
+     "h": "One roll, many bills",
+     "list": [
+      "Origin storage after free time",
+      "Amended SI and Bill of Lading",
+      "LC latest-shipment-date risk",
+      "A buyer whose production line stops"
+     ]
+    },
+    {
+     "h": "Spread the risk, file early",
+     "b": "Split volume across 2+ carriers, in different alliances if possible. File SIs 48 hours before the carrier cutoff, not on the deadline."
+    },
+    {
+     "h": "Know your tier, watch the signals",
+     "b": "Ask where your bookings rank when space is tight. Consider no-roll products for critical cargo. Watch for congestion notices, blank sailings and rate spikes."
+    },
+    {
+     "h": "The 72-hour roll check",
+     "ordered": true,
+     "list": [
+      "Booking matches vessel and voyage",
+      "SI filed and acknowledged",
+      "VGM submitted and matching",
+      "Customs clear",
+      "Backup sailing identified"
+     ]
+    },
+    {
+     "h": "Clean files and a plan B get rolled least.",
+     "b": "Save this for your next booking. Follow for weekly sea export and trade compliance breakdowns."
+    }
+   ]
+  }
+ ]
+}

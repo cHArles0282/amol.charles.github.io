@@ -1,13 +1,41 @@
 ---
 id: 1
-category: Sea Export Operations & Carrier Workflows
 title: "The Rolling Cargo Crisis: Why Carriers Roll Bookings Despite Confirmed Space"
-slug: rolling-cargo-crisis-carriers-roll-confirmed-bookings
-meta_description: "Why ocean carriers roll confirmed export bookings, what it costs shippers, and a practical playbook to cut your rollover risk."
-keywords: [rolled cargo, booking rollover, ocean freight, carrier overbooking, shipping instructions cutoff, sea export]
----
+slug: rolling-cargo-crisis
+category: Sea Export Operations
+excerpt: "Why ocean carriers roll confirmed export bookings, what it really costs, and a five-step playbook to cut your rollover risk."
+tags: [rolled cargo, booking, carriers, SI cutoff, VGM]
+carousel:
+  - h: "\"Your container has been rolled.\""
+    b: "Why carriers bump confirmed bookings, and how to make sure yours isn't next."
+  - h: "Confirmed ≠ guaranteed"
+    b: "Carriers overbook vessels on purpose, expecting some cargo to cancel. When fewer bookings fall through than expected, someone's container stays on the quay."
+  - h: "Who gets rolled first"
+    list: ["Low-rate spot bookings", "Small or occasional shippers", "Files with a missing SI or VGM", "Cargo with open customs queries"]
+  - h: "One roll, many bills"
+    list: ["Origin storage after free time", "Amended SI and Bill of Lading", "LC latest-shipment-date risk", "A buyer whose production line stops"]
+  - h: "Spread the risk, file early"
+    b: "Split volume across 2+ carriers, in different alliances if possible. File SIs 48 hours before the carrier cutoff, not on the deadline."
+  - h: "Know your tier, watch the signals"
+    b: "Ask where your bookings rank when space is tight. Consider no-roll products for critical cargo. Watch for congestion notices, blank sailings and rate spikes."
+  - h: "The 72-hour roll check"
+    ordered: true
+    list: ["Booking matches vessel and voyage", "SI filed and acknowledged", "VGM submitted and matching", "Customs clear", "Backup sailing identified"]
+  - h: "Clean files and a plan B get rolled least."
+    b: "Save this for your next booking. Follow for weekly sea export and trade compliance breakdowns."
+caption: |
+  "Confirmed" space isn't guaranteed space. 🚢
 
-# The Rolling Cargo Crisis: Why Carriers Roll Bookings Despite Confirmed Space
+  Carriers overbook on purpose, and when the vessel fills up, the containers with incomplete files or low priority get rolled first.
+
+  The cost isn't only storage: an amended BL, a shipment date pushed past the LC deadline, and a buyer who stops trusting your timelines.
+
+  Slide 7 has the 72-hour check to run before every cutoff. Save it for your team.
+
+  What's the worst rollover you've had to recover from? 👇
+
+  #seafreight #exportdocumentation #freightforwarding #supplychain #logistics
+---
 
 You have a booking confirmation, the container was gated in before cutoff, and the documents are filed. Then the carrier sends the email every exporter dreads: *"Your container has been rolled to the next available vessel."*
 
