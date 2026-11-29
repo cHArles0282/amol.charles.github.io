@@ -163,6 +163,7 @@ exclude:
   - tools
   - build
   - instagram
+  - PUBLISHING.md
   - docs
   - test
   - README.md

@@ -106,7 +106,7 @@ Gate and warehouse staff are the last line of defence. Train them to spot warnin
 3. **Preserve evidence**: CCTV, gate logs, emails and documents
 4. **Alert partners**, as the same group may target others
 
-Review every incident and near-miss with partners to tighten controls.
+Review every incident and near-miss with partners to tighten controls, and share lessons across sites.
 
 ## SOP Tip
 

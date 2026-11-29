@@ -95,6 +95,8 @@ Many exporters of scrap and recovered paper buy from collectors and smaller yard
 
 When a waste or scrap shipment is refused, it's usually the exporter, and sometimes the carrier and forwarder, who pays to bring it back. Return freight, storage and disposal costs can exceed the value of the material many times over. In some countries, illegal waste shipments are criminal offences with significant penalties. The cost of compliance is small by comparison.
 
+Review destination rules before every new contract, not just once a year.
+
 ## SOP Tip
 
 Photograph every container during loading at several stages, showing the material clearly. If the importing country questions the contents, photos from loading are strong evidence of what was actually shipped.

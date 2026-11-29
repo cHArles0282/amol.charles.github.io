@@ -1,0 +1,24 @@
+# Rebuilds the GitHub Pages site every morning so posts dated today go live.
+# Jekyll skips future-dated posts, and GitHub Pages only rebuilds on a push,
+# so without this the scheduled posts would never appear on their own.
+# Scheduled workflows only run from the default branch (master).
+name: Publish scheduled posts
+
+on:
+  schedule:
+    - cron: "40 3 * * *"   # 03:40 UTC = 09:10 IST, just after the 09:00 IST post time
+  workflow_dispatch:
+
+permissions:
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a GitHub Pages build
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds

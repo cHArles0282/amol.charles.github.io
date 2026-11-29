@@ -104,6 +104,8 @@ GOH damage claims often turn on whether the fittings were adequate and properly 
 
 GOH is a specialised service. Use forwarders and installers with GOH experience, and agree clear responsibility for fitting quality, loading supervision and inspection. Ask for references from other apparel shippers on the same lanes.
 
+Review damage reports after every season with your installer and forwarder to refine loading standards.
+
 ## SOP Tip
 
 Weigh a sample bar of garments before loading and check it against the fitting's load rating. It takes a few minutes and prevents the most common cause of GOH collapse.

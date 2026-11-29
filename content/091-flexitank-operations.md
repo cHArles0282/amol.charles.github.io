@@ -90,6 +90,10 @@ Discharging a flexitank requires pumps or gravity discharge, heating for some pr
 
 Most carriers require advance approval for each flexitank booking, along with information on the product, supplier, installer and fill quantity. Some carriers restrict flexitanks on certain routes or vessels. Never load a flexitank without written carrier approval.
 
+## Weight Limits
+
+Check the road weight limits on the route to the port and from the destination port to the receiver. A full flexitank container can be close to legal limits, and overweight units may be refused or fined.
+
 ## Check Product Compatibility
 
 Not every liquid is suitable for every flexitank. Confirm with the flexitank supplier that the bag material is compatible with the product, its temperature and its density, and that any food-grade or regulatory certifications needed at destination are in place.

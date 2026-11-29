@@ -394,6 +394,66 @@
    ]
   },
   {
+   "id": 93,
+   "num": "093",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Same mistakes. Every week.",
+     "b": "How to build a documentation team that gets it right the first time."
+    },
+    {
+     "h": "Where errors come from",
+     "list": [
+      "Typing and copying mistakes",
+      "Missed customer or LC requirements",
+      "Rushing before cutoffs",
+      "Unclear procedures"
+     ]
+    },
+    {
+     "h": "What errors cost",
+     "list": [
+      "Amendment fees",
+      "LC discrepancies",
+      "Customs delays",
+      "Customer trust"
+     ]
+    },
+    {
+     "h": "Maker–checker",
+     "b": "One person prepares, another checks, for high-risk documents: LC shipments, DG, new customers."
+    },
+    {
+     "h": "Train for understanding",
+     "list": [
+      "Why each field matters",
+      "Real examples of costly errors",
+      "UCP 600 and Incoterms basics",
+      "Hands-on practice with checklists"
+     ]
+    },
+    {
+     "h": "Track and learn",
+     "b": "Log every error and amendment with the cause. Review patterns as a team, without blame."
+    },
+    {
+     "h": "Quality system",
+     "ordered": true,
+     "list": [
+      "Standard checklists",
+      "Risk-based second checks",
+      "Error log and weekly review",
+      "First-time-right as a KPI"
+     ]
+    },
+    {
+     "h": "Quality is a system, not a person.",
+     "b": "Save this for your team leads. Follow for more operations leadership tips."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -804,6 +864,67 @@
    ]
   },
   {
+   "id": 94,
+   "num": "094",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Delayed. But did they hear it from you?",
+     "b": "How to keep customers' trust when shipments go wrong."
+    },
+    {
+     "h": "Why customers get frustrated",
+     "list": [
+      "Finding out from a tracking portal",
+      "Vague answers",
+      "No plan, just bad news",
+      "Being chased for updates"
+     ]
+    },
+    {
+     "h": "Proactive beats reactive",
+     "b": "Tell customers about delays before they discover them. It changes the whole conversation."
+    },
+    {
+     "h": "A good update includes",
+     "list": [
+      "What happened",
+      "Which shipments are affected",
+      "New expected dates",
+      "What you're doing about it",
+      "When the next update comes"
+     ]
+    },
+    {
+     "h": "Exception-based alerts",
+     "b": "Use milestone data to flag delays automatically, so the team can act and inform fast."
+    },
+    {
+     "h": "Offer options",
+     "list": [
+      "Wait for the next sailing",
+      "Alternative routing",
+      "Partial air freight for urgent items",
+      "Re-prioritising other cargo"
+     ]
+    },
+    {
+     "h": "Disruption playbook",
+     "ordered": true,
+     "list": [
+      "Identify affected shipments fast",
+      "Send a first update within hours",
+      "Share options and costs",
+      "Update on a fixed schedule"
+     ]
+    },
+    {
+     "h": "Bad news early beats bad news late.",
+     "b": "Save this for your customer service team. Follow for more freight ops tips."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -1198,6 +1319,56 @@
     {
      "h": "Hang it right. Keep it dry.",
      "b": "Save this for your apparel shipments. Follow for more specialised cargo tips."
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "num": "095",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Lots of numbers. No improvement?",
+     "b": "How to choose logistics KPIs that actually drive better performance."
+    },
+    {
+     "h": "The problem with many KPIs",
+     "list": [
+      "Easy to count, not useful",
+      "Too many to focus on",
+      "No link to customer outcomes",
+      "Nobody acts on them"
+     ]
+    },
+    {
+     "h": "1. First-Time-Right",
+     "b": "Share of documents and jobs completed without correction. Measures quality."
+    },
+    {
+     "h": "2. Booking-to-Billing Time",
+     "b": "Days from shipment to invoice. Measures speed and cash flow."
+    },
+    {
+     "h": "3. Container Dwell Time",
+     "b": "Days containers spend at terminals and depots versus plan. Measures flow."
+    },
+    {
+     "h": "4. D&D Incurrence",
+     "b": "Share of containers incurring demurrage or detention, and the cost. Measures avoidable waste."
+    },
+    {
+     "h": "Make KPIs work",
+     "ordered": true,
+     "list": [
+      "Define each one clearly",
+      "Automate the data",
+      "Review weekly with owners",
+      "Act on trends, not just numbers"
+     ]
+    },
+    {
+     "h": "Measure less. Improve more.",
+     "b": "Save this for your next ops review. Follow for more leadership tips."
     }
    ]
   },
@@ -1617,6 +1788,71 @@
    ]
   },
   {
+   "id": 96,
+   "num": "096",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Everyone's emailing. Nobody's deciding.",
+     "b": "How to handle freight escalations when multiple countries and parties are involved."
+    },
+    {
+     "h": "Why escalations get messy",
+     "list": [
+      "Too many people on the email",
+      "Unclear who decides",
+      "Time zones and language",
+      "Blame before facts"
+     ]
+    },
+    {
+     "h": "Set an escalation matrix",
+     "b": "Define in advance: who handles which issues, who decides, who to inform, and response times."
+    },
+    {
+     "h": "RACI made simple",
+     "list": [
+      "Responsible: does the work",
+      "Accountable: makes the decision",
+      "Consulted: gives input",
+      "Informed: kept updated"
+     ]
+    },
+    {
+     "h": "First hour",
+     "list": [
+      "Get the facts",
+      "Name one owner",
+      "Inform the customer",
+      "Agree next update time"
+     ]
+    },
+    {
+     "h": "Communication tips",
+     "list": [
+      "One thread, one owner",
+      "Facts, options, decision needed",
+      "Calm, professional tone",
+      "Short regular updates"
+     ]
+    },
+    {
+     "h": "After it's solved",
+     "ordered": true,
+     "list": [
+      "Confirm resolution in writing",
+      "Record costs and causes",
+      "Review what to change",
+      "Thank the people who helped"
+     ]
+    },
+    {
+     "h": "Clear roles calm any crisis.",
+     "b": "Save this for your operations leaders. Follow for more leadership tips."
+    }
+   ]
+  },
+  {
    "id": 5,
    "num": "005",
    "category": "Sea Export Operations",
@@ -2020,6 +2256,61 @@
     {
      "h": "Sell recyclables, not problems.",
      "b": "Save this for your recycling exports. Follow for more specialised cargo tips."
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "num": "097",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Great specialist. New team leader.",
+     "b": "Why the move into leadership is hard, and how to make it work."
+    },
+    {
+     "h": "What changes",
+     "b": "Your success is no longer measured by your own files, but by how well the whole team performs."
+    },
+    {
+     "h": "Common struggles",
+     "list": [
+      "Doing the work yourself",
+      "Fixing instead of coaching",
+      "Avoiding difficult conversations",
+      "No time to plan"
+     ]
+    },
+    {
+     "h": "Learn to delegate",
+     "list": [
+      "Match work to skill and growth",
+      "Explain the outcome, not just the task",
+      "Agree check-in points",
+      "Accept different methods"
+     ]
+    },
+    {
+     "h": "Plan capacity",
+     "b": "Measure workload by file complexity, not just count. A DG LC shipment isn't the same as a repeat FCL."
+    },
+    {
+     "h": "Coach, don't rescue",
+     "b": "Ask questions that help people solve problems. Step in only when the risk is too high."
+    },
+    {
+     "h": "Your first 90 days",
+     "ordered": true,
+     "list": [
+      "Meet each team member 1:1",
+      "Map skills and gaps",
+      "Fix one process pain point",
+      "Set a regular team rhythm"
+     ]
+    },
+    {
+     "h": "Your job is now the team.",
+     "b": "Save this if you're stepping up. Follow for more logistics career insights."
     }
    ]
   },
@@ -2445,6 +2736,67 @@
    ]
   },
   {
+   "id": 98,
+   "num": "098",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Cheapest rate. Least reliable service?",
+     "b": "How forwarders build vendor relationships that hold up when capacity gets tight."
+    },
+    {
+     "h": "The transactional trap",
+     "list": [
+      "Always switching to the lowest rate",
+      "No volume commitment",
+      "Only calling when there's a problem",
+      "Late payments"
+     ]
+    },
+    {
+     "h": "What it leads to",
+     "list": [
+      "Cargo rolled first",
+      "Trucks that don't show",
+      "No help in a crisis",
+      "Rates that spike when markets tighten"
+     ]
+    },
+    {
+     "h": "Scorecards",
+     "list": [
+      "On-time performance",
+      "Documentation accuracy",
+      "Responsiveness",
+      "Billing accuracy",
+      "Safety and compliance"
+     ]
+    },
+    {
+     "h": "Preferred partner tiers",
+     "b": "Reward strong performers with more volume and longer agreements. Review weaker ones."
+    },
+    {
+     "h": "Quarterly business reviews",
+     "b": "Share scorecards, volume forecasts and problems. Agree actions on both sides."
+    },
+    {
+     "h": "Be a good customer",
+     "ordered": true,
+     "list": [
+      "Honour volume commitments",
+      "Pay on time",
+      "Give accurate forecasts",
+      "Share feedback, good and bad"
+     ]
+    },
+    {
+     "h": "Partners deliver when it's hard.",
+     "b": "Save this for your procurement team. Follow for more logistics leadership tips."
+    }
+   ]
+  },
+  {
    "id": 7,
    "num": "007",
    "category": "Sea Export Operations",
@@ -2795,6 +3147,126 @@
    ]
   },
   {
+   "id": 92,
+   "num": "092",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "Seal intact. Cargo gone.",
+     "b": "How thieves get into containers without breaking the seal, and how to stop them."
+    },
+    {
+     "h": "The seal's job",
+     "b": "Seals don't stop determined thieves. They show whether a container has been opened."
+    },
+    {
+     "h": "ISO 17712 classes",
+     "list": [
+      "I: indicative (light)",
+      "S: security",
+      "H: high security (bolt or cable)",
+      "Required for many security programmes"
+     ]
+    },
+    {
+     "h": "How seals get bypassed",
+     "list": [
+      "Hinge pins drilled or removed",
+      "Door panels cut and repaired",
+      "Seal cut and replaced with a copy",
+      "Seal number not checked"
+     ]
+    },
+    {
+     "h": "Check properly",
+     "list": [
+      "Seal number matches documents",
+      "Seal undamaged, tight",
+      "Hinges and rivets intact",
+      "Doors and panels unaltered"
+     ]
+    },
+    {
+     "h": "Add sensors",
+     "b": "Door-opening, light and vibration sensors report tampering in real time, even when the seal looks fine."
+    },
+    {
+     "h": "Seal discipline",
+     "ordered": true,
+     "list": [
+      "Control seal stock",
+      "Record and photograph every seal",
+      "Check at every handover",
+      "Report discrepancies immediately"
+     ]
+    },
+    {
+     "h": "Trust the seal, but check the doors.",
+     "b": "Save this for your security team. Follow for more specialised cargo tips."
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "num": "099",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Disputed. Unpaid. 90+ days.",
+     "b": "How to resolve freight billing disputes before they become bad debts."
+    },
+    {
+     "h": "Common disputed charges",
+     "list": [
+      "Demurrage and detention",
+      "Storage and waiting time",
+      "Lift-on / lift-off charges",
+      "Amendment and extra handling fees"
+     ]
+    },
+    {
+     "h": "Why disputes drag on",
+     "list": [
+      "Charges not in the quote",
+      "No evidence attached",
+      "Nobody owns the dispute",
+      "Operations and finance not talking"
+     ]
+    },
+    {
+     "h": "Prevent at the quote",
+     "b": "State free time, extra charges and rates in every quote. Customers dispute surprises."
+    },
+    {
+     "h": "Bill with evidence",
+     "list": [
+      "Carrier or terminal invoice",
+      "Dates and free time calculation",
+      "Cause of the delay",
+      "Reference to the quote terms"
+     ]
+    },
+    {
+     "h": "Dispute workflow",
+     "ordered": true,
+     "list": [
+      "Log every dispute with a reason",
+      "Assign an owner and deadline",
+      "Resolve or escalate within the cycle",
+      "Issue credit or debit notes promptly"
+     ]
+    },
+    {
+     "h": "Learn from disputes",
+     "b": "Track disputes by cause and customer. Fix quotes, processes and communication."
+    },
+    {
+     "h": "Clear charges. Clear evidence. Clear owner.",
+     "b": "Save this for your finance and ops teams. Follow for more freight business tips."
+    }
+   ]
+  },
+  {
    "id": 8,
    "num": "008",
    "category": "Sea Export Operations",
@@ -3127,6 +3599,71 @@
     {
      "h": "Verify everyone. Every time.",
      "b": "Save this for your warehouse team. Follow for more supply chain security tips."
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "num": "100",
+   "category": "Careers & Leadership",
+   "slides": [
+    {
+     "h": "Will automation replace documentation jobs?",
+     "b": "It will change them. Here are the skills that will matter most."
+    },
+    {
+     "h": "What's changing",
+     "list": [
+      "Digital customs and eBLs",
+      "AI document processing",
+      "Automated workflows",
+      "Real-time visibility data"
+     ]
+    },
+    {
+     "h": "What's going away",
+     "b": "Routine typing, copying data between systems and chasing status updates manually."
+    },
+    {
+     "h": "What's growing",
+     "list": [
+      "Exception management",
+      "Trade finance and LC expertise",
+      "Regulatory compliance",
+      "Customer advisory"
+     ]
+    },
+    {
+     "h": "Technical skills",
+     "list": [
+      "Working confidently with systems and data",
+      "Basic analytics (Excel, dashboards)",
+      "Understanding automation and AI tools",
+      "Process improvement"
+     ]
+    },
+    {
+     "h": "Human skills",
+     "list": [
+      "Problem solving under pressure",
+      "Clear communication",
+      "Negotiation",
+      "Cross-cultural teamwork"
+     ]
+    },
+    {
+     "h": "Build your path",
+     "ordered": true,
+     "list": [
+      "Deepen one specialist area",
+      "Learn the tools your company uses",
+      "Take on improvement projects",
+      "Share what you know"
+     ]
+    },
+    {
+     "h": "Let systems do the routine. You do the judgement.",
+     "b": "Save this for your career planning. Follow for more logistics career insights."
     }
    ]
   },
