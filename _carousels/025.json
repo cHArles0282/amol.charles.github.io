@@ -1,0 +1,61 @@
+{
+  "post": 25,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/025-jack-and-bore-crossing-highways-and-rail-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "How fiber crosses a railway",
+      "sub": "Jack and bore with a steel casing"
+    },
+    {
+      "type": "stake",
+      "title": "Nothing happens on the track above. That's the point.",
+      "body": "Railways and highways often insist on this method."
+    },
+    {
+      "type": "idea",
+      "title": "Not steerable",
+      "body": "Jack and bore relies on an accurate straight launch and a stiff steel casing to hold line and grade."
+    },
+    {
+      "type": "idea",
+      "title": "Why owners want a casing",
+      "body": "Little void means little settlement. Spare capacity means nobody opens the crossing twice."
+    },
+    {
+      "type": "diagram",
+      "title": "Jack and bore under a railway",
+      "image": "assets/images/posts/025-jack-and-bore-crossing-highways-and-rail-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Why not just HDD?",
+      "body": "HDD can wander in mixed ground, and a frac-out under a railway is serious. Jack and bore gives control."
+    },
+    {
+      "type": "idea",
+      "title": "Approvals take months",
+      "body": "US railroads review against AREMA guidance. Indian Railways and Australian operators set their own conditions."
+    },
+    {
+      "type": "recap",
+      "title": "Jack and bore in 5 steps",
+      "items": [
+        "Dig jacking and receiving pits",
+        "Align track and thrust block",
+        "Push casing, auger out spoil",
+        "Weld sections until breakthrough",
+        "Ducts on spacers, seal the ends"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next crossing design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Next to a railway embankment: a deep pit, a machine like a giant drill on rails, and a steel pipe disappearing into the ground.\n\nJack and bore pushes a steel casing under the road or track without touching the surface. Swipe for how it works, why owners require it, and why approvals take months.\n\nDay 25 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next crossing design.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

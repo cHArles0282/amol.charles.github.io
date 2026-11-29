@@ -1,0 +1,66 @@
+{
+  "post": 22,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/022-horizontal-directional-drilling-for-fibe-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Under the driveway, not through it",
+      "sub": "Horizontal directional drilling for fiber"
+    },
+    {
+      "type": "stake",
+      "title": "An hour later, the driveway is untouched.",
+      "body": "And a new conduit runs underneath it. That is HDD."
+    },
+    {
+      "type": "idea",
+      "title": "Step 1: pilot bore",
+      "body": "A steerable head follows the planned path. A sonde reports depth and pitch to a walkover locator above."
+    },
+    {
+      "type": "idea",
+      "title": "Steps 2 and 3",
+      "body": "Backream: a bigger tool enlarges the hole. Pullback: HDPE conduit follows the reamer through a swivel."
+    },
+    {
+      "type": "idea",
+      "title": "The plan beats the rig",
+      "body": "Entry, exit, depth profile and every utility crossing with its depth. Pothole anything in the path first."
+    },
+    {
+      "type": "diagram",
+      "title": "HDD road crossing profile",
+      "image": "assets/images/posts/022-horizontal-directional-drilling-for-fibe-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Three classic failures",
+      "body": "A utility strike. A frac-out, where drilling fluid surfaces. A cross bore through a sewer lateral, found months later."
+    },
+    {
+      "type": "idea",
+      "title": "When HDD is the answer",
+      "body": "Road and driveway crossings, tree lines, costly restoration. Not loose fill, unsuitable rock, or no room for the rig."
+    },
+    {
+      "type": "recap",
+      "title": "HDD checklist",
+      "items": [
+        "Bore plan with depth profile",
+        "Pothole every crossing",
+        "Respect rod and duct bend radius",
+        "Watch for frac-outs",
+        "Check for cross bores"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next bore plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A crew arrives, the driveway stays untouched, and an hour later there's a new orange conduit at the property line.\n\nThat's horizontal directional drilling. Swipe for the 3 phases, why the bore plan matters more than the rig, and the 3 failures that keep showing up.\n\nDay 22 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next bore plan.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

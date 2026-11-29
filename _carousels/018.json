@@ -1,0 +1,88 @@
+{
+  "post": 18,
+  "group": 2,
+  "day_label": "Aerial & poles",
+  "cover_image": "assets/images/posts/018-why-poles-need-down-guys-and-anchors-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why corner poles have wires",
+      "sub": "Down guys and anchors, explained"
+    },
+    {
+      "type": "stake",
+      "title": "Without the guy, the pole slowly leans in.",
+      "body": "One day it fails. The guy wire carries the unbalanced pull to the ground."
+    },
+    {
+      "type": "idea",
+      "title": "Straight lines balance out",
+      "body": "Mid-line, cable tension pulls equally both ways. At a corner or a dead-end it no longer cancels."
+    },
+    {
+      "type": "idea",
+      "title": "Poles like compression",
+      "body": "A guy turns bending into compression, which is what a pole is good at."
+    },
+    {
+      "type": "idea",
+      "title": "Three kinds of guy",
+      "body": "Down guy straight to an anchor. Sidewalk guy with a strut over the footpath. Span guy to another pole."
+    },
+    {
+      "type": "diagram",
+      "title": "Forces on a guyed pole",
+      "image": "assets/images/posts/018-why-poles-need-down-guys-and-anchors-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Anchor types",
+      "head": [
+        "Anchor",
+        "Suits"
+      ],
+      "rows": [
+        [
+          "Screw or helix",
+          "Most soils"
+        ],
+        [
+          "Expanding",
+          "Firm soils"
+        ],
+        [
+          "Plate",
+          "Soft or sandy soils"
+        ],
+        [
+          "Rock",
+          "Rock"
+        ]
+      ],
+      "note": "Soil decides holding capacity more than the anchor does."
+    },
+    {
+      "type": "idea",
+      "title": "Lead sets the angle",
+      "body": "Lead is the distance from pole base to anchor. About equal to attachment height is comfortable. Shorter means more guy tension."
+    },
+    {
+      "type": "recap",
+      "title": "Guy checklist",
+      "items": [
+        "Check every corner and dead-end",
+        "Match the anchor to the soil",
+        "Lead close to attachment height",
+        "Strain insulators in the supply space",
+        "India and Australia say stay"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next aerial design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "The pole at the end of the street has a steel wire running to the ground, with a yellow guard at the bottom. Take it away and the pole slowly leans.\n\nThat is a down guy and anchor, balancing cable tension at corners and dead-ends. Swipe for the types, the anchors and the lead rule.\n\nDay 18 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next aerial design.\n\n#fiberoptics #outsideplant #aerialfiber"
+}

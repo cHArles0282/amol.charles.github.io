@@ -1,0 +1,62 @@
+{
+  "post": 21,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/021-open-trenching-for-fiber-when-dig-and-la-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Is open trenching outdated?",
+      "sub": "When dig-and-lay still makes sense"
+    },
+    {
+      "type": "stake",
+      "title": "Newer methods were built to replace it. It's still here.",
+      "body": "Knowing when to trench is part of being a good OSP designer."
+    },
+    {
+      "type": "idea",
+      "title": "Where trenching wins",
+      "body": "Multi-duct banks, greenfield sites with nothing in the ground yet, and corridors crowded with unknown services."
+    },
+    {
+      "type": "idea",
+      "title": "You see everything",
+      "body": "Every step is visible, so inspection is straightforward and surprises in the ground get spotted."
+    },
+    {
+      "type": "idea",
+      "title": "Where it hurts",
+      "body": "Restoration. Asphalt and concrete patches are slow and draw complaints. Driveways get blocked. Root zones are off limits."
+    },
+    {
+      "type": "diagram",
+      "title": "Open trench cross-section",
+      "image": "assets/images/posts/021-open-trenching-for-fiber-when-dig-and-la-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Surface, not distance",
+      "body": "Soft surface with room to work? Trench. Hard, busy, or owned by someone who says no? Look at drilling."
+    },
+    {
+      "type": "recap",
+      "title": "Open trench in 6 steps",
+      "items": [
+        "Locate, mark and pothole",
+        "Saw-cut hard surfaces",
+        "Dig to depth, keep topsoil apart",
+        "Bedding, then the duct",
+        "Warning tape, backfill in lifts",
+        "Restore and record the as-built"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next construction plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Directional drilling and micro-trenching were invented to replace open trenching. It is still on almost every fiber project.\n\nFor duct banks, greenfield sites and crowded ground, an open cut is hard to beat. Swipe for where trenching wins, where it hurts and the 6-step process.\n\nDay 21 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next construction plan.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

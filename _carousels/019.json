@@ -1,0 +1,65 @@
+{
+  "post": 19,
+  "group": 2,
+  "day_label": "Aerial & poles",
+  "cover_image": "assets/images/posts/019-why-aerial-fiber-leaves-slack-loops-on-p-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why fiber hangs in loops",
+      "sub": "Snowshoes and slack storage, explained"
+    },
+    {
+      "type": "stake",
+      "title": "That oval of cable on the strand is on purpose.",
+      "body": "It is the cheapest insurance on an aerial route."
+    },
+    {
+      "type": "idea",
+      "title": "Slack lowers the closure",
+      "body": "Splicing is far easier at ground level or in a bucket than at the top of a pole with the cable pulled tight."
+    },
+    {
+      "type": "idea",
+      "title": "Slack saves repairs",
+      "body": "A cut cable needs a new closure with cable on both sides. Nearby slack: hours. None: a whole new span."
+    },
+    {
+      "type": "idea",
+      "title": "Snowshoes hold the loop",
+      "body": "Curved brackets, used in pairs on the strand. The cable winds around them in an oval or figure-8."
+    },
+    {
+      "type": "diagram",
+      "title": "Snowshoe storage and bend radius",
+      "image": "assets/images/posts/019-why-aerial-fiber-leaves-slack-loops-on-p-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Respect the bend radius",
+      "body": "Common rule: 20 times the cable diameter under tension, 10 times once installed. Snowshoes keep within it."
+    },
+    {
+      "type": "idea",
+      "title": "Write it on the drawing",
+      "body": "US and Australian specs set the loop length. In India it is often left to the crew, so state it on the drawing."
+    },
+    {
+      "type": "recap",
+      "title": "Slack loop rules",
+      "items": [
+        "Leave slack at every splice point",
+        "Enough to lower the closure",
+        "Stay within the bend radius",
+        "Record every loop on the as-built"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next aerial design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Every so often along an aerial fiber route, a long oval of cable hangs on two curved brackets. Nobody forgot to tidy it.\n\nSlack loops let technicians lower closures and fix cuts in hours instead of replacing spans. Swipe for how snowshoes work and the bend radius rule.\n\nDay 19 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next aerial design.\n\n#fiberoptics #outsideplant #aerialfiber"
+}

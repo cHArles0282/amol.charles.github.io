@@ -1,0 +1,67 @@
+{
+  "post": 15,
+  "group": 2,
+  "day_label": "Aerial & poles",
+  "cover_image": "assets/images/posts/015-make-ready-engineering-for-new-fiber-att-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "No room left on the pole",
+      "sub": "Make-ready engineering, explained"
+    },
+    {
+      "type": "stake",
+      "title": "Before new fiber goes up, something has to move.",
+      "body": "Make-ready works out what shifts, by how much, who does it, and what it costs."
+    },
+    {
+      "type": "idea",
+      "title": "Clearances set the slots",
+      "body": "US NESC: 40 inches between the lowest power conductor and the highest comms cable. 12 inches between comms attachments."
+    },
+    {
+      "type": "idea",
+      "title": "Simple make-ready",
+      "body": "Moving existing comms cables up or down on the same pole, with no splicing or cutting."
+    },
+    {
+      "type": "idea",
+      "title": "Complex make-ready",
+      "body": "Moving power equipment, splicing a relocated cable, or replacing the pole. Two poles side by side is called double wood."
+    },
+    {
+      "type": "diagram",
+      "title": "Before and after make-ready",
+      "image": "assets/images/posts/015-make-ready-engineering-for-new-fiber-att-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Order of work matters",
+      "body": "Power moves first, then each comms attacher from the top down. Nobody moves into space that is still occupied."
+    },
+    {
+      "type": "idea",
+      "title": "Who pays?",
+      "body": "The new attacher, almost everywhere. In the US, the FCC sets time limits for each stage on regulated poles."
+    },
+    {
+      "type": "recap",
+      "title": "A make-ready design shows",
+      "items": [
+        "Pole profile with measured heights",
+        "Height of the new cable",
+        "Every move, with new heights",
+        "Guying and bonding changes",
+        "Pole replacements",
+        "Cost by attacher"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next aerial design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Three cables a few inches apart, and the lowest barely clears the driveway. There is no room for a fourth.\n\nThat is where make-ready engineering comes in: deciding what moves, by how much, in what order, and who pays. Swipe for simple vs complex make-ready and what a good design shows.\n\nDay 15 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next aerial design.\n\n#fiberoptics #outsideplant #aerialfiber"
+}

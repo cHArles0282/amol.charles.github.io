@@ -1,0 +1,82 @@
+{
+  "post": 26,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/026-potholing-with-vacuum-excavation-to-prev-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "See the pipe before drilling",
+      "sub": "Potholing with vacuum excavation"
+    },
+    {
+      "type": "stake",
+      "title": "Paint marks tell you roughly where. Not how deep.",
+      "body": "A drill head works at one exact point. Only seeing the utility proves it's clear."
+    },
+    {
+      "type": "idea",
+      "title": "Vacuum excavation",
+      "body": "Pressurised water or air breaks up the soil and a vacuum lifts it out. No hard edge to cut a gas pipe."
+    },
+    {
+      "type": "idea",
+      "title": "Air or hydro?",
+      "body": "Air leaves dry spoil that goes straight back in. Hydro is faster in hard or clay soils but makes slurry."
+    },
+    {
+      "type": "diagram",
+      "title": "Potholing a planned bore path",
+      "image": "assets/images/posts/026-potholing-with-vacuum-excavation-to-prev-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "ASCE 38 quality levels",
+      "head": [
+        "Level",
+        "Based on"
+      ],
+      "rows": [
+        [
+          "D",
+          "Records only"
+        ],
+        [
+          "C",
+          "Records + surface features"
+        ],
+        [
+          "B",
+          "Geophysical locating"
+        ],
+        [
+          "A",
+          "Exposed and surveyed"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Different countries, same need",
+      "body": "US: calling 811 is law in every state. Australia supplies plans, not marks. India relies on hand-dug trial pits."
+    },
+    {
+      "type": "recap",
+      "title": "Record every pothole",
+      "items": [
+        "Utility type and material",
+        "Diameter",
+        "Depth to top of pipe",
+        "Offset from a fixed reference",
+        "Photo with a tape in it"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next bore plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Every utility strike has the same story: someone was sure they knew where it was.\n\nPotholing with vacuum excavation exposes the pipe before the drill gets there. Swipe for how it works, the ASCE 38 quality levels and what a good pothole record contains.\n\nDay 26 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next bore plan.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

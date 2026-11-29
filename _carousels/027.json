@@ -1,0 +1,91 @@
+{
+  "post": 27,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/027-aerial-vs-underground-fiber-cost-speed-a-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Poles or ground for fiber?",
+      "sub": "Aerial vs underground, compared"
+    },
+    {
+      "type": "stake",
+      "title": "This one choice shapes the whole project.",
+      "body": "Budget, schedule, permits, and how the network behaves in a storm ten years later."
+    },
+    {
+      "type": "idea",
+      "title": "Aerial: usually cheaper",
+      "body": "Where poles exist, strand and lash beats trenching on time. And there is no surface to restore."
+    },
+    {
+      "type": "idea",
+      "title": "The catch: make-ready",
+      "body": "If many poles need moves or replacement, make-ready can cost more and take longer than going underground."
+    },
+    {
+      "type": "diagram",
+      "title": "Aerial vs underground",
+      "image": "assets/images/posts/027-aerial-vs-underground-fiber-cost-speed-a-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Aerial",
+        "Underground"
+      ],
+      "rows": [
+        [
+          "Build cost",
+          "Lower with poles",
+          "Higher"
+        ],
+        [
+          "Speed",
+          "Faster",
+          "Slower"
+        ],
+        [
+          "Storms, trees",
+          "High exposure",
+          "Low"
+        ],
+        [
+          "Dig-ins",
+          "None",
+          "Moderate"
+        ],
+        [
+          "Repairs",
+          "Quick, visible",
+          "Need locating"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "How to decide",
+      "body": "Start with what exists: poles with space, or spare conduit. Then risk: storms and heavy trees push underground."
+    },
+    {
+      "type": "recap",
+      "title": "Quick decision guide",
+      "items": [
+        "Sound poles with space? Aerial",
+        "Spare conduit? Use it",
+        "No poles? Underground",
+        "Storms or heavy trees? Underground"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next route design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Same street, two answers: fiber lashed to the poles on one side, a pedestal and a buried duct on the other.\n\nAerial vs underground changes cost, speed, permits and storm resilience. Swipe for the side-by-side and a quick decision guide.\n\nDay 27 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next route design.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

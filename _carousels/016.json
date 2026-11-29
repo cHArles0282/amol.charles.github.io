@@ -1,0 +1,91 @@
+{
+  "post": 16,
+  "group": 2,
+  "day_label": "Aerial & poles",
+  "cover_image": "assets/images/posts/016-one-touch-make-ready-otmr-and-faster-pol-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "One crew, one visit, one pole",
+      "sub": "One-touch make-ready, explained"
+    },
+    {
+      "type": "stake",
+      "title": "Three attachers can mean three truck visits.",
+      "body": "The new attacher waits for the slowest one. OTMR was built to end that cycle."
+    },
+    {
+      "type": "idea",
+      "title": "How OTMR works",
+      "body": "The new attacher hires an owner-approved contractor who does all simple make-ready in the comms space in one visit."
+    },
+    {
+      "type": "idea",
+      "title": "Built around notice",
+      "body": "Existing attachers hear about the survey, get the plan with a window to object, and can inspect afterwards."
+    },
+    {
+      "type": "idea",
+      "title": "What it leaves out",
+      "body": "Nothing in the power space. No complex work like pole replacements or moves likely to cause an outage."
+    },
+    {
+      "type": "diagram",
+      "title": "Traditional vs OTMR timelines",
+      "image": "assets/images/posts/016-one-touch-make-ready-otmr-and-faster-pol-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Traditional",
+        "OTMR"
+      ],
+      "rows": [
+        [
+          "Who moves cables",
+          "Each attacher",
+          "One contractor"
+        ],
+        [
+          "Pole visits",
+          "One per attacher",
+          "One"
+        ],
+        [
+          "Scope",
+          "Simple and complex",
+          "Simple, comms only"
+        ],
+        [
+          "Schedule",
+          "Slowest attacher",
+          "New attacher"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Where the rules come from",
+      "body": "Louisville and Nashville in 2016, then the FCC nationally in 2018. Co-op, municipal and some state poles are not covered."
+    },
+    {
+      "type": "recap",
+      "title": "OTMR in 4 lines",
+      "items": [
+        "One approved contractor",
+        "One visit per pole",
+        "Simple comms-space work only",
+        "Notice, inspection, liability"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next attachment plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Same pole, three cables to move, three companies, three separate truck visits. That is traditional make-ready.\n\nOne-touch make-ready lets one approved contractor do all the simple moves in a single visit. Swipe for how it works, what it excludes and where the rules apply.\n\nDay 16 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next attachment plan.\n\n#fiberoptics #outsideplant #aerialfiber"
+}
