@@ -274,6 +274,66 @@
    ]
   },
   {
+   "id": 76,
+   "num": "076",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "Suez closed to you? Now what?",
+     "b": "How Red Sea disruption changed ocean routes, and how to plan around chokepoint risk."
+    },
+    {
+     "h": "What happened",
+     "b": "From late 2023, attacks on ships in the Red Sea led many carriers to divert Asia–Europe services around the Cape of Good Hope."
+    },
+    {
+     "h": "The impact",
+     "list": [
+      "Longer transit times (often 10–14 days)",
+      "Higher fuel and freight costs",
+      "Schedule disruption and blank sailings",
+      "Equipment and capacity shortages"
+     ]
+    },
+    {
+     "h": "Who's affected",
+     "list": [
+      "Asia ↔ Europe / Mediterranean",
+      "India ↔ Europe and US East Coast",
+      "Middle East and East Africa services",
+      "Anyone with tight lead times"
+     ]
+    },
+    {
+     "h": "Plan inventory",
+     "b": "Add buffer stock or earlier orders to cover longer, less predictable transit times."
+    },
+    {
+     "h": "Routing options",
+     "list": [
+      "Cape routing (longer, more reliable)",
+      "Sea–air via Gulf hubs",
+      "Rail or land bridges where available",
+      "Alternative ports"
+     ]
+    },
+    {
+     "h": "Adjust contracts",
+     "ordered": true,
+     "list": [
+      "Realistic delivery dates",
+      "Clear surcharge terms",
+      "Force majeure and delay clauses",
+      "LC shipment dates with buffer"
+     ]
+    },
+    {
+     "h": "Plan for the route you'll get, not the one you want.",
+     "b": "Save this for your risk planning. Follow for more supply chain insights."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -3312,6 +3372,66 @@
    ]
   },
   {
+   "id": 72,
+   "num": "072",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Typed twice. Wrong once.",
+     "b": "Why re-keying data between ERP and freight systems causes errors, and how integration fixes it."
+    },
+    {
+     "h": "Two systems, one shipment",
+     "b": "ERP holds orders, products and invoices. The forwarding TMS holds bookings, milestones and documents."
+    },
+    {
+     "h": "What gets re-keyed",
+     "list": [
+      "PO and line details",
+      "Product descriptions and HS codes",
+      "Shipment milestones",
+      "Freight costs and invoices"
+     ]
+    },
+    {
+     "h": "The cost",
+     "list": [
+      "Typing errors in documents",
+      "Delays waiting for data",
+      "Mismatched records",
+      "Hours of low-value work"
+     ]
+    },
+    {
+     "h": "Integration options",
+     "list": [
+      "EDI messages (e.g. orders, status)",
+      "APIs for real-time exchange",
+      "Middleware / iPaaS platforms",
+      "Flat-file transfers (simplest)"
+     ]
+    },
+    {
+     "h": "What to connect first",
+     "ordered": true,
+     "list": [
+      "POs → shipment bookings",
+      "Milestones → ERP",
+      "Freight costs → ERP accruals",
+      "Invoices ↔ accounts payable"
+     ]
+    },
+    {
+     "h": "Get the data right",
+     "b": "Agree master data first: product codes, party codes, units and references must match in both systems."
+    },
+    {
+     "h": "Enter once. Use everywhere.",
+     "b": "Save this for your systems roadmap. Follow for more freight tech insights."
+    }
+   ]
+  },
+  {
    "id": 13,
    "num": "013",
    "category": "Sea Export Operations",
@@ -3542,6 +3662,66 @@
    ]
   },
   {
+   "id": 73,
+   "num": "073",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Unloaded slowly. Charged quickly.",
+     "b": "How poor packing data turns transloading into a demurrage problem."
+    },
+    {
+     "h": "What transloading is",
+     "b": "Ocean containers are unpacked near the port and cargo is reloaded into domestic trailers, often sorted by destination."
+    },
+    {
+     "h": "Why it's used",
+     "list": [
+      "Ship to many destinations from one box",
+      "Return containers quickly",
+      "Use larger domestic trailers",
+      "Postpone allocation decisions"
+     ]
+    },
+    {
+     "h": "Where it goes wrong",
+     "list": [
+      "Packing list without item detail",
+      "No pallet or carton mapping",
+      "Labels don't match documents",
+      "Warehouse not ready on arrival"
+     ]
+    },
+    {
+     "h": "Pre-arrival planning",
+     "b": "Send detailed packing data before the vessel arrives, so the warehouse can plan labour, space and outbound loads."
+    },
+    {
+     "h": "What the warehouse needs",
+     "list": [
+      "Carton/pallet-level packing list",
+      "SKU, quantity and destination per unit",
+      "Scannable labels",
+      "Arrival and pickup appointments"
+     ]
+    },
+    {
+     "h": "Cross-dock checklist",
+     "ordered": true,
+     "list": [
+      "ASN sent before arrival",
+      "Labels scannable",
+      "Appointments booked",
+      "Empty return planned"
+     ]
+    },
+    {
+     "h": "Plan before it lands.",
+     "b": "Save this for your import operations. Follow for more logistics tips."
+    }
+   ]
+  },
+  {
    "id": 14,
    "num": "014",
    "category": "Sea Export Operations",
@@ -3766,6 +3946,66 @@
    ]
   },
   {
+   "id": 74,
+   "num": "074",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Invoice rejected. Again.",
+     "b": "How poor customer master data causes billing rework, and how to fix it at the source."
+    },
+    {
+     "h": "What master data is",
+     "b": "The core records every job uses: customers, addresses, tax IDs, payment terms, credit limits, charge codes."
+    },
+    {
+     "h": "When it's wrong",
+     "list": [
+      "Invoices rejected for wrong tax IDs",
+      "Wrong billing entity or address",
+      "Credit limits not enforced",
+      "Duplicate customer records"
+     ]
+    },
+    {
+     "h": "The cost",
+     "list": [
+      "Re-issued invoices",
+      "Slower collections",
+      "Tax compliance risk",
+      "Disputes and lost time"
+     ]
+    },
+    {
+     "h": "Onboarding controls",
+     "list": [
+      "Verify legal name and tax ID",
+      "Confirm billing address and contact",
+      "Set payment terms and credit limit",
+      "Check for duplicates"
+     ]
+    },
+    {
+     "h": "Ownership",
+     "b": "One team owns master data changes. Operations can request; they can't edit freely."
+    },
+    {
+     "h": "Keep it clean",
+     "ordered": true,
+     "list": [
+      "Standard onboarding form",
+      "Approval workflow",
+      "Periodic review of inactive records",
+      "Track invoice rejection causes"
+     ]
+    },
+    {
+     "h": "Clean data in. Clean invoices out.",
+     "b": "Save this for your finance and ops teams. Follow for more freight business tips."
+    }
+   ]
+  },
+  {
    "id": 15,
    "num": "015",
    "category": "Sea Export Operations",
@@ -3983,6 +4223,66 @@
     {
      "h": "Answer fast. Fix the cause.",
      "b": "Save this for your export desk. Follow for more India export tips."
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "num": "075",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Typing packing lists by hand?",
+     "b": "AI document processing can read shipping documents and feed your freight system, with the right checks."
+    },
+    {
+     "h": "What it does",
+     "b": "Extracts data from PDFs, scans and emails: parties, line items, weights, HS codes, references."
+    },
+    {
+     "h": "Where it works well",
+     "list": [
+      "Commercial invoices",
+      "Packing lists",
+      "Booking confirmations",
+      "Carrier and vendor invoices"
+     ]
+    },
+    {
+     "h": "Where it struggles",
+     "list": [
+      "Poor scans and handwriting",
+      "Unusual layouts",
+      "Ambiguous descriptions",
+      "Data that needs judgement (HS codes)"
+     ]
+    },
+    {
+     "h": "Human in the loop",
+     "b": "Use confidence scores. High-confidence fields flow through; low-confidence fields go to a person to check."
+    },
+    {
+     "h": "Measure accuracy",
+     "list": [
+      "Field-level accuracy",
+      "Share of documents straight-through",
+      "Time saved per document",
+      "Errors found downstream"
+     ]
+    },
+    {
+     "h": "Getting started",
+     "ordered": true,
+     "list": [
+      "Pick one high-volume document",
+      "Run alongside manual entry",
+      "Set review thresholds",
+      "Expand once accuracy is proven"
+     ]
+    },
+    {
+     "h": "Let AI read. Let people decide.",
+     "b": "Save this for your digital roadmap. Follow for more freight tech insights."
     }
    ]
   }

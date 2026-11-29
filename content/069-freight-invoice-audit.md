@@ -107,6 +107,8 @@ Automated audit is only as good as the rates it checks against. When carrier con
 
 Carriers aren't the only source of billing errors. Trucking companies, customs brokers, terminals, CFS operators and destination agents also invoice forwarders, and their invoices can be just as error-prone. Once carrier matching is working, extend the same approach to your other major vendors.
 
+Report savings to management regularly.
+
 ## SOP Tip
 
 Start by auditing one month of invoices from your largest carrier manually, line by line, against the contract. The error rate you find will tell you whether automation is worth the investment, and in most cases it is.

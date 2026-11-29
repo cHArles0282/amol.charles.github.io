@@ -102,6 +102,10 @@ Each supplier provides its own commercial invoice and packing list; the forwarde
 
 The origin CFS is a natural checkpoint. Many consolidation programmes include carton counts, label and marking checks, measurement and weighing, and sometimes quality inspections. Catching a wrong label or missing marking at origin is far cheaper than fixing it at the buyer's warehouse, or at destination customs.
 
+## Communicate With Suppliers
+
+Suppliers in a consolidation programme often deal with the forwarder more than the buyer. Give them a clear guide: CFS address and hours, booking procedures for deliveries, labelling and documentation requirements, and who to call with questions. Suppliers who understand the rules deliver on time more often.
+
 ## Measure the Programme
 
 Track supplier on-time delivery to the CFS, container utilisation, the number of POs rolled to later sailings and cost per cubic metre compared with LCL. These figures help the buyer manage supplier performance and show whether consolidation is delivering the expected savings.

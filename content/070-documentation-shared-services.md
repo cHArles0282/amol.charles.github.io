@@ -109,6 +109,10 @@ Validation rules in the operating system can catch many errors before a checker 
 
 Every branch should know who in the SSC handles its documents, and every SSC team should know who at the branch answers their questions. Named contacts on both sides, rather than shared mailboxes, make it far quicker to resolve the small questions that otherwise turn into errors.
 
+## Train for Context
+
+Teach SSC staff the reasons behind the rules, not just the rules.
+
 ## SOP Tip
 
 When a new customer or destination is added, require the branch to complete a short "requirements profile" before the first shipment. It moves knowledge from the branch to the system, where the SSC can use it.
