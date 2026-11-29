@@ -1,7 +1,7 @@
 ---
 title: 'Express Release, Telex Release or Original Bill of Lading: Choosing the Right
   One'
-date: 2026-12-29 09:00:00 +0530
+date: 2027-01-01 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

@@ -1,6 +1,6 @@
 ---
 title: 'Switch Bills of Lading: Legitimate Use, Proper Protocol and Fraud Prevention'
-date: 2026-12-22 09:00:00 +0530
+date: 2026-12-25 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

@@ -1,6 +1,6 @@
 ---
 title: 'Master BL vs. House BL: When to Use Which, and the Hidden Liabilities'
-date: 2026-12-04 09:00:00 +0530
+date: 2026-12-08 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

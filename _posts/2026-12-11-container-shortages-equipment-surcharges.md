@@ -1,7 +1,7 @@
 ---
 title: 'Container Shortages and Equipment Surcharges: Getting a Usable Box When You
   Need It'
-date: 2026-12-08 09:00:00 +0530
+date: 2026-12-11 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:

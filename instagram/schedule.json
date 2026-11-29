@@ -20,8 +20,28 @@
   "words": 840
  },
  {
-  "topic_id": 2,
+  "topic_id": 16,
   "date": "2026-12-04",
+  "time": "09:00:00 +0530",
+  "title": "The Top 5 Letter of Credit Discrepancies Under UCP 600, and How to Avoid Them",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/top-lc-discrepancies-ucp-600/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/016/08.jpg"
+  ],
+  "caption": "You shipped on time, but the bank refused your documents. 🏦\n\nMost LC discrepancies come from five problems: late presentation, goods description, data conflicts, bill of lading errors and missing documents.\n\nCheck the invoice against Field 45A word for word, then check every other document against the invoice and the LC dates.\n\nWhat's the most common discrepancy your team sees?\n\n#letterofcredit #UCP600 #tradefinance #exportdocumentation #banking\n\nFull article: link in bio",
+  "words": 738
+ },
+ {
+  "topic_id": 2,
+  "date": "2026-12-08",
   "time": "09:00:00 +0530",
   "title": "Master BL vs. House BL: When to Use Which, and the Hidden Liabilities",
   "category": "Sea Export Operations",
@@ -41,7 +61,7 @@
  },
  {
   "topic_id": 3,
-  "date": "2026-12-08",
+  "date": "2026-12-11",
   "time": "09:00:00 +0530",
   "title": "Container Shortages and Equipment Surcharges: Getting a Usable Box When You Need It",
   "category": "Sea Export Operations",
@@ -61,7 +81,7 @@
  },
  {
   "topic_id": 4,
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "time": "09:00:00 +0530",
   "title": "Verified Gross Mass (VGM): Getting SOLAS Method 1 and Method 2 Right",
   "category": "Sea Export Operations",
@@ -81,7 +101,7 @@
  },
  {
   "topic_id": 5,
-  "date": "2026-12-15",
+  "date": "2026-12-18",
   "time": "09:00:00 +0530",
   "title": "Form 13 and Gate-In Failures at Indian Ports: How to Stop Missing Cutoffs",
   "category": "Sea Export Operations",
@@ -101,7 +121,7 @@
  },
  {
   "topic_id": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "time": "09:00:00 +0530",
   "title": "The Detention and Demurrage Trap: How Free-Time Calculations Really Work",
   "category": "Sea Export Operations",
@@ -121,7 +141,7 @@
  },
  {
   "topic_id": 7,
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "time": "09:00:00 +0530",
   "title": "Switch Bills of Lading: Legitimate Use, Proper Protocol and Fraud Prevention",
   "category": "Sea Export Operations",
@@ -141,7 +161,7 @@
  },
  {
   "topic_id": 8,
-  "date": "2026-12-25",
+  "date": "2026-12-29",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -161,7 +181,7 @@
  },
  {
   "topic_id": 9,
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -181,7 +201,7 @@
  },
  {
   "topic_id": 10,
-  "date": "2027-01-01",
+  "date": "2027-01-05",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -201,7 +221,7 @@
  },
  {
   "topic_id": 11,
-  "date": "2027-01-05",
+  "date": "2027-01-08",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -218,5 +238,85 @@
   ],
   "caption": "A cheap LCL ocean rate can turn into a very expensive destination bill. 💸\n\nIn LCL, your cargo shares a container, and destination CFS, de-stuffing, documentation and delivery order fees are often billed separately.\n\nAsk for the full destination tariff in writing before booking, and compare quotes on total landed cost.\n\nHas a buyer ever complained to you about LCL destination charges?\n\n#LCL #freightforwarding #shipping #logistics #freightcosts\n\nFull article: link in bio",
   "words": 709
+ },
+ {
+  "topic_id": 12,
+  "date": "2027-01-12",
+  "time": "09:00:00 +0530",
+  "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
+  "category": "Sea Export Operations",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/dangerous-goods-misdeclaration/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/012/08.jpg"
+  ],
+  "caption": "\"It's just general cargo\" is how many container ship fires start. 🔥\n\nLithium batteries, aerosols, paints and some chemicals are dangerous goods by sea, even in small quantities.\n\nStart with Section 14 of the Safety Data Sheet, use UN-approved packaging, and declare it properly. The penalties for misdeclaration are far bigger than the DG surcharge.\n\n#dangerousgoods #IMDG #shippingsafety #seaexport #logistics\n\nFull article: link in bio",
+  "words": 752
+ },
+ {
+  "topic_id": 13,
+  "date": "2027-01-15",
+  "time": "09:00:00 +0530",
+  "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
+  "category": "Sea Export Operations",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/blank-sailings-capacity-cuts/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/013/08.jpg"
+  ],
+  "caption": "The vessel on your booking can disappear from the schedule. That's a blank sailing. ⛴️\n\nCarriers cancel voyages when demand drops, to support rates, or when schedules break down. Exporters are left waiting for the next ship.\n\nSpread volume across alliances, build cancellation terms into contracts, and watch for early signals around holidays and falling rates.\n\n#blanksailings #oceanfreight #seaexport #supplychain #logistics\n\nFull article: link in bio",
+  "words": 719
+ },
+ {
+  "topic_id": 14,
+  "date": "2027-01-19",
+  "time": "09:00:00 +0530",
+  "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
+  "category": "Sea Export Operations",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/out-of-gauge-flat-rack-lashing/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/014/08.jpg"
+  ],
+  "caption": "Out-of-gauge cargo doesn't fit in a box, so the lashing is all that holds it. 🏗️\n\nMachinery on flat racks shifts at sea when weight isn't spread, lashings are too few or the centre of gravity is ignored.\n\nPlan with exact dimensions and drawings, use certified lashing gear, and get an independent survey before it leaves your site.\n\n#projectcargo #OOG #flatrack #shipping #heavylift\n\nFull article: link in bio",
+  "words": 769
+ },
+ {
+  "topic_id": 15,
+  "date": "2027-01-22",
+  "time": "09:00:00 +0530",
+  "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
+  "category": "Sea Export Operations",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/reefer-pti-cold-chain/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/015/08.jpg"
+  ],
+  "caption": "Perishable cargo can be ruined before the ship even leaves port. ❄️\n\nReefer containers are built to maintain temperature, not to cool warm cargo. Combine that with a skipped Pre-Trip Inspection or a wrong set point and the cold chain breaks.\n\nCheck the PTI, pre-cool the cargo, confirm the settings, and put your own logger inside.\n\n#reefer #coldchain #perishables #seaexport #logistics\n\nFull article: link in bio",
+  "words": 716
  }
 ]

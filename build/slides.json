@@ -59,6 +59,60 @@
    ]
   },
   {
+   "id": 16,
+   "num": "016",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Shipped on time. Still not paid.",
+     "b": "The five LC discrepancies that delay exporters' payments most often, and how to prevent them."
+    },
+    {
+     "h": "1. Late presentation",
+     "b": "UCP 600: present within 21 calendar days after shipment (unless the LC says otherwise), and always before expiry."
+    },
+    {
+     "h": "2. Goods description",
+     "b": "The commercial invoice must describe the goods as the LC does. Other documents can be more general, but must not conflict."
+    },
+    {
+     "h": "3. Data conflicts",
+     "b": "Weights, marks, dates or addresses that contradict each other across documents."
+    },
+    {
+     "h": "4. Bill of lading problems",
+     "list": [
+      "Missing 'on board' notation",
+      "Wrong consignee or endorsement",
+      "Clauses about damaged goods",
+      "Port names don't match the LC"
+     ]
+    },
+    {
+     "h": "5. Missing or wrong documents",
+     "list": [
+      "Certificate not issued by the named party",
+      "Insurance below 110%",
+      "Wrong number of originals",
+      "Missing signatures"
+     ]
+    },
+    {
+     "h": "The 3-way check",
+     "ordered": true,
+     "list": [
+      "LC Field 45A vs commercial invoice",
+      "Invoice vs BL, packing list, certificates",
+      "Every date vs LC deadlines"
+     ]
+    },
+    {
+     "h": "Check against the LC, not your template.",
+     "b": "Save this before your next LC presentation. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -611,6 +665,241 @@
     {
      "h": "Quote the whole journey.",
      "b": "Save this before your next LCL booking. Follow for more freight cost tips."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "num": "012",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "\"It's just general cargo.\"",
+     "b": "Famous last words before a container fire. Why DG misdeclaration is never worth the saving."
+    },
+    {
+     "h": "Why it matters",
+     "b": "Undeclared dangerous goods are a recognised cause of container ship fires. Crews can't fight what they don't know is there."
+    },
+    {
+     "h": "Often missed DG cargo",
+     "list": [
+      "Lithium batteries, alone or in equipment",
+      "Perfumes, aerosols and paints",
+      "Cleaning chemicals and adhesives",
+      "Charcoal, fishmeal and some agri goods"
+     ]
+    },
+    {
+     "h": "Start with the SDS",
+     "b": "The Safety Data Sheet has 16 sections. Section 14 gives the transport information: UN number, class and packing group."
+    },
+    {
+     "h": "What correct DG shipping needs",
+     "list": [
+      "Correct UN number and class",
+      "UN-approved packaging, marked and labelled",
+      "Dangerous Goods Declaration",
+      "Container packing certificate"
+     ]
+    },
+    {
+     "h": "The cost of getting it wrong",
+     "list": [
+      "Heavy carrier penalties",
+      "Liability for fire and damage",
+      "Prosecution in some countries",
+      "Blacklisting by carriers"
+     ]
+    },
+    {
+     "h": "Book DG properly",
+     "ordered": true,
+     "list": [
+      "Check the SDS before quoting",
+      "Confirm carrier acceptance",
+      "Use trained, certified staff",
+      "Allow extra time for approval"
+     ]
+    },
+    {
+     "h": "Declare it. Every time.",
+     "b": "Save this for your bookings team. Follow for more shipping compliance tips."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "num": "013",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Your vessel just disappeared.",
+     "b": "What blank sailings are, why carriers use them, and how to keep your cargo moving."
+    },
+    {
+     "h": "What a blank sailing is",
+     "b": "A carrier or alliance cancels a scheduled voyage, or skips a port, on a regular service."
+    },
+    {
+     "h": "Why carriers do it",
+     "list": [
+      "Demand drops after peak season",
+      "Supporting freight rates",
+      "Vessel delays and bunching",
+      "Port congestion or disruption"
+     ]
+    },
+    {
+     "h": "What it means for you",
+     "list": [
+      "Cargo waits for the next sailing",
+      "Storage and detention costs",
+      "LC shipment dates at risk",
+      "Space squeeze on the next vessel"
+     ]
+    },
+    {
+     "h": "Spread your risk",
+     "b": "Use carriers in more than one alliance. If one network blanks a week, another may still sail."
+    },
+    {
+     "h": "Contract for it",
+     "list": [
+      "Notice period for cancellations",
+      "Priority on the next sailing",
+      "Who pays extra storage",
+      "Minimum quantity commitments both ways"
+     ]
+    },
+    {
+     "h": "Watch the early signals",
+     "ordered": true,
+     "list": [
+      "Carrier blank sailing announcements",
+      "Falling spot rates on your lane",
+      "Holiday periods (e.g. Lunar New Year)",
+      "Schedule reliability reports"
+     ]
+    },
+    {
+     "h": "Plan for the sailing that won't happen.",
+     "b": "Save this for your next peak-season plan. Follow for more ocean freight insights."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "num": "014",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Big cargo. Bigger risks.",
+     "b": "How to ship out-of-gauge machinery on flat racks without rejections or losses at sea."
+    },
+    {
+     "h": "What OOG means",
+     "b": "Cargo too wide, high or long for a standard container. It travels on flat racks or open tops and needs special stowage."
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Cargo shifts at sea",
+      "Terminal refuses poor lashing",
+      "Weight not spread over the rack",
+      "Dimensions differ from the booking"
+     ]
+    },
+    {
+     "h": "Plan before you book",
+     "list": [
+      "Exact dimensions and weight",
+      "Centre of gravity marked",
+      "Lifting and lashing points",
+      "Drawings or photos for the carrier"
+     ]
+    },
+    {
+     "h": "Secure it properly",
+     "list": [
+      "Certified chains, wires or straps",
+      "Enough lashings for sea forces",
+      "Timber bedding to spread weight",
+      "Protect against chafing"
+     ]
+    },
+    {
+     "h": "Get a survey",
+     "b": "An independent surveyor checks and certifies lashing before the cargo leaves. Many carriers require it for OOG."
+    },
+    {
+     "h": "Pre-shipment checklist",
+     "ordered": true,
+     "list": [
+      "Carrier OOG approval received",
+      "Dimensions re-measured",
+      "Lashing survey done",
+      "Photos taken before gate-in"
+     ]
+    },
+    {
+     "h": "Measure twice. Lash once.",
+     "b": "Save this for your next OOG shipment. Follow for more project cargo tips."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "num": "015",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Spoiled on arrival.",
+     "b": "How a faulty reefer unit or a skipped check can ruin a perishable shipment."
+    },
+    {
+     "h": "What a PTI is",
+     "b": "A Pre-Trip Inspection: the depot tests the reefer unit's cooling, sensors and controls before it's released to the shipper."
+    },
+    {
+     "h": "Where the cold chain breaks",
+     "list": [
+      "Unit released with a failed or skipped PTI",
+      "Cargo loaded warm",
+      "Wrong set point or ventilation",
+      "Power gaps at the terminal"
+     ]
+    },
+    {
+     "h": "Reefers keep cold. They don't make cold.",
+     "b": "A reefer is designed to hold cargo temperature. Loading warm cargo overloads it and causes uneven cooling."
+    },
+    {
+     "h": "Before you load",
+     "list": [
+      "Check the PTI date and result",
+      "Confirm set point, vents and humidity",
+      "Pre-cool the cargo, not just the box",
+      "Load quickly from a cold dock"
+     ]
+    },
+    {
+     "h": "Monitor independently",
+     "b": "Place your own temperature logger in the cargo. Carrier data shows the air; your logger shows the product."
+    },
+    {
+     "h": "Reefer checklist",
+     "ordered": true,
+     "list": [
+      "PTI passed and recorded",
+      "Settings match the booking",
+      "Cargo pulp temperature checked",
+      "Logger started and placed"
+     ]
+    },
+    {
+     "h": "Check it before it's cold, not after it's spoiled.",
+     "b": "Save this for your next reefer shipment. Follow for more cold chain tips."
     }
    ]
   }
