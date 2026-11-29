@@ -108,6 +108,10 @@ Officers handle many shipping bills a day. A reply that makes their decision eas
 
 Most shipping bills are filed through a licensed customs broker. Agree with them on query monitoring, response times and escalation. Make sure they have your technical documents and product information in advance, not only when a query arrives.
 
+## After the Shipment
+
+Some queries, especially about incentives and valuation, arrive after the goods have sailed. They still need fast, complete answers.
+
 ## SOP Tip
 
 Create a "product dossier" for each regular export item: description, HS code, technical sheet, photos and any previous query replies. Upload it with every shipping bill for that product. When customs can see the full picture at filing, many queries never get raised.

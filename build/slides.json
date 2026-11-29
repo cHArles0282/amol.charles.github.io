@@ -499,6 +499,61 @@
    ]
   },
   {
+   "id": 62,
+   "num": "062",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Profitable at billing. Loss-making a month later.",
+     "b": "How late costs wipe out freight job margins, and how to stop it."
+    },
+    {
+     "h": "Where leakage comes from",
+     "list": [
+      "Carrier invoices arriving late",
+      "Detention and storage after billing",
+      "Re-handling and amendment fees",
+      "Costs posted to the wrong job"
+     ]
+    },
+    {
+     "h": "The billing gap",
+     "b": "Customers are invoiced on expected costs. Actual costs keep arriving for weeks. Nobody re-bills."
+    },
+    {
+     "h": "Accrue costs upfront",
+     "b": "Record expected costs (accruals) on each job when it's booked, so profit is calculated on full costs from day one."
+    },
+    {
+     "h": "Use WIP properly",
+     "b": "Keep revenue and costs in work in progress until the job is complete. Recognise both together."
+    },
+    {
+     "h": "Lock jobs carefully",
+     "list": [
+      "Close only when all costs are in",
+      "Flag late costs for re-billing",
+      "Review jobs with negative margin",
+      "Track unbilled disbursements"
+     ]
+    },
+    {
+     "h": "Monthly margin review",
+     "ordered": true,
+     "list": [
+      "List jobs with cost changes after billing",
+      "Identify the cause",
+      "Re-bill where the contract allows",
+      "Fix the quote or process"
+     ]
+    },
+    {
+     "h": "Every cost belongs on a job, and on an invoice.",
+     "b": "Save this for your finance and ops teams. Follow for more freight business tips."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -713,6 +768,66 @@
     {
      "h": "Prove origin before you claim it.",
      "b": "Save this for your FTA shipments. Follow for more trade compliance tips."
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "num": "063",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Sent by EDI. Arrived incomplete.",
+     "b": "Why shipping instructions lose data between forwarder systems and carrier portals."
+    },
+    {
+     "h": "How it works",
+     "b": "Forwarder systems send SIs to carriers as structured messages, such as EDIFACT IFTMIN or ANSI X12 304."
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Fields too long, so text is cut",
+      "Special characters rejected",
+      "Codes not mapped (ports, packages)",
+      "Messages rejected without anyone noticing"
+     ]
+    },
+    {
+     "h": "The result",
+     "list": [
+      "Draft BL missing details",
+      "Wrong package counts",
+      "Missing marks or remarks",
+      "Late SI, rolled cargo"
+     ]
+    },
+    {
+     "h": "Validate before sending",
+     "list": [
+      "Check required fields",
+      "Check field lengths",
+      "Use standard code lists",
+      "Flag free text that may be cut"
+     ]
+    },
+    {
+     "h": "Watch the acknowledgements",
+     "b": "Every message should get an acknowledgement. No acknowledgement = an exception to investigate."
+    },
+    {
+     "h": "Build an exception dashboard",
+     "ordered": true,
+     "list": [
+      "Sent, accepted, rejected per SI",
+      "Alerts for rejections",
+      "Draft BL vs SI comparison",
+      "Root-cause log"
+     ]
+    },
+    {
+     "h": "Trust the EDI. Verify the result.",
+     "b": "Save this for your ops and IT teams. Follow for more freight tech insights."
     }
    ]
   },
@@ -952,6 +1067,61 @@
    ]
   },
   {
+   "id": 64,
+   "num": "064",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Thousands of invoices. One settlement.",
+     "b": "How netting simplifies payments between forwarding branches and partner agents."
+    },
+    {
+     "h": "The problem",
+     "b": "Every shipment creates charges between origin and destination offices. Paying each invoice separately is slow and costly."
+    },
+    {
+     "h": "What netting is",
+     "b": "Each party's payables and receivables are offset, and only the net amount is paid in each cycle."
+    },
+    {
+     "h": "Benefits",
+     "list": [
+      "Far fewer cross-border payments",
+      "Lower bank and FX costs",
+      "Faster settlement",
+      "One view of who owes what"
+     ]
+    },
+    {
+     "h": "Where it breaks down",
+     "list": [
+      "Invoices disputed or missing",
+      "Wrong job references",
+      "Currency or rate mismatches",
+      "Late cut-off submissions"
+     ]
+    },
+    {
+     "h": "Dispute handling",
+     "b": "Log disputes in the netting system with clear reasons. Settle undisputed items. Resolve disputes on a deadline."
+    },
+    {
+     "h": "Keep it clean",
+     "ordered": true,
+     "list": [
+      "Job reference on every invoice",
+      "Agreed currency and rate rules",
+      "Submit before cut-off",
+      "Clear disputes within the cycle"
+     ]
+    },
+    {
+     "h": "Net the numbers, not the problems.",
+     "b": "Save this for your finance team. Follow for more freight accounting insights."
+    }
+   ]
+  },
+  {
    "id": 5,
    "num": "005",
    "category": "Sea Export Operations",
@@ -1170,6 +1340,61 @@
     {
      "h": "Claim it right. Keep the proof.",
      "b": "Save this for your compliance team. Follow for more India export tips."
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "num": "065",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Where's my container?",
+     "b": "Why carrier track-and-trace often can't answer that, and what can."
+    },
+    {
+     "h": "Carrier tracking limits",
+     "list": [
+      "Events updated late",
+      "Gaps at transshipment ports",
+      "ETAs not updated after delays",
+      "Different formats per carrier"
+     ]
+    },
+    {
+     "h": "Visibility platforms",
+     "b": "Aggregate data from many carriers into one format, through APIs and EDI."
+    },
+    {
+     "h": "AIS vessel data",
+     "b": "Ships broadcast their position. Combined with schedules, it gives better ETAs than static carrier data."
+    },
+    {
+     "h": "IoT devices",
+     "b": "Trackers inside or on containers report location, temperature, shock and door opening in near real time."
+    },
+    {
+     "h": "What to use when",
+     "list": [
+      "Standard cargo: platform + AIS",
+      "Reefers: carrier IoT + loggers",
+      "High-value: own IoT devices",
+      "Critical lanes: all of the above"
+     ]
+    },
+    {
+     "h": "Turn data into action",
+     "ordered": true,
+     "list": [
+      "Track milestones, not positions",
+      "Alert on ETA changes",
+      "Flag missed transshipment",
+      "Tell customers first"
+     ]
+    },
+    {
+     "h": "Visibility is only useful if someone acts on it.",
+     "b": "Save this for your visibility planning. Follow for more freight tech insights."
     }
    ]
   },
@@ -1395,6 +1620,67 @@
     {
      "h": "The importer's rules decide the gas.",
      "b": "Save this for your agri shipments. Follow for more export compliance tips."
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "num": "066",
+   "category": "Freight Tech & CargoWise",
+   "slides": [
+    {
+     "h": "Hours on the DSR. Problems still missed.",
+     "b": "Why manual daily status reports waste time, and what to replace them with."
+    },
+    {
+     "h": "The DSR problem",
+     "list": [
+      "Built by hand every day",
+      "Out of date when sent",
+      "Every shipment listed equally",
+      "Problems buried in rows"
+     ]
+    },
+    {
+     "h": "What customers want",
+     "b": "Not every shipment's status, but which ones are at risk, and what you're doing about it."
+    },
+    {
+     "h": "Dashboard essentials",
+     "list": [
+      "ETD vs ATD (departure delays)",
+      "ETA changes",
+      "Document turnaround",
+      "Container dwell time",
+      "Exceptions needing action"
+     ]
+    },
+    {
+     "h": "Exception-first design",
+     "b": "Show the late, at-risk and blocked shipments at the top. Everything on track can stay in the background."
+    },
+    {
+     "h": "Data sources",
+     "list": [
+      "Forwarding system milestones",
+      "Carrier and visibility data",
+      "Customs status",
+      "Invoicing data"
+     ]
+    },
+    {
+     "h": "Making the switch",
+     "ordered": true,
+     "list": [
+      "Agree KPIs with the customer",
+      "Automate data feeds",
+      "Pilot with one customer",
+      "Retire the manual DSR"
+     ]
+    },
+    {
+     "h": "Report the exceptions. Fix the exceptions.",
+     "b": "Save this for your customer service team. Follow for more logistics insights."
     }
    ]
   },
