@@ -60,8 +60,28 @@
   "words": 720
  },
  {
-  "topic_id": 2,
+  "topic_id": 46,
   "date": "2026-12-11",
+  "time": "09:00:00 +0530",
+  "title": "HS Code Misclassification: Avoiding Customs Penalties With a Proper Classification Process",
+  "category": "Customs & Compliance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/hs-code-misclassification/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/046/08.jpg"
+  ],
+  "caption": "One wrong HS code can mean detention, back-duties and penalties, years after the shipment. 🧾\n\nClassification follows the General Rules of Interpretation, starting with heading texts and section and chapter notes. Not the lowest duty rate, and not the supplier's guess.\n\nDocument your reasoning and use advance rulings when in doubt.\n\n#HScode #customs #tradecompliance #classification #exports\n\nFull article: link in bio",
+  "words": 726
+ },
+ {
+  "topic_id": 2,
+  "date": "2026-12-15",
   "time": "09:00:00 +0530",
   "title": "Master BL vs. House BL: When to Use Which, and the Hidden Liabilities",
   "category": "Sea Export Operations",
@@ -81,7 +101,7 @@
  },
  {
   "topic_id": 17,
-  "date": "2026-12-15",
+  "date": "2026-12-18",
   "time": "09:00:00 +0530",
   "title": "UCP 600 Article 14: How Banks Examine LC Documents, and When a Typo Isn't a Discrepancy",
   "category": "LC & Trade Finance",
@@ -101,7 +121,7 @@
  },
  {
   "topic_id": 32,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "time": "09:00:00 +0530",
   "title": "FOB vs. FCA: Why FCA Is the Better Choice for Containerised Cargo",
   "category": "Incoterms 2020",
@@ -121,7 +141,7 @@
  },
  {
   "topic_id": 3,
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "time": "09:00:00 +0530",
   "title": "Container Shortages and Equipment Surcharges: Getting a Usable Box When You Need It",
   "category": "Sea Export Operations",
@@ -141,7 +161,7 @@
  },
  {
   "topic_id": 18,
-  "date": "2026-12-25",
+  "date": "2026-12-29",
   "time": "09:00:00 +0530",
   "title": "Bill of Lading Consignee Wording: 'To Order' vs. 'To Order of the Issuing Bank'",
   "category": "LC & Trade Finance",
@@ -161,7 +181,7 @@
  },
  {
   "topic_id": 33,
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "time": "09:00:00 +0530",
   "title": "CIF vs. CIP: The Big Difference in Insurance Cover Under Incoterms 2020",
   "category": "Incoterms 2020",
@@ -181,7 +201,7 @@
  },
  {
   "topic_id": 4,
-  "date": "2027-01-01",
+  "date": "2027-01-05",
   "time": "09:00:00 +0530",
   "title": "Verified Gross Mass (VGM): Getting SOLAS Method 1 and Method 2 Right",
   "category": "Sea Export Operations",
@@ -201,7 +221,7 @@
  },
  {
   "topic_id": 19,
-  "date": "2027-01-05",
+  "date": "2027-01-08",
   "time": "09:00:00 +0530",
   "title": "The Five-Banking-Day Rule: How UCP 600 Holds Banks to a Deadline",
   "category": "LC & Trade Finance",
@@ -221,7 +241,7 @@
  },
  {
   "topic_id": 34,
-  "date": "2027-01-08",
+  "date": "2027-01-12",
   "time": "09:00:00 +0530",
   "title": "DAP vs. DDP: The Destination Tax and Clearance Minefield",
   "category": "Incoterms 2020",
@@ -241,7 +261,7 @@
  },
  {
   "topic_id": 5,
-  "date": "2027-01-12",
+  "date": "2027-01-15",
   "time": "09:00:00 +0530",
   "title": "Form 13 and Gate-In Failures at Indian Ports: How to Stop Missing Cutoffs",
   "category": "Sea Export Operations",
@@ -261,7 +281,7 @@
  },
  {
   "topic_id": 20,
-  "date": "2027-01-15",
+  "date": "2027-01-19",
   "time": "09:00:00 +0530",
   "title": "Clean vs. Claused Bills of Lading: Why One Remark Can Stop LC Payment",
   "category": "LC & Trade Finance",
@@ -281,7 +301,7 @@
  },
  {
   "topic_id": 35,
-  "date": "2027-01-19",
+  "date": "2027-01-22",
   "time": "09:00:00 +0530",
   "title": "Terminal Handling Charges: Preventing Double-Payment Disputes Between Buyer and Seller",
   "category": "Incoterms 2020",
@@ -301,7 +321,7 @@
  },
  {
   "topic_id": 6,
-  "date": "2027-01-22",
+  "date": "2027-01-26",
   "time": "09:00:00 +0530",
   "title": "The Detention and Demurrage Trap: How Free-Time Calculations Really Work",
   "category": "Sea Export Operations",
@@ -321,7 +341,7 @@
  },
  {
   "topic_id": 21,
-  "date": "2027-01-26",
+  "date": "2027-01-29",
   "time": "09:00:00 +0530",
   "title": "Certificates of Origin Under LCs: Avoiding Third-Party and Name Mismatch Refusals",
   "category": "LC & Trade Finance",
@@ -341,7 +361,7 @@
  },
  {
   "topic_id": 36,
-  "date": "2027-01-29",
+  "date": "2027-02-02",
   "time": "09:00:00 +0530",
   "title": "'FOB Destination': Untangling US Shipping Terms from Incoterms",
   "category": "Incoterms 2020",
@@ -361,7 +381,7 @@
  },
  {
   "topic_id": 7,
-  "date": "2027-02-02",
+  "date": "2027-02-05",
   "time": "09:00:00 +0530",
   "title": "Switch Bills of Lading: Legitimate Use, Proper Protocol and Fraud Prevention",
   "category": "Sea Export Operations",
@@ -381,7 +401,7 @@
  },
  {
   "topic_id": 22,
-  "date": "2027-02-05",
+  "date": "2027-02-09",
   "time": "09:00:00 +0530",
   "title": "Insurance Documents Under LCs: Avoiding Date and Coverage Discrepancies (UCP 600 Article 28)",
   "category": "LC & Trade Finance",
@@ -401,7 +421,7 @@
  },
  {
   "topic_id": 37,
-  "date": "2027-02-09",
+  "date": "2027-02-12",
   "time": "09:00:00 +0530",
   "title": "Who Pays Demurrage Under CFR and CIF? Allocating Delay Costs at Destination",
   "category": "Incoterms 2020",
@@ -421,7 +441,7 @@
  },
  {
   "topic_id": 8,
-  "date": "2027-02-12",
+  "date": "2027-02-16",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -441,7 +461,7 @@
  },
  {
   "topic_id": 23,
-  "date": "2027-02-16",
+  "date": "2027-02-19",
   "time": "09:00:00 +0530",
   "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
   "category": "LC & Trade Finance",
@@ -461,7 +481,7 @@
  },
  {
   "topic_id": 38,
-  "date": "2027-02-19",
+  "date": "2027-02-23",
   "time": "09:00:00 +0530",
   "title": "FCA With an On-Board Bill of Lading: Does the Incoterms 2020 Option Actually Work?",
   "category": "Incoterms 2020",
@@ -481,7 +501,7 @@
  },
  {
   "topic_id": 9,
-  "date": "2027-02-23",
+  "date": "2027-02-26",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -501,7 +521,7 @@
  },
  {
   "topic_id": 24,
-  "date": "2027-02-26",
+  "date": "2027-03-02",
   "time": "09:00:00 +0530",
   "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
   "category": "LC & Trade Finance",
@@ -521,7 +541,7 @@
  },
  {
   "topic_id": 39,
-  "date": "2027-03-02",
+  "date": "2027-03-05",
   "time": "09:00:00 +0530",
   "title": "Incoterms and Revenue Recognition: Aligning Export Billing With IFRS 15 and ASC 606",
   "category": "Incoterms 2020",
@@ -541,7 +561,7 @@
  },
  {
   "topic_id": 10,
-  "date": "2027-03-05",
+  "date": "2027-03-09",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -561,7 +581,7 @@
  },
  {
   "topic_id": 25,
-  "date": "2027-03-09",
+  "date": "2027-03-12",
   "time": "09:00:00 +0530",
   "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
   "category": "LC & Trade Finance",
@@ -581,7 +601,7 @@
  },
  {
   "topic_id": 40,
-  "date": "2027-03-12",
+  "date": "2027-03-16",
   "time": "09:00:00 +0530",
   "title": "Who Pays for Customs Inspections and Fumigation Under FOB?",
   "category": "Incoterms 2020",
@@ -601,7 +621,7 @@
  },
  {
   "topic_id": 11,
-  "date": "2027-03-16",
+  "date": "2027-03-19",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -621,7 +641,7 @@
  },
  {
   "topic_id": 26,
-  "date": "2027-03-19",
+  "date": "2027-03-23",
   "time": "09:00:00 +0530",
   "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
   "category": "LC & Trade Finance",
@@ -641,7 +661,7 @@
  },
  {
   "topic_id": 41,
-  "date": "2027-03-23",
+  "date": "2027-03-26",
   "time": "09:00:00 +0530",
   "title": "Returns and Reverse Shipments Under DDP: Avoiding Double Duties",
   "category": "Incoterms 2020",
@@ -661,7 +681,7 @@
  },
  {
   "topic_id": 12,
-  "date": "2027-03-26",
+  "date": "2027-03-30",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -681,7 +701,7 @@
  },
  {
   "topic_id": 27,
-  "date": "2027-03-30",
+  "date": "2027-04-02",
   "time": "09:00:00 +0530",
   "title": "Transferable Letters of Credit: How Intermediaries Protect Their Margin",
   "category": "LC & Trade Finance",
@@ -700,8 +720,28 @@
   "words": 733
  },
  {
+  "topic_id": 42,
+  "date": "2027-04-06",
+  "time": "09:00:00 +0530",
+  "title": "CPT and Multimodal Supply Chains: Understanding the Two Critical Points",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/cpt-carriage-paid-to-multimodal/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/042/08.jpg"
+  ],
+  "caption": "Under CPT, the seller pays freight to the destination, but the buyer carries the risk from the first carrier. 🚛🚂🚢\n\nThat split catches many buyers out, especially on multimodal moves with inland depots.\n\nName the delivery point and the destination precisely, and make sure the buyer insures from handover.\n\n#Incoterms #CPT #multimodal #logistics #exportsales\n\nFull article: link in bio",
+  "words": 738
+ },
+ {
   "topic_id": 13,
-  "date": "2027-04-02",
+  "date": "2027-04-09",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -721,7 +761,7 @@
  },
  {
   "topic_id": 28,
-  "date": "2027-04-06",
+  "date": "2027-04-13",
   "time": "09:00:00 +0530",
   "title": "Red Clause and Green Clause LCs: Pre-Shipment Finance for Exporters",
   "category": "LC & Trade Finance",
@@ -740,8 +780,28 @@
   "words": 725
  },
  {
+  "topic_id": 43,
+  "date": "2027-04-16",
+  "time": "09:00:00 +0530",
+  "title": "Incoterms for Breakbulk and Project Cargo: Who Pays to Lift It On and Off?",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/incoterms-breakbulk-project-cargo/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/043/08.jpg"
+  ],
+  "caption": "Breakbulk cargo: who pays to lift it on and off the ship? 🏗️\n\nIncoterms set the delivery point. Freight terms like Liner Terms or FIO decide whether loading and discharge are in the freight.\n\nFor project cargo, state both in the sales contract.\n\n#breakbulk #projectcargo #Incoterms #heavylift #shipping\n\nFull article: link in bio",
+  "words": 741
+ },
+ {
   "topic_id": 14,
-  "date": "2027-04-09",
+  "date": "2027-04-20",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -761,7 +821,7 @@
  },
  {
   "topic_id": 29,
-  "date": "2027-04-13",
+  "date": "2027-04-23",
   "time": "09:00:00 +0530",
   "title": "Quantity and Amount Tolerances Under UCP 600 Article 30: How Much Room You Really Have",
   "category": "LC & Trade Finance",
@@ -780,8 +840,28 @@
   "words": 762
  },
  {
+  "topic_id": 44,
+  "date": "2027-04-27",
+  "time": "09:00:00 +0530",
+  "title": "Why DPU Is the Most Misunderstood Incoterms Rule",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/dpu-delivered-at-place-unloaded/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/044/08.jpg"
+  ],
+  "caption": "DPU is the only Incoterms rule where the seller must unload the goods at destination. 📦⬇️\n\nIt sounds simple, until the buyer's site has no forklift, or the cargo is heavy and access is restricted.\n\nIf you can't control unloading, DAP is usually the better choice.\n\n#Incoterms #DPU #DAP #logistics #exportsales\n\nFull article: link in bio",
+  "words": 727
+ },
+ {
   "topic_id": 15,
-  "date": "2027-04-16",
+  "date": "2027-04-30",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
@@ -801,7 +881,7 @@
  },
  {
   "topic_id": 30,
-  "date": "2027-04-20",
+  "date": "2027-05-04",
   "time": "09:00:00 +0530",
   "title": "Bank Discrepancy Fees: How to Spot and Dispute Unjustified Deductions",
   "category": "LC & Trade Finance",
@@ -818,5 +898,25 @@
   ],
   "caption": "The LC paid… minus a discrepancy fee. Was it justified? 🧾\n\nBanks deduct fees under the LC charges clause, but sometimes for \"discrepancies\" that aren't real under ISBP, or after refusal notices sent too late.\n\nAudit every payment, ask for the fee breakdown and challenge deductions that don't follow the rules.\n\n#letterofcredit #tradefinance #bankcharges #UCP600 #exportfinance\n\nFull article: link in bio",
   "words": 724
+ },
+ {
+  "topic_id": 45,
+  "date": "2027-05-07",
+  "time": "09:00:00 +0530",
+  "title": "Aligning Incoterms With Marine Cargo Insurance Claims: Who Can Claim, and When",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/incoterms-marine-insurance-claims/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/045/08.jpg"
+  ],
+  "caption": "The goods were insured, but the claim was rejected. Why? 🛡️\n\nMarine insurance only pays a party with an insurable interest at the time of loss, and your Incoterm decides who that is.\n\nMap the risk point for each sale and check that someone's policy covers every stage of the journey.\n\n#marineinsurance #Incoterms #cargoclaims #riskmanagement #exportsales\n\nFull article: link in bio",
+  "words": 753
  }
 ]

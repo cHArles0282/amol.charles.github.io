@@ -163,6 +163,67 @@
    ]
   },
   {
+   "id": 46,
+   "num": "046",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "One code. Big consequences.",
+     "b": "Why HS code mistakes lead to detentions, back-duties and penalties, and how to classify properly."
+    },
+    {
+     "h": "What the HS is",
+     "b": "The Harmonized System: a WCO nomenclature used by most countries. The first 6 digits are international; extra digits are national."
+    },
+    {
+     "h": "What a code decides",
+     "list": [
+      "Duty rates",
+      "Export incentives and drawback",
+      "Licences and restrictions",
+      "FTA rules of origin",
+      "Trade statistics"
+     ]
+    },
+    {
+     "h": "How to classify",
+     "b": "Use the General Rules of Interpretation (GRI 1–6), starting with the heading texts and section/chapter notes."
+    },
+    {
+     "h": "Common mistakes",
+     "list": [
+      "Classifying by product name, not function",
+      "Choosing the lowest-duty code",
+      "Copying the supplier's code",
+      "Ignoring chapter notes"
+     ]
+    },
+    {
+     "h": "Protect yourself",
+     "list": [
+      "Document your reasoning",
+      "Check WCO explanatory notes",
+      "Use advance rulings for doubtful items",
+      "Review codes when products change"
+     ]
+    },
+    {
+     "h": "Classification process",
+     "ordered": true,
+     "list": [
+      "Gather product specs",
+      "Apply GRI 1–6 in order",
+      "Record reasoning and sources",
+      "Get a ruling if in doubt"
+     ]
+    },
+    {
+     "h": "Classify by the rules, not the rate.",
+     "b": "Save this for your compliance team. Follow for more customs tips."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -1931,6 +1992,61 @@
    ]
   },
   {
+   "id": 42,
+   "num": "042",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Freight paid to destination. Risk? Not so far.",
+     "b": "Carriage Paid To has two critical points, and many buyers only see one."
+    },
+    {
+     "h": "Point 1: Risk",
+     "b": "Risk passes when the seller hands the goods to the FIRST carrier, often at an inland depot or the seller's premises."
+    },
+    {
+     "h": "Point 2: Costs",
+     "b": "The seller pays carriage all the way to the named destination."
+    },
+    {
+     "h": "The misunderstanding",
+     "b": "Buyers often assume the seller carries the risk until the goods arrive, because the seller paid the freight."
+    },
+    {
+     "h": "In a multimodal move",
+     "list": [
+      "Truck from factory to ICD",
+      "Rail from ICD to port",
+      "Sea to the destination port",
+      "Truck or rail to an inland dry port"
+     ]
+    },
+    {
+     "h": "Where it can go wrong",
+     "list": [
+      "Loss in transit: buyer's risk, but no insurance",
+      "Delivery place named too vaguely",
+      "Multiple carriers, unclear handover",
+      "Seller's freight stops short of the named place"
+     ]
+    },
+    {
+     "h": "Use CPT safely",
+     "ordered": true,
+     "list": [
+      "Name the delivery (risk) point too",
+      "Name the destination precisely",
+      "Tell the buyer to insure from handover",
+      "Use CIP if the buyer wants seller insurance"
+     ]
+    },
+    {
+     "h": "Who pays ≠ who's at risk.",
+     "b": "Save this for your next multimodal contract. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 13,
    "num": "013",
    "category": "Sea Export Operations",
@@ -2037,6 +2153,61 @@
     {
      "h": "Finance the supply, but protect the buyer.",
      "b": "Save this for your trade finance toolkit. Follow for more LC insights."
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "num": "043",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Who pays for the crane?",
+     "b": "Breakbulk and project cargo create cost grey areas that Incoterms alone don't settle."
+    },
+    {
+     "h": "The issue",
+     "b": "Loading, stowing, lashing and discharging heavy cargo is expensive. Freight terms decide who pays the stevedores."
+    },
+    {
+     "h": "Liner terms (FLT)",
+     "b": "The carrier's freight includes loading and discharge at the ship's side (hook to hook)."
+    },
+    {
+     "h": "FIO / FIOS / FIOST",
+     "b": "Free In and Out (Stowed, Trimmed): the carrier's freight EXCLUDES loading and discharge. The cargo side pays."
+    },
+    {
+     "h": "Combine with Incoterms",
+     "list": [
+      "FOB: seller pays to load on board",
+      "CFR/CIF: seller's freight terms matter at discharge",
+      "Liner vs FIO decides discharge cost",
+      "State it in the sales contract"
+     ]
+    },
+    {
+     "h": "Common disputes",
+     "list": [
+      "Heavy-lift cranes at destination",
+      "Lashing and securing costs",
+      "Shore cranes vs ship's gear",
+      "Waiting time for discharge"
+     ]
+    },
+    {
+     "h": "Write it clearly",
+     "ordered": true,
+     "list": [
+      "Incoterm + freight terms together",
+      "Who pays heavy lift at each end",
+      "Who arranges stevedores",
+      "Laytime if chartered"
+     ]
+    },
+    {
+     "h": "Name the Incoterm. Name the liner terms.",
+     "b": "Save this for your next project shipment. Follow for more Incoterms insights."
     }
    ]
   },
@@ -2155,6 +2326,61 @@
    ]
   },
   {
+   "id": 44,
+   "num": "044",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "DPU: the forgotten Incoterm",
+     "b": "The only rule where the seller must UNLOAD at destination, and it's often chosen by mistake."
+    },
+    {
+     "h": "What DPU says",
+     "b": "Seller delivers when the goods are unloaded and placed at the buyer's disposal at the named place."
+    },
+    {
+     "h": "It replaced DAT",
+     "b": "Incoterms 2020 renamed DAT (Delivered at Terminal) to DPU, so the place can be anywhere, not just a terminal."
+    },
+    {
+     "h": "The unloading risk",
+     "b": "The seller bears risk and cost until the goods are unloaded, using equipment and labour it may not control."
+    },
+    {
+     "h": "When DPU works",
+     "list": [
+      "Delivery at a terminal or warehouse",
+      "Seller's forwarder has local unloading",
+      "Standard cargo, standard equipment",
+      "Clear access to the site"
+     ]
+    },
+    {
+     "h": "When it doesn't",
+     "list": [
+      "Buyer's site with no forklifts",
+      "Heavy or awkward cargo",
+      "Restricted site access",
+      "Seller has no local partner"
+     ]
+    },
+    {
+     "h": "Before choosing DPU",
+     "ordered": true,
+     "list": [
+      "Confirm who has equipment on site",
+      "Agree site access and timing",
+      "Price unloading into the quote",
+      "Use DAP if unloading isn't possible"
+     ]
+    },
+    {
+     "h": "If you can't unload it, don't sell DPU.",
+     "b": "Save this for your next destination quote. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 15,
    "num": "015",
    "category": "Sea Export Operations",
@@ -2261,6 +2487,61 @@
     {
      "h": "Every deduction needs a reason.",
      "b": "Save this for your next LC reconciliation. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "num": "045",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Insured… but no claim?",
+     "b": "Cargo insurance only pays someone who had an insurable interest when the loss happened."
+    },
+    {
+     "h": "Insurable interest",
+     "b": "You must stand to lose financially if the goods are lost or damaged, at the time of the loss."
+    },
+    {
+     "h": "Incoterms decide who's at risk",
+     "list": [
+      "EXW: buyer from collection",
+      "FCA: buyer from handover",
+      "FOB: buyer from loading on board",
+      "DAP: seller until arrival"
+     ]
+    },
+    {
+     "h": "Where gaps appear",
+     "list": [
+      "Buyer's cover starts at the port, not the factory",
+      "Seller assumes buyer is covering",
+      "Loss in the terminal under FOB",
+      "Policy ends at the port, delivery is inland"
+     ]
+    },
+    {
+     "h": "Under CIF/CIP",
+     "b": "The seller buys cover, but the BUYER claims for losses after delivery, using the insurance document the seller provides."
+    },
+    {
+     "h": "Warehouse-to-warehouse cover",
+     "b": "Many policies cover the whole journey, but only pay the party at risk at the moment of loss."
+    },
+    {
+     "h": "Close the gaps",
+     "ordered": true,
+     "list": [
+      "Map the risk point for each Incoterm",
+      "Check each party's policy start/end",
+      "Consider contingency cover",
+      "Keep documents to prove interest"
+     ]
+    },
+    {
+     "h": "Cover follows risk.",
+     "b": "Save this for your next contract review. Follow for more Incoterms insights."
     }
    ]
   }
