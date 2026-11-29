@@ -120,8 +120,28 @@
   "words": 730
  },
  {
-  "topic_id": 2,
+  "topic_id": 86,
   "date": "2026-12-22",
+  "time": "09:00:00 +0530",
+  "title": "Timber Export Logistics: Managing Log Lists, Volume Measurement and Moisture Loss",
+  "category": "Specialised Cargo",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/timber-export-logistics-measurement/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/086/08.jpg"
+  ],
+  "caption": "Shipped 60 cubic metres of timber, and the buyer measures 57. Who's right? 🪵\n\nDifferent measurement rules, moisture loss and tally errors all cause disputes.\n\nAgree the measurement method, record moisture at shipment and keep piece-by-piece tally sheets.\n\n#timber #woodexports #specialisedcargo #shipping #exportdocumentation\n\nFull article: link in bio",
+  "words": 694
+ },
+ {
+  "topic_id": 2,
+  "date": "2026-12-25",
   "time": "09:00:00 +0530",
   "title": "Master BL vs. House BL: When to Use Which, and the Hidden Liabilities",
   "category": "Sea Export Operations",
@@ -141,7 +161,7 @@
  },
  {
   "topic_id": 17,
-  "date": "2026-12-25",
+  "date": "2026-12-29",
   "time": "09:00:00 +0530",
   "title": "UCP 600 Article 14: How Banks Examine LC Documents, and When a Typo Isn't a Discrepancy",
   "category": "LC & Trade Finance",
@@ -161,7 +181,7 @@
  },
  {
   "topic_id": 32,
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "time": "09:00:00 +0530",
   "title": "FOB vs. FCA: Why FCA Is the Better Choice for Containerised Cargo",
   "category": "Incoterms 2020",
@@ -181,7 +201,7 @@
  },
  {
   "topic_id": 47,
-  "date": "2027-01-01",
+  "date": "2027-01-05",
   "time": "09:00:00 +0530",
   "title": "Commercial Invoice vs. Packing List: Eliminating the Discrepancies That Trigger Customs Holds",
   "category": "Customs & Compliance",
@@ -201,7 +221,7 @@
  },
  {
   "topic_id": 62,
-  "date": "2027-01-05",
+  "date": "2027-01-08",
   "time": "09:00:00 +0530",
   "title": "Job Costing and Profitability Per Container: Stopping Margin Leakage After Billing",
   "category": "Freight Tech & CargoWise",
@@ -221,7 +241,7 @@
  },
  {
   "topic_id": 77,
-  "date": "2027-01-08",
+  "date": "2027-01-12",
   "time": "09:00:00 +0530",
   "title": "Port Congestion and Vessel Queues: Practical Strategies for Peak Seasons",
   "category": "Supply Chain Risk",
@@ -241,7 +261,7 @@
  },
  {
   "topic_id": 3,
-  "date": "2027-01-12",
+  "date": "2027-01-15",
   "time": "09:00:00 +0530",
   "title": "Container Shortages and Equipment Surcharges: Getting a Usable Box When You Need It",
   "category": "Sea Export Operations",
@@ -261,7 +281,7 @@
  },
  {
   "topic_id": 18,
-  "date": "2027-01-15",
+  "date": "2027-01-19",
   "time": "09:00:00 +0530",
   "title": "Bill of Lading Consignee Wording: 'To Order' vs. 'To Order of the Issuing Bank'",
   "category": "LC & Trade Finance",
@@ -281,7 +301,7 @@
  },
  {
   "topic_id": 33,
-  "date": "2027-01-19",
+  "date": "2027-01-22",
   "time": "09:00:00 +0530",
   "title": "CIF vs. CIP: The Big Difference in Insurance Cover Under Incoterms 2020",
   "category": "Incoterms 2020",
@@ -301,7 +321,7 @@
  },
  {
   "topic_id": 48,
-  "date": "2027-01-22",
+  "date": "2027-01-26",
   "time": "09:00:00 +0530",
   "title": "Preferential Certificates of Origin: Getting FTA Rules of Origin Right",
   "category": "Customs & Compliance",
@@ -321,7 +341,7 @@
  },
  {
   "topic_id": 63,
-  "date": "2027-01-26",
+  "date": "2027-01-29",
   "time": "09:00:00 +0530",
   "title": "EDI Shipping Instruction Errors: Why Data Gets Lost Between Your System and the Carrier",
   "category": "Freight Tech & CargoWise",
@@ -341,7 +361,7 @@
  },
  {
   "topic_id": 78,
-  "date": "2027-01-29",
+  "date": "2027-02-02",
   "time": "09:00:00 +0530",
   "title": "General Average: What Cargo Owners Must Do When Disaster Strikes at Sea",
   "category": "Supply Chain Risk",
@@ -361,7 +381,7 @@
  },
  {
   "topic_id": 4,
-  "date": "2027-02-02",
+  "date": "2027-02-05",
   "time": "09:00:00 +0530",
   "title": "Verified Gross Mass (VGM): Getting SOLAS Method 1 and Method 2 Right",
   "category": "Sea Export Operations",
@@ -381,7 +401,7 @@
  },
  {
   "topic_id": 19,
-  "date": "2027-02-05",
+  "date": "2027-02-09",
   "time": "09:00:00 +0530",
   "title": "The Five-Banking-Day Rule: How UCP 600 Holds Banks to a Deadline",
   "category": "LC & Trade Finance",
@@ -401,7 +421,7 @@
  },
  {
   "topic_id": 34,
-  "date": "2027-02-09",
+  "date": "2027-02-12",
   "time": "09:00:00 +0530",
   "title": "DAP vs. DDP: The Destination Tax and Clearance Minefield",
   "category": "Incoterms 2020",
@@ -421,7 +441,7 @@
  },
  {
   "topic_id": 49,
-  "date": "2027-02-12",
+  "date": "2027-02-16",
   "time": "09:00:00 +0530",
   "title": "ISPM 15 Wood Packaging Compliance: Stopping Pallets From Stopping Your Shipment",
   "category": "Customs & Compliance",
@@ -441,7 +461,7 @@
  },
  {
   "topic_id": 64,
-  "date": "2027-02-16",
+  "date": "2027-02-19",
   "time": "09:00:00 +0530",
   "title": "Intercompany Freight Netting: Resolving Payables and Receivables Across Global Branches",
   "category": "Freight Tech & CargoWise",
@@ -461,7 +481,7 @@
  },
  {
   "topic_id": 79,
-  "date": "2027-02-19",
+  "date": "2027-02-23",
   "time": "09:00:00 +0530",
   "title": "Carrier Insolvency: Lessons From Hanjin for Today's Shippers",
   "category": "Supply Chain Risk",
@@ -481,7 +501,7 @@
  },
  {
   "topic_id": 5,
-  "date": "2027-02-23",
+  "date": "2027-02-26",
   "time": "09:00:00 +0530",
   "title": "Form 13 and Gate-In Failures at Indian Ports: How to Stop Missing Cutoffs",
   "category": "Sea Export Operations",
@@ -501,7 +521,7 @@
  },
  {
   "topic_id": 20,
-  "date": "2027-02-26",
+  "date": "2027-03-02",
   "time": "09:00:00 +0530",
   "title": "Clean vs. Claused Bills of Lading: Why One Remark Can Stop LC Payment",
   "category": "LC & Trade Finance",
@@ -521,7 +541,7 @@
  },
  {
   "topic_id": 35,
-  "date": "2027-03-02",
+  "date": "2027-03-05",
   "time": "09:00:00 +0530",
   "title": "Terminal Handling Charges: Preventing Double-Payment Disputes Between Buyer and Seller",
   "category": "Incoterms 2020",
@@ -541,7 +561,7 @@
  },
  {
   "topic_id": 50,
-  "date": "2027-03-05",
+  "date": "2027-03-09",
   "time": "09:00:00 +0530",
   "title": "Duty Drawback and RoDTEP Audits in India: Keeping Export Incentive Claims Defensible",
   "category": "Customs & Compliance",
@@ -561,7 +581,7 @@
  },
  {
   "topic_id": 65,
-  "date": "2027-03-09",
+  "date": "2027-03-12",
   "time": "09:00:00 +0530",
   "title": "Real-Time Container Tracking: The Limits of Carrier Track-and-Trace",
   "category": "Freight Tech & CargoWise",
@@ -581,7 +601,7 @@
  },
  {
   "topic_id": 80,
-  "date": "2027-03-12",
+  "date": "2027-03-16",
   "time": "09:00:00 +0530",
   "title": "Port and Rail Labour Strikes: Keeping Freight Moving When Work Stops",
   "category": "Supply Chain Risk",
@@ -601,7 +621,7 @@
  },
  {
   "topic_id": 6,
-  "date": "2027-03-16",
+  "date": "2027-03-19",
   "time": "09:00:00 +0530",
   "title": "The Detention and Demurrage Trap: How Free-Time Calculations Really Work",
   "category": "Sea Export Operations",
@@ -621,7 +641,7 @@
  },
  {
   "topic_id": 21,
-  "date": "2027-03-19",
+  "date": "2027-03-23",
   "time": "09:00:00 +0530",
   "title": "Certificates of Origin Under LCs: Avoiding Third-Party and Name Mismatch Refusals",
   "category": "LC & Trade Finance",
@@ -641,7 +661,7 @@
  },
  {
   "topic_id": 36,
-  "date": "2027-03-23",
+  "date": "2027-03-26",
   "time": "09:00:00 +0530",
   "title": "'FOB Destination': Untangling US Shipping Terms from Incoterms",
   "category": "Incoterms 2020",
@@ -661,7 +681,7 @@
  },
  {
   "topic_id": 51,
-  "date": "2027-03-26",
+  "date": "2027-03-30",
   "time": "09:00:00 +0530",
   "title": "Fumigation Protocols: Methyl Bromide vs. Phosphine for Export Cargo",
   "category": "Customs & Compliance",
@@ -681,7 +701,7 @@
  },
  {
   "topic_id": 66,
-  "date": "2027-03-30",
+  "date": "2027-04-02",
   "time": "09:00:00 +0530",
   "title": "From Daily Status Reports to Live Dashboards: Logistics KPIs That Drive Action",
   "category": "Freight Tech & CargoWise",
@@ -701,7 +721,7 @@
  },
  {
   "topic_id": 81,
-  "date": "2027-04-02",
+  "date": "2027-04-06",
   "time": "09:00:00 +0530",
   "title": "Cybersecurity in Maritime Logistics: Keeping Freight Moving When Systems Go Down",
   "category": "Supply Chain Risk",
@@ -721,7 +741,7 @@
  },
  {
   "topic_id": 7,
-  "date": "2027-04-06",
+  "date": "2027-04-09",
   "time": "09:00:00 +0530",
   "title": "Switch Bills of Lading: Legitimate Use, Proper Protocol and Fraud Prevention",
   "category": "Sea Export Operations",
@@ -741,7 +761,7 @@
  },
  {
   "topic_id": 22,
-  "date": "2027-04-09",
+  "date": "2027-04-13",
   "time": "09:00:00 +0530",
   "title": "Insurance Documents Under LCs: Avoiding Date and Coverage Discrepancies (UCP 600 Article 28)",
   "category": "LC & Trade Finance",
@@ -761,7 +781,7 @@
  },
  {
   "topic_id": 37,
-  "date": "2027-04-13",
+  "date": "2027-04-16",
   "time": "09:00:00 +0530",
   "title": "Who Pays Demurrage Under CFR and CIF? Allocating Delay Costs at Destination",
   "category": "Incoterms 2020",
@@ -781,7 +801,7 @@
  },
  {
   "topic_id": 52,
-  "date": "2027-04-16",
+  "date": "2027-04-20",
   "time": "09:00:00 +0530",
   "title": "Export Examination Delays: Keeping Inspected Containers on Their Vessel",
   "category": "Customs & Compliance",
@@ -801,7 +821,7 @@
  },
  {
   "topic_id": 67,
-  "date": "2027-04-20",
+  "date": "2027-04-23",
   "time": "09:00:00 +0530",
   "title": "House Air Waybill vs. House Bill of Lading: Avoiding Cross-Mode Mistakes in Multimodal Teams",
   "category": "Freight Tech & CargoWise",
@@ -820,8 +840,28 @@
   "words": 736
  },
  {
+  "topic_id": 82,
+  "date": "2027-04-27",
+  "time": "09:00:00 +0530",
+  "title": "Ocean Freight Rate Volatility: Choosing Between Fixed, Index-Linked and Spot Contracts",
+  "category": "Supply Chain Risk",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/ocean-freight-rate-volatility-contracts/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/082/08.jpg"
+  ],
+  "caption": "Ocean freight rates can triple in months, then fall just as fast. 📈📉\n\nFixed contracts give stability but can leave you overpaying. Spot gives flexibility but full exposure. Index-linked and hybrid strategies balance the two.\n\n#freightrates #oceanfreight #procurement #supplychain #logistics\n\nFull article: link in bio",
+  "words": 700
+ },
+ {
   "topic_id": 8,
-  "date": "2027-04-23",
+  "date": "2027-04-30",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -841,7 +881,7 @@
  },
  {
   "topic_id": 23,
-  "date": "2027-04-27",
+  "date": "2027-05-04",
   "time": "09:00:00 +0530",
   "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
   "category": "LC & Trade Finance",
@@ -861,7 +901,7 @@
  },
  {
   "topic_id": 38,
-  "date": "2027-04-30",
+  "date": "2027-05-07",
   "time": "09:00:00 +0530",
   "title": "FCA With an On-Board Bill of Lading: Does the Incoterms 2020 Option Actually Work?",
   "category": "Incoterms 2020",
@@ -881,7 +921,7 @@
  },
  {
   "topic_id": 53,
-  "date": "2027-05-04",
+  "date": "2027-05-11",
   "time": "09:00:00 +0530",
   "title": "Dual-Use Goods and Export Controls: SCOMET, ECCNs and Screening Before You Ship",
   "category": "Customs & Compliance",
@@ -901,7 +941,7 @@
  },
  {
   "topic_id": 68,
-  "date": "2027-05-07",
+  "date": "2027-05-14",
   "time": "09:00:00 +0530",
   "title": "Electronic Bills of Lading: Overcoming the Barriers to Adoption",
   "category": "Freight Tech & CargoWise",
@@ -920,8 +960,28 @@
   "words": 724
  },
  {
+  "topic_id": 83,
+  "date": "2027-05-18",
+  "time": "09:00:00 +0530",
+  "title": "Combating Cargo Theft and Fraudulent Pickups",
+  "category": "Supply Chain Risk",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/cargo-theft-fraudulent-pickups/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/083/08.jpg"
+  ],
+  "caption": "A truck arrives with plausible paperwork, loads your cargo and disappears. That's a fictitious pickup. 🚚\n\nCriminals use stolen identities and spoofed emails to pose as legitimate carriers.\n\nVerify bookings through known contacts, check driver and truck against the booking, use pickup codes and record seals.\n\n#cargotheft #supplychainsecurity #freightfraud #logistics #trucking\n\nFull article: link in bio",
+  "words": 687
+ },
+ {
   "topic_id": 9,
-  "date": "2027-05-11",
+  "date": "2027-05-21",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -941,7 +1001,7 @@
  },
  {
   "topic_id": 24,
-  "date": "2027-05-14",
+  "date": "2027-05-25",
   "time": "09:00:00 +0530",
   "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
   "category": "LC & Trade Finance",
@@ -961,7 +1021,7 @@
  },
  {
   "topic_id": 39,
-  "date": "2027-05-18",
+  "date": "2027-05-28",
   "time": "09:00:00 +0530",
   "title": "Incoterms and Revenue Recognition: Aligning Export Billing With IFRS 15 and ASC 606",
   "category": "Incoterms 2020",
@@ -981,7 +1041,7 @@
  },
  {
   "topic_id": 54,
-  "date": "2027-05-21",
+  "date": "2027-06-01",
   "time": "09:00:00 +0530",
   "title": "Post-Clearance Customs Audits: Building an Export Audit Trail That Holds Up",
   "category": "Customs & Compliance",
@@ -1001,7 +1061,7 @@
  },
  {
   "topic_id": 69,
-  "date": "2027-05-25",
+  "date": "2027-06-04",
   "time": "09:00:00 +0530",
   "title": "Automating Freight Invoice Audits: Catching Carrier Billing Errors Before You Pay",
   "category": "Freight Tech & CargoWise",
@@ -1020,8 +1080,28 @@
   "words": 702
  },
  {
+  "topic_id": 84,
+  "date": "2027-06-08",
+  "time": "09:00:00 +0530",
+  "title": "Cargo Abandonment at Destination: When the Consignee Disappears",
+  "category": "Supply Chain Risk",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/cargo-abandonment-at-destination/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/084/08.jpg"
+  ],
+  "caption": "The buyer stopped answering. The container is still at the destination port, and demurrage is running. 📦⏳\n\nUnder most bills of lading, the shipper stays liable if the consignee doesn't collect. Act fast: find a new buyer, re-export or cut losses.\n\nBetter still: keep control of the BL until you're paid.\n\n#tradefinance #exportrisk #shipping #demurrage #logistics\n\nFull article: link in bio",
+  "words": 725
+ },
+ {
   "topic_id": 10,
-  "date": "2027-05-28",
+  "date": "2027-06-11",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -1041,7 +1121,7 @@
  },
  {
   "topic_id": 25,
-  "date": "2027-06-01",
+  "date": "2027-06-15",
   "time": "09:00:00 +0530",
   "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
   "category": "LC & Trade Finance",
@@ -1061,7 +1141,7 @@
  },
  {
   "topic_id": 40,
-  "date": "2027-06-04",
+  "date": "2027-06-18",
   "time": "09:00:00 +0530",
   "title": "Who Pays for Customs Inspections and Fumigation Under FOB?",
   "category": "Incoterms 2020",
@@ -1081,7 +1161,7 @@
  },
  {
   "topic_id": 55,
-  "date": "2027-06-08",
+  "date": "2027-06-22",
   "time": "09:00:00 +0530",
   "title": "Amending a Bill of Lading After the Vessel Has Sailed",
   "category": "Customs & Compliance",
@@ -1101,7 +1181,7 @@
  },
  {
   "topic_id": 70,
-  "date": "2027-06-11",
+  "date": "2027-06-25",
   "time": "09:00:00 +0530",
   "title": "Documentation Shared Service Centres: Balancing Speed and Quality",
   "category": "Freight Tech & CargoWise",
@@ -1120,8 +1200,28 @@
   "words": 704
  },
  {
+  "topic_id": 85,
+  "date": "2027-06-29",
+  "time": "09:00:00 +0530",
+  "title": "Measuring Sea Freight Emissions: Scope 3 Reporting With GLEC and ISO 14083",
+  "category": "Supply Chain Risk",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/sea-freight-emissions-scope-3-glec/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/085/08.jpg"
+  ],
+  "caption": "More buyers are asking exporters and forwarders: \"What are the emissions of this shipment?\" 🌱\n\nThe GLEC Framework and ISO 14083 provide common methods. Start with weight, distance and emission factors, then improve data quality over time.\n\n#sustainability #Scope3 #GLEC #shipping #ESG\n\nFull article: link in bio",
+  "words": 693
+ },
+ {
   "topic_id": 11,
-  "date": "2027-06-15",
+  "date": "2027-07-02",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -1141,7 +1241,7 @@
  },
  {
   "topic_id": 26,
-  "date": "2027-06-18",
+  "date": "2027-07-06",
   "time": "09:00:00 +0530",
   "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
   "category": "LC & Trade Finance",
@@ -1161,7 +1261,7 @@
  },
  {
   "topic_id": 41,
-  "date": "2027-06-22",
+  "date": "2027-07-09",
   "time": "09:00:00 +0530",
   "title": "Returns and Reverse Shipments Under DDP: Avoiding Double Duties",
   "category": "Incoterms 2020",
@@ -1181,7 +1281,7 @@
  },
  {
   "topic_id": 56,
-  "date": "2027-06-25",
+  "date": "2027-07-13",
   "time": "09:00:00 +0530",
   "title": "ATA Carnets for Exhibitions and Samples: Temporary Exports Without the Duty Headache",
   "category": "Customs & Compliance",
@@ -1201,7 +1301,7 @@
  },
  {
   "topic_id": 71,
-  "date": "2027-06-29",
+  "date": "2027-07-16",
   "time": "09:00:00 +0530",
   "title": "Buyer's Consolidation: Managing Multiple Suppliers Into One Container",
   "category": "Freight Tech & CargoWise",
@@ -1221,7 +1321,7 @@
  },
  {
   "topic_id": 12,
-  "date": "2027-07-02",
+  "date": "2027-07-20",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -1241,7 +1341,7 @@
  },
  {
   "topic_id": 27,
-  "date": "2027-07-06",
+  "date": "2027-07-23",
   "time": "09:00:00 +0530",
   "title": "Transferable Letters of Credit: How Intermediaries Protect Their Margin",
   "category": "LC & Trade Finance",
@@ -1261,7 +1361,7 @@
  },
  {
   "topic_id": 42,
-  "date": "2027-07-09",
+  "date": "2027-07-27",
   "time": "09:00:00 +0530",
   "title": "CPT and Multimodal Supply Chains: Understanding the Two Critical Points",
   "category": "Incoterms 2020",
@@ -1281,7 +1381,7 @@
  },
  {
   "topic_id": 57,
-  "date": "2027-07-13",
+  "date": "2027-07-30",
   "time": "09:00:00 +0530",
   "title": "Country of Origin Marking: Getting 'Made in…' Right Before Goods Are Held at the Border",
   "category": "Customs & Compliance",
@@ -1301,7 +1401,7 @@
  },
  {
   "topic_id": 72,
-  "date": "2027-07-16",
+  "date": "2027-08-03",
   "time": "09:00:00 +0530",
   "title": "ERP and Forwarding TMS Integration: Ending Double Data Entry",
   "category": "Freight Tech & CargoWise",
@@ -1321,7 +1421,7 @@
  },
  {
   "topic_id": 13,
-  "date": "2027-07-20",
+  "date": "2027-08-06",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -1341,7 +1441,7 @@
  },
  {
   "topic_id": 28,
-  "date": "2027-07-23",
+  "date": "2027-08-10",
   "time": "09:00:00 +0530",
   "title": "Red Clause and Green Clause LCs: Pre-Shipment Finance for Exporters",
   "category": "LC & Trade Finance",
@@ -1361,7 +1461,7 @@
  },
  {
   "topic_id": 43,
-  "date": "2027-07-27",
+  "date": "2027-08-13",
   "time": "09:00:00 +0530",
   "title": "Incoterms for Breakbulk and Project Cargo: Who Pays to Lift It On and Off?",
   "category": "Incoterms 2020",
@@ -1381,7 +1481,7 @@
  },
  {
   "topic_id": 58,
-  "date": "2027-07-30",
+  "date": "2027-08-17",
   "time": "09:00:00 +0530",
   "title": "AEO and C-TPAT Certification: Is Trusted Trader Status Worth It?",
   "category": "Customs & Compliance",
@@ -1401,7 +1501,7 @@
  },
  {
   "topic_id": 73,
-  "date": "2027-08-03",
+  "date": "2027-08-20",
   "time": "09:00:00 +0530",
   "title": "Cross-Dock and Transloading Operations: Avoiding Demurrage When Containers Are Unpacked",
   "category": "Freight Tech & CargoWise",
@@ -1421,7 +1521,7 @@
  },
  {
   "topic_id": 14,
-  "date": "2027-08-06",
+  "date": "2027-08-24",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -1441,7 +1541,7 @@
  },
  {
   "topic_id": 29,
-  "date": "2027-08-10",
+  "date": "2027-08-27",
   "time": "09:00:00 +0530",
   "title": "Quantity and Amount Tolerances Under UCP 600 Article 30: How Much Room You Really Have",
   "category": "LC & Trade Finance",
@@ -1461,7 +1561,7 @@
  },
  {
   "topic_id": 44,
-  "date": "2027-08-13",
+  "date": "2027-08-31",
   "time": "09:00:00 +0530",
   "title": "Why DPU Is the Most Misunderstood Incoterms Rule",
   "category": "Incoterms 2020",
@@ -1481,7 +1581,7 @@
  },
  {
   "topic_id": 59,
-  "date": "2027-08-17",
+  "date": "2027-09-03",
   "time": "09:00:00 +0530",
   "title": "Related-Party Transfer Pricing and Customs Valuation: When Intercompany Prices Get Questioned",
   "category": "Customs & Compliance",
@@ -1501,7 +1601,7 @@
  },
  {
   "topic_id": 74,
-  "date": "2027-08-20",
+  "date": "2027-09-07",
   "time": "09:00:00 +0530",
   "title": "Data Hygiene in Freight Operations: Stopping Billing Rework at the Source",
   "category": "Freight Tech & CargoWise",
@@ -1521,7 +1621,7 @@
  },
  {
   "topic_id": 15,
-  "date": "2027-08-24",
+  "date": "2027-09-10",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
@@ -1541,7 +1641,7 @@
  },
  {
   "topic_id": 30,
-  "date": "2027-08-27",
+  "date": "2027-09-14",
   "time": "09:00:00 +0530",
   "title": "Bank Discrepancy Fees: How to Spot and Dispute Unjustified Deductions",
   "category": "LC & Trade Finance",
@@ -1561,7 +1661,7 @@
  },
  {
   "topic_id": 45,
-  "date": "2027-08-31",
+  "date": "2027-09-17",
   "time": "09:00:00 +0530",
   "title": "Aligning Incoterms With Marine Cargo Insurance Claims: Who Can Claim, and When",
   "category": "Incoterms 2020",
@@ -1581,7 +1681,7 @@
  },
  {
   "topic_id": 60,
-  "date": "2027-09-03",
+  "date": "2027-09-21",
   "time": "09:00:00 +0530",
   "title": "Solving Shipping Bill Queries on ICEGATE Before They Block Your Gate-In",
   "category": "Customs & Compliance",
@@ -1601,7 +1701,7 @@
  },
  {
   "topic_id": 75,
-  "date": "2027-09-07",
+  "date": "2027-09-24",
   "time": "09:00:00 +0530",
   "title": "AI and OCR in Shipping Document Processing: Faster Data Entry With Human Checks",
   "category": "Freight Tech & CargoWise",

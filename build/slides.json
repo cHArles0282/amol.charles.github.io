@@ -334,6 +334,66 @@
    ]
   },
   {
+   "id": 86,
+   "num": "086",
+   "category": "Specialised Cargo",
+   "slides": [
+    {
+     "h": "Shipped 60 m³. Received 57 m³?",
+     "b": "Why timber volumes change between mill and buyer, and how to avoid disputes."
+    },
+    {
+     "h": "Different measurement methods",
+     "list": [
+      "Cubic metres (CBM)",
+      "Board feet (BF / MBF)",
+      "Hoppus and other log rules",
+      "Nominal vs actual sizes"
+     ]
+    },
+    {
+     "h": "Why volumes differ",
+     "list": [
+      "Different measuring rules",
+      "Moisture loss in transit",
+      "Rounding and tally errors",
+      "Damaged or rejected pieces"
+     ]
+    },
+    {
+     "h": "Moisture matters",
+     "b": "Wood shrinks as it dries. Green timber can lose measurable volume and weight during a long voyage."
+    },
+    {
+     "h": "Log lists and tally sheets",
+     "b": "Piece-by-piece records of dimensions, grade and volume, the evidence for every claim."
+    },
+    {
+     "h": "Agree before you ship",
+     "list": [
+      "Measurement method and rules",
+      "Where measurement counts (load or arrival)",
+      "Moisture content at shipment",
+      "Tolerances for variation"
+     ]
+    },
+    {
+     "h": "Timber shipment checklist",
+     "ordered": true,
+     "list": [
+      "Tally every bundle",
+      "Record moisture readings",
+      "Photograph bundle markings",
+      "Match packing list to tally"
+     ]
+    },
+    {
+     "h": "Measure it the way you'll be paid.",
+     "b": "Save this for your timber shipments. Follow for more specialised cargo tips."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -2355,6 +2415,66 @@
    ]
   },
   {
+   "id": 82,
+   "num": "082",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "Rates up 300%. Then down 70%.",
+     "b": "How to buy ocean freight when rates swing wildly."
+    },
+    {
+     "h": "Fixed contracts",
+     "list": [
+      "Predictable budgets",
+      "Protection when rates spike",
+      "Pay above market when rates fall",
+      "Carriers may not honour space in tight markets"
+     ]
+    },
+    {
+     "h": "Spot market",
+     "list": [
+      "Benefit when rates fall",
+      "Full exposure when rates spike",
+      "Space not guaranteed",
+      "More admin per booking"
+     ]
+    },
+    {
+     "h": "Index-linked contracts",
+     "b": "Rates move with a published freight index (e.g. Drewry WCI, SCFI, Xeneta), adjusted at set intervals."
+    },
+    {
+     "h": "Hybrid strategy",
+     "b": "Commit a core share of volume on contract or index, and keep a portion for spot or forwarder allocations."
+    },
+    {
+     "h": "What makes contracts work",
+     "list": [
+      "Realistic volume commitments",
+      "Clear surcharge rules",
+      "Capacity commitments from the carrier",
+      "Review points during the year"
+     ]
+    },
+    {
+     "h": "Build your mix",
+     "ordered": true,
+     "list": [
+      "Split volume: critical vs flexible",
+      "Contract the critical core",
+      "Index or spot the rest",
+      "Review quarterly"
+     ]
+    },
+    {
+     "h": "Don't bet on the market. Balance it.",
+     "b": "Save this for your next freight tender. Follow for more supply chain insights."
+    }
+   ]
+  },
+  {
    "id": 8,
    "num": "008",
    "category": "Sea Export Operations",
@@ -2631,6 +2751,66 @@
    ]
   },
   {
+   "id": 83,
+   "num": "083",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "The truck arrived. It wasn't yours.",
+     "b": "How criminals steal cargo by posing as legitimate carriers, and how to stop them."
+    },
+    {
+     "h": "How fictitious pickups work",
+     "list": [
+      "Fake or stolen carrier identities",
+      "Spoofed emails from real brokers",
+      "Driver arrives with plausible paperwork",
+      "Cargo vanishes after pickup"
+     ]
+    },
+    {
+     "h": "Who's targeted",
+     "list": [
+      "Electronics and phones",
+      "Pharmaceuticals",
+      "Food and beverages",
+      "Any high-value, easily resold goods"
+     ]
+    },
+    {
+     "h": "Verify before release",
+     "list": [
+      "Confirm carrier through known contacts",
+      "Check driver ID and vehicle number",
+      "Use pickup codes or PINs",
+      "Two-person release sign-off"
+     ]
+    },
+    {
+     "h": "Track the load",
+     "b": "GPS tracking, geofence alerts and electronic locks show if a load leaves its planned route."
+    },
+    {
+     "h": "Seal it properly",
+     "b": "High-security seals (ISO 17712 'H' class), recorded and checked at every handover."
+    },
+    {
+     "h": "Release checklist",
+     "ordered": true,
+     "list": [
+      "Booking confirmed by known channel",
+      "Driver and truck match booking",
+      "Pickup code verified",
+      "Seal number recorded and photographed"
+     ]
+    },
+    {
+     "h": "Verify everyone. Every time.",
+     "b": "Save this for your warehouse team. Follow for more supply chain security tips."
+    }
+   ]
+  },
+  {
    "id": 9,
    "num": "009",
    "category": "Sea Export Operations",
@@ -2900,6 +3080,66 @@
     {
      "h": "Check every invoice. Pay only what's due.",
      "b": "Save this for your finance team. Follow for more freight tech insights."
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "num": "084",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "The buyer vanished. The bill didn't.",
+     "b": "What happens when cargo is abandoned at destination, and who pays."
+    },
+    {
+     "h": "Why cargo gets abandoned",
+     "list": [
+      "Buyer can't or won't pay",
+      "Market price has fallen",
+      "Import licence or permit problems",
+      "Buyer insolvency"
+     ]
+    },
+    {
+     "h": "Who the carrier chases",
+     "b": "Under most bills of lading, the shipper remains liable for unpaid charges if the consignee doesn't take delivery."
+    },
+    {
+     "h": "Costs keep growing",
+     "list": [
+      "Demurrage and detention",
+      "Terminal storage",
+      "Customs penalties",
+      "Disposal or destruction costs"
+     ]
+    },
+    {
+     "h": "Your options",
+     "list": [
+      "Find a new buyer at destination",
+      "Re-export to another market",
+      "Return the cargo home",
+      "Abandon to customs (rules vary)"
+     ]
+    },
+    {
+     "h": "Act fast",
+     "b": "Every day adds charges. Decide quickly, even if the answer is to cut losses."
+    },
+    {
+     "h": "Prevent it",
+     "ordered": true,
+     "list": [
+      "Secure payment terms",
+      "Check buyer credit and licences",
+      "Keep control of the BL",
+      "Insure credit risk"
+     ]
+    },
+    {
+     "h": "Control the cargo until you're paid.",
+     "b": "Save this for your credit and ops teams. Follow for more trade risk insights."
     }
    ]
   },
@@ -3193,6 +3433,66 @@
     {
      "h": "Speed only counts if it's right.",
      "b": "Save this for your operations leaders. Follow for more freight ops insights."
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "num": "085",
+   "category": "Supply Chain Risk",
+   "slides": [
+    {
+     "h": "\"What are the emissions of this shipment?\"",
+     "b": "Buyers are asking. Here's how to answer with credible data."
+    },
+    {
+     "h": "Why it matters",
+     "list": [
+      "Customers' Scope 3 reporting",
+      "Sustainability regulations",
+      "Tender requirements",
+      "Carbon costs in shipping"
+     ]
+    },
+    {
+     "h": "The standards",
+     "b": "The GLEC Framework and ISO 14083 set common methods for calculating transport emissions across modes."
+    },
+    {
+     "h": "The basic calculation",
+     "b": "Emissions ≈ cargo weight × distance × emission intensity for the mode and service."
+    },
+    {
+     "h": "Data quality levels",
+     "list": [
+      "Default industry factors (least accurate)",
+      "Carrier average factors",
+      "Trade-lane specific factors",
+      "Actual fuel data (most accurate)"
+     ]
+    },
+    {
+     "h": "Reduction levers",
+     "list": [
+      "Choose efficient carriers and services",
+      "Fill containers fully",
+      "Prefer sea and rail over air and road",
+      "Use lower-carbon fuel programmes"
+     ]
+    },
+    {
+     "h": "Getting started",
+     "ordered": true,
+     "list": [
+      "Collect shipment weight and route data",
+      "Use GLEC-aligned calculation",
+      "Ask carriers for their factors",
+      "Report methods transparently"
+     ]
+    },
+    {
+     "h": "Measure it consistently. Then reduce it.",
+     "b": "Save this for your sustainability work. Follow for more supply chain insights."
     }
    ]
   },
