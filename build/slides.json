@@ -172,6 +172,61 @@
    ]
   },
   {
+   "id": 17,
+   "num": "017",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Refused for a typo?",
+     "b": "What UCP 600 Article 14 and ISBP 821 say about how banks must examine LC documents."
+    },
+    {
+     "h": "Documents, not goods",
+     "b": "Banks examine documents on their face. They don't inspect cargo; they check whether the paperwork complies with the LC."
+    },
+    {
+     "h": "Not identical, just not conflicting",
+     "b": "Article 14(d): data must not conflict with the LC or other documents. It doesn't have to be a word-for-word copy everywhere."
+    },
+    {
+     "h": "When a typo isn't a discrepancy",
+     "b": "ISBP: a misspelling or typing error that doesn't change the meaning of the word or sentence doesn't make a document discrepant."
+    },
+    {
+     "h": "When it IS a discrepancy",
+     "list": [
+      "Wrong model or quantity",
+      "Different container or BL number",
+      "Amount or date that changes meaning",
+      "Goods description on the invoice"
+     ]
+    },
+    {
+     "h": "Other key rules",
+     "list": [
+      "Addresses: same country is enough (14j)",
+      "Shipper needn't be the beneficiary (14k)",
+      "Unrequested documents are ignored (14g)",
+      "5 banking days to decide (14b)"
+     ]
+    },
+    {
+     "h": "Pushing back on a refusal",
+     "ordered": true,
+     "list": [
+      "Ask for the exact discrepancy",
+      "Find the UCP/ISBP rule that applies",
+      "Reply in writing, quoting it",
+      "Involve your own bank"
+     ]
+    },
+    {
+     "h": "Know the rules the bank plays by.",
+     "b": "Save this for the next refusal notice. Follow for more LC compliance tips."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -226,6 +281,56 @@
     {
      "h": "Secure the box before you secure the cargo.",
      "b": "Save this inspection list for your team. Follow for more sea export tips."
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "num": "018",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "One line decides who owns the cargo.",
+     "b": "The consignee field on your bill of lading. Get it wrong and the bank can't control the goods."
+    },
+    {
+     "h": "Straight consignee",
+     "b": "A named company. Only that party can take delivery. Not transferable by endorsement."
+    },
+    {
+     "h": "'To order'",
+     "b": "Made out to order (of the shipper). The shipper endorses it to transfer control, usually in blank for LC transactions."
+    },
+    {
+     "h": "'To order of [issuing bank]'",
+     "b": "The bank controls the cargo until it endorses the BL to the buyer, typically after payment or acceptance."
+    },
+    {
+     "h": "Common mistakes",
+     "list": [
+      "Buyer's name as straight consignee",
+      "Wrong bank name or branch",
+      "Missing shipper endorsement",
+      "Notify party confused with consignee"
+     ]
+    },
+    {
+     "h": "Where the LC says what it wants",
+     "b": "Read Field 46A (documents required). It specifies consignee, notify party, freight notation and originals."
+    },
+    {
+     "h": "Get it right",
+     "ordered": true,
+     "list": [
+      "Copy 46A wording into the SI",
+      "Check the carrier's draft BL",
+      "Endorse if 'to order' (back of BL)",
+      "Check notify party separately"
+     ]
+    },
+    {
+     "h": "Draft BL checked = payment protected.",
+     "b": "Save this for your documentation desk. Follow for more LC tips."
     }
    ]
   },
@@ -285,6 +390,61 @@
    ]
   },
   {
+   "id": 19,
+   "num": "019",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "The bank is taking too long.",
+     "b": "UCP 600 gives banks a firm deadline for examining your documents. Here's how it works."
+    },
+    {
+     "h": "Five banking days",
+     "b": "Article 14(b): a maximum of five banking days after the day of presentation to decide if documents comply."
+    },
+    {
+     "h": "Refusal must be a single notice",
+     "b": "Article 16(c): one notice listing EVERY discrepancy. The bank can't add new ones later."
+    },
+    {
+     "h": "What the notice must say",
+     "list": [
+      "That the bank is refusing",
+      "Each discrepancy",
+      "What it's doing with the documents",
+      "Sent by telecom (or quickest means)"
+     ]
+    },
+    {
+     "h": "If the bank misses it",
+     "b": "Article 16(f): a bank that doesn't follow Article 16 is precluded from claiming the documents don't comply."
+    },
+    {
+     "h": "Common bank errors",
+     "list": [
+      "Notice after day 5",
+      "Discrepancies added in a 2nd notice",
+      "No statement on document status",
+      "Vague discrepancy wording"
+     ]
+    },
+    {
+     "h": "Protect your position",
+     "ordered": true,
+     "list": [
+      "Record the presentation date",
+      "Count banking days, not calendar days",
+      "Check every refusal notice against 16(c)",
+      "Raise preclusion promptly, via your bank"
+     ]
+    },
+    {
+     "h": "Deadlines apply to banks too.",
+     "b": "Save this for the next delayed LC. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
    "id": 5,
    "num": "005",
    "category": "Sea Export Operations",
@@ -335,6 +495,65 @@
     {
      "h": "Beat the rush, not the deadline.",
      "b": "Save this timeline for your next sailing. Follow for more Indian port export tips."
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "num": "020",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "\"Drums rusted.\"",
+     "b": "Two words on a bill of lading can stop your LC payment. Here's why."
+    },
+    {
+     "h": "What 'clean' means",
+     "b": "UCP 600 Article 27: a clean BL has no clause or notation stating that the goods or their packaging are defective."
+    },
+    {
+     "h": "Remarks that make a BL unclean",
+     "list": [
+      "'Cartons torn' or 'wet'",
+      "'Drums dented' or 'rusted'",
+      "'Used packaging'",
+      "'Goods damaged on receipt'"
+     ]
+    },
+    {
+     "h": "Remarks that usually don't",
+     "list": [
+      "'Said to contain'",
+      "'Shipper's load and count'",
+      "'Packaging may not be sufficient for the sea journey'"
+     ]
+    },
+    {
+     "h": "Why carriers add clauses",
+     "b": "To protect themselves. If they note damage at receipt, they're not liable for it at arrival."
+    },
+    {
+     "h": "Prevent it at packing",
+     "list": [
+      "Inspect packaging before stuffing",
+      "Replace damaged cartons or drums",
+      "Photograph the cargo and seal",
+      "Use new, export-grade packaging"
+     ]
+    },
+    {
+     "h": "If a remark appears",
+     "ordered": true,
+     "list": [
+      "Find out exactly what was seen",
+      "Fix the packaging if possible",
+      "Ask the carrier to re-check",
+      "If not, warn the buyer early"
+     ]
+    },
+    {
+     "h": "Clean cargo, clean bill, clean payment.",
+     "b": "Save this for your packing team. Follow for more LC documentation tips."
     }
    ]
   },
@@ -390,6 +609,66 @@
     {
      "h": "Free time is negotiable. Overruns are avoidable.",
      "b": "Save this before your next contract renewal. Follow for more freight cost tips."
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "num": "021",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "The COO was refused. Again.",
+     "b": "Why certificates of origin cause so many LC discrepancies, and how to stop them."
+    },
+    {
+     "h": "What the bank checks",
+     "list": [
+      "Issued by the party the LC names",
+      "Shows the right origin",
+      "Relates to the goods invoiced",
+      "Doesn't conflict with other documents"
+     ]
+    },
+    {
+     "h": "Third-party shippers are allowed",
+     "b": "UCP 600 Article 14(k): the shipper or consignor on any document need not be the LC beneficiary."
+    },
+    {
+     "h": "But watch the details",
+     "list": [
+      "Exporter name different from the invoice",
+      "Consignee conflicts with the BL",
+      "Goods described differently",
+      "Wrong issuing body"
+     ]
+    },
+    {
+     "h": "Common COO mistakes",
+     "list": [
+      "Self-certified when LC says 'chamber of commerce'",
+      "Preferential form when LC asks for non-preferential",
+      "Missing signature or stamp",
+      "Dated after presentation"
+     ]
+    },
+    {
+     "h": "When a third party ships",
+     "b": "Check the LC for clauses like 'third party documents not acceptable'. If present, ask for an amendment early."
+    },
+    {
+     "h": "Pre-presentation check",
+     "ordered": true,
+     "list": [
+      "Issuer matches Field 46A",
+      "Origin matches the LC",
+      "Names don't conflict",
+      "Signed, stamped, dated correctly"
+     ]
+    },
+    {
+     "h": "Read 46A before you apply.",
+     "b": "Save this for your next LC shipment. Follow for more trade documentation tips."
     }
    ]
   },

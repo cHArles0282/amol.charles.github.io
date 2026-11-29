@@ -1,6 +1,6 @@
 ---
 title: 'Verified Gross Mass (VGM): Getting SOLAS Method 1 and Method 2 Right'
-date: 2026-12-15 09:00:00 +0530
+date: 2026-12-22 09:00:00 +0530
 categories:
 - Sea Export Operations
 tags:
