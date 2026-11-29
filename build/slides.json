@@ -277,6 +277,56 @@
    ]
   },
   {
+   "id": 32,
+   "num": "032",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Still using FOB for containers?",
+     "b": "Why the most popular Incoterm is often the wrong one for container shipping."
+    },
+    {
+     "h": "Under FOB",
+     "b": "Risk passes when the goods are placed on board the vessel at the named port of shipment."
+    },
+    {
+     "h": "The container problem",
+     "b": "Containers are handed to the terminal days before loading. Under FOB, the seller still carries the risk during that time."
+    },
+    {
+     "h": "What can happen",
+     "list": [
+      "Container damaged in the terminal yard",
+      "Box dropped during crane loading",
+      "Vessel delayed or cargo rolled",
+      "Seller has no control over any of it"
+     ]
+    },
+    {
+     "h": "Under FCA",
+     "b": "Risk passes when the goods are delivered to the carrier, e.g. at the terminal or the seller's premises."
+    },
+    {
+     "h": "The ICC's view",
+     "b": "FOB is meant for goods loaded directly on board (bulk, breakbulk). For containers, FCA is generally more appropriate."
+    },
+    {
+     "h": "Making the switch",
+     "ordered": true,
+     "list": [
+      "Name the FCA delivery place clearly",
+      "Agree on-board BL if needed for an LC",
+      "Update quotations and contracts",
+      "Align insurance with the new risk point"
+     ]
+    },
+    {
+     "h": "Hand over the box, hand over the risk.",
+     "b": "Save this for your next contract review. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 3,
    "num": "003",
    "category": "Sea Export Operations",
@@ -381,6 +431,61 @@
     {
      "h": "Draft BL checked = payment protected.",
      "b": "Save this for your documentation desk. Follow for more LC tips."
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "num": "033",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "CIF and CIP: same insurance?",
+     "b": "Not since Incoterms 2020. The minimum cover is now very different."
+    },
+    {
+     "h": "CIF minimum",
+     "b": "Institute Cargo Clauses (C), or similar. Covers major casualties only: fire, sinking, collision, jettison and a few more."
+    },
+    {
+     "h": "CIP minimum",
+     "b": "Institute Cargo Clauses (A), or similar: 'all risks' cover, subject to standard exclusions."
+    },
+    {
+     "h": "What (C) doesn't cover",
+     "list": [
+      "Theft and pilferage",
+      "Rain and water damage",
+      "Handling damage",
+      "Non-delivery of packages"
+     ]
+    },
+    {
+     "h": "Both terms require",
+     "list": [
+      "Cover of at least 110% of contract value",
+      "Currency of the contract",
+      "Cover from delivery point to destination",
+      "Document given to the buyer"
+     ]
+    },
+    {
+     "h": "Common mistake",
+     "b": "Quoting CIP with Clauses (C) cover, a breach of the Incoterms 2020 rule unless the parties agreed otherwise."
+    },
+    {
+     "h": "Quote it right",
+     "ordered": true,
+     "list": [
+      "CIF for sea/inland waterway only",
+      "CIP for containers & multimodal",
+      "Price (A) cover into CIP quotes",
+      "State any agreed variation in writing"
+     ]
+    },
+    {
+     "h": "Same letters. Different cover.",
+     "b": "Save this before your next CIF/CIP quote. Follow for more Incoterms tips."
     }
    ]
   },
@@ -491,6 +596,66 @@
     {
      "h": "Deadlines apply to banks too.",
      "b": "Save this for the next delayed LC. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "num": "034",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Selling DDP? Read this first.",
+     "b": "Delivered Duty Paid puts the seller in charge of the buyer's import clearance, duties and taxes."
+    },
+    {
+     "h": "DAP",
+     "b": "Seller delivers to the named place, ready for unloading. The BUYER clears imports and pays duties and taxes."
+    },
+    {
+     "h": "DDP",
+     "b": "Seller delivers to the named place, cleared for import, with duties and taxes PAID by the seller."
+    },
+    {
+     "h": "The DDP problems",
+     "list": [
+      "Seller may need to be importer of record",
+      "May need local tax registration",
+      "Import VAT may not be recoverable",
+      "Duty and tax rates can change"
+     ]
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Cargo stuck at customs",
+      "Unexpected taxes and fees",
+      "Buyer can't reclaim import VAT",
+      "Licences only the buyer can get"
+     ]
+    },
+    {
+     "h": "When DDP can work",
+     "list": [
+      "Seller has a local entity or tax registration",
+      "Express or e-commerce shipments",
+      "Experienced local customs broker",
+      "Buyer insists and costs are known"
+     ]
+    },
+    {
+     "h": "Before quoting DDP",
+     "ordered": true,
+     "list": [
+      "Confirm who can be importer of record",
+      "Get duty and tax estimates",
+      "Check licences and permits",
+      "Consider DAP instead"
+     ]
+    },
+    {
+     "h": "DAP is often DDP without the trap.",
+     "b": "Save this before your next quotation. Follow for more Incoterms insights."
     }
    ]
   },
@@ -608,6 +773,60 @@
    ]
   },
   {
+   "id": 35,
+   "num": "035",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Who pays the THC?",
+     "b": "Terminal handling charges cause more buyer–seller disputes than almost any other freight cost."
+    },
+    {
+     "h": "What THC is",
+     "b": "Charges for handling containers at the terminal: moving them between the yard and the ship. There's one at origin (OTHC) and one at destination (DTHC)."
+    },
+    {
+     "h": "Why disputes happen",
+     "list": [
+      "Freight quotes may or may not include THC",
+      "Carriers bill THC differently by trade",
+      "Seller pays DTHC in freight, buyer pays again",
+      "Contracts just say 'CIF'"
+     ]
+    },
+    {
+     "h": "The Incoterms principle",
+     "b": "Under C-terms, the seller pays costs that the contract of carriage puts on the seller, including discharge costs if they're in the freight."
+    },
+    {
+     "h": "Typical split",
+     "list": [
+      "FOB/FCA: seller pays OTHC, buyer pays DTHC",
+      "CFR/CIF/CPT/CIP: seller OTHC; DTHC per the carriage contract",
+      "DAP/DPU/DDP: seller pays both"
+     ]
+    },
+    {
+     "h": "Write it down",
+     "b": "Add a clause, e.g. 'CIF Rotterdam Incoterms® 2020, DTHC for buyer's account'."
+    },
+    {
+     "h": "Avoid double payment",
+     "ordered": true,
+     "list": [
+      "Check freight quotes for THC",
+      "Match contract wording to the carrier's terms",
+      "Tell the buyer what's included",
+      "Check destination invoices"
+     ]
+    },
+    {
+     "h": "Name the charge. Name the payer.",
+     "b": "Save this before your next contract. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 6,
    "num": "006",
    "category": "Sea Export Operations",
@@ -719,6 +938,56 @@
     {
      "h": "Read 46A before you apply.",
      "b": "Save this for your next LC shipment. Follow for more trade documentation tips."
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "num": "036",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "'FOB Destination' isn't an Incoterm.",
+     "b": "Why US shipping terms and Incoterms clash, and how to keep your contracts clear."
+    },
+    {
+     "h": "Two different systems",
+     "b": "US domestic trade often uses FOB terms from commercial practice and the Uniform Commercial Code. International trade uses ICC Incoterms."
+    },
+    {
+     "h": "US 'FOB Origin'",
+     "b": "Title and risk typically pass when goods leave the seller's location. The buyer handles freight."
+    },
+    {
+     "h": "US 'FOB Destination'",
+     "b": "Title and risk typically pass when goods reach the buyer's location. The seller handles freight."
+    },
+    {
+     "h": "Incoterms FOB",
+     "b": "Only for sea or inland waterway. Risk passes when goods are on board the vessel at the port of shipment."
+    },
+    {
+     "h": "What goes wrong",
+     "list": [
+      "Different ideas of when risk passes",
+      "Insurance gaps",
+      "Disputes over freight and charges",
+      "Customs valuation questions"
+     ]
+    },
+    {
+     "h": "Keep it clear",
+     "ordered": true,
+     "list": [
+      "Always add 'Incoterms® 2020'",
+      "Name a precise place",
+      "Translate US terms to the right rule",
+      "Agree title transfer separately"
+     ]
+    },
+    {
+     "h": "Same letters. Different rules.",
+     "b": "Save this for your next US contract. Follow for more trade term tips."
     }
    ]
   },

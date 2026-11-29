@@ -100,8 +100,28 @@
   "words": 743
  },
  {
-  "topic_id": 3,
+  "topic_id": 32,
   "date": "2026-12-18",
+  "time": "09:00:00 +0530",
+  "title": "FOB vs. FCA: Why FCA Is the Better Choice for Containerised Cargo",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/fob-vs-fca-containers/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/032/08.jpg"
+  ],
+  "caption": "FOB is still the most-used Incoterm for containers, and often the wrong one. 🚢\n\nUnder FOB, risk passes when goods are on board. But containers are handed to the terminal days earlier, and the seller carries risk it can't control.\n\nFCA passes risk when the goods are delivered to the carrier. That matches how container shipping actually works.\n\n#Incoterms #FOB #FCA #containershipping #exportsales\n\nFull article: link in bio",
+  "words": 736
+ },
+ {
+  "topic_id": 3,
+  "date": "2026-12-22",
   "time": "09:00:00 +0530",
   "title": "Container Shortages and Equipment Surcharges: Getting a Usable Box When You Need It",
   "category": "Sea Export Operations",
@@ -121,7 +141,7 @@
  },
  {
   "topic_id": 18,
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "time": "09:00:00 +0530",
   "title": "Bill of Lading Consignee Wording: 'To Order' vs. 'To Order of the Issuing Bank'",
   "category": "LC & Trade Finance",
@@ -140,8 +160,28 @@
   "words": 748
  },
  {
+  "topic_id": 33,
+  "date": "2026-12-29",
+  "time": "09:00:00 +0530",
+  "title": "CIF vs. CIP: The Big Difference in Insurance Cover Under Incoterms 2020",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/cif-vs-cip-insurance-cover/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/033/08.jpg"
+  ],
+  "caption": "CIF and CIP look almost the same, but Incoterms 2020 gave them very different insurance requirements. 🛡️\n\nCIF: minimum Institute Cargo Clauses (C), major casualties only.\nCIP: minimum Clauses (A), \"all risks.\"\n\nQuoting CIP with (C) cover breaches the rule unless agreed otherwise. Price the right cover into your quotes.\n\n#Incoterms #CIF #CIP #marineinsurance #exportsales\n\nFull article: link in bio",
+  "words": 734
+ },
+ {
   "topic_id": 4,
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "time": "09:00:00 +0530",
   "title": "Verified Gross Mass (VGM): Getting SOLAS Method 1 and Method 2 Right",
   "category": "Sea Export Operations",
@@ -161,7 +201,7 @@
  },
  {
   "topic_id": 19,
-  "date": "2026-12-29",
+  "date": "2027-01-05",
   "time": "09:00:00 +0530",
   "title": "The Five-Banking-Day Rule: How UCP 600 Holds Banks to a Deadline",
   "category": "LC & Trade Finance",
@@ -180,8 +220,28 @@
   "words": 746
  },
  {
+  "topic_id": 34,
+  "date": "2027-01-08",
+  "time": "09:00:00 +0530",
+  "title": "DAP vs. DDP: The Destination Tax and Clearance Minefield",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/dap-vs-ddp-import-clearance/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/034/08.jpg"
+  ],
+  "caption": "DDP sounds like great customer service. It can also leave your cargo stuck at foreign customs. 🛃\n\nUnder DDP, the seller clears imports and pays duties and taxes. That may require being importer of record and holding a local tax registration.\n\nDAP gets the goods to the same place, but leaves import clearance with the buyer.\n\n#Incoterms #DDP #DAP #customs #exportsales\n\nFull article: link in bio",
+  "words": 722
+ },
+ {
   "topic_id": 5,
-  "date": "2027-01-01",
+  "date": "2027-01-12",
   "time": "09:00:00 +0530",
   "title": "Form 13 and Gate-In Failures at Indian Ports: How to Stop Missing Cutoffs",
   "category": "Sea Export Operations",
@@ -201,7 +261,7 @@
  },
  {
   "topic_id": 20,
-  "date": "2027-01-05",
+  "date": "2027-01-15",
   "time": "09:00:00 +0530",
   "title": "Clean vs. Claused Bills of Lading: Why One Remark Can Stop LC Payment",
   "category": "LC & Trade Finance",
@@ -220,8 +280,28 @@
   "words": 716
  },
  {
+  "topic_id": 35,
+  "date": "2027-01-19",
+  "time": "09:00:00 +0530",
+  "title": "Terminal Handling Charges: Preventing Double-Payment Disputes Between Buyer and Seller",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/terminal-handling-charges-incoterms/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/035/08.jpg"
+  ],
+  "caption": "\"Who pays the THC?\" might be the most-asked question in export sales. 🏗️\n\nUnder C-terms, the seller pays destination charges only if they're part of the contract of carriage. If the freight included DTHC and the buyer is billed again, that's double payment.\n\nWrite the THC split into the contract.\n\n#Incoterms #THC #freightcosts #CIF #exportsales\n\nFull article: link in bio",
+  "words": 725
+ },
+ {
   "topic_id": 6,
-  "date": "2027-01-08",
+  "date": "2027-01-22",
   "time": "09:00:00 +0530",
   "title": "The Detention and Demurrage Trap: How Free-Time Calculations Really Work",
   "category": "Sea Export Operations",
@@ -241,7 +321,7 @@
  },
  {
   "topic_id": 21,
-  "date": "2027-01-12",
+  "date": "2027-01-26",
   "time": "09:00:00 +0530",
   "title": "Certificates of Origin Under LCs: Avoiding Third-Party and Name Mismatch Refusals",
   "category": "LC & Trade Finance",
@@ -260,8 +340,28 @@
   "words": 740
  },
  {
+  "topic_id": 36,
+  "date": "2027-01-29",
+  "time": "09:00:00 +0530",
+  "title": "'FOB Destination': Untangling US Shipping Terms from Incoterms",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/fob-destination-ucc-vs-incoterms/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/036/08.jpg"
+  ],
+  "caption": "A US buyer asks for \"FOB Destination.\" That's not an Incoterm. 🇺🇸\n\nUS domestic terms like \"FOB Origin\" and \"FOB Destination\" come from American commercial practice and law. Incoterms FOB means delivery on board a vessel at the port of shipment.\n\nAlways write \"Incoterms® 2020\" and the right rule, like DAP for FOB Destination.\n\n#Incoterms #FOB #UStrade #contracts #exportsales\n\nFull article: link in bio",
+  "words": 730
+ },
+ {
   "topic_id": 7,
-  "date": "2027-01-15",
+  "date": "2027-02-02",
   "time": "09:00:00 +0530",
   "title": "Switch Bills of Lading: Legitimate Use, Proper Protocol and Fraud Prevention",
   "category": "Sea Export Operations",
@@ -281,7 +381,7 @@
  },
  {
   "topic_id": 22,
-  "date": "2027-01-19",
+  "date": "2027-02-05",
   "time": "09:00:00 +0530",
   "title": "Insurance Documents Under LCs: Avoiding Date and Coverage Discrepancies (UCP 600 Article 28)",
   "category": "LC & Trade Finance",
@@ -301,7 +401,7 @@
  },
  {
   "topic_id": 8,
-  "date": "2027-01-22",
+  "date": "2027-02-09",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -321,7 +421,7 @@
  },
  {
   "topic_id": 23,
-  "date": "2027-01-26",
+  "date": "2027-02-12",
   "time": "09:00:00 +0530",
   "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
   "category": "LC & Trade Finance",
@@ -341,7 +441,7 @@
  },
  {
   "topic_id": 9,
-  "date": "2027-01-29",
+  "date": "2027-02-16",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -361,7 +461,7 @@
  },
  {
   "topic_id": 24,
-  "date": "2027-02-02",
+  "date": "2027-02-19",
   "time": "09:00:00 +0530",
   "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
   "category": "LC & Trade Finance",
@@ -381,7 +481,7 @@
  },
  {
   "topic_id": 10,
-  "date": "2027-02-05",
+  "date": "2027-02-23",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -401,7 +501,7 @@
  },
  {
   "topic_id": 25,
-  "date": "2027-02-09",
+  "date": "2027-02-26",
   "time": "09:00:00 +0530",
   "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
   "category": "LC & Trade Finance",
@@ -421,7 +521,7 @@
  },
  {
   "topic_id": 11,
-  "date": "2027-02-12",
+  "date": "2027-03-02",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -441,7 +541,7 @@
  },
  {
   "topic_id": 26,
-  "date": "2027-02-16",
+  "date": "2027-03-05",
   "time": "09:00:00 +0530",
   "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
   "category": "LC & Trade Finance",
@@ -461,7 +561,7 @@
  },
  {
   "topic_id": 12,
-  "date": "2027-02-19",
+  "date": "2027-03-09",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -481,7 +581,7 @@
  },
  {
   "topic_id": 27,
-  "date": "2027-02-23",
+  "date": "2027-03-12",
   "time": "09:00:00 +0530",
   "title": "Transferable Letters of Credit: How Intermediaries Protect Their Margin",
   "category": "LC & Trade Finance",
@@ -501,7 +601,7 @@
  },
  {
   "topic_id": 13,
-  "date": "2027-02-26",
+  "date": "2027-03-16",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -521,7 +621,7 @@
  },
  {
   "topic_id": 28,
-  "date": "2027-03-02",
+  "date": "2027-03-19",
   "time": "09:00:00 +0530",
   "title": "Red Clause and Green Clause LCs: Pre-Shipment Finance for Exporters",
   "category": "LC & Trade Finance",
@@ -541,7 +641,7 @@
  },
  {
   "topic_id": 14,
-  "date": "2027-03-05",
+  "date": "2027-03-23",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -561,7 +661,7 @@
  },
  {
   "topic_id": 29,
-  "date": "2027-03-09",
+  "date": "2027-03-26",
   "time": "09:00:00 +0530",
   "title": "Quantity and Amount Tolerances Under UCP 600 Article 30: How Much Room You Really Have",
   "category": "LC & Trade Finance",
@@ -581,7 +681,7 @@
  },
  {
   "topic_id": 15,
-  "date": "2027-03-12",
+  "date": "2027-03-30",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
@@ -601,7 +701,7 @@
  },
  {
   "topic_id": 30,
-  "date": "2027-03-16",
+  "date": "2027-04-02",
   "time": "09:00:00 +0530",
   "title": "Bank Discrepancy Fees: How to Spot and Dispute Unjustified Deductions",
   "category": "LC & Trade Finance",
