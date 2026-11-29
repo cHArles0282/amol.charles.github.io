@@ -40,8 +40,28 @@
   "words": 738
  },
  {
-  "topic_id": 2,
+  "topic_id": 31,
   "date": "2026-12-08",
+  "time": "09:00:00 +0530",
+  "title": "The Dangerous Illusion of EXW for International Ocean Freight",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/exw-ex-works-risks/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/031/08.jpg"
+  ],
+  "caption": "Ex Works sounds like the safest term for an exporter. Often, it isn't. ⚠️\n\nUnder EXW, the buyer handles loading and export clearance. In reality, the seller loads anyway, and the buyer often can't legally clear exports, so the seller may lose proof of export for tax purposes.\n\nFor most export sales, FCA at the seller's premises reflects what actually happens.\n\n#Incoterms #EXW #FCA #exportsales #tradecompliance\n\nFull article: link in bio",
+  "words": 720
+ },
+ {
+  "topic_id": 2,
+  "date": "2026-12-11",
   "time": "09:00:00 +0530",
   "title": "Master BL vs. House BL: When to Use Which, and the Hidden Liabilities",
   "category": "Sea Export Operations",
@@ -61,7 +81,7 @@
  },
  {
   "topic_id": 17,
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "time": "09:00:00 +0530",
   "title": "UCP 600 Article 14: How Banks Examine LC Documents, and When a Typo Isn't a Discrepancy",
   "category": "LC & Trade Finance",
@@ -81,7 +101,7 @@
  },
  {
   "topic_id": 3,
-  "date": "2026-12-15",
+  "date": "2026-12-18",
   "time": "09:00:00 +0530",
   "title": "Container Shortages and Equipment Surcharges: Getting a Usable Box When You Need It",
   "category": "Sea Export Operations",
@@ -101,7 +121,7 @@
  },
  {
   "topic_id": 18,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "time": "09:00:00 +0530",
   "title": "Bill of Lading Consignee Wording: 'To Order' vs. 'To Order of the Issuing Bank'",
   "category": "LC & Trade Finance",
@@ -121,7 +141,7 @@
  },
  {
   "topic_id": 4,
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "time": "09:00:00 +0530",
   "title": "Verified Gross Mass (VGM): Getting SOLAS Method 1 and Method 2 Right",
   "category": "Sea Export Operations",
@@ -141,7 +161,7 @@
  },
  {
   "topic_id": 19,
-  "date": "2026-12-25",
+  "date": "2026-12-29",
   "time": "09:00:00 +0530",
   "title": "The Five-Banking-Day Rule: How UCP 600 Holds Banks to a Deadline",
   "category": "LC & Trade Finance",
@@ -161,7 +181,7 @@
  },
  {
   "topic_id": 5,
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "time": "09:00:00 +0530",
   "title": "Form 13 and Gate-In Failures at Indian Ports: How to Stop Missing Cutoffs",
   "category": "Sea Export Operations",
@@ -181,7 +201,7 @@
  },
  {
   "topic_id": 20,
-  "date": "2027-01-01",
+  "date": "2027-01-05",
   "time": "09:00:00 +0530",
   "title": "Clean vs. Claused Bills of Lading: Why One Remark Can Stop LC Payment",
   "category": "LC & Trade Finance",
@@ -201,7 +221,7 @@
  },
  {
   "topic_id": 6,
-  "date": "2027-01-05",
+  "date": "2027-01-08",
   "time": "09:00:00 +0530",
   "title": "The Detention and Demurrage Trap: How Free-Time Calculations Really Work",
   "category": "Sea Export Operations",
@@ -221,7 +241,7 @@
  },
  {
   "topic_id": 21,
-  "date": "2027-01-08",
+  "date": "2027-01-12",
   "time": "09:00:00 +0530",
   "title": "Certificates of Origin Under LCs: Avoiding Third-Party and Name Mismatch Refusals",
   "category": "LC & Trade Finance",
@@ -241,7 +261,7 @@
  },
  {
   "topic_id": 7,
-  "date": "2027-01-12",
+  "date": "2027-01-15",
   "time": "09:00:00 +0530",
   "title": "Switch Bills of Lading: Legitimate Use, Proper Protocol and Fraud Prevention",
   "category": "Sea Export Operations",
@@ -261,7 +281,7 @@
  },
  {
   "topic_id": 22,
-  "date": "2027-01-15",
+  "date": "2027-01-19",
   "time": "09:00:00 +0530",
   "title": "Insurance Documents Under LCs: Avoiding Date and Coverage Discrepancies (UCP 600 Article 28)",
   "category": "LC & Trade Finance",
@@ -281,7 +301,7 @@
  },
  {
   "topic_id": 8,
-  "date": "2027-01-19",
+  "date": "2027-01-22",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -301,7 +321,7 @@
  },
  {
   "topic_id": 23,
-  "date": "2027-01-22",
+  "date": "2027-01-26",
   "time": "09:00:00 +0530",
   "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
   "category": "LC & Trade Finance",
@@ -321,7 +341,7 @@
  },
  {
   "topic_id": 9,
-  "date": "2027-01-26",
+  "date": "2027-01-29",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -341,7 +361,7 @@
  },
  {
   "topic_id": 24,
-  "date": "2027-01-29",
+  "date": "2027-02-02",
   "time": "09:00:00 +0530",
   "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
   "category": "LC & Trade Finance",
@@ -361,7 +381,7 @@
  },
  {
   "topic_id": 10,
-  "date": "2027-02-02",
+  "date": "2027-02-05",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -381,7 +401,7 @@
  },
  {
   "topic_id": 25,
-  "date": "2027-02-05",
+  "date": "2027-02-09",
   "time": "09:00:00 +0530",
   "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
   "category": "LC & Trade Finance",
@@ -401,7 +421,7 @@
  },
  {
   "topic_id": 11,
-  "date": "2027-02-09",
+  "date": "2027-02-12",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -421,7 +441,7 @@
  },
  {
   "topic_id": 26,
-  "date": "2027-02-12",
+  "date": "2027-02-16",
   "time": "09:00:00 +0530",
   "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
   "category": "LC & Trade Finance",
@@ -441,7 +461,7 @@
  },
  {
   "topic_id": 12,
-  "date": "2027-02-16",
+  "date": "2027-02-19",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -460,8 +480,28 @@
   "words": 752
  },
  {
+  "topic_id": 27,
+  "date": "2027-02-23",
+  "time": "09:00:00 +0530",
+  "title": "Transferable Letters of Credit: How Intermediaries Protect Their Margin",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/transferable-letter-of-credit/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/027/08.jpg"
+  ],
+  "caption": "A trader buys from a supplier and sells to a buyer, using one letter of credit. 🔁\n\nA transferable LC lets the trader pass part of the buyer's credit to the supplier, then substitute its own invoice and keep the margin.\n\nThe risk: documents that reveal the supplier or the supplier's prices to the buyer.\n\n#letterofcredit #UCP600 #tradefinance #trading #exportdocumentation\n\nFull article: link in bio",
+  "words": 733
+ },
+ {
   "topic_id": 13,
-  "date": "2027-02-19",
+  "date": "2027-02-26",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -480,8 +520,28 @@
   "words": 719
  },
  {
+  "topic_id": 28,
+  "date": "2027-03-02",
+  "time": "09:00:00 +0530",
+  "title": "Red Clause and Green Clause LCs: Pre-Shipment Finance for Exporters",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/red-clause-green-clause-letters-of-credit/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/028/08.jpg"
+  ],
+  "caption": "What if the supplier needs cash before it can ship? 💰\n\nA red clause LC allows an advance before shipment. A green clause LC adds security: the advance is backed by evidence the goods are in storage.\n\nBoth shift risk to the buyer, so limit the advance and use guarantees or warehouse receipts where you can.\n\n#letterofcredit #tradefinance #exportfinance #workingcapital #agritrade\n\nFull article: link in bio",
+  "words": 725
+ },
+ {
   "topic_id": 14,
-  "date": "2027-02-23",
+  "date": "2027-03-05",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -500,8 +560,28 @@
   "words": 769
  },
  {
+  "topic_id": 29,
+  "date": "2027-03-09",
+  "time": "09:00:00 +0530",
+  "title": "Quantity and Amount Tolerances Under UCP 600 Article 30: How Much Room You Really Have",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/ucp-600-article-30-tolerances/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/029/08.jpg"
+  ],
+  "caption": "Bulk cargo rarely loads exactly to the tonne. UCP 600 Article 30 decides how much variation an LC allows. ⚖️\n\n\"About\" = ±10%. No \"about\" and quantity not in packing units = ±5%, as long as you don't exceed the LC amount.\n\nCheck how quantity is stated before you load, and never let the invoice exceed the credit.\n\n#UCP600 #letterofcredit #bulkcargo #commodities #tradefinance\n\nFull article: link in bio",
+  "words": 762
+ },
+ {
   "topic_id": 15,
-  "date": "2027-02-26",
+  "date": "2027-03-12",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
@@ -518,5 +598,25 @@
   ],
   "caption": "Perishable cargo can be ruined before the ship even leaves port. ❄️\n\nReefer containers are built to maintain temperature, not to cool warm cargo. Combine that with a skipped Pre-Trip Inspection or a wrong set point and the cold chain breaks.\n\nCheck the PTI, pre-cool the cargo, confirm the settings, and put your own logger inside.\n\n#reefer #coldchain #perishables #seaexport #logistics\n\nFull article: link in bio",
   "words": 716
+ },
+ {
+  "topic_id": 30,
+  "date": "2027-03-16",
+  "time": "09:00:00 +0530",
+  "title": "Bank Discrepancy Fees: How to Spot and Dispute Unjustified Deductions",
+  "category": "LC & Trade Finance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/bank-discrepancy-fee-auditing/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/030/08.jpg"
+  ],
+  "caption": "The LC paid… minus a discrepancy fee. Was it justified? 🧾\n\nBanks deduct fees under the LC charges clause, but sometimes for \"discrepancies\" that aren't real under ISBP, or after refusal notices sent too late.\n\nAudit every payment, ask for the fee breakdown and challenge deductions that don't follow the rules.\n\n#letterofcredit #tradefinance #bankcharges #UCP600 #exportfinance\n\nFull article: link in bio",
+  "words": 724
  }
 ]

@@ -113,6 +113,56 @@
    ]
   },
   {
+   "id": 31,
+   "num": "031",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "EXW: easy for the seller?",
+     "b": "Ex Works looks like the lowest-risk term for exporters. In practice, it often isn't."
+    },
+    {
+     "h": "What EXW actually says",
+     "b": "The seller makes goods available at its premises. The buyer does everything else, including loading and export clearance."
+    },
+    {
+     "h": "Reality #1: Loading",
+     "b": "Under EXW the seller doesn't have to load the truck. But it almost always does, at its own risk, outside the rules."
+    },
+    {
+     "h": "Reality #2: Export clearance",
+     "b": "The buyer is responsible for export clearance, but often can't legally act as exporter in the seller's country."
+    },
+    {
+     "h": "Reality #3: Tax refunds",
+     "b": "Without proof of export, the seller may lose VAT/GST zero-rating or export incentives."
+    },
+    {
+     "h": "The better choice: FCA",
+     "list": [
+      "Seller loads at its own premises",
+      "Seller handles export clearance",
+      "Risk passes on loading",
+      "Proof of export stays with the seller"
+     ]
+    },
+    {
+     "h": "Switching from EXW",
+     "ordered": true,
+     "list": [
+      "Explain the change to the buyer",
+      "Quote FCA (seller's premises)",
+      "Agree who books the carrier",
+      "Update contracts and price lists"
+     ]
+    },
+    {
+     "h": "If you're loading, it isn't really EXW.",
+     "b": "Save this for your next quotation. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 2,
    "num": "002",
    "category": "Sea Export Operations",
@@ -1277,6 +1327,61 @@
    ]
   },
   {
+   "id": 27,
+   "num": "027",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Middleman trade. One LC.",
+     "b": "How a transferable letter of credit lets a trader pay its supplier without exposing its margin."
+    },
+    {
+     "h": "How it works",
+     "b": "The buyer's LC names the trader as first beneficiary. The trader transfers part of it to the supplier, the second beneficiary."
+    },
+    {
+     "h": "Must say 'transferable'",
+     "b": "UCP 600 Article 38: an LC can only be transferred if it's expressly designated 'transferable', and only once."
+    },
+    {
+     "h": "What the trader can change",
+     "list": [
+      "Lower amount and unit price",
+      "Earlier expiry and shipment dates",
+      "Shorter presentation period",
+      "Higher insurance percentage"
+     ]
+    },
+    {
+     "h": "Invoice substitution",
+     "b": "Article 38(h): the trader replaces the supplier's invoice with its own (at the higher price) and keeps the difference."
+    },
+    {
+     "h": "Where margins leak",
+     "list": [
+      "Supplier's name on the BL",
+      "Supplier's prices on certificates",
+      "Trader substitutes late",
+      "Docs shipped direct to buyer"
+     ]
+    },
+    {
+     "h": "Protect the deal",
+     "ordered": true,
+     "list": [
+      "Agree document wording with the supplier",
+      "Use neutral shipper details where allowed",
+      "Be ready to substitute on first demand",
+      "Consider switch BLs if needed"
+     ]
+    },
+    {
+     "h": "Transfer the credit, not the customer.",
+     "b": "Save this for your next back-to-back deal. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
    "id": 13,
    "num": "013",
    "category": "Sea Export Operations",
@@ -1333,6 +1438,56 @@
     {
      "h": "Plan for the sailing that won't happen.",
      "b": "Save this for your next peak-season plan. Follow for more ocean freight insights."
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "num": "028",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Cash before you ship?",
+     "b": "Red clause and green clause LCs let suppliers draw advances before shipment. Here's how."
+    },
+    {
+     "h": "The problem they solve",
+     "b": "Suppliers often need money to buy raw materials or crops before they can produce and ship the order."
+    },
+    {
+     "h": "Red clause LC",
+     "b": "Allows the beneficiary to draw an advance before shipment, usually against a simple receipt and an undertaking to ship."
+    },
+    {
+     "h": "Green clause LC",
+     "b": "Like a red clause, but the advance is backed by evidence that goods are stored, such as a warehouse receipt."
+    },
+    {
+     "h": "Who carries the risk",
+     "b": "If the supplier takes the advance and doesn't ship, the buyer (through the issuing bank) is usually left to bear the loss."
+    },
+    {
+     "h": "When they make sense",
+     "list": [
+      "Long-standing supplier relationships",
+      "Agricultural commodities and harvests",
+      "Suppliers with limited bank credit",
+      "Buyers who want to secure supply"
+     ]
+    },
+    {
+     "h": "Reduce the risk",
+     "ordered": true,
+     "list": [
+      "Limit the advance percentage",
+      "Require warehouse receipts (green)",
+      "Use advance payment guarantees",
+      "Deduct advances from final payment"
+     ]
+    },
+    {
+     "h": "Finance the supply, but protect the buyer.",
+     "b": "Save this for your trade finance toolkit. Follow for more LC insights."
     }
    ]
   },
@@ -1397,6 +1552,60 @@
    ]
   },
   {
+   "id": 29,
+   "num": "029",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Shipped 1,012 MT on a 1,000 MT LC?",
+     "b": "Whether that's a discrepancy depends on UCP 600 Article 30."
+    },
+    {
+     "h": "'About' or 'approximately'",
+     "b": "Article 30(a): these words allow a tolerance of 10% more or less on the amount, quantity or unit price they refer to."
+    },
+    {
+     "h": "The automatic 5%",
+     "b": "Article 30(b): if quantity isn't stated in packing units or items, a 5% tolerance applies, as long as the drawing doesn't exceed the LC amount."
+    },
+    {
+     "h": "When 5% doesn't apply",
+     "list": [
+      "Quantity stated in units (e.g. 500 cartons)",
+      "LC says the quantity must not be exceeded or reduced",
+      "Drawing would exceed the LC amount"
+     ]
+    },
+    {
+     "h": "Drawing less than the full amount",
+     "b": "Article 30(c): up to 5% less than the LC amount is allowed, if the full quantity is shipped and the unit price isn't reduced."
+    },
+    {
+     "h": "Common mistakes",
+     "list": [
+      "Invoice exceeds the LC amount",
+      "Applying 5% to cartons or pieces",
+      "Missing 'about' in the wrong field",
+      "Partial shipment vs tolerance confusion"
+     ]
+    },
+    {
+     "h": "Before you invoice",
+     "ordered": true,
+     "list": [
+      "Check how quantity is stated",
+      "Look for 'about' or 'approximately'",
+      "Keep the invoice within the LC amount",
+      "Match weights across documents"
+     ]
+    },
+    {
+     "h": "Know your tolerance before you load.",
+     "b": "Save this for your bulk shipments. Follow for more LC tips."
+    }
+   ]
+  },
+  {
    "id": 15,
    "num": "015",
    "category": "Sea Export Operations",
@@ -1448,6 +1657,61 @@
     {
      "h": "Check it before it's cold, not after it's spoiled.",
      "b": "Save this for your next reefer shipment. Follow for more cold chain tips."
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "num": "030",
+   "category": "LC & Trade Finance",
+   "slides": [
+    {
+     "h": "Paid… minus US$150.",
+     "b": "Why banks deduct discrepancy fees from LC payments, and how to challenge the ones that aren't justified."
+    },
+    {
+     "h": "Where fees come from",
+     "list": [
+      "Discrepancy fees (per presentation)",
+      "Handling and courier charges",
+      "Amendment and advising fees",
+      "Reimbursement charges"
+     ]
+    },
+    {
+     "h": "Who should pay?",
+     "b": "The LC's charges field (71D) says who pays what. Fees outside the LC terms can be challenged."
+    },
+    {
+     "h": "Unjustified discrepancy fees",
+     "list": [
+      "Documents actually complied",
+      "'Discrepancy' not real under ISBP",
+      "Refusal notice sent too late",
+      "Fee charged but buyer was never asked"
+     ]
+    },
+    {
+     "h": "Audit every payment",
+     "b": "Compare what you received with the invoice amount. Every deduction should match an LC term or an agreed fee."
+    },
+    {
+     "h": "How to dispute",
+     "ordered": true,
+     "list": [
+      "Ask for the refusal notice and fee breakdown",
+      "Check each discrepancy against UCP/ISBP",
+      "Write to the bank citing the rule",
+      "Escalate via your own bank"
+     ]
+    },
+    {
+     "h": "Fix the root cause",
+     "b": "Track fees by discrepancy type. Real discrepancies point to process gaps you can fix."
+    },
+    {
+     "h": "Every deduction needs a reason.",
+     "b": "Save this for your next LC reconciliation. Follow for more trade finance tips."
     }
    ]
   }
