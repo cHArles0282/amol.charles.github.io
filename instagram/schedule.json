@@ -237,7 +237,7 @@
    "https://charles0282.github.io/datascientist.github.io/assets/carousels/048/08.jpg"
   ],
   "caption": "A free trade agreement can cut your buyer's duty to zero, but only if the goods really qualify. 🌍\n\nRules of origin depend on the product's HS code: change in tariff classification, regional value content or specific processes.\n\nKeep an origin file for every product you claim preference on. Verification can come years later.\n\n#rulesoforigin #FTA #certificateoforigin #tradecompliance #exports\n\nFull article: link in bio",
-  "words": 693
+  "words": 726
  },
  {
   "topic_id": 4,
@@ -477,7 +477,7 @@
    "https://charles0282.github.io/datascientist.github.io/assets/carousels/051/08.jpg"
   ],
   "caption": "The cargo was fumigated, but with a treatment the importing country doesn't accept. ☁️\n\nMethyl bromide is fast but restricted. Phosphine is slower and widely used for commodities. Each importing country sets which treatments, doses and providers it accepts.\n\nCheck the import requirements first, then book the treatment.\n\n#fumigation #phytosanitary #agriexports #methylbromide #exportcompliance\n\nFull article: link in bio",
-  "words": 675
+  "words": 719
  },
  {
   "topic_id": 7,
@@ -540,8 +540,28 @@
   "words": 766
  },
  {
-  "topic_id": 8,
+  "topic_id": 52,
   "date": "2027-03-05",
+  "time": "09:00:00 +0530",
+  "title": "Export Examination Delays: Keeping Inspected Containers on Their Vessel",
+  "category": "Customs & Compliance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/export-customs-examination-delays/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/052/08.jpg"
+  ],
+  "caption": "Your export container has been selected for physical examination, and the vessel closes tomorrow. 🔍\n\nMost exam delays come from moving, waiting and destuffing, not the check itself.\n\nReduce selection risk with clean, consistent documents. When selected, have your broker, packing list and labour ready immediately.\n\n#customs #exportclearance #seaexport #IndianPorts #logistics\n\nFull article: link in bio",
+  "words": 702
+ },
+ {
+  "topic_id": 8,
+  "date": "2027-03-09",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -561,7 +581,7 @@
  },
  {
   "topic_id": 23,
-  "date": "2027-03-09",
+  "date": "2027-03-12",
   "time": "09:00:00 +0530",
   "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
   "category": "LC & Trade Finance",
@@ -581,7 +601,7 @@
  },
  {
   "topic_id": 38,
-  "date": "2027-03-12",
+  "date": "2027-03-16",
   "time": "09:00:00 +0530",
   "title": "FCA With an On-Board Bill of Lading: Does the Incoterms 2020 Option Actually Work?",
   "category": "Incoterms 2020",
@@ -600,8 +620,28 @@
   "words": 723
  },
  {
+  "topic_id": 53,
+  "date": "2027-03-19",
+  "time": "09:00:00 +0530",
+  "title": "Dual-Use Goods and Export Controls: SCOMET, ECCNs and Screening Before You Ship",
+  "category": "Customs & Compliance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/dual-use-goods-export-controls/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/053/08.jpg"
+  ],
+  "caption": "Industrial valves, chemicals, sensors and software can all be controlled as dual-use items. ⚠️\n\nIn India, many are on the SCOMET list and need DGFT authorisation. US-origin items may need a licence under the EAR.\n\nClassify the product, screen the parties and ask about end use, before you ship.\n\n#exportcontrols #SCOMET #dualuse #tradecompliance #sanctions\n\nFull article: link in bio",
+  "words": 720
+ },
+ {
   "topic_id": 9,
-  "date": "2027-03-16",
+  "date": "2027-03-23",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -621,7 +661,7 @@
  },
  {
   "topic_id": 24,
-  "date": "2027-03-19",
+  "date": "2027-03-26",
   "time": "09:00:00 +0530",
   "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
   "category": "LC & Trade Finance",
@@ -641,7 +681,7 @@
  },
  {
   "topic_id": 39,
-  "date": "2027-03-23",
+  "date": "2027-03-30",
   "time": "09:00:00 +0530",
   "title": "Incoterms and Revenue Recognition: Aligning Export Billing With IFRS 15 and ASC 606",
   "category": "Incoterms 2020",
@@ -660,8 +700,28 @@
   "words": 739
  },
  {
+  "topic_id": 54,
+  "date": "2027-04-02",
+  "time": "09:00:00 +0530",
+  "title": "Post-Clearance Customs Audits: Building an Export Audit Trail That Holds Up",
+  "category": "Customs & Compliance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/post-clearance-audit-export-records/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/054/08.jpg"
+  ],
+  "caption": "Your shipment cleared customs years ago. Today, an auditor wants to see the file. 📂\n\nPost-clearance audits check classification, valuation, origin and incentive claims, and depend entirely on your records.\n\nKeep one complete digital folder per shipping bill, and test yourself with a quarterly sample.\n\n#customsaudit #tradecompliance #exportdocumentation #recordkeeping #customs\n\nFull article: link in bio",
+  "words": 670
+ },
+ {
   "topic_id": 10,
-  "date": "2027-03-26",
+  "date": "2027-04-06",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -681,7 +741,7 @@
  },
  {
   "topic_id": 25,
-  "date": "2027-03-30",
+  "date": "2027-04-09",
   "time": "09:00:00 +0530",
   "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
   "category": "LC & Trade Finance",
@@ -701,7 +761,7 @@
  },
  {
   "topic_id": 40,
-  "date": "2027-04-02",
+  "date": "2027-04-13",
   "time": "09:00:00 +0530",
   "title": "Who Pays for Customs Inspections and Fumigation Under FOB?",
   "category": "Incoterms 2020",
@@ -720,8 +780,28 @@
   "words": 725
  },
  {
+  "topic_id": 55,
+  "date": "2027-04-16",
+  "time": "09:00:00 +0530",
+  "title": "Amending a Bill of Lading After the Vessel Has Sailed",
+  "category": "Customs & Compliance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/bill-of-lading-amendment-after-sailing/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/055/08.jpg"
+  ],
+  "caption": "The vessel has sailed and the bill of lading is wrong. Now what? 📝\n\nAfter departure, BL data is already in carrier systems and customs manifests. Changes need all originals back, carrier approval, fees and often manifest amendments at destination.\n\nCheck the draft BL properly, because fixing it before sailing is always easier.\n\n#billoflading #shipping #customs #exportdocumentation #freightforwarding\n\nFull article: link in bio",
+  "words": 725
+ },
+ {
   "topic_id": 11,
-  "date": "2027-04-06",
+  "date": "2027-04-20",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -741,7 +821,7 @@
  },
  {
   "topic_id": 26,
-  "date": "2027-04-09",
+  "date": "2027-04-23",
   "time": "09:00:00 +0530",
   "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
   "category": "LC & Trade Finance",
@@ -761,7 +841,7 @@
  },
  {
   "topic_id": 41,
-  "date": "2027-04-13",
+  "date": "2027-04-27",
   "time": "09:00:00 +0530",
   "title": "Returns and Reverse Shipments Under DDP: Avoiding Double Duties",
   "category": "Incoterms 2020",
@@ -780,8 +860,28 @@
   "words": 718
  },
  {
+  "topic_id": 56,
+  "date": "2027-04-30",
+  "time": "09:00:00 +0530",
+  "title": "ATA Carnets for Exhibitions and Samples: Temporary Exports Without the Duty Headache",
+  "category": "Customs & Compliance",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/ata-carnet-temporary-export/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/056/08.jpg"
+  ],
+  "caption": "Taking exhibits, samples or equipment abroad? An ATA Carnet can take them there and back without paying duty. 🧳\n\nIt's valid for up to a year, but every border crossing needs the right stamp and voucher. One missing stamp can trigger a duty claim.\n\nCheck each stamp before you leave the customs counter.\n\n#ATACarnet #tradeshow #customs #exhibitions #exports\n\nFull article: link in bio",
+  "words": 724
+ },
+ {
   "topic_id": 12,
-  "date": "2027-04-16",
+  "date": "2027-05-04",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -801,7 +901,7 @@
  },
  {
   "topic_id": 27,
-  "date": "2027-04-20",
+  "date": "2027-05-07",
   "time": "09:00:00 +0530",
   "title": "Transferable Letters of Credit: How Intermediaries Protect Their Margin",
   "category": "LC & Trade Finance",
@@ -821,7 +921,7 @@
  },
  {
   "topic_id": 42,
-  "date": "2027-04-23",
+  "date": "2027-05-11",
   "time": "09:00:00 +0530",
   "title": "CPT and Multimodal Supply Chains: Understanding the Two Critical Points",
   "category": "Incoterms 2020",
@@ -841,7 +941,7 @@
  },
  {
   "topic_id": 13,
-  "date": "2027-04-27",
+  "date": "2027-05-14",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -861,7 +961,7 @@
  },
  {
   "topic_id": 28,
-  "date": "2027-04-30",
+  "date": "2027-05-18",
   "time": "09:00:00 +0530",
   "title": "Red Clause and Green Clause LCs: Pre-Shipment Finance for Exporters",
   "category": "LC & Trade Finance",
@@ -881,7 +981,7 @@
  },
  {
   "topic_id": 43,
-  "date": "2027-05-04",
+  "date": "2027-05-21",
   "time": "09:00:00 +0530",
   "title": "Incoterms for Breakbulk and Project Cargo: Who Pays to Lift It On and Off?",
   "category": "Incoterms 2020",
@@ -901,7 +1001,7 @@
  },
  {
   "topic_id": 14,
-  "date": "2027-05-07",
+  "date": "2027-05-25",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -921,7 +1021,7 @@
  },
  {
   "topic_id": 29,
-  "date": "2027-05-11",
+  "date": "2027-05-28",
   "time": "09:00:00 +0530",
   "title": "Quantity and Amount Tolerances Under UCP 600 Article 30: How Much Room You Really Have",
   "category": "LC & Trade Finance",
@@ -941,7 +1041,7 @@
  },
  {
   "topic_id": 44,
-  "date": "2027-05-14",
+  "date": "2027-06-01",
   "time": "09:00:00 +0530",
   "title": "Why DPU Is the Most Misunderstood Incoterms Rule",
   "category": "Incoterms 2020",
@@ -961,7 +1061,7 @@
  },
  {
   "topic_id": 15,
-  "date": "2027-05-18",
+  "date": "2027-06-04",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
@@ -981,7 +1081,7 @@
  },
  {
   "topic_id": 30,
-  "date": "2027-05-21",
+  "date": "2027-06-08",
   "time": "09:00:00 +0530",
   "title": "Bank Discrepancy Fees: How to Spot and Dispute Unjustified Deductions",
   "category": "LC & Trade Finance",
@@ -1001,7 +1101,7 @@
  },
  {
   "topic_id": 45,
-  "date": "2027-05-25",
+  "date": "2027-06-11",
   "time": "09:00:00 +0530",
   "title": "Aligning Incoterms With Marine Cargo Insurance Claims: Who Can Claim, and When",
   "category": "Incoterms 2020",

@@ -100,6 +100,10 @@ Whether any of these can replace fumigation for your product depends, again, on 
 5. **Ventilate and measure** before releasing the container, or declare it properly if shipping under fumigation
 6. **Check the draft certificate** against the BL, invoice and import permit
 
+## Keep Treatment Records
+
+Keep the provider's treatment record, including gas readings, start and end times and temperature logs, alongside the certificate. If the importing country questions the treatment, the certificate alone may not be enough. The underlying data shows the schedule was actually followed.
+
 ## SOP Tip
 
 Keep a destination treatment table for your main markets: accepted fumigants, schedules, approved providers and certificate requirements. Review it whenever a shipment is queried. Fumigation rules change, and the table is only useful if it's current.

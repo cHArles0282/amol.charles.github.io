@@ -1514,6 +1514,67 @@
    ]
   },
   {
+   "id": 52,
+   "num": "052",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Selected for examination.",
+     "b": "How to keep an inspected export container on its vessel."
+    },
+    {
+     "h": "Why containers are selected",
+     "list": [
+      "Risk management system targeting",
+      "Data mismatches in documents",
+      "New exporter or new product",
+      "Random checks",
+      "Intelligence alerts"
+     ]
+    },
+    {
+     "h": "Why it takes so long",
+     "list": [
+      "Moving the box to the exam area",
+      "Waiting for an officer",
+      "Destuffing and re-stuffing",
+      "CFS congestion near cutoff"
+     ]
+    },
+    {
+     "h": "Reduce your selection risk",
+     "list": [
+      "Consistent, accurate documents",
+      "Correct HS codes and values",
+      "Clear descriptions",
+      "Good compliance history (e.g. AEO)"
+     ]
+    },
+    {
+     "h": "Factory stuffing with e-seals",
+     "b": "In India, eligible exporters can self-seal at the factory with RFID e-seals, reducing port-side handling."
+    },
+    {
+     "h": "When selected",
+     "ordered": true,
+     "list": [
+      "Broker on site immediately",
+      "Packing list ready for the officer",
+      "Labour and equipment booked",
+      "Carrier told about possible delay"
+     ]
+    },
+    {
+     "h": "Build in buffer",
+     "b": "For products often examined, gate in earlier. Time is the cheapest protection against an exam."
+    },
+    {
+     "h": "Clean data. Early gate-in. Fast response.",
+     "b": "Save this for your export desk. Follow for more customs tips."
+    }
+   ]
+  },
+  {
    "id": 8,
    "num": "008",
    "category": "Sea Export Operations",
@@ -1679,6 +1740,62 @@
    ]
   },
   {
+   "id": 53,
+   "num": "053",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "It's just an industrial valve…",
+     "b": "Many everyday industrial products are controlled as dual-use goods. Here's why it matters."
+    },
+    {
+     "h": "What dual-use means",
+     "b": "Goods, software or technology with civil uses that could also be used for weapons or military purposes."
+    },
+    {
+     "h": "Often-controlled items",
+     "list": [
+      "Certain valves, pumps and seals",
+      "Some chemicals and precursors",
+      "High-performance electronics",
+      "Encryption software",
+      "Machine tools and sensors"
+     ]
+    },
+    {
+     "h": "India: SCOMET",
+     "b": "Specified chemicals, organisms, materials, equipment and technologies, controlled by DGFT. Export needs authorisation."
+    },
+    {
+     "h": "US: EAR and ECCNs",
+     "b": "US-origin items, and some foreign items with US content, may need a licence under the Export Administration Regulations."
+    },
+    {
+     "h": "Screen every shipment",
+     "list": [
+      "Is the item on a control list?",
+      "Who's the end user?",
+      "What's the end use?",
+      "Any sanctioned country or party?"
+     ]
+    },
+    {
+     "h": "Red flags",
+     "ordered": true,
+     "list": [
+      "Vague end-use answers",
+      "Cash payment for high-tech goods",
+      "Unusual routing",
+      "Buyer declines installation/training"
+     ]
+    },
+    {
+     "h": "Classify, screen, then ship.",
+     "b": "Save this for your compliance team. Follow for more trade compliance tips."
+    }
+   ]
+  },
+  {
    "id": 9,
    "num": "009",
    "category": "Sea Export Operations",
@@ -1836,6 +1953,62 @@
     {
      "h": "Let the delivery point drive the books.",
      "b": "Save this for your finance team. Follow for more trade and finance insights."
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "num": "054",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Cleared years ago. Audited today.",
+     "b": "Customs can review your shipments long after they've left. Can you produce the records?"
+    },
+    {
+     "h": "What a PCA is",
+     "b": "A post-clearance audit: customs reviews your records after goods are cleared, checking valuation, classification, origin and incentives."
+    },
+    {
+     "h": "What auditors ask for",
+     "list": [
+      "Shipping bills and invoices",
+      "Contracts and purchase orders",
+      "Bills of lading",
+      "Payment records (e-BRC)",
+      "Incentive and origin evidence"
+     ]
+    },
+    {
+     "h": "Common findings",
+     "list": [
+      "Wrong HS codes or rates",
+      "Undervaluation or related-party pricing",
+      "Unrealised export proceeds",
+      "Missing origin evidence"
+     ]
+    },
+    {
+     "h": "How long to keep records",
+     "b": "Typically five years or more. Check the specific rules in each country you trade with."
+    },
+    {
+     "h": "Organise by shipment",
+     "b": "One digital folder per shipping bill, with every related document inside. Searchable by number, date and customer."
+    },
+    {
+     "h": "Audit-ready checklist",
+     "ordered": true,
+     "list": [
+      "Standard folder structure",
+      "Index by shipping bill number",
+      "Link payments to shipments",
+      "Quarterly self-review sample"
+     ]
+    },
+    {
+     "h": "If you can't find it, you can't defend it.",
+     "b": "Save this for your compliance team. Follow for more customs tips."
     }
    ]
   },
@@ -2018,6 +2191,61 @@
    ]
   },
   {
+   "id": 55,
+   "num": "055",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "The ship has sailed. The BL is wrong.",
+     "b": "How to amend a bill of lading after departure, and why it's harder than before sailing."
+    },
+    {
+     "h": "Why it's difficult",
+     "b": "After sailing, BL data is already in carrier systems and customs manifests at transshipment and destination ports."
+    },
+    {
+     "h": "Common amendments",
+     "list": [
+      "Consignee or notify party change",
+      "Cargo description or HS code",
+      "Weights or package counts",
+      "Port of discharge (diversion)"
+     ]
+    },
+    {
+     "h": "What the carrier needs",
+     "list": [
+      "Written request from the shipper",
+      "ALL original BLs returned (if issued)",
+      "Letter of indemnity in some cases",
+      "Amendment fee"
+     ]
+    },
+    {
+     "h": "What customs needs",
+     "b": "Manifest amendments at destination, and sometimes at transit ports, often with deadlines before arrival."
+    },
+    {
+     "h": "Watch the timing",
+     "b": "Some changes must be filed before the ship arrives, or before the cargo is loaded at transshipment."
+    },
+    {
+     "h": "Avoid it in the first place",
+     "ordered": true,
+     "list": [
+      "Check the draft BL carefully",
+      "Confirm buyer details before SI",
+      "Use one data source",
+      "Freeze data at SI cutoff"
+     ]
+    },
+    {
+     "h": "Fix it before it sails.",
+     "b": "Save this for your documentation desk. Follow for more BL tips."
+    }
+   ]
+  },
+  {
    "id": 11,
    "num": "011",
    "category": "Sea Export Operations",
@@ -2169,6 +2397,61 @@
     {
      "h": "Plan the return like an export.",
      "b": "Save this for your next RMA. Follow for more customs tips."
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "num": "056",
+   "category": "Customs & Compliance",
+   "slides": [
+    {
+     "h": "Going to a trade show abroad?",
+     "b": "An ATA Carnet can take your exhibits there and back without paying duty."
+    },
+    {
+     "h": "What a carnet is",
+     "b": "An international customs document for temporary, duty-free import of goods, often called a 'passport for goods'."
+    },
+    {
+     "h": "Common uses",
+     "list": [
+      "Exhibitions and trade fairs",
+      "Commercial samples",
+      "Professional equipment",
+      "Some countries: other uses too"
+     ]
+    },
+    {
+     "h": "How it works",
+     "b": "Each customs office stamps a counterfoil and keeps a voucher: on leaving home, entering abroad, leaving abroad and returning home."
+    },
+    {
+     "h": "Key rules",
+     "list": [
+      "Valid up to one year",
+      "Goods must return unchanged",
+      "Check country acceptance and use",
+      "Security deposit or guarantee required"
+     ]
+    },
+    {
+     "h": "The costly mistake",
+     "b": "A missing stamp can look like goods never left the foreign country, triggering duty claims against the guarantee."
+    },
+    {
+     "h": "Carnet checklist",
+     "ordered": true,
+     "list": [
+      "List goods with serial numbers",
+      "Get stamps at EVERY crossing",
+      "Check each stamp before leaving",
+      "Return the carnet promptly"
+     ]
+    },
+    {
+     "h": "Every border. Every stamp.",
+     "b": "Save this before your next exhibition. Follow for more customs tips."
     }
    ]
   },

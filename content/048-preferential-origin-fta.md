@@ -97,6 +97,10 @@ For every product you claim preference on, keep:
 
 Review the file when suppliers, materials, costs or the HS code change.
 
+## Get Supplier Declarations Early
+
+Suppliers often don't know, or don't record, where their materials come from. Ask for origin declarations when you place purchase orders, not when your buyer asks for a certificate.
+
 ## SOP Tip
 
 Before claiming preference under a new agreement, run one product through the full qualification process with your compliance team or customs broker. Use it as the template for the rest. A thorough first file makes every later claim faster and safer.
