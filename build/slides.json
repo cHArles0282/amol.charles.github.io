@@ -57,6 +57,562 @@
      "b": "Save this for your next booking. Follow for weekly sea export and trade compliance breakdowns."
     }
    ]
+  },
+  {
+   "id": 2,
+   "num": "002",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "MBL or HBL?",
+     "b": "Two bills of lading, one container. Picking the wrong one can block payment, clearance or release."
+    },
+    {
+     "h": "Master Bill of Lading",
+     "b": "Issued by the ocean carrier. Shows the forwarder (or shipper) as shipper and the destination agent (or buyer) as consignee."
+    },
+    {
+     "h": "House Bill of Lading",
+     "b": "Issued by the forwarder or NVOCC to the actual exporter. It's the document your buyer and bank usually see."
+    },
+    {
+     "h": "Where HBLs cause trouble",
+     "list": [
+      "LC says 'carrier's BL only'",
+      "Destination agent adds local fees",
+      "Release depends on the forwarder's agent",
+      "Forwarder isn't licensed for the trade"
+     ]
+    },
+    {
+     "h": "When an HBL makes sense",
+     "list": [
+      "LCL consolidation",
+      "Buyer's consolidation programmes",
+      "Keeping supplier details confidential",
+      "Forwarder-managed door-to-door moves"
+     ]
+    },
+    {
+     "h": "When to insist on the MBL",
+     "list": [
+      "LC terms exclude forwarder BLs",
+      "High-value cargo, new forwarder",
+      "Buyer wants direct carrier release"
+     ]
+    },
+    {
+     "h": "Check before you choose",
+     "ordered": true,
+     "list": [
+      "Read the LC's transport document clause",
+      "Confirm the forwarder's licence/bond",
+      "Get destination charges in writing",
+      "Agree who controls release"
+     ]
+    },
+    {
+     "h": "The right BL is a decision, not a default.",
+     "b": "Save this checklist. Follow for more sea export documentation breakdowns."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "num": "003",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "No box, no shipment.",
+     "b": "Why exporters arrive at the depot to find no usable 40' High Cube, and how to stop it happening."
+    },
+    {
+     "h": "Why boxes run out",
+     "list": [
+      "Trade imbalances leave boxes in the wrong place",
+      "Carriers reposition empties where rates are higher",
+      "Damaged units wait for repair",
+      "Peak season demand spikes"
+     ]
+    },
+    {
+     "h": "What it costs you",
+     "list": [
+      "Missed vessel cutoffs",
+      "Wasted truck trips to the depot",
+      "Equipment imbalance surcharges",
+      "Cargo rejected for a dirty or damaged box"
+     ]
+    },
+    {
+     "h": "Book equipment, not just space",
+     "b": "Confirm container type, quantity and release depot at booking. Ask for the release order early, especially in peak season."
+    },
+    {
+     "h": "Inspect before you load",
+     "list": [
+      "Doors, seals and gaskets work",
+      "No holes (check for light inside)",
+      "Dry, clean, odour-free floor",
+      "No old labels or DG placards"
+     ]
+    },
+    {
+     "h": "Use the boxes already near you",
+     "b": "Street turns reuse an import container for an export load without returning it to the depot first. They need the carrier's approval."
+    },
+    {
+     "h": "Have a fallback",
+     "list": [
+      "Alternative depot agreed in advance",
+      "Equipment substitution allowed (e.g. 2×20' for 1×40')",
+      "Second carrier for urgent loads"
+     ]
+    },
+    {
+     "h": "Secure the box before you secure the cargo.",
+     "b": "Save this inspection list for your team. Follow for more sea export tips."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "num": "004",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "No VGM, no loading.",
+     "b": "Since July 2016, every packed export container needs a Verified Gross Mass before it can be loaded."
+    },
+    {
+     "h": "What the rule says",
+     "b": "Under SOLAS, the shipper must give the carrier and terminal a verified gross mass for each packed container before the stowage plan is made."
+    },
+    {
+     "h": "Method 1",
+     "b": "Weigh the whole packed and sealed container on a calibrated, certified weighbridge."
+    },
+    {
+     "h": "Method 2",
+     "b": "Weigh all cargo, packing, dunnage and securing material, then add the container's tare weight from its door marking."
+    },
+    {
+     "h": "Where it goes wrong",
+     "list": [
+      "Tare weight guessed, not read from the box",
+      "Pallets and dunnage left out",
+      "SI weight differs from the VGM",
+      "VGM sent after the cutoff"
+     ]
+    },
+    {
+     "h": "What it costs",
+     "list": [
+      "Container shut out at the gate",
+      "Re-weighing charges",
+      "Amended SI and BL",
+      "Missed vessel"
+     ]
+    },
+    {
+     "h": "A clean VGM process",
+     "ordered": true,
+     "list": [
+      "Record the tare from the actual container",
+      "Use one weight template for all documents",
+      "Check VGM vs SI before submission",
+      "Submit well before the VGM cutoff"
+     ]
+    },
+    {
+     "h": "One weight, everywhere.",
+     "b": "Save this for your documentation team. Follow for more sea export compliance tips."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "num": "005",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Cargo ready. Gate closed.",
+     "b": "Why export containers miss cutoffs at Indian ports, and the timeline that prevents it."
+    },
+    {
+     "h": "What Form 13 is",
+     "b": "The terminal's permission for an export container to enter the port. Without a valid one, the truck doesn't get through the gate."
+    },
+    {
+     "h": "Why gate-ins fail",
+     "list": [
+      "Form 13 requested too late",
+      "Booking or container data mismatch",
+      "Missing VGM or shipping bill details",
+      "Truck stuck in port-road congestion"
+     ]
+    },
+    {
+     "h": "The last-day rush",
+     "b": "When everyone waits until cutoff day, gates, roads and help desks overload at the same time."
+    },
+    {
+     "h": "Work backwards from cutoff",
+     "list": [
+      "Cutoff − 48h: documents and VGM ready",
+      "Cutoff − 36h: Form 13 issued",
+      "Cutoff − 24h: truck dispatched",
+      "Cutoff − 12h: container gated in"
+     ]
+    },
+    {
+     "h": "Check the data before you apply",
+     "list": [
+      "Container number and seal",
+      "Booking number and vessel",
+      "Weight matches the VGM",
+      "Shipping bill details where required"
+     ]
+    },
+    {
+     "h": "Track the truck, not just the paper",
+     "b": "Know where every truck is on cutoff day. Escalate early if one is stuck in traffic or at a CFS."
+    },
+    {
+     "h": "Beat the rush, not the deadline.",
+     "b": "Save this timeline for your next sailing. Follow for more Indian port export tips."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "num": "006",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Three clocks. One container.",
+     "b": "Demurrage, detention and storage are charged separately. Mixing them up is how D&D bills get out of hand."
+    },
+    {
+     "h": "Demurrage",
+     "b": "Charged by the carrier for using its container inside the terminal beyond the free days."
+    },
+    {
+     "h": "Detention",
+     "b": "Charged by the carrier for keeping its container outside the terminal (at your factory or warehouse) beyond the free days."
+    },
+    {
+     "h": "Port storage",
+     "b": "Charged by the terminal for occupying space in the yard. A separate bill from a separate company."
+    },
+    {
+     "h": "Common traps",
+     "list": [
+      "Assuming free time is combined",
+      "Not knowing when the clock starts",
+      "Weekends and holidays counted",
+      "Slow container returns after unloading"
+     ]
+    },
+    {
+     "h": "Negotiate before you book",
+     "list": [
+      "Free days per trade and container type",
+      "Combined or separate D&D clocks",
+      "Exclusions for carrier-caused delays",
+      "Daily rates after free time"
+     ]
+    },
+    {
+     "h": "Track the clocks daily",
+     "ordered": true,
+     "list": [
+      "Record free days on every booking",
+      "Daily dwell report per container",
+      "Alert 2 days before free time ends",
+      "Check every invoice against your dates"
+     ]
+    },
+    {
+     "h": "Free time is negotiable. Overruns are avoidable.",
+     "b": "Save this before your next contract renewal. Follow for more freight cost tips."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "num": "007",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Switch BLs: useful or risky?",
+     "b": "Both. A switch bill solves real problems for intermediaries, but done carelessly it opens the door to fraud."
+    },
+    {
+     "h": "What a switch BL is",
+     "b": "A second set of bills of lading issued to replace the first, usually changing the shipper, consignee or notify party."
+    },
+    {
+     "h": "Legitimate reasons",
+     "list": [
+      "Hide the supplier from the end buyer",
+      "Change the shipper to the trading company",
+      "Split or merge cargo for resale",
+      "Correct the discharge port for a new sale"
+     ]
+    },
+    {
+     "h": "The big risk",
+     "b": "Two valid sets in circulation at once. Two people can then claim the same cargo, and the carrier is exposed."
+    },
+    {
+     "h": "Red flags",
+     "list": [
+      "Request to change cargo description or dates",
+      "Original set 'will be returned later'",
+      "Pressure to skip carrier approval",
+      "Unknown parties added late"
+     ]
+    },
+    {
+     "h": "The safe protocol",
+     "ordered": true,
+     "list": [
+      "Get written approval from the issuer",
+      "Collect the FULL first set of originals",
+      "Cancel the first set before releasing the second",
+      "Keep facts identical: cargo, dates, ports of loading"
+     ]
+    },
+    {
+     "h": "Never change the facts",
+     "b": "Names can change. Cargo description, quantity, shipment date and port of loading must stay true."
+    },
+    {
+     "h": "Full set in. Full set out.",
+     "b": "Save this protocol for your documentation desk. Follow for more BL tips."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "num": "008",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Shipping to the US?",
+     "b": "Two filings must be right before your container is even loaded: AMS and ISF."
+    },
+    {
+     "h": "AMS: the 24-hour rule",
+     "b": "The carrier (and NVOCC for house bills) must send cargo manifest data to US Customs at least 24 hours before loading at the foreign port."
+    },
+    {
+     "h": "ISF: the 10+2 rule",
+     "b": "The US importer must file 10 data elements, also 24 hours before loading. The carrier adds 2 more."
+    },
+    {
+     "h": "What happens when it's late",
+     "list": [
+      "'Do Not Load' message for the container",
+      "Liquidated damages of up to US$5,000 per ISF violation",
+      "More cargo holds and exams",
+      "Rolled cargo and angry buyers"
+     ]
+    },
+    {
+     "h": "Common data errors",
+     "list": [
+      "Vague cargo descriptions ('parts', 'FAK')",
+      "Wrong manufacturer name or address",
+      "HS code at too few digits",
+      "House BL numbers that don't match"
+     ]
+    },
+    {
+     "h": "The exporter's role",
+     "b": "The importer files the ISF, but the data comes from you: manufacturer, seller, stuffing location, consolidator and HS codes."
+    },
+    {
+     "h": "Internal timeline",
+     "ordered": true,
+     "list": [
+      "Loading − 96h: ISF data sent to the importer",
+      "Loading − 72h: AMS data checked",
+      "Loading − 48h: filings confirmed accepted",
+      "Loading − 24h: legal deadline"
+     ]
+    },
+    {
+     "h": "Send the data early. Check it twice.",
+     "b": "Save this for your US shipments. Follow for more export compliance tips."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "num": "009",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Who gets the cargo, and when?",
+     "b": "Your choice of release method decides whether you still control the goods once they've sailed."
+    },
+    {
+     "h": "Original Bill of Lading",
+     "b": "A document of title. Whoever holds the original (properly endorsed) can claim the cargo. You keep control until you hand it over."
+    },
+    {
+     "h": "Telex (surrender) release",
+     "b": "Originals are issued, then surrendered at origin. The carrier tells its destination office to release without them."
+    },
+    {
+     "h": "Sea waybill (express release)",
+     "b": "No originals at all. The named consignee can collect the cargo just by proving identity."
+    },
+    {
+     "h": "The risk",
+     "b": "Once you surrender originals or use a waybill, you've given up control. If the buyer hasn't paid, you can't stop the release."
+    },
+    {
+     "h": "Match release to payment",
+     "list": [
+      "Letter of Credit → original BL",
+      "Documentary collection → original BL",
+      "Cash in advance → waybill or telex",
+      "Intercompany / trusted open account → waybill"
+     ]
+    },
+    {
+     "h": "Before you surrender",
+     "ordered": true,
+     "list": [
+      "Check the payment terms",
+      "Confirm payment received (if required)",
+      "Get internal sign-off",
+      "Record who approved it"
+     ]
+    },
+    {
+     "h": "Control the paper. Control the cargo.",
+     "b": "Save this release matrix for your team. Follow for more trade documentation tips."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "num": "010",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Dry cargo. Wet arrival.",
+     "b": "How 'container rain' damages cargo that was perfectly dry when it was packed."
+    },
+    {
+     "h": "What container rain is",
+     "b": "Moisture in the cargo and packaging evaporates in the heat, then condenses on the cold container roof and drips back down."
+    },
+    {
+     "h": "Most at risk",
+     "list": [
+      "Timber, wooden pallets and crates",
+      "Textiles, garments and leather",
+      "Paper, cartons and labels",
+      "Coffee, cocoa, grains and other agri goods"
+     ]
+    },
+    {
+     "h": "Where the water comes from",
+     "list": [
+      "Wet pallets and dunnage",
+      "Cargo packed with high moisture",
+      "Packing in rain or humid air",
+      "Damp container floors"
+     ]
+    },
+    {
+     "h": "Control the moisture source",
+     "list": [
+      "Dry, low-moisture pallets",
+      "Measure cargo moisture before packing",
+      "Pack under cover",
+      "Reject containers with damp floors"
+     ]
+    },
+    {
+     "h": "Then manage what's left",
+     "list": [
+      "Desiccants sized to cargo and voyage",
+      "Kraft paper or liners on top",
+      "Vented containers for some agri cargo",
+      "No stacking against walls"
+     ]
+    },
+    {
+     "h": "Before you seal the doors",
+     "ordered": true,
+     "list": [
+      "Floor dry and clean",
+      "Pallets and dunnage dry",
+      "Desiccants placed and secured",
+      "Cargo covered at the top"
+     ]
+    },
+    {
+     "h": "Most container rain starts at the warehouse.",
+     "b": "Save this checklist for your packing team. Follow for more cargo care tips."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "num": "011",
+   "category": "Sea Export Operations",
+   "slides": [
+    {
+     "h": "Cheap LCL rate. Huge destination bill.",
+     "b": "Why low ocean freight on LCL often means expensive surprises at the other end."
+    },
+    {
+     "h": "How LCL pricing works",
+     "b": "Your cargo shares a container. The origin rate is only one part. The destination CFS, de-stuffing and delivery are billed separately."
+    },
+    {
+     "h": "Where the surprises hide",
+     "list": [
+      "CFS / de-stuffing charges",
+      "Destination documentation fees",
+      "Delivery order and handling fees",
+      "Storage after a short free period"
+     ]
+    },
+    {
+     "h": "Why it happens",
+     "b": "Some co-loaders win business with a very low ocean rate, then recover their margin from charges the consignee has to pay."
+    },
+    {
+     "h": "Who gets the bill?",
+     "b": "Under FOB or CFR, the buyer pays destination charges, and the complaint comes back to the exporter."
+    },
+    {
+     "h": "Ask before you book",
+     "ordered": true,
+     "list": [
+      "Full destination tariff in writing",
+      "Who the destination agent is",
+      "Free storage days at the CFS",
+      "Minimum charges per shipment"
+     ]
+    },
+    {
+     "h": "Compare landed cost, not ocean rate",
+     "b": "Add up origin, ocean and destination charges for each quote. The cheapest freight is often not the cheapest shipment."
+    },
+    {
+     "h": "Quote the whole journey.",
+     "b": "Save this before your next LCL booking. Follow for more freight cost tips."
+    }
+   ]
   }
  ]
 }

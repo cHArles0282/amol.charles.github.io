@@ -101,10 +101,10 @@ def main():
         w.writerow(["topic_id", "date", "time", "title", "category", "post_url", "image_urls", "caption"])
         for r in rows:
             w.writerow([r["topic_id"], r["date"], r["time"], r["title"], r["category"], r["post_url"], " ".join(r["image_urls"]), r["caption"]])
-    short = [f"#{r['topic_id']} ({r['words']} words)" for r in rows if not 650 <= r["words"] <= 900]
+    short = [f"#{r['topic_id']} ({r['words']} words)" for r in rows if not 700 <= r["words"] <= 850]
     print(f"{len(rows)} topics built, {rows[0]['date']} to {rows[-1]['date']}")
     if short:
-        print("word count outside 650-900:", ", ".join(short))
+        print("word count outside 700-850:", ", ".join(short))
 
 if __name__ == "__main__":
     main()
