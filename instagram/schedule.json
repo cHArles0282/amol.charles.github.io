@@ -400,8 +400,28 @@
   "words": 736
  },
  {
-  "topic_id": 8,
+  "topic_id": 37,
   "date": "2027-02-09",
+  "time": "09:00:00 +0530",
+  "title": "Who Pays Demurrage Under CFR and CIF? Allocating Delay Costs at Destination",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/demurrage-liability-cfr-cif/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/037/08.jpg"
+  ],
+  "caption": "The ship has arrived but discharge is delayed. Under CFR or CIF, who pays the demurrage? ⏳\n\nIncoterms don't say. Delivery under C-terms happens at the port of shipment, so destination delays fall outside the rule.\n\nFor bulk, put laytime and demurrage terms in the sales contract. For containers, state free time and who pays after it.\n\n#demurrage #Incoterms #CIF #CFR #shipping\n\nFull article: link in bio",
+  "words": 766
+ },
+ {
+  "topic_id": 8,
+  "date": "2027-02-12",
   "time": "09:00:00 +0530",
   "title": "AMS and ISF (10+2): Getting US-Bound Ocean Filings Right the First Time",
   "category": "Sea Export Operations",
@@ -421,7 +441,7 @@
  },
  {
   "topic_id": 23,
-  "date": "2027-02-12",
+  "date": "2027-02-16",
   "time": "09:00:00 +0530",
   "title": "Discrepant LC Documents: How to Negotiate a Buyer Waiver Without Losing Control",
   "category": "LC & Trade Finance",
@@ -440,8 +460,28 @@
   "words": 719
  },
  {
+  "topic_id": 38,
+  "date": "2027-02-19",
+  "time": "09:00:00 +0530",
+  "title": "FCA With an On-Board Bill of Lading: Does the Incoterms 2020 Option Actually Work?",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/fca-on-board-bill-of-lading/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/038/08.jpg"
+  ],
+  "caption": "FCA is often the right rule for containers, but LCs usually need an on-board bill of lading. 🧾\n\nIncoterms 2020 added an option: if agreed, the buyer must instruct its carrier to issue an on-board BL to the seller.\n\nIt works, but only when it's in the contract and the buyer's forwarder actually follows the instruction.\n\n#Incoterms #FCA #letterofcredit #billoflading #tradefinance\n\nFull article: link in bio",
+  "words": 723
+ },
+ {
   "topic_id": 9,
-  "date": "2027-02-16",
+  "date": "2027-02-23",
   "time": "09:00:00 +0530",
   "title": "Express Release, Telex Release or Original Bill of Lading: Choosing the Right One",
   "category": "Sea Export Operations",
@@ -461,7 +501,7 @@
  },
  {
   "topic_id": 24,
-  "date": "2027-02-19",
+  "date": "2027-02-26",
   "time": "09:00:00 +0530",
   "title": "Partial Shipments and Transshipment Under LCs: What the Rules Actually Allow",
   "category": "LC & Trade Finance",
@@ -480,8 +520,28 @@
   "words": 725
  },
  {
+  "topic_id": 39,
+  "date": "2027-03-02",
+  "time": "09:00:00 +0530",
+  "title": "Incoterms and Revenue Recognition: Aligning Export Billing With IFRS 15 and ASC 606",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/incoterms-revenue-recognition-ifrs-15/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/039/08.jpg"
+  ],
+  "caption": "Your invoice says DAP, but finance booked the revenue the day the truck left the factory. 📊\n\nUnder IFRS 15 and ASC 606, revenue is recognised when control passes to the customer, and your Incoterm is key evidence of when that happens.\n\nMap each Incoterm to a shipping milestone and feed those dates into your ERP.\n\n#IFRS15 #ASC606 #Incoterms #revenuerecognition #finance\n\nFull article: link in bio",
+  "words": 739
+ },
+ {
   "topic_id": 10,
-  "date": "2027-02-23",
+  "date": "2027-03-05",
   "time": "09:00:00 +0530",
   "title": "Container Rain: Preventing Moisture and Condensation Damage in Ocean Containers",
   "category": "Sea Export Operations",
@@ -501,7 +561,7 @@
  },
  {
   "topic_id": 25,
-  "date": "2027-02-26",
+  "date": "2027-03-09",
   "time": "09:00:00 +0530",
   "title": "The Letter of Indemnity Trap: Releasing Cargo Without an Original Bill of Lading",
   "category": "LC & Trade Finance",
@@ -520,8 +580,28 @@
   "words": 736
  },
  {
+  "topic_id": 40,
+  "date": "2027-03-12",
+  "time": "09:00:00 +0530",
+  "title": "Who Pays for Customs Inspections and Fumigation Under FOB?",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/fob-customs-inspection-costs/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/040/08.jpg"
+  ],
+  "caption": "Origin customs flagged your FOB container for physical examination. Who pays? 🔎\n\nUnder Incoterms 2020 FOB, the seller handles and pays for export clearance, including inspections required by the export country.\n\nInspections and treatments required by the buyer or the import country are a different matter: put them in the contract.\n\n#Incoterms #FOB #customs #exportclearance #tradecompliance\n\nFull article: link in bio",
+  "words": 725
+ },
+ {
   "topic_id": 11,
-  "date": "2027-03-02",
+  "date": "2027-03-16",
   "time": "09:00:00 +0530",
   "title": "LCL Co-Loading: Avoiding Hidden Destination De-Stuffing Charges",
   "category": "Sea Export Operations",
@@ -541,7 +621,7 @@
  },
  {
   "topic_id": 26,
-  "date": "2027-03-05",
+  "date": "2027-03-19",
   "time": "09:00:00 +0530",
   "title": "Phytosanitary and Fumigation Certificates: Getting Agri and Timber Export Paperwork Right",
   "category": "LC & Trade Finance",
@@ -560,8 +640,28 @@
   "words": 744
  },
  {
+  "topic_id": 41,
+  "date": "2027-03-23",
+  "time": "09:00:00 +0530",
+  "title": "Returns and Reverse Shipments Under DDP: Avoiding Double Duties",
+  "category": "Incoterms 2020",
+  "post_url": "https://charles0282.github.io/datascientist.github.io/blog/returns-reverse-logistics-ddp/",
+  "image_urls": [
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/01.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/02.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/03.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/04.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/05.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/06.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/07.jpg",
+   "https://charles0282.github.io/datascientist.github.io/assets/carousels/041/08.jpg"
+  ],
+  "caption": "A machine sold DDP comes back for repair. Without the right paperwork, you can pay duties twice. 🔁\n\nMany countries offer returned goods relief and temporary export or outward processing procedures, but you need proof of the original export and the right customs procedure.\n\nPlan every return like an export.\n\n#customs #reverselogistics #DDP #returns #tradecompliance\n\nFull article: link in bio",
+  "words": 718
+ },
+ {
   "topic_id": 12,
-  "date": "2027-03-09",
+  "date": "2027-03-26",
   "time": "09:00:00 +0530",
   "title": "Dangerous Goods by Sea: Why Misdeclaring Class 9 Cargo Is Never Worth It",
   "category": "Sea Export Operations",
@@ -581,7 +681,7 @@
  },
  {
   "topic_id": 27,
-  "date": "2027-03-12",
+  "date": "2027-03-30",
   "time": "09:00:00 +0530",
   "title": "Transferable Letters of Credit: How Intermediaries Protect Their Margin",
   "category": "LC & Trade Finance",
@@ -601,7 +701,7 @@
  },
  {
   "topic_id": 13,
-  "date": "2027-03-16",
+  "date": "2027-04-02",
   "time": "09:00:00 +0530",
   "title": "Blank Sailings: Protecting Your Exports When Carriers Cancel Voyages",
   "category": "Sea Export Operations",
@@ -621,7 +721,7 @@
  },
  {
   "topic_id": 28,
-  "date": "2027-03-19",
+  "date": "2027-04-06",
   "time": "09:00:00 +0530",
   "title": "Red Clause and Green Clause LCs: Pre-Shipment Finance for Exporters",
   "category": "LC & Trade Finance",
@@ -641,7 +741,7 @@
  },
  {
   "topic_id": 14,
-  "date": "2027-03-23",
+  "date": "2027-04-09",
   "time": "09:00:00 +0530",
   "title": "Out-of-Gauge Cargo on Flat Racks: Getting Lashing and Securing Right",
   "category": "Sea Export Operations",
@@ -661,7 +761,7 @@
  },
  {
   "topic_id": 29,
-  "date": "2027-03-26",
+  "date": "2027-04-13",
   "time": "09:00:00 +0530",
   "title": "Quantity and Amount Tolerances Under UCP 600 Article 30: How Much Room You Really Have",
   "category": "LC & Trade Finance",
@@ -681,7 +781,7 @@
  },
  {
   "topic_id": 15,
-  "date": "2027-03-30",
+  "date": "2027-04-16",
   "time": "09:00:00 +0530",
   "title": "Reefer Cold-Chain Breaks: Handling Pre-Trip Inspection Failures Before They Spoil Cargo",
   "category": "Sea Export Operations",
@@ -701,7 +801,7 @@
  },
  {
   "topic_id": 30,
-  "date": "2027-04-02",
+  "date": "2027-04-20",
   "time": "09:00:00 +0530",
   "title": "Bank Discrepancy Fees: How to Spot and Dispute Unjustified Deductions",
   "category": "LC & Trade Finance",

@@ -1102,6 +1102,61 @@
    ]
   },
   {
+   "id": 37,
+   "num": "037",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Delayed at destination. Who pays?",
+     "b": "Incoterms don't answer the demurrage question. Your sales contract has to."
+    },
+    {
+     "h": "The C-term gap",
+     "b": "Under CFR and CIF, the seller arranges carriage, but delivery happens at the port of SHIPMENT. Destination delays happen after delivery."
+    },
+    {
+     "h": "Container cargo",
+     "b": "Container demurrage and detention at destination usually depend on how quickly the buyer clears and collects. They're normally for the buyer's account."
+    },
+    {
+     "h": "Bulk cargo",
+     "b": "Under a charter, the seller may owe the shipowner for ship demurrage if discharge takes too long, even though the buyer controls discharge."
+    },
+    {
+     "h": "The bulk solution",
+     "list": [
+      "Laytime terms in the sales contract",
+      "Demurrage rate matching the charter",
+      "Notice of readiness rules",
+      "Who pays for port congestion"
+     ]
+    },
+    {
+     "h": "For containers",
+     "list": [
+      "State free days included",
+      "Who pays after free time",
+      "Delays from documents (seller)",
+      "Delays from clearance (buyer)"
+     ]
+    },
+    {
+     "h": "Contract checklist",
+     "ordered": true,
+     "list": [
+      "Match sales terms to carriage terms",
+      "Define laytime / free time",
+      "Set the rate and cap",
+      "Allocate fault-based delays"
+     ]
+    },
+    {
+     "h": "Incoterms stop at delivery. Contracts shouldn't.",
+     "b": "Save this before your next CFR/CIF contract. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 8,
    "num": "008",
    "category": "Sea Export Operations",
@@ -1212,6 +1267,61 @@
    ]
   },
   {
+   "id": 38,
+   "num": "038",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "FCA + LC = a problem?",
+     "b": "Incoterms 2020 added a fix. Here's how the on-board bill of lading option works."
+    },
+    {
+     "h": "The problem",
+     "b": "Under FCA, delivery happens before loading. But LCs usually need an on-board BL, which only the carrier can issue after loading."
+    },
+    {
+     "h": "The 2020 option",
+     "b": "If agreed, the buyer must instruct its carrier to issue an on-board BL to the seller, at the buyer's cost and risk."
+    },
+    {
+     "h": "Then the seller",
+     "b": "Must provide that BL to the buyer, typically through the banks under the LC."
+    },
+    {
+     "h": "The limits",
+     "list": [
+      "Must be agreed in the contract",
+      "Carrier isn't bound by Incoterms",
+      "Seller has no duty about carriage terms",
+      "Timing depends on the vessel"
+     ]
+    },
+    {
+     "h": "Making it work",
+     "list": [
+      "Write the option into the contract",
+      "Buyer's forwarder confirms in writing",
+      "BL issued to the seller as shipper",
+      "Allow time in the LC"
+     ]
+    },
+    {
+     "h": "LC tips",
+     "ordered": true,
+     "list": [
+      "Presentation period from on-board date",
+      "Latest shipment date with buffer",
+      "Name the forwarder or carrier",
+      "Check BL draft early"
+     ]
+    },
+    {
+     "h": "Agree it. Instruct it. Check it.",
+     "b": "Save this for your next FCA + LC deal. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 9,
    "num": "009",
    "category": "Sea Export Operations",
@@ -1308,6 +1418,67 @@
     {
      "h": "Read the rule before you split the load.",
      "b": "Save this for LC shipment planning. Follow for more trade finance tips."
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "num": "039",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Shipped ≠ sold.",
+     "b": "Why your Incoterm affects when export revenue should be recognised."
+    },
+    {
+     "h": "The accounting rule",
+     "b": "IFRS 15 and ASC 606: revenue is recognised when control of the goods passes to the customer."
+    },
+    {
+     "h": "Control indicators",
+     "list": [
+      "Right to payment",
+      "Legal title",
+      "Physical possession",
+      "Significant risks and rewards",
+      "Customer acceptance"
+     ]
+    },
+    {
+     "h": "Where Incoterms come in",
+     "b": "The Incoterm defines delivery and transfer of risk, often key evidence of when control passes."
+    },
+    {
+     "h": "Examples",
+     "list": [
+      "EXW/FCA seller's premises: at collection",
+      "FOB: when on board",
+      "DAP: on arrival at destination",
+      "DDP: on arrival, cleared"
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "list": [
+      "Revenue at factory dispatch for DAP sales",
+      "Ignoring freight as a separate service",
+      "No link between ERP and shipping milestones",
+      "Period-end cutoff errors"
+     ]
+    },
+    {
+     "h": "Align your systems",
+     "ordered": true,
+     "list": [
+      "Map each Incoterm to a milestone",
+      "Capture milestone dates in the ERP",
+      "Review period-end shipments",
+      "Agree policy with auditors"
+     ]
+    },
+    {
+     "h": "Let the delivery point drive the books.",
+     "b": "Save this for your finance team. Follow for more trade and finance insights."
     }
    ]
   },
@@ -1431,6 +1602,65 @@
    ]
   },
   {
+   "id": 40,
+   "num": "040",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Container selected for inspection.",
+     "b": "Under FOB, who pays the extra costs? Incoterms 2020 is clearer than many think."
+    },
+    {
+     "h": "FOB: seller clears for export",
+     "b": "Under FOB A7, the seller carries out and pays for export clearance formalities, including pre-shipment inspection required by the export country."
+    },
+    {
+     "h": "So the seller usually pays",
+     "list": [
+      "Customs examination at origin",
+      "Container moves for X-ray or exam",
+      "Re-stuffing and re-sealing",
+      "Inspections required by export authorities"
+     ]
+    },
+    {
+     "h": "And the buyer?",
+     "list": [
+      "Inspections the buyer asks for",
+      "Import country requirements (unless agreed)",
+      "Third-party quality checks for the buyer",
+      "Costs after delivery on board"
+     ]
+    },
+    {
+     "h": "Fumigation",
+     "b": "If the IMPORT country requires it, it's usually the buyer's requirement, unless the contract makes it the seller's. Agree it in advance."
+    },
+    {
+     "h": "Grey areas",
+     "list": [
+      "Phyto certificates for the import country",
+      "Inspection delays causing a roll",
+      "Storage while awaiting exam"
+     ]
+    },
+    {
+     "h": "Avoid disputes",
+     "ordered": true,
+     "list": [
+      "List required certificates in the contract",
+      "Say who pays for each",
+      "Price in likely exam costs",
+      "Keep exam evidence and invoices"
+     ]
+    },
+    {
+     "h": "Export clearance = seller's job under FOB.",
+     "b": "Save this for your next FOB contract. Follow for more Incoterms insights."
+    }
+   ]
+  },
+  {
    "id": 11,
    "num": "011",
    "category": "Sea Export Operations",
@@ -1532,6 +1762,56 @@
     {
      "h": "Match the permit. Match the paperwork.",
      "b": "Save this for your agri and timber shipments. Follow for more export compliance tips."
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "num": "041",
+   "category": "Incoterms 2020",
+   "slides": [
+    {
+     "h": "Defective machine. Coming back.",
+     "b": "How to bring goods back for repair without paying duties twice."
+    },
+    {
+     "h": "The double-duty trap",
+     "b": "Goods were exported (and import duties paid at destination). Now they return. Without the right procedure, duties can be charged again."
+    },
+    {
+     "h": "Returned goods relief",
+     "b": "Many countries let exported goods re-enter duty-free if they're returned unchanged, within a time limit, with proof of export."
+    },
+    {
+     "h": "Sending for repair",
+     "b": "Outward processing or temporary export procedures can reduce duty when repaired goods go back to the buyer."
+    },
+    {
+     "h": "What you'll need",
+     "list": [
+      "Original export declaration",
+      "Original invoice and BL",
+      "Serial numbers and photos",
+      "Proof goods are unchanged"
+     ]
+    },
+    {
+     "h": "Under DDP",
+     "b": "If the seller was importer of record, it may also need to handle the export from the buyer's country."
+    },
+    {
+     "h": "Returns checklist",
+     "ordered": true,
+     "list": [
+      "Identify the goods precisely",
+      "Choose the right customs procedure",
+      "Prepare evidence before shipping",
+      "Agree who pays what"
+     ]
+    },
+    {
+     "h": "Plan the return like an export.",
+     "b": "Save this for your next RMA. Follow for more customs tips."
     }
    ]
   },
