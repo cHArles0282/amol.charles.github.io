@@ -1,4 +1,5 @@
 ---
+date: 2026-12-01 13:05:59 +0530
 title: "Fiber Handhole Types, Sizes and SCTE 77 Load Tiers Explained"
 excerpt: "Fiber handhole materials, common sizes, and how ANSI/SCTE 77 load tiers compare with AASHTO H-20 for sidewalks, driveways and roadways."
 categories:
