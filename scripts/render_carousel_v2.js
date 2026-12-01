@@ -290,8 +290,22 @@ function sectionSlide(s, i, n, data, ac) {
     }
   }
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: W, height: H } });
+  // Auto-fit: if a slide's text would run into the fiber line (Light Path) or the edge circles (Cross-Section),
+  // re-render it with tighter spacing, then tighter still.
+  const FIT = `.tight h1{margin-top:40px!important}.tight .num{margin-top:0}.tight .num + h1{margin-top:28px!important}
+.tight .rows,.tight table,.tight ol{margin-top:32px}.tight .row{padding:14px 24px;font-size:34px}.tight td{padding:12px 12px 12px 0;font-size:34px}
+.tight li{padding:9px 0;font-size:40px}.tight p{font-size:44px;margin-top:30px}.tight .idx{margin-top:20px;font-size:150px}
+.tighter h1{font-size:72px!important;margin-top:16px!important}.tighter .row{padding:9px 20px;font-size:30px}.tighter td{padding:8px 10px 8px 0;font-size:30px}
+.tighter li{padding:5px 0;font-size:36px}.tighter p{font-size:40px}.tighter .idx{font-size:120px}`;
+  const limitFor = i => style === 'section' ? 980 : Math.min(edgeY(i), edgeY(i + 1)) - 45;
   for (const [i, s] of data.slides.entries()) {
-    await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}</style>${make(s, i, data.slides.length, data, ac)}`, { waitUntil: 'networkidle' });
+    for (const fit of ['', 'tight', 'tight tighter']) {
+      await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}${FIT}</style><div class="${fit}">${make(s, i, data.slides.length, data, ac)}</div>`, { waitUntil: 'networkidle' });
+      if (s.type === 'cover' || s.type === 'diagram' || s.type === 'cta') break;
+      const bottom = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.s h1, .s p, .s .rows, .s table, .s ol, .s .note, .s .big')].map(e => e.getBoundingClientRect().bottom)));
+      if (bottom <= limitFor(i)) break;
+      if (fit === 'tight tighter') console.error(`slide ${i + 1}: still ${Math.round(bottom)}px, over the line`);
+    }
     await page.screenshot({ path: path.join(out, `${id}-${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 90 });
   }
   await browser.close(); console.log(out);
