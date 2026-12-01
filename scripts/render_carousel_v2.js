@@ -1,0 +1,179 @@
+// Carousel renderer, v2 designs. Same _carousels/NNN.json copy, new looks.
+// Usage: node scripts/render_carousel_v2.js 010 outDir [lightpath|blueprint]
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const SERIES = '100 Days of Fiber';
+const W = 1080, H = 1350;
+const ACCENTS = { 1: '#ffb454', 2: '#ff9f43', 3: '#b8e04a', 4: '#3ee6d0', 5: '#a98bff', 6: '#4cb6ff', 7: '#ff7eb6', 8: '#5be38f', 9: '#ffd23f', 10: '#f7c873' };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const img = p => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, p)).toString('base64');
+// Highlight numbers with units (0.35 dB/km, 1:32, 40 inches, 600 lbf ...) so key facts pop.
+const hl = s => esc(s).replace(/(\b\d[\d,.:]*(?:\s?(?:dB\/km|dBm|dB|km|nm|mm|µm|microns?|inches|ft|m|%|lbf|lb|Gbps|Mbps|GHz|MHz|psf|°F))?)/g, '<b class="hl">$1</b>');
+
+const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap');`;
+
+/* ---------------- Style 1: Light Path ---------------- */
+// A glowing fiber runs through the whole carousel. Its height at each slide edge is shared with the
+// neighbouring slide, so the line continues as you swipe, and a light pulse moves along it slide by slide.
+const edgeY = k => Math.round(1165 + 70 * Math.sin(k * 1.9));
+const bez = (t, a, b, c, d) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d;
+
+function lightCss(ac) {
+  return `${FONTS}:root{--ac:${ac}}*{margin:0;box-sizing:border-box}
+body{width:${W}px;height:${H}px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif;color:#fff;
+ background:radial-gradient(900px 700px at 85% 8%, color-mix(in srgb,var(--ac) 22%,transparent), transparent 70%),
+ radial-gradient(700px 600px at 0% 100%, color-mix(in srgb,var(--ac) 12%,transparent), transparent 70%),#07090f}
+.s{position:relative;width:${W}px;height:${H}px;padding:190px 110px 0}
+.top{position:absolute;left:110px;right:110px;top:70px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.top b{color:var(--ac)}
+.bar{position:absolute;left:110px;right:110px;top:122px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--ac);box-shadow:0 0 18px var(--ac)}
+.ghost{position:absolute;right:70px;top:150px;font-size:300px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:3px color-mix(in srgb,var(--ac) 45%,transparent);opacity:.55}
+h1{font-size:92px;line-height:1.02;font-weight:900;letter-spacing:-1.5px;margin-top:150px;position:relative}
+h1 .u{background:linear-gradient(transparent 62%, color-mix(in srgb,var(--ac) 55%,transparent) 62%)}
+p{font-size:50px;line-height:1.36;color:rgba(255,255,255,.82);margin-top:56px;max-width:860px}
+.hl{color:var(--ac);font-weight:800;text-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent)}
+svg.fiber{position:absolute;left:0;top:0;pointer-events:none}
+.cover .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.15) brightness(.85)}
+.cover .tint{position:absolute;inset:0;background:var(--ac);mix-blend-mode:multiply;opacity:.55}
+.cover .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,15,.2),rgba(7,9,15,.55) 35%,#07090f 70%)}
+.cover .txt{position:absolute;left:110px;right:110px;top:560px}
+.cover h1{font-size:128px;margin-top:0}
+.cover p{font-size:46px}
+.sticker{position:absolute;right:90px;top:200px;width:250px;height:250px;border-radius:50%;background:var(--ac);color:#07090f;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 0 60px color-mix(in srgb,var(--ac) 60%,transparent);font-weight:900}
+.sticker small{font-size:30px;letter-spacing:3px}.sticker span{font-size:110px;line-height:.9}.sticker em{font-style:normal;font-size:26px;letter-spacing:2px}
+.swipe{position:absolute;right:110px;bottom:330px;font-size:40px;font-weight:800;color:var(--ac)}
+.stake h1{font-size:110px;margin-top:230px}
+.card{margin-top:60px;background:#fff;border-radius:28px;padding:26px;height:720px;display:flex;align-items:center;box-shadow:0 0 0 4px var(--ac),0 0 70px color-mix(in srgb,var(--ac) 40%,transparent)}
+.card img{width:100%;max-height:100%;object-fit:contain}
+.rows{margin-top:56px;display:flex;flex-direction:column;gap:16px}
+.row{display:grid;gap:18px;align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:20px;padding:22px 28px;font-size:38px;line-height:1.2}
+.row.head{background:none;border:none;padding:0 28px;font-size:28px;letter-spacing:2px;text-transform:uppercase;color:var(--ac);font-weight:700}
+.row > :first-child{font-weight:800}
+.note{font-size:30px;color:rgba(255,255,255,.55);margin-top:28px}
+ol{list-style:none;margin-top:56px}
+li{display:flex;gap:30px;align-items:center;font-size:46px;font-weight:600;padding:18px 0}
+li:before{content:'';flex:none;width:44px;height:44px;border-radius:50%;background:var(--ac) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12l5 5 9-10' fill='none' stroke='%2307090f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/70% no-repeat;box-shadow:0 0 20px var(--ac)}
+.cta{text-align:left}
+.cta .big{font-size:230px;font-weight:900;line-height:.9;letter-spacing:-6px;margin-top:160px;color:var(--ac);text-shadow:0 0 50px color-mix(in srgb,var(--ac) 55%,transparent)}
+.cta h1{font-size:64px;margin-top:30px}
+.cta .arrow{position:absolute;right:120px;bottom:150px;width:170px;height:170px}
+`;
+}
+
+function lightSlide(s, i, n, data, ac) {
+  const y0 = edgeY(i), y1 = edgeY(i + 1), t = (i + 0.5) / n;
+  const px = Math.round(bez(t, 0, 360, 720, W)), py = Math.round(bez(t, y0, y0, y1, y1));
+  const d = `M0 ${y0} C360 ${y0} 720 ${y1} ${W} ${y1}`;
+  const fiber = `<svg class="fiber" width="${W}" height="${H}"><defs><filter id="g"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <path d="${d}" stroke="${ac}" stroke-width="22" fill="none" opacity=".45" filter="url(#g)"/>
+    <path d="${d}" stroke="${ac}" stroke-width="7" fill="none"/><path d="${d}" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>
+    <circle cx="${px}" cy="${py}" r="34" fill="${ac}" opacity=".35" filter="url(#g)"/><circle cx="${px}" cy="${py}" r="13" fill="#fff"/></svg>`;
+  const top = `<div class="top"><span>${esc(SERIES)} · <b>Day ${data.post}</b></span><span>${i + 1}/${n}</span></div><div class="bar"><i style="width:${Math.round(100 * (i + 1) / n)}%"></i></div>`;
+  const ghost = `<div class="ghost">${String(i + 1).padStart(2, '0')}</div>`;
+  switch (s.type) {
+    case 'cover': {
+      const words = esc(s.title).split(' '); const last = words.pop();
+      const ph = data.cover_image ? `<div class="ph" style="background-image:url('${img(data.cover_image)}')"></div><div class="tint"></div><div class="fade"></div>` : '';
+      return `<div class="s cover">${ph}${top}<div class="sticker"><small>DAY</small><span>${data.post}</span><em>OF 100</em></div>
+        <div class="txt"><h1>${words.join(' ')} <span class="u">${last}</span></h1><p>${esc(s.sub || '')}</p></div><div class="swipe">Swipe →</div>${fiber}</div>`;
+    }
+    case 'stake': return `<div class="s stake">${top}${ghost}<h1>${hl(s.title)}</h1><p>${hl(s.body)}</p>${fiber}</div>`;
+    case 'diagram': return `<div class="s">${top}<h1 style="margin-top:40px">${esc(s.title)}</h1><div class="card"><img src="${img(s.image)}"></div>${fiber}</div>`;
+    case 'table': {
+      const cols = `grid-template-columns:${s.head.map((_, k) => k === 0 ? '1.25fr' : '1fr').join(' ')}`;
+      return `<div class="s">${top}${ghost}<h1>${esc(s.title)}</h1><div class="rows"><div class="row head" style="${cols}">${s.head.map(h => `<span>${esc(h)}</span>`).join('')}</div>${
+        s.rows.map(r => `<div class="row" style="${cols}">${r.map(c => `<span>${hl(c)}</span>`).join('')}</div>`).join('')}</div>${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}${fiber}</div>`;
+    }
+    case 'recap': return `<div class="s">${top}${ghost}<h1>${esc(s.title)}</h1><ol>${s.items.map(x => `<li><span>${hl(x)}</span></li>`).join('')}</ol>${fiber}</div>`;
+    case 'cta': return `<div class="s cta">${top}<div class="big">SAVE<br>THIS.</div><h1>${esc(s.title.replace(/^Save this /i, '').replace(/^for /, 'For '))}</h1><p>Follow along for all 100 days.</p>
+      <svg class="arrow" viewBox="0 0 100 100"><path d="M15 15 C 60 20, 80 45, 82 82" stroke="${ac}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M66 70 L82 86 L96 66" stroke="${ac}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${fiber}</div>`;
+    default: return `<div class="s">${top}${ghost}<h1>${esc(s.title)}</h1><p>${hl(s.body)}</p>${fiber}</div>`;
+  }
+}
+
+/* ---------------- Style 2: Blueprint ---------------- */
+function blueCss(ac) {
+  return `${FONTS}:root{--ac:${ac}}*{margin:0;box-sizing:border-box}
+body{width:${W}px;height:${H}px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif;color:#eaf2ff;
+ background:#0d3b7a;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.s{position:relative;width:${W}px;height:${H}px;padding:150px 100px 0}
+.frame{position:absolute;inset:40px;border:3px solid rgba(255,255,255,.75)}
+.frame:after{content:'';position:absolute;inset:10px;border:1px solid rgba(255,255,255,.35)}
+.mono{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace}
+.tag{font-size:30px;letter-spacing:4px;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:86px;line-height:1.05;font-weight:900;margin-top:26px;color:#fff}
+.dim{display:flex;align-items:center;gap:16px;margin-top:40px;color:rgba(255,255,255,.7);font-size:26px}
+.dim i{flex:1;height:2px;background:rgba(255,255,255,.7);position:relative}
+.dim i:before,.dim i:after{content:'';position:absolute;top:-9px;width:2px;height:20px;background:rgba(255,255,255,.7)}.dim i:before{left:0}.dim i:after{right:0}
+p{font-size:48px;line-height:1.38;margin-top:44px;color:#eaf2ff}
+.hl{color:var(--ac);font-weight:800}
+.callout{position:relative;margin-top:60px;border:3px dashed var(--ac);border-radius:16px;padding:34px 40px;background:rgba(5,25,60,.55)}
+.callout:before{content:attr(data-n);position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:var(--ac);color:#0d3b7a;font:800 30px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center}
+.tb{position:absolute;right:40px;bottom:40px;width:560px;border-top:3px solid rgba(255,255,255,.75);border-left:3px solid rgba(255,255,255,.75);display:grid;grid-template-columns:1fr 1fr;background:#0d3b7a}
+.tb div{padding:12px 18px;border-right:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);font-size:20px;color:rgba(255,255,255,.65);letter-spacing:1px}
+.tb b{display:block;font:800 30px 'JetBrains Mono',monospace;color:#fff;letter-spacing:0;margin-top:4px}
+.tb .wide{grid-column:span 2}.tb .wide b{color:var(--ac)}
+.cover .view{position:absolute;left:100px;right:100px;top:150px;height:540px;border:3px solid #fff;background-size:cover;background-position:center;filter:saturate(.7)}
+.cover .view:after{content:'DETAIL A';position:absolute;left:0;top:-48px;font:700 26px 'JetBrains Mono',monospace;letter-spacing:4px;color:#fff}
+.cross{position:absolute;width:60px;height:60px;border-color:var(--ac);border-style:solid}
+.cover .txt{position:absolute;left:100px;right:100px;top:740px}
+.cover h1{font-size:90px}
+.stamp{position:absolute;right:120px;top:120px;transform:rotate(-10deg);border:6px solid var(--ac);color:var(--ac);padding:14px 26px;font:800 40px 'JetBrains Mono',monospace;letter-spacing:4px;border-radius:10px;background:rgba(13,59,122,.6)}
+.card{margin-top:50px;background:#fff;border:3px solid #fff;height:740px;display:flex;align-items:center;padding:20px}
+.card img{width:100%;max-height:100%;object-fit:contain}
+table{width:100%;border-collapse:collapse;margin-top:56px;font-size:38px;border:3px solid rgba(255,255,255,.8)}
+th{font:700 26px 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#0d3b7a;background:var(--ac);text-align:left;padding:16px 20px}
+td{padding:20px;border:1px solid rgba(255,255,255,.45);line-height:1.2}
+td:first-child{font-weight:800}
+.note{font-size:28px;color:rgba(255,255,255,.6);margin-top:22px}
+ol{list-style:none;margin-top:50px;counter-reset:n}
+li{counter-increment:n;display:flex;gap:28px;align-items:baseline;font-size:46px;padding:18px 0;border-bottom:2px dashed rgba(255,255,255,.35)}
+li:before{content:counter(n,decimal-leading-zero);font:800 38px 'JetBrains Mono',monospace;color:var(--ac)}
+.cta h1{font-size:100px;margin-top:180px}
+.cta .rev{margin-top:50px;font:700 34px 'JetBrains Mono',monospace;color:var(--ac);letter-spacing:2px}
+`;
+}
+
+function blueSlide(s, i, n, data) {
+  const tb = `<div class="tb"><div class="wide">PROJECT<b>${esc(SERIES.toUpperCase())}</b></div><div>DAY<b>${String(data.post).padStart(3, '0')}</b></div><div>SHEET<b>${i + 1} OF ${n}</b></div></div>`;
+  const tag = `<div class="tag mono">${esc(data.day_label)} · Day ${data.post}</div>`;
+  const dim = `<div class="dim mono"><i></i><span>SEC ${String(i + 1).padStart(2, '0')}</span><i></i></div>`;
+  const wrap = inner => `<div class="s"><div class="frame"></div>${inner}${tb}</div>`;
+  switch (s.type) {
+    case 'cover': {
+      const view = data.cover_image ? `<div class="view" style="background-image:url('${img(data.cover_image)}')"></div>` :
+        `<div class="view" style="background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:300px;font-weight:800;color:var(--ac);opacity:.9">${String(data.post).padStart(2, '0')}</span></div>`;
+      const c = (l, t, b) => `<div class="cross" style="left:${l}px;top:${t}px;border-width:${b}"></div>`;
+      return `<div class="s cover"><div class="frame"></div>${view}${c(86, 136, '6px 0 0 6px')}${c(934, 136, '6px 6px 0 0')}${c(86, 644, '0 0 6px 6px')}${c(934, 644, '0 6px 6px 0')}
+        <div class="stamp">REV ${String.fromCharCode(64 + Math.min(26, Math.ceil(data.post / 4)))}</div>
+        <div class="txt">${tag}<h1>${esc(s.title)}</h1><p style="font-size:40px;margin-top:24px">${esc(s.sub || '')} →</p></div>${tb}</div>`;
+    }
+    case 'stake': return wrap(`${tag}<h1 style="font-size:100px;margin-top:120px">${hl(s.title)}</h1><div class="callout" data-n="!"><p style="margin:0">${hl(s.body)}</p></div>`);
+    case 'diagram': return wrap(`${tag}<h1>${esc(s.title)}</h1><div class="card"><img src="${img(s.image)}"></div>`);
+    case 'table': return wrap(`${tag}<h1>${esc(s.title)}</h1><table><tr>${s.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${
+      s.rows.map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join('')}</tr>`).join('')}</table>${s.note ? `<div class="note mono">NOTE: ${esc(s.note)}</div>` : ''}`);
+    case 'recap': return wrap(`${tag}<h1>${esc(s.title)}</h1><ol>${s.items.map(x => `<li><span>${hl(x)}</span></li>`).join('')}</ol>`);
+    case 'cta': return wrap(`<div class="s cta" style="padding:0">${tag}<h1>${esc(s.title)}</h1><div class="rev">▸ SAVE TO YOUR FIELD KIT<br>▸ FULL ARTICLE: LINK IN BIO<br>▸ ${n} SHEETS · DAY ${data.post} OF 100</div></div>`);
+    default: return wrap(`${tag}<h1>${esc(s.title)}</h1>${dim}<div class="callout" data-n="${i}"><p style="margin:0">${hl(s.body)}</p></div>`);
+  }
+}
+
+(async () => {
+  const [id, outArg, style = 'lightpath'] = process.argv.slice(2);
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, '_carousels', `${id}.json`), 'utf8'));
+  const out = path.resolve(outArg); fs.mkdirSync(out, { recursive: true });
+  const ac = ACCENTS[data.group || Math.ceil(data.post / 10)];
+  const css = style === 'blueprint' ? blueCss(ac) : lightCss(ac);
+  const make = style === 'blueprint' ? blueSlide : lightSlide;
+  const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: W, height: H } });
+  for (const [i, s] of data.slides.entries()) {
+    await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}</style>${make(s, i, data.slides.length, data, ac)}`, { waitUntil: 'networkidle' });
+    await page.screenshot({ path: path.join(out, `${id}-${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 90 });
+  }
+  await browser.close(); console.log(out);
+})();
