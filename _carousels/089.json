@@ -1,0 +1,77 @@
+{
+  "post": 89,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The standards behind the colours",
+      "sub": "TIA-568, 598 and 758 explained"
+    },
+    {
+      "type": "stake",
+      "title": "Texas, Sydney or Mumbai: the same splice tray order.",
+      "body": "That shared language comes from published standards."
+    },
+    {
+      "type": "idea",
+      "title": "Who TIA is",
+      "body": "An ANSI-accredited industry body. Its standards are voluntary until a contract or specification references them."
+    },
+    {
+      "type": "idea",
+      "title": "Always cite the revision",
+      "body": "\"Per TIA-568\" without a revision letter is an argument waiting to happen."
+    },
+    {
+      "type": "table",
+      "title": "The big three",
+      "head": [
+        "Standard",
+        "Covers"
+      ],
+      "rows": [
+        [
+          "TIA-568",
+          "Building cabling, fiber performance"
+        ],
+        [
+          "TIA-598",
+          "Fiber and jacket colour codes"
+        ],
+        [
+          "TIA-758",
+          "Campus outside plant"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Jacket colours",
+      "body": "Yellow for single-mode, orange for older multimode, aqua for OM3 and OM4. That's TIA-598 at work."
+    },
+    {
+      "type": "idea",
+      "title": "The supporting cast",
+      "body": "569 pathways and spaces, 606 labelling, 607 grounding, 942 data centres, 526 loss testing."
+    },
+    {
+      "type": "recap",
+      "title": "Remember",
+      "items": [
+        "568: inside buildings",
+        "598: colours",
+        "758: between buildings",
+        "ISO/IEC 11801 is the global cousin"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next spec review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Open a splice tray anywhere in the world and the fibers run blue, orange, green, brown. Nobody needed a drawing to read it.\n\nSwipe for the TIA standards fiber people meet first: 568, 598 and 758, plus the supporting cast.\n\nDay 89 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next spec review.\n\n#fiberoptics #telecom #safety"
+}

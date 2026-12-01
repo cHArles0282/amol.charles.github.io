@@ -1,0 +1,85 @@
+{
+  "post": 91,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": "assets/images/posts/091-the-fiber-project-lifecycle-from-survey--photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "From survey to as-built",
+      "sub": "The fiber project lifecycle"
+    },
+    {
+      "type": "stake",
+      "title": "You can read a project's stage from the pavement.",
+      "body": "Paint, then pink flags, then fresh backfill around new handholes."
+    },
+    {
+      "type": "idea",
+      "title": "Survey",
+      "body": "Record what's really there: poles, cables, ducts, handholes, driveways, trees. In the US it's often called fielding."
+    },
+    {
+      "type": "idea",
+      "title": "Design",
+      "body": "Route, closures, terminals, cable sizes and splitter layout. The output: drawings, a BOM and a splice plan."
+    },
+    {
+      "type": "diagram",
+      "title": "End-to-end FTTH workflow",
+      "image": "assets/images/posts/091-the-fiber-project-lifecycle-from-survey--diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Permitting",
+      "body": "Right-of-way permits, pole attachments and make-ready. In India, RoW is often the longest step."
+    },
+    {
+      "type": "idea",
+      "title": "Construction",
+      "body": "Place conduit, pull or lash cable, splice, then test with an OTDR and a power meter."
+    },
+    {
+      "type": "table",
+      "title": "Where each stage stalls",
+      "head": [
+        "Stage",
+        "Typical delay"
+      ],
+      "rows": [
+        [
+          "Survey",
+          "Property access"
+        ],
+        [
+          "Design",
+          "Incomplete survey"
+        ],
+        [
+          "Permitting",
+          "Review queues"
+        ],
+        [
+          "Construction",
+          "Weather, conflicts"
+        ],
+        [
+          "As-built",
+          "Low priority"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "As-built closes the loop",
+      "body": "A wrong as-built becomes a wrong survey for the next build. Treat it as seriously as the design."
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next project kickoff",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Fresh orange and white paint, pink flags on wire stakes, a row of new handholes with fresh backfill. You can read a fiber project's stage from the pavement.\n\nSwipe for the five stages from survey to as-built, and where each one usually stalls.\n\nDay 91 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next project kickoff.\n\n#fiberoptics #telecom #careers"
+}

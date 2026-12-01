@@ -1,0 +1,60 @@
+{
+  "post": 88,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Grounding fiber that can't conduct",
+      "sub": "Grounding and bonding, simply explained"
+    },
+    {
+      "type": "stake",
+      "title": "The glass doesn't conduct. Almost everything around it does.",
+      "body": "That's why grounding is one of the most common audit findings."
+    },
+    {
+      "type": "idea",
+      "title": "Grounding vs bonding",
+      "body": "Grounding connects to earth for lightning and faults. Bonding ties metal parts together so they share one potential."
+    },
+    {
+      "type": "idea",
+      "title": "You need both",
+      "body": "A cabinet with a perfect ground rod but an unbonded door is still a shock hazard during a fault."
+    },
+    {
+      "type": "idea",
+      "title": "What needs it",
+      "body": "Aerial strand, armoured cable, metallic strength members, and the cabinets, pedestals and racks around them."
+    },
+    {
+      "type": "idea",
+      "title": "What doesn't",
+      "body": "ADSS and all-dielectric drops contain no metal: no bonding, no grounding, no lightning path into the home."
+    },
+    {
+      "type": "idea",
+      "title": "Measure it",
+      "body": "Use a fall-of-potential or clamp-on test. The NEC's common single-rod threshold is 25 ohms; telecom sites aim far lower."
+    },
+    {
+      "type": "recap",
+      "title": "Grounding checklist",
+      "items": [
+        "Bond strand at intervals",
+        "Bond armour at every closure",
+        "Bond at the building entrance",
+        "Test, don't assume"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next field audit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A bare copper wire down the side of a pole. A green conductor into the dirt beside a cabinet pad. Nobody notices either until lightning season.\n\nSwipe for grounding vs bonding in fiber networks, what needs it, and why all-dielectric cable is so popular.\n\nDay 88 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next field audit.\n\n#fiberoptics #telecom #safety"
+}

@@ -1,0 +1,82 @@
+{
+  "post": 87,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Three warnings before the truck",
+      "sub": "Work zone traffic control basics"
+    },
+    {
+      "type": "stake",
+      "title": "You were warned three times before you saw the crew.",
+      "body": "That sequence follows the MUTCD. It isn't improvised."
+    },
+    {
+      "type": "table",
+      "title": "Four parts of a work zone",
+      "head": [
+        "Area",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "Advance warning",
+          "Signs say what's ahead"
+        ],
+        [
+          "Transition",
+          "Cones taper traffic over"
+        ],
+        [
+          "Activity",
+          "Work space plus a buffer"
+        ],
+        [
+          "Termination",
+          "Traffic returns to normal"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Speed sets the layout",
+      "body": "Faster roads need longer tapers and earlier signs. Use the manual's typical application diagrams."
+    },
+    {
+      "type": "idea",
+      "title": "Flaggers",
+      "body": "On a two-lane closure, trained flaggers alternate traffic with STOP/SLOW paddles, visible but out of the traffic path."
+    },
+    {
+      "type": "idea",
+      "title": "Shadow vehicles",
+      "body": "Shoulder work often uses a truck with an arrow board or attenuator parked behind the crew."
+    },
+    {
+      "type": "idea",
+      "title": "Design can reduce it",
+      "body": "Route away from arterial roads and put handholes behind the sidewalk, so crews work from the verge."
+    },
+    {
+      "type": "recap",
+      "title": "Work zone checklist",
+      "items": [
+        "Advance signs at the right distance",
+        "Taper sized for the speed",
+        "Buffer before the crew",
+        "Trained, certified flaggers",
+        "Retroreflective devices at night"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next roadside job",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "An orange diamond sign, then another, then cones angling you toward the centre line. Only then do you pass the bucket truck.\n\nSwipe for the four parts of every work zone, and how MUTCD traffic control keeps fiber crews safe.\n\nDay 87 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next roadside job.\n\n#fiberoptics #telecom #safety"
+}
