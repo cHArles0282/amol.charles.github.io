@@ -1,0 +1,80 @@
+{
+  "post": 97,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why 5G needs fiber underneath",
+      "sub": "Backhaul, midhaul and fronthaul"
+    },
+    {
+      "type": "stake",
+      "title": "A suitcase-sized box on a street pole.",
+      "body": "That small cell works only because of the conduit at the pole base."
+    },
+    {
+      "type": "table",
+      "title": "Three links",
+      "head": [
+        "Segment",
+        "Connects",
+        "Sensitive to"
+      ],
+      "rows": [
+        [
+          "Backhaul",
+          "Site to core",
+          "Capacity"
+        ],
+        [
+          "Midhaul",
+          "CU to DU",
+          "Capacity, latency"
+        ],
+        [
+          "Fronthaul",
+          "DU to radio",
+          "Latency, timing"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "C-RAN moves the baseband",
+      "body": "Pull the baseband back to a hub serving many sites, and each hub-to-radio link becomes fronthaul."
+    },
+    {
+      "type": "idea",
+      "title": "Why not microwave?",
+      "body": "It needs line of sight, its capacity is limited by spectrum and weather, and every hop adds delay."
+    },
+    {
+      "type": "idea",
+      "title": "Fiber has no ceiling here",
+      "body": "It ignores the weather once buried and supports the timing precision fronthaul needs."
+    },
+    {
+      "type": "idea",
+      "title": "A different customer",
+      "body": "More fibers, a diverse second path and a precise demarc. Small cells can mean a dozen poles on one street."
+    },
+    {
+      "type": "recap",
+      "title": "By country",
+      "items": [
+        "US: small cells on utility poles",
+        "India: own fiber to own towers",
+        "Australia: often leased backhaul"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next mobile project",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A grey box the size of a suitcase near the top of a street light pole. Below it, a short run of conduit into the footpath. That conduit is why the small cell works.\n\nSwipe for backhaul, midhaul and fronthaul, and why 4G and 5G need fiber underneath.\n\nDay 97 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next mobile project.\n\n#fiberoptics #telecom #careers"
+}

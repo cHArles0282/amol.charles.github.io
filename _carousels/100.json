@@ -1,0 +1,81 @@
+{
+  "post": 100,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Day 100: what travels",
+      "sub": "Lessons from the US, Australia and India"
+    },
+    {
+      "type": "stake",
+      "title": "Three countries. Three builds. Nothing alike.",
+      "body": "Poles in Texas, ducts in Melbourne, crowded electricity poles in India."
+    },
+    {
+      "type": "table",
+      "title": "What's different",
+      "head": [
+        "",
+        "US",
+        "Australia",
+        "India"
+      ],
+      "rows": [
+        [
+          "Plant",
+          "Aerial poles",
+          "Pits, ducts",
+          "Poles, roadside"
+        ],
+        [
+          "Units",
+          "Feet",
+          "Metres",
+          "Metres"
+        ],
+        [
+          "Biggest risk",
+          "Make-ready",
+          "Blocked ducts",
+          "RoW time"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "What's the same",
+      "body": "The physics. A 1:32 split loses the same power in Dallas, Melbourne and Mumbai, and the budget must close."
+    },
+    {
+      "type": "idea",
+      "title": "The process, too",
+      "body": "Survey, design, permit, build, test, record. A missing as-built hurts in every country."
+    },
+    {
+      "type": "recap",
+      "title": "Lessons that travel",
+      "items": [
+        "Learn the permission system first",
+        "Fix units in your templates",
+        "Trust photos over maps",
+        "Protect the as-built",
+        "Respect local practice"
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Thank you for 100 days",
+      "body": "The US taught pole discipline, Australia taught records, and India taught how to get things done."
+    },
+    {
+      "type": "cta",
+      "title": "Save this for the road ahead",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Day 100. Fiber on wooden poles in Texas, sub-duct rodded through old ducts in Melbourne, cables above a fruit stall in India. All FTTH, nothing alike.\n\nSwipe for what's different, what's the same, and the lessons that travel. Thank you for following all 100 days.\n\nDay 100 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for the road ahead.\n\n#fiberoptics #telecom #careers"
+}

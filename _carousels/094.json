@@ -1,0 +1,61 @@
+{
+  "post": 94,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Match the team to the work",
+      "sub": "Capacity planning for fiber design teams"
+    },
+    {
+      "type": "stake",
+      "title": "Drums pile up when the office falls behind.",
+      "body": "Crews ready, materials ready, drawings not. Nobody matched the team to the intake."
+    },
+    {
+      "type": "idea",
+      "title": "Count intake by type",
+      "body": "Drops, reroutes, distribution areas and feeders aren't the same job. One total hides the real workload."
+    },
+    {
+      "type": "idea",
+      "title": "Intake comes in waves",
+      "body": "Funding, permits and build seasons drive it: US winters, India's monsoon, NBN tranches. Look 3 to 6 months ahead."
+    },
+    {
+      "type": "idea",
+      "title": "Measure real throughput",
+      "body": "Timesheets by job type beat gut feel, which always forgets rework and waiting time."
+    },
+    {
+      "type": "idea",
+      "title": "Available hours are fewer",
+      "body": "Leave, training, meetings, downtime and queries all eat into a full-time month."
+    },
+    {
+      "type": "idea",
+      "title": "Plan for the peak",
+      "body": "A permanent core, cross-trained floaters and an overflow partner. Offshore teams add a second shift."
+    },
+    {
+      "type": "recap",
+      "title": "The capacity sum",
+      "items": [
+        "Jobs by type this month",
+        "× measured hours per job",
+        "= demand hours",
+        "÷ realistic hours per drafter",
+        "= headcount needed"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next resource plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Cable drums and conduit pallets stacking up in the yard with nowhere to go. The field has outrun the office.\n\nSwipe for how fiber design teams plan capacity: intake by type, real throughput, and the simple sum that shows when you'll fall behind.\n\nDay 94 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next resource plan.\n\n#fiberoptics #telecom #careers"
+}
