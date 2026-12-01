@@ -11,7 +11,7 @@ const ACCENTS = { 1: '#ffb454', 2: '#ff9f43', 3: '#b8e04a', 4: '#3ee6d0', 5: '#a
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = p => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, p)).toString('base64');
 // Highlight numbers with units (0.35 dB/km, 1:32, 40 inches, 600 lbf ...) so key facts pop.
-const hl = s => esc(s).replace(/(\b\d[\d,.:]*(?:\s?(?:dB\/km|dBm|dB|km|nm|mm|µm|microns?|inches|ft|m|%|lbf|lb|Gbps|Mbps|GHz|MHz|psf|°F))?)/g, '<b class="hl">$1</b>');
+const hl = s => esc(s).replace(/(\b\d(?:[\d,.:]*\d)?(?:\s?(?:dB\/km|dBm|dB|km|nm|mm|µm|microns?|inches|ft|m|%|lbf|lb|Gbps|Mbps|GHz|MHz|psf|°F))?)/g, '<b class="hl">$1</b>');
 
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap');`;
 
@@ -172,13 +172,113 @@ function blueSlide(s, i, n, data) {
   }
 }
 
+/* ---------------- Style 3: Cross-Section (light, editorial) ---------------- */
+// A fiber cross-section (coating, cladding, core) is split across every slide boundary: the right half
+// ends one slide and the left half opens the next, so each swipe completes the circle.
+const ACCENTS_LIGHT = { 1: '#d9731f', 2: '#e8590c', 3: '#5c940d', 4: '#0c8599', 5: '#6741d9', 6: '#1971c2', 7: '#c2255c', 8: '#2b8a3e', 9: '#d97706', 10: '#a16207' };
+const PAPER = '#f5f0e6', INK = '#121212';
+const boundaryY = k => (k % 2 ? 1150 : 1215);
+
+function sectionCss(ac) {
+  return `${FONTS}:root{--ac:${ac}}*{margin:0;box-sizing:border-box}
+body{width:${W}px;height:${H}px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif;color:${INK};background:${PAPER};
+ background-image:radial-gradient(rgba(0,0,0,.05) 1.2px,transparent 1.4px);background-size:22px 22px}
+.s{position:relative;width:${W}px;height:${H}px;padding:180px 100px 0}
+.top{position:absolute;left:100px;right:100px;top:70px;display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.top .pill{background:${INK};color:${PAPER};padding:10px 20px;border-radius:40px}
+.top .pill b{color:var(--ac)}
+.top .pg{font-family:'JetBrains Mono',monospace;font-size:30px}
+h1{font-size:94px;line-height:1;font-weight:900;letter-spacing:-2.5px;margin-top:40px}
+h1 .u{color:var(--ac)}
+p{font-size:48px;line-height:1.38;color:#2b2b2b;margin-top:44px;max-width:880px}
+.hl{font-weight:800;background:linear-gradient(transparent 55%, color-mix(in srgb,var(--ac) 38%,transparent) 55%);padding:0 4px}
+svg.xs{position:absolute;left:0;top:0;pointer-events:none}
+.idx{font-size:200px;font-weight:900;line-height:.85;letter-spacing:-8px;color:transparent;-webkit-text-stroke:4px var(--ac);margin-top:90px}
+.idx ~ p{font-size:54px}
+.rule{width:140px;height:14px;background:var(--ac);margin-top:44px}
+/* cover */
+.cover .win{position:absolute;left:100px;right:100px;top:160px;height:600px;border-radius:36px;background-size:cover;background-position:center;border:6px solid ${INK};box-shadow:22px 22px 0 var(--ac)}
+.cover .win.empty{background:${INK};display:flex;align-items:center;justify-content:center}
+.cover .txt{position:absolute;left:100px;right:100px;top:810px}
+.cover h1{font-size:104px;margin-top:0}
+.cover p{font-size:40px;margin-top:22px}
+.tag{position:absolute;right:70px;top:120px;background:var(--ac);color:#fff;font-weight:900;padding:16px 26px;border:5px solid ${INK};border-radius:18px;transform:rotate(6deg);font-size:44px;box-shadow:8px 8px 0 ${INK}}
+.tag small{display:block;font-size:22px;letter-spacing:3px}
+.swipe{display:inline-block;margin-top:26px;font-size:34px;font-weight:900;background:${INK};color:${PAPER};padding:12px 26px;border-radius:40px}
+/* inverted slides */
+.inv{background:var(--ac);color:#fff}
+.inv .top .pill{background:#fff;color:${INK}}.inv .top .pill b{color:${INK}}
+.inv p{color:rgba(255,255,255,.95)}
+.inv .hl{background:none;color:${INK};padding:0}
+.stat .big{font-size:230px;font-weight:900;letter-spacing:-9px;line-height:.9;margin-top:150px;color:${INK};white-space:nowrap}
+.stat h1{font-size:76px;margin-top:40px;color:#fff}
+/* diagram, table, recap */
+.paper{position:relative;margin-top:56px;background:#fff;padding:26px;height:600px;display:flex;align-items:center;border:4px solid ${INK};box-shadow:14px 14px 0 var(--ac);transform:rotate(-1.2deg)}
+.paper img{width:100%;max-height:100%;object-fit:contain}
+.tape{position:absolute;width:170px;height:46px;background:rgba(255,230,150,.85);top:-24px}
+table{width:100%;border-collapse:collapse;margin-top:50px;font-size:38px;border-top:8px solid ${INK};border-bottom:8px solid ${INK}}
+th{text-align:left;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);padding:22px 14px 14px 0}
+td{padding:20px 14px 20px 0;border-top:2px solid rgba(0,0,0,.15);line-height:1.2}
+td:first-child{font-weight:900}
+.note{font-size:28px;color:#555;margin-top:18px}
+ol{list-style:none;margin-top:40px;counter-reset:n}
+li{counter-increment:n;display:flex;gap:26px;align-items:center;font-size:44px;font-weight:700;padding:16px 0;border-bottom:3px solid ${INK}}
+li:before{content:counter(n);flex:none;width:62px;height:62px;border-radius:50%;background:var(--ac);color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* cta */
+.cta .big{font-size:190px;font-weight:900;letter-spacing:-8px;line-height:.88;margin-top:90px;color:${INK}}
+.cta h1{font-size:66px;margin-top:40px;color:#fff}
+.cta .who{margin-top:40px;font-size:34px;font-weight:800;color:${INK}}
+.cta .pcard{position:absolute;right:90px;top:170px;width:330px;height:410px;border-radius:26px;background-size:cover;background-position:center;border:6px solid ${INK};transform:rotate(-5deg);box-shadow:14px 14px 0 ${INK}}
+.cta .mark{display:inline-flex;align-items:center;gap:18px;margin-top:40px;background:${INK};color:#fff;font-size:36px;font-weight:800;padding:18px 30px;border-radius:50px}
+`;
+}
+
+function fiberHalf(x, y, ac, inverted) {
+  // concentric rings: coating, buffer, cladding, core
+  // identical on plain and inverted slides, so both halves always match; the ink outline keeps it visible on accent
+  const ring = [ac, INK, PAPER, ac];
+  return `<circle cx="${x}" cy="${y}" r="165" fill="${ring[0]}" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="${y}" r="120" fill="${ring[1]}"/>
+    <circle cx="${x}" cy="${y}" r="78" fill="${ring[2]}"/><circle cx="${x}" cy="${y}" r="26" fill="${ring[3]}"/>`;
+}
+
+function sectionSlide(s, i, n, data, ac) {
+  const inv = s.type === 'cta' || !!s._stat;
+  const parts = [];
+  if (i > 0) parts.push(fiberHalf(0, boundaryY(i), ac, inv));
+  if (i < n - 1) parts.push(fiberHalf(W, boundaryY(i + 1), ac, inv));
+  const xs = `<svg class="xs" width="${W}" height="${H}">${parts.join('')}</svg>`;
+  const top = `<div class="top"><span class="pill">${esc(SERIES)} · <b>Day ${data.post}</b></span><span class="pg">${String(i + 1).padStart(2, '0')}/${String(n).padStart(2, '0')}</span></div>`;
+  switch (s.type) {
+    case 'cover': {
+      const words = esc(s.title).split(' '); const last = words.pop();
+      const win = data.cover_image ? `<div class="win" style="background-image:url('${img(data.cover_image)}')"></div>`
+        : `<div class="win empty"><svg width="440" height="440" viewBox="-220 -220 440 440">${fiberHalf(0, 0, ac, false).replace(/r="165"/, 'r="200"').replace(/r="120"/, 'r="150"').replace(/r="78"/, 'r="100"').replace(/r="26"/, 'r="38"')}</svg></div>`;
+      return `<div class="s cover">${top}${win}<div class="tag"><small>DAY</small>${data.post}/100</div>
+        <div class="txt"><h1>${words.join(' ')} <span class="u">${last}</span></h1><p>${esc(s.sub || '')}</p><span class="swipe">Swipe →</span></div>${xs}</div>`;
+    }
+    case 'stake': return `<div class="s">${top}<h1 style="font-size:112px;margin-top:150px">${hl(s.title)}</h1><div class="rule"></div><p>${hl(s.body)}</p>${xs}</div>`;
+    case 'diagram': return `<div class="s">${top}<h1>${esc(s.title)}</h1><div class="paper"><span class="tape" style="left:60px;transform:rotate(-6deg)"></span><span class="tape" style="right:60px;transform:rotate(5deg)"></span><img src="${img(s.image)}"></div>${xs}</div>`;
+    case 'table': return `<div class="s">${top}<h1>${esc(s.title)}</h1><table><tr>${s.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${
+      s.rows.map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join('')}</tr>`).join('')}</table>${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}${xs}</div>`;
+    case 'recap': return `<div class="s">${top}<h1>${esc(s.title)}</h1><ol>${s.items.map(x => `<li><span>${hl(x)}</span></li>`).join('')}</ol>${xs}</div>`;
+    case 'cta': return `<div class="s cta inv">${top}${data.cover_image ? `<div class="pcard" style="background-image:url('${img(data.cover_image)}')"></div>` : ''}
+      <div class="big">Save<br>this.</div><h1>${esc(s.title.replace(/^Save this /i, '').replace(/^for /, 'For '))}</h1>
+      <div class="mark"><svg width="34" height="40" viewBox="0 0 24 28"><path d="M3 2h18v24l-9-6-9 6z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Follow for all 100 days</div>
+      <div class="who">Amol Charles · ${esc(SERIES)}</div>${xs}</div>`;
+    default:
+      if (s._stat) return `<div class="s stat inv">${top}<div class="big">${esc(s._stat)}</div><h1>${esc(s.title)}</h1><p>${hl(s.body)}</p>${xs}</div>`;
+      return `<div class="s">${top}<div class="idx">${String(s._num).padStart(2, '0')}</div><h1>${esc(s.title)}</h1><p>${hl(s.body)}</p>${xs}</div>`;
+  }
+}
+
 (async () => {
   const [id, outArg, style = 'lightpath'] = process.argv.slice(2);
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, '_carousels', `${id}.json`), 'utf8'));
   const out = path.resolve(outArg); fs.mkdirSync(out, { recursive: true });
-  const ac = ACCENTS[data.group || Math.ceil(data.post / 10)];
-  const css = style === 'blueprint' ? blueCss(ac) : lightCss(ac);
-  const make = style === 'blueprint' ? blueSlide : lightSlide;
+  const grp = data.group || Math.ceil(data.post / 10);
+  const ac = (style === 'section' ? ACCENTS_LIGHT : ACCENTS)[grp];
+  const css = { blueprint: blueCss, section: sectionCss }[style]?.(ac) || lightCss(ac);
+  const make = { blueprint: blueSlide, section: sectionSlide }[style] || lightSlide;
   if (style !== 'blueprint') {
     const UNIT = /\b(\d[\d,.:]*\s?(?:dB\/km|dBm|dB|km|nm|mm|ft|%|lbf|lb|Gbps|psf|inches|°F))/;
     let k = 0, stats = 0;
