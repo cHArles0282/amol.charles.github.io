@@ -1,0 +1,61 @@
+{
+  "post": 47,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Inspect before you connect",
+      "sub": "Fiber connector cleaning that works"
+    },
+    {
+      "type": "stake",
+      "title": "The most common fiber fault isn't a break.",
+      "body": "It's dirt."
+    },
+    {
+      "type": "idea",
+      "title": "Dust is bigger than the core",
+      "body": "A single-mode core is about 9 microns. A dust speck can block it, scatter light, or hold ferrules apart."
+    },
+    {
+      "type": "idea",
+      "title": "Dirt spreads",
+      "body": "Mate a clean connector to a dirty one and you have two dirty connectors. High power can burn dirt into glass."
+    },
+    {
+      "type": "idea",
+      "title": "Canned air isn't cleaning",
+      "body": "It can leave propellant residue, and it just moves the particles around."
+    },
+    {
+      "type": "idea",
+      "title": "What clean means",
+      "body": "IEC 61300-3-35 sets pass and fail limits by zone, strictest at the core. Modern probes show green or red."
+    },
+    {
+      "type": "idea",
+      "title": "Never mix APC and UPC",
+      "body": "Mating an 8-degree APC to a flat UPC damages both. No amount of cleaning fixes that loss."
+    },
+    {
+      "type": "recap",
+      "title": "Inspect before connect",
+      "items": [
+        "Inspect the end face",
+        "Dry clean, inspect again",
+        "Still dirty? Wet clean, then dry",
+        "Inspect the port side too",
+        "Re-cap every open port"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next cabinet visit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Ask anyone with years in fiber what the most common fault is. It's not a break. It's dirt.\n\nA microscope costs less than one truck roll. Swipe for why tiny particles matter and the inspect-before-connect routine that prevents most connector faults.\n\nDay 47 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next cabinet visit.\n\n#fiberoptics #fibertesting #telecom"
+}

@@ -1,0 +1,90 @@
+{
+  "post": 43,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": "assets/images/posts/043-otdr-testing-explained-and-how-to-read-a-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Read an OTDR trace",
+      "sub": "How the fiber's radar works"
+    },
+    {
+      "type": "stake",
+      "title": "That spike is your break, 400 m past the closure.",
+      "body": "To a newcomer it looks like a stock chart. To a technician, it's a map."
+    },
+    {
+      "type": "idea",
+      "title": "It works like radar",
+      "body": "A laser pulse goes out. Backscatter from the glass, and reflections from connectors or breaks, come back."
+    },
+    {
+      "type": "idea",
+      "title": "Index of refraction",
+      "body": "Time becomes distance using the fiber's IOR. Enter it wrong and every distance is off by the same ratio."
+    },
+    {
+      "type": "diagram",
+      "title": "OTDR trace and event table",
+      "image": "assets/images/posts/043-otdr-testing-explained-and-how-to-read-a-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Reading the trace",
+      "head": [
+        "You see",
+        "Usually"
+      ],
+      "rows": [
+        [
+          "Steady slope",
+          "Fiber attenuation"
+        ],
+        [
+          "Small step, no spike",
+          "Splice or bend"
+        ],
+        [
+          "Spike and step",
+          "Connector"
+        ],
+        [
+          "Big spike, then noise",
+          "End or break"
+        ],
+        [
+          "Step upwards",
+          "Gainer"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Pulse width trade-off",
+      "body": "Short pulse: fine detail, short reach. Long pulse: long reach, but nearby events blur together."
+    },
+    {
+      "type": "idea",
+      "title": "Use launch cables",
+      "body": "A few hundred metres at each end moves the dead zone off the link, so the end connectors get measured."
+    },
+    {
+      "type": "recap",
+      "title": "OTDR rules",
+      "items": [
+        "Check the IOR",
+        "Test at two wavelengths",
+        "Launch and receive cables",
+        "Add a power meter test"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next test day",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Nearly midnight in a splice van. The screen shows a sloping line with one tall spike. \"That's your break, about 400 metres past the last closure.\"\n\nThat's an OTDR trace, and it's readable once you know the signatures. Swipe for how it works and what each feature means.\n\nDay 43 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next test day.\n\n#fiberoptics #fibertesting #telecom"
+}

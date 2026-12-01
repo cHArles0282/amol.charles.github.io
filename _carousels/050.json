@@ -1,0 +1,61 @@
+{
+  "post": 50,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "What QC catches before the street",
+      "sub": "Reviewing an OSP fiber design package"
+    },
+    {
+      "type": "stake",
+      "title": "Fix it with a mouse, not a bucket truck.",
+      "body": "A reviewer is the last person who can."
+    },
+    {
+      "type": "idea",
+      "title": "The reviewer's real job",
+      "body": "Not redesigning. Confirming the documents agree with each other, with the street, and with the loss budget."
+    },
+    {
+      "type": "idea",
+      "title": "Counts must reconcile",
+      "body": "Every address to a port, every terminal to a splitter output. Map, splice sheet and BOM totals match."
+    },
+    {
+      "type": "idea",
+      "title": "Physics and capacity",
+      "body": "Worst-case address passes the loss budget. No oversubscribed splitter. Slack fits. Clearances and duct fill check out."
+    },
+    {
+      "type": "idea",
+      "title": "Paper and boundaries",
+      "body": "Crossings have permit references. Drawing standards are followed. Survey photos back up the assumptions."
+    },
+    {
+      "type": "idea",
+      "title": "Repeat offenders",
+      "body": "Counts that don't match ports. A terminal on the wrong side of the road. A slack loop that can't fit."
+    },
+    {
+      "type": "recap",
+      "title": "QC checklist",
+      "items": [
+        "Counts reconcile",
+        "Splitters not oversubscribed",
+        "Worst-case loss passes",
+        "Every fiber accounted for",
+        "Clearances, permits, BOM"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next design review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "The print shows a new terminal feeding six homes. The pole has no space, the homes are fed from the next block, and two addresses are an empty lot.\n\nSomewhere, a QC check was skipped. Swipe for what a reviewer checks in an OSP design package and the errors that keep coming back.\n\nDay 50 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next design review.\n\n#fiberoptics #fibertesting #telecom"
+}

@@ -1,0 +1,96 @@
+{
+  "post": 53,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": "assets/images/posts/053-gpon-vs-xgs-pon-speeds-wavelengths-and-w-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "GPON to XGS-PON",
+      "sub": "Faster speeds without touching the street"
+    },
+    {
+      "type": "stake",
+      "title": "Same fiber. Same cabinet. Several times the speed.",
+      "body": "The upgrade swaps a wavelength and a box at each end."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "GPON",
+        "XGS-PON"
+      ],
+      "rows": [
+        [
+          "Standard",
+          "G.984",
+          "G.9807.1"
+        ],
+        [
+          "Downstream",
+          "2.488 Gbps",
+          "~10 Gbps"
+        ],
+        [
+          "Upstream",
+          "1.244 Gbps",
+          "~10 Gbps"
+        ],
+        [
+          "Down wavelength",
+          "1490 nm",
+          "1577 nm"
+        ],
+        [
+          "Up wavelength",
+          "1310 nm",
+          "1270 nm"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Why both can coexist",
+      "body": "Different wavelengths. A coexistence filter at the exchange combines both onto one feeder fiber."
+    },
+    {
+      "type": "idea",
+      "title": "Customer by customer",
+      "body": "Light XGS-PON on the existing splitter, then swap ONTs one home at a time. No digging."
+    },
+    {
+      "type": "diagram",
+      "title": "Wavelengths sharing one fiber",
+      "image": "assets/images/posts/053-gpon-vs-xgs-pon-speeds-wavelengths-and-w-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Why operators upgrade",
+      "body": "Tiers above 1 Gbps, demand for symmetric upload, and XGS-PON optics getting cheaper."
+    },
+    {
+      "type": "idea",
+      "title": "And after that",
+      "body": "The ITU-T is standardising 50G-PON on separate wavelengths, so the same trick can repeat."
+    },
+    {
+      "type": "recap",
+      "title": "Remember",
+      "items": [
+        "Fiber is wavelength-agnostic",
+        "Upgrade the ends, not the street",
+        "Recheck the loss budget",
+        "XG-PON was mostly skipped"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next upgrade plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A technician swaps the box on the wall. The fiber, the cabinet and the street stay untouched. The customer goes from 1 gigabit to several.\n\nSwipe for GPON vs XGS-PON: the speeds, the wavelengths, and why both can run on the same fiber.\n\nDay 53 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next upgrade plan.\n\n#fiberoptics #FTTH #telecom"
+}

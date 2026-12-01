@@ -1,0 +1,81 @@
+{
+  "post": 45,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "When is a loss too high?",
+      "sub": "Splice loss vs connector loss"
+    },
+    {
+      "type": "stake",
+      "title": "0.02 dB at the splice. 0.6 dB at the connector.",
+      "body": "One gets a nod. The other gets a cleaning tool."
+    },
+    {
+      "type": "idea",
+      "title": "A splice is permanent",
+      "body": "Made once by fusing glass. Loss comes from misalignment, a poor cleave, dirt or mode field mismatch."
+    },
+    {
+      "type": "idea",
+      "title": "A connector is convenient",
+      "body": "Two polished ferrules pressed together, exposed every time it's unplugged. Dirt is the usual culprit."
+    },
+    {
+      "type": "table",
+      "title": "What's good, what's bad",
+      "head": [
+        "Joint",
+        "Good",
+        "Bad above"
+      ],
+      "rows": [
+        [
+          "Fusion splice",
+          "0.02–0.05 dB",
+          "0.1 dB"
+        ],
+        [
+          "Mechanical splice",
+          "0.1–0.3 dB",
+          "0.5 dB"
+        ],
+        [
+          "Connector pair",
+          "0.2–0.3 dB",
+          "0.5–0.75 dB"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Reflection fails a splice",
+      "body": "A good fusion splice shows no reflection. A spike means an air gap or crack: redo it, whatever the loss."
+    },
+    {
+      "type": "idea",
+      "title": "The splicer screen estimates",
+      "body": "It's calculated from a camera image. It catches gross errors, but the OTDR has the final say."
+    },
+    {
+      "type": "recap",
+      "title": "When a reading is high",
+      "items": [
+        "Splice: check both directions",
+        "Splice reflecting? Redo it",
+        "Connector: clean and inspect first",
+        "Still high? Suspect ferrule or sleeve"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next acceptance review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A fusion splice reads 0.02 dB and the splicer moves on. A connector reads 0.6 dB and the same technician reaches for a cleaner.\n\nSwipe for typical good and bad values for splices and connectors, and what to do when a reading is high.\n\nDay 45 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next acceptance review.\n\n#fiberoptics #fibertesting #telecom"
+}

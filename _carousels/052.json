@@ -1,0 +1,65 @@
+{
+  "post": 52,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": "assets/images/posts/052-pon-explained-how-one-fiber-serves-dozen-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "One fiber, 32 homes",
+      "sub": "How a passive optical network works"
+    },
+    {
+      "type": "stake",
+      "title": "No power, no cooling, nothing humming.",
+      "body": "Just glass between the exchange and every home."
+    },
+    {
+      "type": "idea",
+      "title": "What passive means",
+      "body": "Between the OLT in the exchange and the ONT at the home there are only fibers, splices and splitters."
+    },
+    {
+      "type": "idea",
+      "title": "Down: everyone hears it",
+      "body": "The OLT sends one stream. The splitter copies it to every ONT, and each reads only its own encrypted frames."
+    },
+    {
+      "type": "idea",
+      "title": "Up: take turns",
+      "body": "ONTs transmit in time slots granted by the OLT. Ranging measures each distance so the slots line up."
+    },
+    {
+      "type": "diagram",
+      "title": "End-to-end PON architecture",
+      "image": "assets/images/posts/052-pon-explained-how-one-fiber-serves-dozen-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Wavelengths on one fiber",
+      "body": "GPON uses 1490 nm downstream and 1310 nm upstream, with 1550 nm reserved for video."
+    },
+    {
+      "type": "idea",
+      "title": "The price: loss",
+      "body": "A 1:32 split costs around 17 dB. GPON class B+ optics allow 28 dB end to end, up to 20 km."
+    },
+    {
+      "type": "recap",
+      "title": "PON in 4 lines",
+      "items": [
+        "One feeder fiber, shared",
+        "The splitter divides the light",
+        "Time slots for upstream",
+        "The loss budget sets the reach"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next FTTH design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "One fiber thinner than a pencil goes into a small cabinet. Thirty-odd drop cables come out. Nothing inside needs power.\n\nThat's a passive optical network. Swipe for how one fiber serves dozens of homes, upstream and down, and what the splitter costs in loss.\n\nDay 52 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next FTTH design.\n\n#fiberoptics #FTTH #telecom"
+}

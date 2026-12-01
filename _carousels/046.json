@@ -1,0 +1,86 @@
+{
+  "post": 46,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Bends steal light",
+      "sub": "Bend radius and bend-insensitive fiber"
+    },
+    {
+      "type": "stake",
+      "title": "A cable tie can take a customer offline.",
+      "body": "Nothing breaks. The light just leaks out, at the longer wavelength first."
+    },
+    {
+      "type": "idea",
+      "title": "Why bends leak",
+      "body": "On the outside of a curve, light meets the core boundary too steeply to reflect back, and escapes."
+    },
+    {
+      "type": "idea",
+      "title": "The wavelength clue",
+      "body": "Loss that grows from 1310 to 1550 to 1625 nm is a bend. Loss that stays the same is a splice."
+    },
+    {
+      "type": "idea",
+      "title": "Two different limits",
+      "body": "Cable: about 10× diameter at rest, 20× while pulling. Fiber: set by its ITU-T type. Check the datasheet."
+    },
+    {
+      "type": "table",
+      "title": "Fiber bend ratings",
+      "head": [
+        "Type",
+        "Min. radius",
+        "Use"
+      ],
+      "rows": [
+        [
+          "G.652.D",
+          "30 mm",
+          "Feeder, distribution"
+        ],
+        [
+          "G.657.A1",
+          "10 mm",
+          "Access, drops"
+        ],
+        [
+          "G.657.A2",
+          "7.5 mm",
+          "Drops, cabinets"
+        ],
+        [
+          "G.657.B3",
+          "5 mm",
+          "Tight indoor routes"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Not a licence",
+      "body": "Bend-insensitive fiber protects the glass, not the cable. A crushed drop still fails mechanically."
+    },
+    {
+      "type": "recap",
+      "title": "Where to look first",
+      "items": [
+        "Tight slack coils",
+        "Closure trays with no spare",
+        "Cabinet doors and cable ties",
+        "Wall staples and duct lips"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next install",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A drop cinched to a pole bracket like a bent coat hanger. A patch cord trapped in a cabinet door. Nothing is broken, but light is leaking.\n\nSwipe for why bends leak light, the wavelength clue that gives them away, and what bend-insensitive fiber does and doesn't fix.\n\nDay 46 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next install.\n\n#fiberoptics #fibertesting #telecom"
+}

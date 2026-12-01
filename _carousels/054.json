@@ -1,0 +1,80 @@
+{
+  "post": 54,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Three parts make every PON",
+      "sub": "OLT, splitter and ONT explained"
+    },
+    {
+      "type": "stake",
+      "title": "Everything else is just cable.",
+      "body": "Explain these three and you can explain any PON design."
+    },
+    {
+      "type": "idea",
+      "title": "OLT: the brain",
+      "body": "Line cards in the exchange. Ranges each ONT, allocates upstream slots, encrypts, provisions, and uplinks to the core."
+    },
+    {
+      "type": "idea",
+      "title": "Splitter: the passive middle",
+      "body": "One input, many outputs. FBT for small ratios, PLC for 1:8 and up. No power, almost nothing to fail."
+    },
+    {
+      "type": "idea",
+      "title": "ONT: the box on the wall",
+      "body": "Turns light into Ethernet, often with Wi-Fi and voice. Powered by the customer, registered by serial number."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "Part",
+        "Where",
+        "Power?"
+      ],
+      "rows": [
+        [
+          "OLT",
+          "Exchange or hut",
+          "Yes"
+        ],
+        [
+          "Splitter",
+          "Cabinet, closure, riser",
+          "No"
+        ],
+        [
+          "ONT",
+          "Customer premises",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Names vary",
+      "body": "ONU is used interchangeably with ONT. Australia's NBN calls it an NTD."
+    },
+    {
+      "type": "recap",
+      "title": "In one line each",
+      "items": [
+        "OLT controls the PON",
+        "Splitter shares the fiber",
+        "ONT serves the customer"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next PON explainer",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Follow one yellow patch cord out of the exchange and it ends, kilometres later, at a box on someone's wall. Only one other part in between matters.\n\nSwipe for the OLT, the splitter and the ONT: what each does and where it lives.\n\nDay 54 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next PON explainer.\n\n#fiberoptics #FTTH #telecom"
+}

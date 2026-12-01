@@ -1,0 +1,72 @@
+{
+  "post": 48,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why a splice can gain light",
+      "sub": "Bidirectional OTDR and the gainer"
+    },
+    {
+      "type": "stake",
+      "title": "One end says +0.08 dB. The other says 0.25 dB.",
+      "body": "Same splice. Both traces tell the truth, and both are wrong."
+    },
+    {
+      "type": "idea",
+      "title": "OTDRs infer loss",
+      "body": "They compare backscatter before and after a splice. That only works if both fibers scatter the same."
+    },
+    {
+      "type": "idea",
+      "title": "Fibers differ",
+      "body": "Different batches or makers scatter differently. Into a higher-scatter fiber, the trace steps up: a gainer."
+    },
+    {
+      "type": "table",
+      "title": "Average both directions",
+      "head": [
+        "From A",
+        "From B",
+        "True loss"
+      ],
+      "rows": [
+        [
+          "−0.08 dB",
+          "0.25 dB",
+          "0.085 dB"
+        ]
+      ],
+      "note": "The error is equal and opposite, so the average is the real loss."
+    },
+    {
+      "type": "idea",
+      "title": "G.652 to G.657 joints",
+      "body": "Splices into bend-insensitive drop fiber often look suspicious from one end. Averaging sorts it out."
+    },
+    {
+      "type": "idea",
+      "title": "Test it properly",
+      "body": "Launch and receive cables, identical settings from both ends, clearly named files, and software to average."
+    },
+    {
+      "type": "recap",
+      "title": "Bidirectional rules",
+      "items": [
+        "Never judge a gainer alone",
+        "Test from both ends",
+        "Same settings each way",
+        "Report the average, keep both traces"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next backbone test",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "From one end the splice gains 0.08 dB. From the other it loses 0.25 dB and fails. The splicer and the inspector are both right, and both wrong.\n\nSwipe for why OTDR gainers happen and how bidirectional averaging gives the true splice loss.\n\nDay 48 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next backbone test.\n\n#fiberoptics #fibertesting #telecom"
+}

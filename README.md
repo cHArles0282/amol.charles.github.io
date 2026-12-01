@@ -20,7 +20,7 @@ Telecom and fiber blog, built with Jekyll (Minimal Mistakes) and deployed to Git
 
 ## One-time setup
 
-GitHub → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+GitHub → Settings → Pages → Build and deployment → Source: **GitHub Actions**. Custom domain: **amolcharles.com** (set in the same Pages screen, with Enforce HTTPS).
 
 ## Instagram carousels and LinkedIn PDFs
 
