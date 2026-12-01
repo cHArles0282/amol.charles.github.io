@@ -5,7 +5,12 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const SERIES = process.env.SERIES_NAME || '100 Days of Fiber';
-const SITE = process.env.SITE_URL || 'https://charles0282.github.io/datascientist.github.io';
+// Site address comes from _config.yml (url + baseurl), so renaming the repo or adding a domain needs no code change.
+const SITE = process.env.SITE_URL || (() => {
+  const cfg = fs.readFileSync(path.join(__dirname, '..', '_config.yml'), 'utf8');
+  const get = k => ((cfg.match(new RegExp('^' + k + '\\s*:\\s*"?([^"#\\n]*)"?', 'm')) || [])[1] || '').trim();
+  return get('url') + get('baseurl');
+})();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = p => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, p)).toString('base64');
 

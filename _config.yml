@@ -21,8 +21,8 @@ title_separator          : "-"
 name                     : "Amol Charles"
 description              : "Practical notes on fiber networks, outside plant and telecom project delivery."
 url                      : "https://charles0282.github.io"
-baseurl                  : "/datascientist.github.io" # repo is a project site; set to "" if renamed to <user>.github.io or given a custom domain
-repository               : "cHArles0282/datascientist.github.io"
+baseurl                  : "/amol.charles.github.io" # = repo name for a project site; "" for <user>.github.io or a custom domain
+repository               : "cHArles0282/amol.charles.github.io"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
 masthead_title           : # overrides the website title displayed in the masthead, use " " for no title
