@@ -33,21 +33,21 @@ body{width:${W}px;height:${H}px;overflow:hidden;font-family:Inter,'DejaVu Sans',
 .bar i{display:block;height:100%;border-radius:3px;background:var(--ac);box-shadow:0 0 18px var(--ac)}
 .ghost{position:absolute;right:70px;top:150px;font-size:300px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:3px color-mix(in srgb,var(--ac) 45%,transparent);opacity:.55}
 h1{font-size:92px;line-height:1.02;font-weight:900;letter-spacing:-1.5px;margin-top:150px;position:relative}
-h1 .u{background:linear-gradient(transparent 62%, color-mix(in srgb,var(--ac) 55%,transparent) 62%)}
+h1 .u{color:var(--ac);text-shadow:0 0 40px color-mix(in srgb,var(--ac) 50%,transparent)}
 p{font-size:50px;line-height:1.36;color:rgba(255,255,255,.82);margin-top:56px;max-width:860px}
 .hl{color:var(--ac);font-weight:800;text-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent)}
 svg.fiber{position:absolute;left:0;top:0;pointer-events:none}
-.cover .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.15) brightness(.85)}
-.cover .tint{position:absolute;inset:0;background:var(--ac);mix-blend-mode:multiply;opacity:.55}
-.cover .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,15,.2),rgba(7,9,15,.55) 35%,#07090f 70%)}
-.cover .txt{position:absolute;left:110px;right:110px;top:560px}
-.cover h1{font-size:128px;margin-top:0}
+.cover .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.1) contrast(1.05) brightness(.85)}
+.cover .tint{position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 35%,transparent),transparent 45%);mix-blend-mode:screen}
+.cover .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,15,.65) 0,rgba(7,9,15,0) 18%,rgba(7,9,15,0) 38%,rgba(7,9,15,.85) 58%,#07090f 72%)}
+.cover .txt{position:absolute;left:110px;right:110px;top:620px}
+.cover h1{font-size:118px;margin-top:0}
 .cover p{font-size:46px}
 .sticker{position:absolute;right:90px;top:200px;width:250px;height:250px;border-radius:50%;background:var(--ac);color:#07090f;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 0 60px color-mix(in srgb,var(--ac) 60%,transparent);font-weight:900}
 .sticker small{font-size:30px;letter-spacing:3px}.sticker span{font-size:110px;line-height:.9}.sticker em{font-style:normal;font-size:26px;letter-spacing:2px}
-.swipe{position:absolute;right:110px;bottom:330px;font-size:40px;font-weight:800;color:var(--ac)}
+.swipe{position:absolute;right:110px;bottom:70px;font-size:40px;font-weight:800;color:var(--ac)}
 .stake h1{font-size:110px;margin-top:230px}
-.card{margin-top:60px;background:#fff;border-radius:28px;padding:26px;height:720px;display:flex;align-items:center;box-shadow:0 0 0 4px var(--ac),0 0 70px color-mix(in srgb,var(--ac) 40%,transparent)}
+.card{margin-top:60px;background:#fff;border-radius:28px;padding:26px;height:580px;display:flex;align-items:center;box-shadow:0 0 0 4px var(--ac),0 0 70px color-mix(in srgb,var(--ac) 40%,transparent)}
 .card img{width:100%;max-height:100%;object-fit:contain}
 .rows{margin-top:56px;display:flex;flex-direction:column;gap:16px}
 .row{display:grid;gap:18px;align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:20px;padding:22px 28px;font-size:38px;line-height:1.2}
@@ -57,9 +57,16 @@ svg.fiber{position:absolute;left:0;top:0;pointer-events:none}
 ol{list-style:none;margin-top:56px}
 li{display:flex;gap:30px;align-items:center;font-size:46px;font-weight:600;padding:18px 0}
 li:before{content:'';flex:none;width:44px;height:44px;border-radius:50%;background:var(--ac) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12l5 5 9-10' fill='none' stroke='%2307090f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/70% no-repeat;box-shadow:0 0 20px var(--ac)}
+.num{width:118px;height:118px;border-radius:50%;background:var(--ac);color:#07090f;font-size:62px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:30px;box-shadow:0 0 50px color-mix(in srgb,var(--ac) 55%,transparent)}
+.num + h1{margin-top:48px}
+.stat .big{font-size:200px;font-weight:900;line-height:1;letter-spacing:-6px;margin-top:150px;color:var(--ac);text-shadow:0 0 60px color-mix(in srgb,var(--ac) 60%,transparent);white-space:nowrap}
+.stat h1{font-size:72px;margin-top:40px}
+.stat p{font-size:46px;margin-top:36px}
+.pcard{position:absolute;right:100px;top:200px;width:340px;height:420px;border-radius:30px;background-size:cover;background-position:center;transform:rotate(5deg);box-shadow:0 0 0 6px var(--ac),0 30px 80px rgba(0,0,0,.6)}
+.who{font-size:34px;font-weight:700;margin-top:46px;color:#fff}.who b{color:var(--ac)}
 .cta{text-align:left}
-.cta .big{font-size:230px;font-weight:900;line-height:.9;letter-spacing:-6px;margin-top:160px;color:var(--ac);text-shadow:0 0 50px color-mix(in srgb,var(--ac) 55%,transparent)}
-.cta h1{font-size:64px;margin-top:30px}
+.cta .big{font-size:172px;font-weight:900;line-height:.92;letter-spacing:-5px;margin-top:70px;color:var(--ac);text-shadow:0 0 50px color-mix(in srgb,var(--ac) 55%,transparent)}
+.cta h1{font-size:64px;margin-top:150px}
 .cta .arrow{position:absolute;right:120px;bottom:150px;width:170px;height:170px}
 `;
 }
@@ -89,9 +96,11 @@ function lightSlide(s, i, n, data, ac) {
         s.rows.map(r => `<div class="row" style="${cols}">${r.map(c => `<span>${hl(c)}</span>`).join('')}</div>`).join('')}</div>${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}${fiber}</div>`;
     }
     case 'recap': return `<div class="s">${top}${ghost}<h1>${esc(s.title)}</h1><ol>${s.items.map(x => `<li><span>${hl(x)}</span></li>`).join('')}</ol>${fiber}</div>`;
-    case 'cta': return `<div class="s cta">${top}<div class="big">SAVE<br>THIS.</div><h1>${esc(s.title.replace(/^Save this /i, '').replace(/^for /, 'For '))}</h1><p>Follow along for all 100 days.</p>
+    case 'cta': return `<div class="s cta">${top}${data.cover_image ? `<div class="pcard" style="background-image:url('${img(data.cover_image)}')"></div>` : ''}<div class="big">SAVE<br>THIS.</div><h1>${esc(s.title.replace(/^Save this /i, '').replace(/^for /, 'For '))}</h1><p>Follow along for all 100 days.</p><div class="who">Amol Charles · <b>${esc(SERIES)}</b></div>
       <svg class="arrow" viewBox="0 0 100 100"><path d="M15 15 C 60 20, 80 45, 82 82" stroke="${ac}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M66 70 L82 86 L96 66" stroke="${ac}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${fiber}</div>`;
-    default: return `<div class="s">${top}${ghost}<h1>${esc(s.title)}</h1><p>${hl(s.body)}</p>${fiber}</div>`;
+    default:
+      if (s._stat) return `<div class="s stat">${top}<div class="big">${esc(s._stat)}</div><h1>${esc(s.title)}</h1><p>${hl(s.body)}</p>${fiber}</div>`;
+      return `<div class="s">${top}<div class="num">${s._num}</div><h1>${esc(s.title)}</h1><p>${hl(s.body)}</p>${fiber}</div>`;
   }
 }
 
@@ -170,6 +179,16 @@ function blueSlide(s, i, n, data) {
   const ac = ACCENTS[data.group || Math.ceil(data.post / 10)];
   const css = style === 'blueprint' ? blueCss(ac) : lightCss(ac);
   const make = style === 'blueprint' ? blueSlide : lightSlide;
+  if (style !== 'blueprint') {
+    const UNIT = /\b(\d[\d,.:]*\s?(?:dB\/km|dBm|dB|km|nm|mm|ft|%|lbf|lb|Gbps|psf|inches|°F))/;
+    let k = 0, stats = 0;
+    for (const s of data.slides) {
+      if (s.type !== 'idea') continue;
+      s._num = ++k;
+      const m = (s.body.match(UNIT) || [])[1];
+      if (m && m.length <= 11 && stats < 2 && k % 2 === 1) { s._stat = m; stats++; }
+    }
+  }
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: W, height: H } });
   for (const [i, s] of data.slides.entries()) {
     await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}</style>${make(s, i, data.slides.length, data, ac)}`, { waitUntil: 'networkidle' });
