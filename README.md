@@ -26,4 +26,10 @@ GitHub → Settings → Pages → Build and deployment → Source: **GitHub Acti
 
 - `_carousels/NNN.json` holds the slide copy and caption for post NNN (cover, stake, one idea per slide, recap, CTA).
 - `node scripts/render_carousel.js 012` renders 1080x1350 JPEG slides plus `caption.txt` (Instagram), and `NNN-linkedin.pdf` plus `linkedin.txt` (LinkedIn document post), into `_site_carousels/012/`.
-- Automatic posting to Instagram is not wired up yet: it needs a Business/Creator account linked to a Facebook Page.
+- `.github/workflows/instagram-carousel.yml` posts the carousel for that day's blog post every day at 19:30 IST,
+  using the `IG_ACCESS_TOKEN` secret (Instagram API with Instagram Login). Slides are served from the `ig-media`
+  branch; `posted.txt` there records which days are already on Instagram, so nothing is posted twice.
+- Manual run: Actions → "Post daily carousel to Instagram" → Run workflow. "Dry run" (on by default) builds the
+  carousel on Instagram but does not publish it.
+- The token is renewed every Monday. Saving the renewed token needs a `GH_SECRETS_PAT` secret
+  (fine-grained token, this repo only, permission "Secrets: read and write").
