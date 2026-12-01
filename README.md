@@ -25,7 +25,8 @@ GitHub → Settings → Pages → Build and deployment → Source: **GitHub Acti
 ## Instagram carousels and LinkedIn PDFs
 
 - `_carousels/NNN.json` holds the slide copy and caption for post NNN (cover, stake, one idea per slide, recap, CTA).
-- `node scripts/render_carousel.js 012` renders 1080x1350 JPEG slides plus `caption.txt` (Instagram), and `NNN-linkedin.pdf` plus `linkedin.txt` (LinkedIn document post), into `_site_carousels/012/`.
+- `node scripts/render_carousel_v2.js 012 outDir lightpath` renders the current design (days 1-70: `lightpath`, days 71-100: `section`).
+  The older `scripts/render_carousel.js 012` renders the original plain design plus a LinkedIn PDF and `linkedin.txt`, into `_site_carousels/012/`.
 - `.github/workflows/instagram-carousel.yml` posts the carousel for that day's blog post every day at 19:30 IST,
   using the `IG_ACCESS_TOKEN` secret (Instagram API with Instagram Login). Slides are served from the `ig-media`
   branch; `posted.txt` there records which days are already on Instagram, so nothing is posted twice.

@@ -68,8 +68,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --silent playwright@1.48.2
           npx playwright install --with-deps chromium
           cd "$GITHUB_WORKSPACE"
-          n=$(printf %03d "${{ steps.pick.outputs.day }}")
-          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/render_carousel.js "$n" "$RUNNER_TEMP/slides"
+          day="${{ steps.pick.outputs.day }}"; n=$(printf %03d "$day")
+          # Days 1-70: Light Path (dark). Days 71-100: Cross-Section (light).
+          style=lightpath; [ "$day" -ge 71 ] && style=section
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/render_carousel_v2.js "$n" "$RUNNER_TEMP/slides" "$style"
 
       - name: Upload slides to the ig-media branch
         if: steps.pick.outputs.day != 'none' && steps.pick.outputs.day != ''
