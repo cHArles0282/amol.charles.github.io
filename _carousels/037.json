@@ -1,0 +1,86 @@
+{
+  "post": 37,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": "assets/images/posts/037-fusion-vs-mechanical-splicing-pros-cons--photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fusion or mechanical splice?",
+      "sub": "Pros, cons and when to use each"
+    },
+    {
+      "type": "stake",
+      "title": "2 a.m., a cable down, two ways to fix it.",
+      "body": "One needs a powered splicer. The other is a small plastic sleeve."
+    },
+    {
+      "type": "idea",
+      "title": "Fusion: melt and join",
+      "body": "Strip, clean, cleave, align by camera, then an electric arc fuses the glass. A heat-shrink sleeve protects it."
+    },
+    {
+      "type": "idea",
+      "title": "Mechanical: hold and gel",
+      "body": "Two cleaved ends meet in a precision groove. Index-matching gel bridges the gap. No power needed."
+    },
+    {
+      "type": "diagram",
+      "title": "Fusion vs mechanical splicing",
+      "image": "assets/images/posts/037-fusion-vs-mechanical-splicing-pros-cons--diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Fusion",
+        "Mechanical"
+      ],
+      "rows": [
+        [
+          "Loss",
+          "Under 0.1 dB",
+          "A few tenths"
+        ],
+        [
+          "Reflection",
+          "Very low",
+          "Higher"
+        ],
+        [
+          "Equipment",
+          "Splicer + power",
+          "Hand tools"
+        ],
+        [
+          "Lifespan",
+          "Permanent",
+          "Often temporary"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Where mechanical fits",
+      "body": "Emergency restoration, small indoor jobs, and field-installable connectors at the customer end."
+    },
+    {
+      "type": "recap",
+      "title": "The rule",
+      "items": [
+        "Fusion is the standard",
+        "Mechanical is the planned exception",
+        "Replace restoration splices later",
+        "Record which is where"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next repair kit check",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A storm brings a cable down at 2 a.m. One technician sets up a fusion splicer. The other grabs a small plastic sleeve.\n\nBoth make a splice, with very different loss and lifespan. Swipe for fusion vs mechanical and when each one belongs.\n\nDay 37 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next repair kit check.\n\n#fiberoptics #fibersplicing #telecom"
+}

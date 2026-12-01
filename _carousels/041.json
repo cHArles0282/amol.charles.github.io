@@ -1,0 +1,90 @@
+{
+  "post": 41,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": "assets/images/posts/041-how-fiber-loses-light-and-why-we-measure-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber loss, in plain dB",
+      "sub": "How fiber loses light, and how we measure it"
+    },
+    {
+      "type": "stake",
+      "title": "Minus 23.4 at the terminal. Good or bad?",
+      "body": "Almost everything in fiber testing comes back to decibels."
+    },
+    {
+      "type": "idea",
+      "title": "Scattering",
+      "body": "Tiny density variations scatter light. G.652 fiber loses about 0.35 dB/km at 1310 nm and 0.2 dB/km at 1550 nm."
+    },
+    {
+      "type": "idea",
+      "title": "Absorption and bending",
+      "body": "Impurities absorb some wavelengths. Light that hits the core boundary too steeply escapes at bends."
+    },
+    {
+      "type": "diagram",
+      "title": "How fiber loses light",
+      "image": "assets/images/posts/041-how-fiber-loses-light-and-why-we-measure-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "dB to power left",
+      "head": [
+        "Loss",
+        "Power left"
+      ],
+      "rows": [
+        [
+          "1 dB",
+          "~79%"
+        ],
+        [
+          "3 dB",
+          "~50%"
+        ],
+        [
+          "10 dB",
+          "10%"
+        ],
+        [
+          "20 dB",
+          "1%"
+        ],
+        [
+          "30 dB",
+          "0.1%"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "dBm is a level",
+      "body": "Power meters read dBm against 1 mW. 0 dBm is 1 mW, so −23.4 dBm is small but healthy."
+    },
+    {
+      "type": "idea",
+      "title": "Test at two wavelengths",
+      "body": "Passes at 1310 but fails at 1550? Almost always a bend, because bends punish longer wavelengths."
+    },
+    {
+      "type": "recap",
+      "title": "Remember",
+      "items": [
+        "dB is a difference",
+        "dBm is a level",
+        "Losses in dB just add up",
+        "3 dB is half the power"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next test day",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "\"Minus twenty-three point four at the terminal.\" If that sounds like a bad reading, this one is for you.\n\nDecibels make fiber loss easy to add up once they click. Swipe for why glass loses light, the dB table worth memorising, and the dB vs dBm difference.\n\nDay 41 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next test day.\n\n#fiberoptics #fibertesting #telecom"
+}

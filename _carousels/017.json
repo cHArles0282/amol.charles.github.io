@@ -1,0 +1,79 @@
+{
+  "post": 17,
+  "group": 2,
+  "day_label": "Aerial & poles",
+  "cover_image": "assets/images/posts/017-understanding-clearances-on-a-utility-po-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Every inch on a pole counts",
+      "sub": "Utility pole clearances explained"
+    },
+    {
+      "type": "stake",
+      "title": "One wrong height fails the permit, or worse.",
+      "body": "Every cable on a joint-use pole is checked against a clearance rule."
+    },
+    {
+      "type": "idea",
+      "title": "Three zones, top to bottom",
+      "body": "Supply space for power. Comms space for telephone, cable TV and fiber. A safety zone kept empty between them."
+    },
+    {
+      "type": "idea",
+      "title": "The 40-inch safety zone",
+      "body": "US NESC: 40 inches at the pole from the lowest power conductor to the highest comms cable. 30 inches at mid-span."
+    },
+    {
+      "type": "idea",
+      "title": "Watch the streetlights",
+      "body": "Streetlight brackets and their wiring count as supply equipment. They are a common reason clearances fail."
+    },
+    {
+      "type": "idea",
+      "title": "12 inches between neighbours",
+      "body": "Each comms attachment needs 12 inches from the next at the pole. Overlashed cables share one attachment."
+    },
+    {
+      "type": "diagram",
+      "title": "Clearances on one pole",
+      "image": "assets/images/posts/017-understanding-clearances-on-a-utility-po-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Minimum ground clearance",
+      "head": [
+        "Below the cable",
+        "Comms cable"
+      ],
+      "rows": [
+        [
+          "Roads, alleys, driveways",
+          "15.5 ft"
+        ],
+        [
+          "Pedestrian-only areas",
+          "9.5 ft"
+        ]
+      ],
+      "note": "Measured at maximum sag. Local owners often ask for more."
+    },
+    {
+      "type": "recap",
+      "title": "Clearance checklist",
+      "items": [
+        "40 in below power at the pole",
+        "30 in at mid-span",
+        "12 in between comms cables",
+        "15.5 ft over roads, at max sag"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next pole survey",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Every number a pole surveyor reads off the measuring rod is checked against a clearance rule.\n\nThe 40-inch safety zone, 12 inches between comms cables, 15.5 ft over roads at maximum sag. Swipe for the zones on a pole and the rules that decide where your fiber can go.\n\nDay 17 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next pole survey.\n\n#fiberoptics #outsideplant #aerialfiber"
+}

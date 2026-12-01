@@ -1,0 +1,96 @@
+{
+  "post": 23,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/023-micro-trenching-for-fiber-narrow-cuts-fa-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "A finger-wide cut for fiber",
+      "sub": "Micro-trenching, its speed and its risks"
+    },
+    {
+      "type": "stake",
+      "title": "It moves risk from build day to the years after.",
+      "body": "Fast to build. Exposed for as long as the road exists."
+    },
+    {
+      "type": "idea",
+      "title": "What a micro-trench is",
+      "body": "A slot a few centimetres wide, cut into the pavement layers. Microducts go in, then grout or sealant."
+    },
+    {
+      "type": "idea",
+      "title": "Why it's fast",
+      "body": "Saw, duct and reinstatement in one pass behind one machine. No spoil hauling, no compaction, no plated driveways."
+    },
+    {
+      "type": "idea",
+      "title": "Resurfacing is the risk",
+      "body": "A standard mill can remove the top asphalt layer, and the fiber with it. Utility repair cuts can slice through too."
+    },
+    {
+      "type": "diagram",
+      "title": "Micro-trench vs conventional trench",
+      "image": "assets/images/posts/023-micro-trenching-for-fiber-narrow-cuts-fa-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "How it compares",
+      "head": [
+        "",
+        "Micro",
+        "Trench",
+        "HDD"
+      ],
+      "rows": [
+        [
+          "Disruption",
+          "Very low",
+          "High",
+          "Low"
+        ],
+        [
+          "Daily output",
+          "High",
+          "Low-med",
+          "Medium"
+        ],
+        [
+          "Cover",
+          "Shallow",
+          "Deep",
+          "Deep"
+        ],
+        [
+          "Resurfacing risk",
+          "High",
+          "Low",
+          "Very low"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Approval varies by place",
+      "body": "Welcome in one US city, banned in the next. India actively promotes it. Australia uses it selectively."
+    },
+    {
+      "type": "recap",
+      "title": "Before you micro-trench",
+      "items": [
+        "Get the road owner's approval",
+        "Stay in the gutter line if required",
+        "Seal the cut properly",
+        "Design for future repairs"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next urban build",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "After a micro-trenching crew passes, all that's left is a thin dark line in the asphalt. Under it is fiber for the whole street.\n\nIt's fast, but shallow cover means road milling and utility cuts become the risk. Swipe for how it compares with trenching and HDD.\n\nDay 23 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next urban build.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

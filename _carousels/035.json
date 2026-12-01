@@ -1,0 +1,82 @@
+{
+  "post": 35,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why unlit fiber is valuable",
+      "sub": "Dark fiber, leases and IRUs"
+    },
+    {
+      "type": "stake",
+      "title": "Most of a new cable is dark on day one.",
+      "body": "That idle glass can become a product of its own."
+    },
+    {
+      "type": "idea",
+      "title": "Lit vs dark",
+      "body": "Same glass. Lit fiber has electronics sending light through it. Dark fiber has nothing attached yet."
+    },
+    {
+      "type": "idea",
+      "title": "Why build extra",
+      "body": "The trench, duct or strand costs far more than the glass. Spare fibers now beat a second build later."
+    },
+    {
+      "type": "idea",
+      "title": "Who leases it",
+      "body": "Mobile operators for backhaul, data centers linking sites, enterprises, universities and smaller ISPs."
+    },
+    {
+      "type": "idea",
+      "title": "They want control",
+      "body": "On dark fiber the customer picks the optics and capacity, and can go from 10 to 400 Gb/s without asking."
+    },
+    {
+      "type": "table",
+      "title": "How it's sold",
+      "head": [
+        "Model",
+        "Term"
+      ],
+      "rows": [
+        [
+          "Short-term lease",
+          "Months to a few years"
+        ],
+        [
+          "IRU",
+          "Often 10 to 20 years"
+        ],
+        [
+          "Own build",
+          "Permanent"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "What's an IRU?",
+      "body": "Indefeasible right of use: long-term exclusive rights to specific strands, mostly paid up front. It can't be taken back."
+    },
+    {
+      "type": "recap",
+      "title": "For designers",
+      "items": [
+        "Plan past the first customer",
+        "Design splice points for handover",
+        "Leave slack",
+        "Keep clean records"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next route plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Open a closure on a major route and you may find a 288-fiber cable with only a couple of tubes spliced. The rest is dark.\n\nThat idle glass can be one of an operator's most valuable assets. Swipe for who leases dark fiber, why, and what an IRU actually is.\n\nDay 35 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next route plan.\n\n#fiberoptics #fibersplicing #telecom"
+}

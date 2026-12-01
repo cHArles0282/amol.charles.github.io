@@ -1,0 +1,86 @@
+{
+  "post": 28,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Pull it or blow it?",
+      "sub": "Two ways to place fiber in conduit"
+    },
+    {
+      "type": "stake",
+      "title": "Same job, two very different methods.",
+      "body": "Getting fiber from one end of a conduit to the other."
+    },
+    {
+      "type": "idea",
+      "title": "Pulling: rope and winch",
+      "body": "A rope pulls the cable through a pulling eye and swivel. Lubricant goes on as the cable enters."
+    },
+    {
+      "type": "idea",
+      "title": "Tension is the limit",
+      "body": "Bends multiply the force at the front of the cable. Overpulling can stretch fibers with no visible damage."
+    },
+    {
+      "type": "idea",
+      "title": "Blowing: air does the work",
+      "body": "Drive wheels push while compressed air drags along the whole cable. It almost floats through bends."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Pulling",
+        "Blowing"
+      ],
+      "rows": [
+        [
+          "Duct",
+          "Conventional",
+          "Microduct, lubricated"
+        ],
+        [
+          "Many bends",
+          "Poor",
+          "Good"
+        ],
+        [
+          "Force on cable",
+          "High, at front",
+          "Low, spread out"
+        ],
+        [
+          "Clean sealed duct",
+          "Helpful",
+          "Essential"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "What damages cable",
+      "body": "Too tight a bend at the entry, too much tension or speed, and ducts full of water or grit."
+    },
+    {
+      "type": "recap",
+      "title": "Pick the method",
+      "items": [
+        "Microduct? Blow",
+        "Lots of bends? Blow",
+        "Old conventional conduit? Pull",
+        "Either way, respect the limits"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next install plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "One crew has a winch and a rope. Another has a compressor and a hissing duct. Same job: get fiber through a conduit.\n\nPulling concentrates force at the front of the cable. Blowing spreads it along the whole length. Swipe for when to use each and what damages cable either way.\n\nDay 28 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next install plan.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

@@ -1,0 +1,86 @@
+{
+  "post": 32,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": "assets/images/posts/032-single-mode-vs-multimode-fiber-core-size-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Single-mode or multimode?",
+      "sub": "Core size, distance and the colour code"
+    },
+    {
+      "type": "stake",
+      "title": "The patch cord colour tells you how far light goes.",
+      "body": "Yellow or aqua decides the reach and what equipment plugs in."
+    },
+    {
+      "type": "idea",
+      "title": "The core is the difference",
+      "body": "Both have 125 micron cladding. Single-mode core: about 9 microns. Multimode: 50 or 62.5 microns."
+    },
+    {
+      "type": "idea",
+      "title": "Why multimode runs short",
+      "body": "Light takes many paths in a wide core and arrives at different times. Modal dispersion limits the reach."
+    },
+    {
+      "type": "diagram",
+      "title": "Single-mode vs multimode core",
+      "image": "assets/images/posts/032-single-mode-vs-multimode-fiber-core-size-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Single-mode",
+        "Multimode"
+      ],
+      "rows": [
+        [
+          "Core",
+          "~9 µm",
+          "50 µm"
+        ],
+        [
+          "Wavelength",
+          "1310, 1550 nm",
+          "850 nm"
+        ],
+        [
+          "Reach",
+          "Tens of km",
+          "Hundreds of m"
+        ],
+        [
+          "Jacket",
+          "Yellow",
+          "Aqua"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Never mix them",
+      "body": "A single-mode laser into multimode causes mode delay. A multimode source into 9 microns loses most of its light."
+    },
+    {
+      "type": "recap",
+      "title": "The rule of thumb",
+      "items": [
+        "Goes outside? Single-mode",
+        "One room, a few hundred m? Multimode can work",
+        "Check the equipment first",
+        "Label both ends"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Yellow patch cords and aqua ones aren't decoration. They tell you whether the glass is single-mode or multimode.\n\nThat decides how far light travels and which transceivers fit. Swipe for the core sizes, the reach, and the rule of thumb for which to use.\n\nDay 32 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next design.\n\n#fiberoptics #fibersplicing #telecom"
+}

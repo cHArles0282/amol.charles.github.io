@@ -1,0 +1,97 @@
+{
+  "post": 24,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/024-direct-buried-cable-plowing-for-rural-fi-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber laid at walking pace",
+      "sub": "Direct-buried cable plowing for rural routes"
+    },
+    {
+      "type": "stake",
+      "title": "No trench. No spoil. Just a seam in the turf.",
+      "body": "For long rural routes, plowing is often the fastest and cheapest option."
+    },
+    {
+      "type": "idea",
+      "title": "How a plow works",
+      "body": "A vibrating blade slides through the soil. Cable runs down a chute behind it and lands at the bottom of the slot."
+    },
+    {
+      "type": "idea",
+      "title": "Locate ahead of the blade",
+      "body": "The operator can't see what the blade is about to meet. Pothole every crossing first."
+    },
+    {
+      "type": "idea",
+      "title": "Armor up",
+      "body": "With no conduit, the cable protects itself: steel or heavy dielectric armor against crushing and rodents."
+    },
+    {
+      "type": "diagram",
+      "title": "Inside a vibratory plow",
+      "image": "assets/images/posts/024-direct-buried-cable-plowing-for-rural-fi-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Tracer wire is essential",
+      "body": "Glass can't be located. Lay a tracer wire with the cable, and carry spare fibers from day one."
+    },
+    {
+      "type": "table",
+      "title": "Plow vs the others",
+      "head": [
+        "",
+        "Plow",
+        "Trench",
+        "HDD"
+      ],
+      "rows": [
+        [
+          "Soft-ground speed",
+          "Very high",
+          "Low",
+          "Medium"
+        ],
+        [
+          "Restoration",
+          "Minimal",
+          "Significant",
+          "Minimal"
+        ],
+        [
+          "In rock",
+          "Poorly",
+          "With effort",
+          "Rock tools"
+        ],
+        [
+          "Replace cable",
+          "Difficult",
+          "Easy*",
+          "Easy"
+        ]
+      ],
+      "note": "*If conduit was placed."
+    },
+    {
+      "type": "recap",
+      "title": "Plowing works when",
+      "items": [
+        "The route is long",
+        "The soil is workable",
+        "The corridor is clean",
+        "Every crossing is potholed"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next rural build",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A tractor at walking pace, a steel blade in the ground, a reel of cable on the front. No trench behind it.\n\nCable plowing can be the fastest way to bury fiber on long rural routes, if the ground and corridor suit it. Swipe for how it works and when it loses.\n\nDay 24 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next rural build.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

@@ -1,0 +1,82 @@
+{
+  "post": 39,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Dome or inline closure?",
+      "sub": "Splice closures and trays explained"
+    },
+    {
+      "type": "stake",
+      "title": "The splice is tiny. The box decides if it lasts.",
+      "body": "Closures preserve good splicing for decades, or ruin it in one wet winter."
+    },
+    {
+      "type": "idea",
+      "title": "Four jobs",
+      "body": "Keep water out, clamp the sheath so no pull reaches the glass, bond any metal, and organise fibers for re-entry."
+    },
+    {
+      "type": "table",
+      "title": "Dome vs inline",
+      "head": [
+        "",
+        "Dome",
+        "Inline"
+      ],
+      "rows": [
+        [
+          "Cable entry",
+          "One base",
+          "Both ends"
+        ],
+        [
+          "Typical spot",
+          "Pits, manholes",
+          "Aerial strand"
+        ],
+        [
+          "Branching",
+          "Easy",
+          "Limited"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Trays keep order",
+      "body": "Usually one tube or ribbon per tray, in colour order from the bottom. Leave slack to remake a splice."
+    },
+    {
+      "type": "idea",
+      "title": "Express tubes",
+      "body": "A tube that doesn't branch here passes through uncut. That saves 12 splices and 12 small losses."
+    },
+    {
+      "type": "idea",
+      "title": "The seal fails first",
+      "body": "Heat-shrink is reliable but needs skill. Gel seals re-enter faster. Inspect the seal either way."
+    },
+    {
+      "type": "recap",
+      "title": "Closure checklist",
+      "items": [
+        "Shape matches the cable path",
+        "Size for trays in 10 years",
+        "One tube per tray",
+        "Express what doesn't branch",
+        "Inspect the seal"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next splice plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Every outdoor fusion splice lives inside a closure, and the closure decides whether that splice lasts for decades.\n\nSwipe for dome vs inline, how trays are organised, the express tube trick, and why the seal matters most.\n\nDay 39 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next splice plan.\n\n#fiberoptics #fibersplicing #telecom"
+}
