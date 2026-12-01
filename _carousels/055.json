@@ -1,0 +1,85 @@
+{
+  "post": 55,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Split once or split twice?",
+      "sub": "Centralized vs cascaded splitting"
+    },
+    {
+      "type": "stake",
+      "title": "Same operator, same speeds, different streets.",
+      "body": "One has a big cabinet. The other has small closures on every third pole."
+    },
+    {
+      "type": "idea",
+      "title": "Centralized: one 1:32",
+      "body": "All splitting happens in the hub. One place to test and re-patch. Costs more distribution fiber."
+    },
+    {
+      "type": "idea",
+      "title": "Cascaded: 1:4 then 1:8",
+      "body": "Few fibers leave the first stage, so cables are small. Suits aerial, rural and long linear routes."
+    },
+    {
+      "type": "idea",
+      "title": "Loss is nearly equal",
+      "body": "1:4 (~7 dB) + 1:8 (~10.5 dB) is close to one 1:32 (~17 dB). Extra splices and connectors add a little."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Centralized",
+        "Cascaded"
+      ],
+      "rows": [
+        [
+          "Distribution fiber",
+          "High",
+          "Low"
+        ],
+        [
+          "Test access",
+          "One point",
+          "Many points"
+        ],
+        [
+          "Stranded ports",
+          "Few",
+          "More likely"
+        ],
+        [
+          "Best for",
+          "Dense, underground",
+          "Aerial, rural"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Where each is used",
+      "body": "US suburbs and Australia's NBN: mostly centralized. India's aerial access: cascaded 1:8 on poles."
+    },
+    {
+      "type": "recap",
+      "title": "Choose by",
+      "items": [
+        "Terrain",
+        "Take-rate forecast",
+        "What maintenance can handle"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next FTTH design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Two neighbourhoods a few streets apart. One has a big grey cabinet. The other has small dome closures on every third pole. Same operator, same speeds.\n\nThe difference is where the splitters went. Swipe for centralized vs cascaded splitting and when each makes sense.\n\nDay 55 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next FTTH design.\n\n#fiberoptics #FTTH #telecom"
+}

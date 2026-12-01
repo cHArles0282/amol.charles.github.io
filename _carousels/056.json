@@ -1,0 +1,85 @@
+{
+  "post": 56,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": "assets/images/posts/056-feeder-distribution-and-drop-the-three-l-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Three layers of FTTH",
+      "sub": "Feeder, distribution and drop"
+    },
+    {
+      "type": "stake",
+      "title": "Three cables in one day, each a different job.",
+      "body": "Hundreds of fibers in the morning. One fiber on a porch by evening."
+    },
+    {
+      "type": "idea",
+      "title": "Feeder",
+      "body": "Exchange to the hub. Hundreds of fibers, underground, few splices, often with a second diverse route."
+    },
+    {
+      "type": "idea",
+      "title": "Distribution",
+      "body": "Hub along the streets to closures and terminals, with a fiber reserved for every home passed."
+    },
+    {
+      "type": "idea",
+      "title": "Drop",
+      "body": "Terminal to the home's ONT. One or two fibers, often installed only when a customer signs up."
+    },
+    {
+      "type": "diagram",
+      "title": "Feeder, distribution and drop",
+      "image": "assets/images/posts/056-feeder-distribution-and-drop-the-three-l-diagram.jpg"
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "Layer",
+        "Fibers",
+        "A fault hits"
+      ],
+      "rows": [
+        [
+          "Feeder",
+          "Hundreds",
+          "A neighbourhood"
+        ],
+        [
+          "Distribution",
+          "Dozens to low hundreds",
+          "A street"
+        ],
+        [
+          "Drop",
+          "1 or 2",
+          "One home"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Country differences",
+      "body": "US drops often plug into pre-connectorized terminals. India mostly splices aerial drops. NBN calls it a lead-in."
+    },
+    {
+      "type": "recap",
+      "title": "Why it's designed this way",
+      "items": [
+        "Feeder gets a second route",
+        "Distribution sized for every home",
+        "Drop is cheap and replaceable"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next FTTH design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Morning: a cable with hundreds of fibers in a roadside vault. Afternoon: one the size of a garden hose. Evening: a flat drop clipped to a porch.\n\nSwipe for feeder, distribution and drop, the three layers of every FTTH network.\n\nDay 56 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next FTTH design.\n\n#fiberoptics #FTTH #telecom"
+}

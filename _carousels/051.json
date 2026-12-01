@@ -1,0 +1,87 @@
+{
+  "post": 51,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "How far does the fiber go?",
+      "sub": "FTTH vs FTTB vs FTTC vs FTTN"
+    },
+    {
+      "type": "stake",
+      "title": "Not all 'fiber broadband' is fiber to you.",
+      "body": "The only difference is how much copper is left at the end."
+    },
+    {
+      "type": "table",
+      "title": "The four variants",
+      "head": [
+        "Type",
+        "Fiber ends at",
+        "Copper left"
+      ],
+      "rows": [
+        [
+          "FTTH",
+          "The premises",
+          "None"
+        ],
+        [
+          "FTTB",
+          "Building basement",
+          "Tens of m"
+        ],
+        [
+          "FTTC",
+          "Pit or pole nearby",
+          "Up to a few hundred m"
+        ],
+        [
+          "FTTN",
+          "Street cabinet",
+          "Up to ~1 km"
+        ]
+      ],
+      "note": "Rules of thumb, not standards."
+    },
+    {
+      "type": "idea",
+      "title": "Copper costs speed",
+      "body": "DSL speed drops fast with distance. VDSL2 from a node is great nearby and much worse at the far end."
+    },
+    {
+      "type": "idea",
+      "title": "Power matters too",
+      "body": "FTTN cabinets need mains power, batteries and cooling. FTTH outside plant is entirely passive."
+    },
+    {
+      "type": "idea",
+      "title": "Same words, other meanings",
+      "body": "In the UK, FTTC means fiber to the cabinet: what the US and Australia call FTTN."
+    },
+    {
+      "type": "idea",
+      "title": "Who built what",
+      "body": "US new builds: mostly FTTH. Australia's NBN: a mix, now upgrading. India: largely straight to FTTH."
+    },
+    {
+      "type": "recap",
+      "title": "In one line each",
+      "items": [
+        "FTTH: fiber all the way",
+        "FTTB: fiber to the building",
+        "FTTC: fiber to the curb",
+        "FTTN: fiber to the street cabinet"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this to explain it next time",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A grey cabinet on the corner and a small terminal on a pole can both be sold as fiber broadband. They're not the same thing.\n\nSwipe for FTTH, FTTB, FTTC and FTTN: where the fiber stops, how much copper is left, and why that matters.\n\nDay 51 of 100 Days of Fiber. Full article: link in bio.\n\nSave this to explain it next time.\n\n#fiberoptics #FTTH #telecom"
+}

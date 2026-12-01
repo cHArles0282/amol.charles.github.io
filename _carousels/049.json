@@ -1,0 +1,90 @@
+{
+  "post": 49,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": "assets/images/posts/049-common-fiber-faults-and-how-technicians--photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Every fiber fault has a signature",
+      "sub": "Common faults and how they're found"
+    },
+    {
+      "type": "stake",
+      "title": "Most faults don't come with a backhoe beside them.",
+      "body": "They hide in closures and patch panels. The clue is a number on a screen."
+    },
+    {
+      "type": "table",
+      "title": "The usual suspects",
+      "head": [
+        "Fault",
+        "OTDR shows"
+      ],
+      "rows": [
+        [
+          "Break",
+          "Big reflection, then noise"
+        ],
+        [
+          "Bend",
+          "Loss, worse at 1550 nm"
+        ],
+        [
+          "Bad splice",
+          "Loss, same at both"
+        ],
+        [
+          "Crack or air gap",
+          "Reflection at a splice"
+        ],
+        [
+          "Dirty connector",
+          "High reflective loss"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Distance isn't location",
+      "body": "Fiber inside a cable is longer than the cable, plus slack coils. On long routes that's tens of metres."
+    },
+    {
+      "type": "idea",
+      "title": "Measure from known events",
+      "body": "Find the nearest closure on the trace, measure from there, and confirm with sheath markings on site."
+    },
+    {
+      "type": "diagram",
+      "title": "City fiber NOC overview",
+      "image": "assets/images/posts/049-common-fiber-faults-and-how-technicians--diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "The rest of the toolkit",
+      "body": "A visual fault locator lights up nearby breaks. A fiber identifier finds live traffic before anyone cuts."
+    },
+    {
+      "type": "idea",
+      "title": "Prevent the costliest",
+      "body": "Dig-ins. The US has 811 and Australia a similar service. India has none, so marker tape and records matter more."
+    },
+    {
+      "type": "recap",
+      "title": "Fault-finding rules",
+      "items": [
+        "Test at two wavelengths",
+        "Grows with wavelength? Bend",
+        "Same at both? Splice",
+        "Measure from the nearest closure"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next outage",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A backhoe beside a torn duct is the easy fault. Most hide inside a closure or under a cable tie, and the only clue is a number on a screen.\n\nSwipe for the 5 common fiber faults, their OTDR signatures, and how a distance on the trace becomes a place on the street.\n\nDay 49 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next outage.\n\n#fiberoptics #fibertesting #telecom"
+}

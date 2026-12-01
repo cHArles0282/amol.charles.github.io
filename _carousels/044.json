@@ -1,0 +1,61 @@
+{
+  "post": 44,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": "assets/images/posts/044-light-source-and-power-meter-test-for-fi-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The most honest fiber test",
+      "sub": "Light source and power meter"
+    },
+    {
+      "type": "stake",
+      "title": "Known light in, measured light out.",
+      "body": "No curves, no estimates. The difference is the link's insertion loss."
+    },
+    {
+      "type": "idea",
+      "title": "Set a reference first",
+      "body": "Connect source to meter with one test jumper and zero the meter. Then insert the link."
+    },
+    {
+      "type": "idea",
+      "title": "Why one jumper?",
+      "body": "The one-jumper reference counts both end connectors. Two- and three-jumper methods make links look better."
+    },
+    {
+      "type": "diagram",
+      "title": "Core fiber test instruments",
+      "image": "assets/images/posts/044-light-source-and-power-meter-test-for-fi-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Classic mistakes",
+      "body": "Different wavelengths on source and meter. APC mated to UPC. Recording dBm instead of dB."
+    },
+    {
+      "type": "idea",
+      "title": "Compare to the budget",
+      "body": "Test at 1310 and 1550 nm, both directions if required. Flag anything near the loss budget limit."
+    },
+    {
+      "type": "recap",
+      "title": "Power meter test in 5 steps",
+      "items": [
+        "Inspect and clean every connector",
+        "Match wavelengths, warm up",
+        "Reference with one jumper",
+        "Leave that jumper on the source",
+        "Record, compare to budget"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next acceptance test",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Two technicians, two ends of a cable, one phone call. \"Fiber seven, 1310, go.\" \"Minus eight point two.\"\n\nThe light source and power meter test measures what actually reaches the far end. Swipe for the one-jumper reference and the mistakes that show up on real test sheets.\n\nDay 44 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next acceptance test.\n\n#fiberoptics #fibertesting #telecom"
+}
