@@ -175,7 +175,7 @@ function blueSlide(s, i, n, data) {
 /* ---------------- Style 3: Cross-Section (light, editorial) ---------------- */
 // A fiber cross-section (coating, cladding, core) is split across every slide boundary: the right half
 // ends one slide and the left half opens the next, so each swipe completes the circle.
-const ACCENTS_LIGHT = { 1: '#d9731f', 2: '#e8590c', 3: '#5c940d', 4: '#0c8599', 5: '#6741d9', 6: '#1971c2', 7: '#c2255c', 8: '#2b8a3e', 9: '#d97706', 10: '#a16207' };
+const ACCENTS_LIGHT = { 1: '#d9731f', 2: '#e8590c', 3: '#5c940d', 4: '#0c8599', 5: '#6741d9', 6: '#1971c2', 7: '#c2255c', 8: '#d9731f', 9: '#0c8599', 10: '#e8590c' }; // days 71-100: orange, blue, orange
 const PAPER = '#f5f0e6', INK = '#121212';
 const boundaryY = k => (k % 2 ? 1150 : 1215);
 
