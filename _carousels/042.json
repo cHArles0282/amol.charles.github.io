@@ -1,0 +1,93 @@
+{
+  "post": 42,
+  "group": 5,
+  "day_label": "Testing",
+  "cover_image": "assets/images/posts/042-how-to-build-an-optical-link-loss-budget-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Will light reach the last house?",
+      "sub": "Building an FTTH link loss budget"
+    },
+    {
+      "type": "stake",
+      "title": "You can't answer it by looking at the map.",
+      "body": "The answer lives in a one-page loss budget."
+    },
+    {
+      "type": "table",
+      "title": "Planning values",
+      "head": [
+        "Element",
+        "Loss"
+      ],
+      "rows": [
+        [
+          "Fiber at 1310 nm",
+          "0.35 dB/km"
+        ],
+        [
+          "Fiber at 1550 nm",
+          "0.2 dB/km"
+        ],
+        [
+          "Fusion splice",
+          "0.1 dB"
+        ],
+        [
+          "Connector pair",
+          "0.5 dB"
+        ],
+        [
+          "1:32 splitter",
+          "~17.5 dB"
+        ],
+        [
+          "1:64 splitter",
+          "~21 dB"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "The splitter dominates",
+      "body": "A 1:32 split leaves one thirty-second of the light at best: 15 dB before any imperfection."
+    },
+    {
+      "type": "idea",
+      "title": "A worked example",
+      "body": "20 km (7 dB) + 1:32 split (17.5) + 10 splices (1) + 4 connectors (2) = 27.5 dB at 1310 nm."
+    },
+    {
+      "type": "diagram",
+      "title": "Link loss budget calculation",
+      "image": "assets/images/posts/042-how-to-build-an-optical-link-loss-budget-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Check against the optics",
+      "body": "GPON class B+ allows 13 to 28 dB, so 27.5 passes by half a dB. Too tight: shorten, split less, or use C+ (32 dB)."
+    },
+    {
+      "type": "idea",
+      "title": "Keep a margin",
+      "body": "Every repair adds two splices and a little fiber. A network with no margin fails at its first repair."
+    },
+    {
+      "type": "recap",
+      "title": "Budget in 3 steps",
+      "items": [
+        "List every element",
+        "Add up the dB",
+        "Compare with the optics class, keep margin"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next FTTH design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A drafter routes a 1:64 split to the farmhouses at the end of a county road. Will the light actually reach the last house?\n\nA link loss budget answers that in ten minutes. Swipe for the planning values, a worked GPON example, and why margin matters.\n\nDay 42 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next FTTH design.\n\n#fiberoptics #fibertesting #telecom"
+}

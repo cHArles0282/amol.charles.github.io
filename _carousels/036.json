@@ -1,0 +1,61 @@
+{
+  "post": 36,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Where fiber gets joined",
+      "sub": "What splicing is and where it happens"
+    },
+    {
+      "type": "stake",
+      "title": "Splice points set much of the cost and repair effort.",
+      "body": "Yet they get less attention in design reviews than routes or cable choice."
+    },
+    {
+      "type": "idea",
+      "title": "What a splice is",
+      "body": "A permanent joint between two fibers with the cores aligned. A good fusion splice adds well under 0.1 dB."
+    },
+    {
+      "type": "idea",
+      "title": "Why splices exist",
+      "body": "Cable reels end, networks branch, and things break. Every one of those is a splice."
+    },
+    {
+      "type": "idea",
+      "title": "The splice diagram",
+      "body": "Every fiber, its tube colour and where it goes. Splicers rely on it most, and design errors become field errors here."
+    },
+    {
+      "type": "idea",
+      "title": "Fewer or more?",
+      "body": "Fewer splice points mean longer pulls and bigger closures. More mean easier access and simpler branching."
+    },
+    {
+      "type": "idea",
+      "title": "One tip for designers",
+      "body": "Spend a day with a splicing crew. You'll never draw a splice diagram the same way again."
+    },
+    {
+      "type": "recap",
+      "title": "From exchange to home",
+      "items": [
+        "Exchange: feeder to pigtails",
+        "Feeder closures, reel to reel",
+        "Hub: feeder to splitters",
+        "Distribution closures and terminals",
+        "Wall box at the premises"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next splice plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Park on any street getting fiber and you'll see the same van again and again: side door open, a technician hunched over a box the size of a lunch tin.\n\nThat's a fusion splicer. Swipe for what a splice is and the 5 places a fiber gets spliced between the exchange and your living room.\n\nDay 36 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next splice plan.\n\n#fiberoptics #fibersplicing #telecom"
+}

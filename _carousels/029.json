@@ -1,0 +1,61 @@
+{
+  "post": 29,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": "assets/images/posts/029-site-restoration-after-fiber-constructio-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The part of fiber people see",
+      "sub": "Site restoration after construction"
+    },
+    {
+      "type": "stake",
+      "title": "Nobody calls to say the fiber works.",
+      "body": "They call about the cracked sidewalk, the brown stripe in the lawn, or the sunken patch."
+    },
+    {
+      "type": "idea",
+      "title": "Lawns: stop the trough",
+      "body": "Keep turf and topsoil apart from spoil, compact backfill in lifts, replace topsoil, relay turf or seed. Then water it."
+    },
+    {
+      "type": "idea",
+      "title": "Asphalt: cut wider",
+      "body": "Saw-cut edges and a surface cut wider than the trench, a T-cut, so the patch sits on undisturbed pavement."
+    },
+    {
+      "type": "idea",
+      "title": "Concrete: whole panels",
+      "body": "Sidewalks are replaced panel by panel, joint to joint, not patched in the middle of a panel."
+    },
+    {
+      "type": "diagram",
+      "title": "Correct vs incorrect trench patch",
+      "image": "assets/images/posts/029-site-restoration-after-fiber-constructio-diagram.jpg"
+    },
+    {
+      "type": "idea",
+      "title": "Micro-trench seals",
+      "body": "The slot is filled with grout or sealant. Seal quality decides whether the road owner lets you do it again."
+    },
+    {
+      "type": "recap",
+      "title": "Closing out the permit",
+      "items": [
+        "Walk the route with the inspector",
+        "Fix the punch list first",
+        "Submit photos and as-builts",
+        "Note the warranty period",
+        "Release the bond after it ends"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next project closeout",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Nobody calls the city to say the fiber works. They call about the cracked sidewalk panel or the patch that sank.\n\nRestoration is how the public judges a fiber build, and where money leaks out when it gets done twice. Swipe for how to restore lawns, asphalt and concrete, and how to close out the permit.\n\nDay 29 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next project closeout.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

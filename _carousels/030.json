@@ -1,0 +1,85 @@
+{
+  "post": 30,
+  "group": 3,
+  "day_label": "Construction",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Record what was actually built",
+      "sub": "As-built documentation for fiber"
+    },
+    {
+      "type": "stake",
+      "title": "The drawing said corner. The handhole wasn't there.",
+      "body": "The crew moved it to dodge a tree root. Nobody wrote it down."
+    },
+    {
+      "type": "idea",
+      "title": "More than one drawing",
+      "body": "As-builts are a set: route, structures, ducts, splices and test results. Most operators now keep them in GIS."
+    },
+    {
+      "type": "table",
+      "title": "What each record is for",
+      "head": [
+        "Record",
+        "Used by"
+      ],
+      "rows": [
+        [
+          "Route, offsets, depth",
+          "Locators, designers"
+        ],
+        [
+          "Structure locations, photos",
+          "Repair crews"
+        ],
+        [
+          "Duct and cable records",
+          "Future builds"
+        ],
+        [
+          "Splice records",
+          "Activation, faults"
+        ],
+        [
+          "OTDR and loss results",
+          "Acceptance, faults"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Wrong record, cut cable",
+      "body": "In the US, 811 locates rely on your records. If the record is wrong, the mark is wrong, and the next dig cuts it."
+    },
+    {
+      "type": "idea",
+      "title": "Small deviations cost most",
+      "body": "A deeper bore, a closure one handhole along, a swapped splitter port. None look important on the day."
+    },
+    {
+      "type": "idea",
+      "title": "It holds up payment",
+      "body": "On most builds the as-built package is a condition of final acceptance, and a common reason closeout stalls."
+    },
+    {
+      "type": "recap",
+      "title": "Capture it the same day",
+      "items": [
+        "Photo of every open handhole, with a tape",
+        "GPS coordinate",
+        "Offset from a fixed feature",
+        "Splice sheet updated at the closure"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next build",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Two years after the build, the drawing shows a handhole at the corner. There's no handhole at the corner.\n\nAs-builts record what was actually built, and a lot of a network's long-term cost hides in the gap. Swipe for what goes in the package and how to capture it in the field.\n\nDay 30 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next build.\n\n#fiberoptics #outsideplant #fiberconstruction"
+}

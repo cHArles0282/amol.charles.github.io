@@ -1,0 +1,108 @@
+{
+  "post": 33,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Learn these 12 colours",
+      "sub": "The TIA-598 fiber colour code"
+    },
+    {
+      "type": "stake",
+      "title": "Fiber 87 of 144, found in seconds, no label.",
+      "body": "Because the colour sequence is fixed, and every splicer learns it."
+    },
+    {
+      "type": "table",
+      "title": "The 12-colour sequence",
+      "head": [
+        "#",
+        "Colour",
+        "#",
+        "Colour"
+      ],
+      "rows": [
+        [
+          "1",
+          "Blue",
+          "7",
+          "Red"
+        ],
+        [
+          "2",
+          "Orange",
+          "8",
+          "Black"
+        ],
+        [
+          "3",
+          "Green",
+          "9",
+          "Yellow"
+        ],
+        [
+          "4",
+          "Brown",
+          "10",
+          "Violet"
+        ],
+        [
+          "5",
+          "Slate",
+          "11",
+          "Rose"
+        ],
+        [
+          "6",
+          "White",
+          "12",
+          "Aqua"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "A mnemonic helps",
+      "body": "Big Orange Gorillas Bite Small White Rabbits But Yellow Violets Really Attract. Slate is grey, rose is pale pink."
+    },
+    {
+      "type": "idea",
+      "title": "Tube first, then fiber",
+      "body": "Tube 1 (blue) holds fibers 1 to 12. Tube 2 (orange) holds 13 to 24. And so on."
+    },
+    {
+      "type": "idea",
+      "title": "Find fiber 87",
+      "body": "87 − 1 = 86. 86 ÷ 12 = 7, remainder 2. So tube 8 (black), fiber 3 (green)."
+    },
+    {
+      "type": "idea",
+      "title": "Beyond 12 tubes",
+      "body": "Tubes 13 to 24 repeat the same colours, marked with a black dash or ring."
+    },
+    {
+      "type": "idea",
+      "title": "Not universal",
+      "body": "Some European and Indian cables use another order. When unsure, the cable data sheet is the only valid reference."
+    },
+    {
+      "type": "recap",
+      "title": "Colour code rules",
+      "items": [
+        "Memorise the 12 in order",
+        "Tube colour first, then fiber",
+        "(n − 1) ÷ 12 gives tube and position",
+        "Check data sheets for non-US cable"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next splice job",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A splicer can pick fiber 87 out of a 144-count cable in seconds, without a label.\n\nThe TIA-598 colour code is the most useful thing a new fiber designer can memorise. Swipe for the 12 colours, a mnemonic, and the quick arithmetic to find any fiber by number.\n\nDay 33 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next splice job.\n\n#fiberoptics #fibersplicing #telecom"
+}

@@ -1,0 +1,81 @@
+{
+  "post": 40,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Green plug or blue plug?",
+      "sub": "SC, LC, MPO and APC vs UPC"
+    },
+    {
+      "type": "stake",
+      "title": "They look alike. Mixing them ruins a link.",
+      "body": "Connector mistakes cause more mystery loss than bad splices."
+    },
+    {
+      "type": "table",
+      "title": "Common connectors",
+      "head": [
+        "Type",
+        "Ferrule",
+        "Where"
+      ],
+      "rows": [
+        [
+          "SC",
+          "2.5 mm",
+          "FTTH terminals, ONTs"
+        ],
+        [
+          "LC",
+          "1.25 mm",
+          "Transceivers, dense panels"
+        ],
+        [
+          "MPO",
+          "12 or 24 fiber",
+          "Data centers"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "UPC: blue",
+      "body": "A slightly domed polish. Low loss, but reflected light heads straight back to the source. Return loss 50 dB or better."
+    },
+    {
+      "type": "idea",
+      "title": "APC: green",
+      "body": "An 8-degree angled polish sends reflections into the cladding instead. Return loss 60 dB or better."
+    },
+    {
+      "type": "idea",
+      "title": "Why FTTH uses green",
+      "body": "Back-reflections add laser noise and spoil analog video. One blue plug can hurt every customer behind it."
+    },
+    {
+      "type": "idea",
+      "title": "Never mate APC to UPC",
+      "body": "The angled face meets the flat one at a corner, leaving an air gap. High loss and a chipped ferrule."
+    },
+    {
+      "type": "recap",
+      "title": "Connector habits",
+      "items": [
+        "Know SC, LC and MPO on sight",
+        "Blue is UPC, green is APC",
+        "Never mix the two",
+        "Inspect, clean, inspect again"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next install",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A green plug at the home, a blue plug in the office. Both single-mode, and plugging one into the other is a quick way to ruin a link.\n\nSwipe for SC vs LC vs MPO, what UPC and APC really mean, and why fiber to the home uses green.\n\nDay 40 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next install.\n\n#fiberoptics #fibersplicing #telecom"
+}

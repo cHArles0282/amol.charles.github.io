@@ -1,0 +1,61 @@
+{
+  "post": 38,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "12 fibers, one splice",
+      "sub": "Mass fusion splicing explained"
+    },
+    {
+      "type": "stake",
+      "title": "864 fibers, one at a time? Or 12 at once?",
+      "body": "Mass fusion is the reason ribbon cable exists."
+    },
+    {
+      "type": "idea",
+      "title": "What a ribbon is",
+      "body": "12 fibers bonded side by side in colour order. Stacked ribbons reach 1,728 or 3,456 fibers per sheath."
+    },
+    {
+      "type": "idea",
+      "title": "Rollable ribbon",
+      "body": "Bonded only at intervals, so it rolls into a round bundle in the cable and flattens again for splicing."
+    },
+    {
+      "type": "idea",
+      "title": "Aligned by cladding",
+      "body": "A ribbon splicer can't fine-tune each core like a single-fiber splicer, so average loss is a little higher."
+    },
+    {
+      "type": "idea",
+      "title": "One bad fiber spoils 12",
+      "body": "A poor cleave on one fiber means redoing all twelve. Still faster overall, but frustrating."
+    },
+    {
+      "type": "idea",
+      "title": "Where it's used",
+      "body": "High counts, little branching: central office entrances, metro rings, data center links, large feeders."
+    },
+    {
+      "type": "recap",
+      "title": "Mass fusion in 5 steps",
+      "items": [
+        "Thermal-strip the ribbon",
+        "Clean the bare fibers",
+        "Cleave all 12 at once",
+        "Fuse with one wide arc",
+        "Wide sleeve, ribbon tray"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next high-count build",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "864 fibers into a central office in one week. One at a time, that's 864 splices. Twelve at a time, it's 72.\n\nThat's mass fusion splicing, and it's why ribbon cable exists. Swipe for how it works, the trade-offs, and where it fits.\n\nDay 38 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next high-count build.\n\n#fiberoptics #fibersplicing #telecom"
+}

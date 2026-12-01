@@ -1,0 +1,60 @@
+{
+  "post": 34,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Inside a fiber cable",
+      "sub": "Layer by layer, from jacket to glass"
+    },
+    {
+      "type": "stake",
+      "title": "The glass is a tiny part of the cable.",
+      "body": "Everything around it keeps tension, water, rodents and bends away."
+    },
+    {
+      "type": "idea",
+      "title": "Jacket and ripcord",
+      "body": "Black polyethylene resists sun and moisture. Pull the ripcord and the jacket splits without a blade near the tubes."
+    },
+    {
+      "type": "idea",
+      "title": "Armor and water blocking",
+      "body": "Optional steel tape against crushing and rodents. Swellable tape or gel stops water travelling along the core."
+    },
+    {
+      "type": "idea",
+      "title": "Strength yarn",
+      "body": "Aramid fibers take the pulling tension during installation, so the glass never does."
+    },
+    {
+      "type": "idea",
+      "title": "Buffer tubes and core",
+      "body": "Colour-coded tubes of up to 12 fibers, around a central strength member that resists bending and cold contraction."
+    },
+    {
+      "type": "idea",
+      "title": "The fiber itself",
+      "body": "125 microns of glass, about a coarse hair's width. A coloured coating brings it to about 250 microns."
+    },
+    {
+      "type": "recap",
+      "title": "Rules that follow",
+      "items": [
+        "Pull on the strength member",
+        "Respect the bend radius",
+        "Seal cut gel-filled ends",
+        "Ground any armor"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this before your next cable strip",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Strip a fiber cable for the first time and you find yarn, tape, a stiff rod and coloured tubes that look too fragile to carry a city's internet.\n\nEvery layer has a job. Swipe for the cable from jacket to glass, and the field rules that follow from it.\n\nDay 34 of 100 Days of Fiber. Full article: link in bio.\n\nSave this before your next cable strip.\n\n#fiberoptics #fibersplicing #telecom"
+}

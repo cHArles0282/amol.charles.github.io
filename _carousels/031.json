@@ -1,0 +1,61 @@
+{
+  "post": 31,
+  "group": 4,
+  "day_label": "Cable & splicing",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Five fiber cables, five jobs",
+      "sub": "Loose tube to drop cable"
+    },
+    {
+      "type": "stake",
+      "title": "Wrong construction causes more rework than wrong count.",
+      "body": "Every cable carries glass. Each is built for a different place."
+    },
+    {
+      "type": "idea",
+      "title": "Loose tube: the workhorse",
+      "body": "Fibers float in gel or dry tubes, usually 12 per tube, so temperature swings don't stress the glass."
+    },
+    {
+      "type": "idea",
+      "title": "Ribbon: density",
+      "body": "12 fibers bonded flat, stacked by the hundred. Mass fusion splices 12 at a time. Backbone and feeder."
+    },
+    {
+      "type": "idea",
+      "title": "Tight-buffered: indoors",
+      "body": "A 900 micron coating, tough enough to connectorize directly. No water blocking, so it stays inside."
+    },
+    {
+      "type": "idea",
+      "title": "Armored: tough ground",
+      "body": "Corrugated steel tape under the jacket against rodents and crushing. Heavier, and the metal must be grounded."
+    },
+    {
+      "type": "idea",
+      "title": "Drop: the last link",
+      "body": "1 to 12 fibers to the home. Flat, round or figure-8, usually with bend-insensitive fiber."
+    },
+    {
+      "type": "recap",
+      "title": "Where each one lives",
+      "items": [
+        "Loose tube: outside plant",
+        "Ribbon: high-count feeder",
+        "Tight-buffered: buildings",
+        "Armored: burial, rodent areas",
+        "Drop: pole or pedestal to home"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next design review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Look into one open handhole and you can see three or four very different fiber cables. Each is built for a different job.\n\nSwipe for loose tube, ribbon, tight-buffered, armored and drop cable, and where each one belongs.\n\nDay 31 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next design review.\n\n#fiberoptics #fibersplicing #telecom"
+}
