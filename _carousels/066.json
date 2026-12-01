@@ -1,0 +1,91 @@
+{
+  "post": 66,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Read an OSP drawing",
+      "sub": "Symbols, callouts and footages"
+    },
+    {
+      "type": "stake",
+      "title": "It looks like a map attacked with a label gun.",
+      "body": "A week later it's the most readable document on your desk."
+    },
+    {
+      "type": "idea",
+      "title": "Start at the edges",
+      "body": "The title block gives project, scale and revision. Crews have built from superseded sheets more than anyone admits."
+    },
+    {
+      "type": "idea",
+      "title": "Legend and key map",
+      "body": "Symbols vary by operator, so check the legend. Match lines show where the next sheet picks up."
+    },
+    {
+      "type": "table",
+      "title": "Common symbols",
+      "head": [
+        "You see",
+        "Usually means"
+      ],
+      "rows": [
+        [
+          "Circle with a number",
+          "Existing pole"
+        ],
+        [
+          "Solid line",
+          "Aerial cable"
+        ],
+        [
+          "Dashed line",
+          "Underground"
+        ],
+        [
+          "Square on a line",
+          "Manhole or handhole"
+        ],
+        [
+          "Oval on a line",
+          "Splice closure"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Callouts carry the info",
+      "body": "\"Place 1 x 48 fiber, aerial, 310 ft\" tells the crew the action, cable, method and length."
+    },
+    {
+      "type": "idea",
+      "title": "Is slack included?",
+      "body": "Lengths usually add slack for splicing, coils and sag. Check the notes to see if it's included."
+    },
+    {
+      "type": "idea",
+      "title": "Follow the fiber",
+      "body": "Trace one cable from start to end. If the count drops after a closure, fibers were split off there."
+    },
+    {
+      "type": "recap",
+      "title": "Reading order",
+      "items": [
+        "Title block and revision",
+        "Legend",
+        "Key map and match lines",
+        "Callouts",
+        "Follow one fiber"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your first drawing review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "The first construction drawing looks like a street map attacked with a label gun. A week later it's the most readable document on your desk.\n\nSwipe for the reading order, the common symbols, and how to decode a callout.\n\nDay 66 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your first drawing review.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

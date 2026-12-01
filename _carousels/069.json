@@ -1,0 +1,60 @@
+{
+  "post": 69,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Homes passed vs homes connected",
+      "sub": "Living units, homes passed and take rate"
+    },
+    {
+      "type": "stake",
+      "title": "Is that apartment block one home, or forty?",
+      "body": "Sizing a network starts with counting, and counting is harder than it looks."
+    },
+    {
+      "type": "idea",
+      "title": "Living units",
+      "body": "Any address that could take service: house, flat, shop, office. The LU count drives ports, cables and terminals."
+    },
+    {
+      "type": "idea",
+      "title": "Watch the MDUs",
+      "body": "One building can be forty living units. Write the counting rules down before the first design starts."
+    },
+    {
+      "type": "idea",
+      "title": "Homes passed",
+      "body": "LUs the network has reached, close enough for a drop without more construction. Define 'close enough'."
+    },
+    {
+      "type": "idea",
+      "title": "Connected and take rate",
+      "body": "Homes connected have a working service. Take rate is homes connected divided by homes passed."
+    },
+    {
+      "type": "idea",
+      "title": "Why designers care",
+      "body": "Design for every LU and ports sit dark. Design only for take rate and popular streets run out."
+    },
+    {
+      "type": "recap",
+      "title": "The four numbers",
+      "items": [
+        "Living units: could be served",
+        "Homes passed: network reached",
+        "Homes connected: live service",
+        "Take rate: connected ÷ passed"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next project report",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Count the houses on a newly built street. Now count the ones with a drop. Now decide whether the apartment block is one home or forty.\n\nSwipe for living units, homes passed, homes connected and take rate, and why their definitions matter.\n\nDay 69 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next project report.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

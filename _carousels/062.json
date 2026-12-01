@@ -1,0 +1,62 @@
+{
+  "post": 62,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The inside half of the network",
+      "sub": "Inside plant explained"
+    },
+    {
+      "type": "stake",
+      "title": "Fans, racks and yellow patch cords.",
+      "body": "Every fiber on every street outside ends in this room."
+    },
+    {
+      "type": "idea",
+      "title": "What ISP covers",
+      "body": "Equipment and cabling inside buildings: central offices, headends, data centres, risers, and the customer's ONT."
+    },
+    {
+      "type": "idea",
+      "title": "Which ISP?",
+      "body": "On engineering drawings, ISP means inside plant, not internet service provider."
+    },
+    {
+      "type": "idea",
+      "title": "At the customer end",
+      "body": "A box on the wall in a house. In apartments: the building entry, riser cables and small terminals on each floor."
+    },
+    {
+      "type": "idea",
+      "title": "Different rules",
+      "body": "Building codes and structured cabling standards: fire ratings, bend radius, grounding, rack layout and airflow."
+    },
+    {
+      "type": "idea",
+      "title": "Different people",
+      "body": "Equipment installers, power engineers and cabling technicians, rather than linemen and splicers."
+    },
+    {
+      "type": "recap",
+      "title": "A fiber's path through a CO",
+      "items": [
+        "Cable entrance facility",
+        "Fiber distribution frame",
+        "Patch cords",
+        "OLT",
+        "Aggregation and transport",
+        "-48 V DC power plant"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next CO visit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Open a central office door and the first thing you notice is the noise. Hundreds of fans, long rows of racks, yellow patch cords overhead.\n\nThat's inside plant. Swipe for what it covers and the path one fiber takes from the street to the electronics.\n\nDay 62 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next CO visit.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

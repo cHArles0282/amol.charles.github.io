@@ -1,0 +1,96 @@
+{
+  "post": 60,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber vs copper, honestly",
+      "sub": "Speed, distance, reliability and cost"
+    },
+    {
+      "type": "stake",
+      "title": "Why not use the wires already there?",
+      "body": "The question every resident asks a fiber crew."
+    },
+    {
+      "type": "idea",
+      "title": "Speed",
+      "body": "Copper signals leak at high frequency. Fiber's limit is the electronics, so upgrades swap equipment, not cable."
+    },
+    {
+      "type": "idea",
+      "title": "Distance",
+      "body": "Fiber loses 0.2 to 0.4 dB/km, so a PON spans 20 km. VDSL2 struggles 1 km out; G.fast needs a few hundred metres."
+    },
+    {
+      "type": "idea",
+      "title": "Reliability",
+      "body": "Fiber doesn't conduct: no lightning, interference or corrosion. Its faults are mechanical: digs, drops, dirt."
+    },
+    {
+      "type": "idea",
+      "title": "Copper's one advantage",
+      "body": "The pair carries power. A copper phone works in a blackout. A fiber terminal needs a battery."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Fiber",
+        "Copper"
+      ],
+      "rows": [
+        [
+          "Bandwidth",
+          "Set by electronics",
+          "Falls with frequency"
+        ],
+        [
+          "Reach",
+          "Tens of km",
+          "Hundreds of m to km"
+        ],
+        [
+          "Interference",
+          "Immune",
+          "Susceptible"
+        ],
+        [
+          "Carries power",
+          "No",
+          "Yes"
+        ],
+        [
+          "Theft value",
+          "None",
+          "Significant"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Cost",
+      "body": "Per metre, fiber is now cheaper than multi-pair copper. Labour dominates both. Fiber wins on lifetime cost."
+    },
+    {
+      "type": "recap",
+      "title": "Bottom line",
+      "items": [
+        "Fiber: speed, reach, longevity",
+        "Copper: reuse what's there",
+        "Labour is the real cost",
+        "Lifetime cost favours fiber"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this to answer that question next time",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A crew lifts out a copper cable heavy enough for two people and lays a fiber cable one person can carry. A resident asks: why not use the wires already there?\n\nSwipe for fiber vs copper on speed, distance, reliability and cost.\n\nDay 60 of 100 Days of Fiber. Full article: link in bio.\n\nSave this to answer that question next time.\n\n#fiberoptics #FTTH #telecom"
+}

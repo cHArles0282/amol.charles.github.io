@@ -1,0 +1,91 @@
+{
+  "post": 64,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "HLD or LLD?",
+      "sub": "Two levels of fiber design"
+    },
+    {
+      "type": "stake",
+      "title": "The planner wants the big picture. The crew wants the pole.",
+      "body": "That's why fiber design is split in two."
+    },
+    {
+      "type": "idea",
+      "title": "HLD: what and roughly where",
+      "body": "Service area, living units, the serving CO, PON architecture and split ratio, approximate routes, rough cost."
+    },
+    {
+      "type": "idea",
+      "title": "LLD: exactly how",
+      "body": "Every element pinned to a location, size and method. It's the drawing on the crew's dashboard."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "HLD",
+        "LLD"
+      ],
+      "rows": [
+        [
+          "Routes",
+          "Main roads",
+          "Pole by pole"
+        ],
+        [
+          "Cable sizes",
+          "Totals",
+          "Per segment"
+        ],
+        [
+          "Lengths",
+          "Rounded",
+          "Measured + slack"
+        ],
+        [
+          "Splicing",
+          "Not shown",
+          "Full splice plan"
+        ],
+        [
+          "Materials",
+          "Rough budget",
+          "Complete BOM"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "The hand-off is risky",
+      "body": "Too vague and the LLD designer guesses. Too detailed and effort goes on routes the survey will change."
+    },
+    {
+      "type": "idea",
+      "title": "Keep them in step",
+      "body": "When the survey finds more homes or a longer route, update the HLD. Don't quietly bend the LLD to fit."
+    },
+    {
+      "type": "recap",
+      "title": "Remember",
+      "items": [
+        "HLD is a decision document",
+        "LLD is an instruction document",
+        "Survey data lands in the LLD",
+        "Fix drift in the HLD"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next design kickoff",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A crew wants to know which pole, which cable and how many feet. Six months earlier, a planner needed the opposite: the big picture with no pole numbers.\n\nSwipe for high-level vs low-level design, what each contains, and where the hand-off goes wrong.\n\nDay 64 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next design kickoff.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

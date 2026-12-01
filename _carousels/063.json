@@ -1,0 +1,86 @@
+{
+  "post": 63,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Where OSP ends, ISP begins",
+      "sub": "The demarc, explained"
+    },
+    {
+      "type": "stake",
+      "title": "One splice. Two teams. Two rulebooks.",
+      "body": "Outdoor cable ends in a tray. Indoor cable carries on to the racks."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "Outside plant",
+        "Inside plant"
+      ],
+      "rows": [
+        [
+          "Environment",
+          "Weather, traffic",
+          "Climate controlled"
+        ],
+        [
+          "Hardware",
+          "Cable, closures, poles",
+          "Racks, frames, electronics"
+        ],
+        [
+          "Main risks",
+          "Permits, dig damage",
+          "Power, cooling, space"
+        ],
+        [
+          "Drawings",
+          "Route maps",
+          "Rack elevations"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Different rulebooks",
+      "body": "US outside plant: NESC and ANSI/SCTE 77. US inside plant: NEC and TIA-568. They rarely overlap."
+    },
+    {
+      "type": "idea",
+      "title": "Demarc at the CO",
+      "body": "The cable entrance facility, where the outdoor cable is spliced to indoor cable."
+    },
+    {
+      "type": "idea",
+      "title": "Demarc at the customer",
+      "body": "Usually the ONT. The operator maintains everything up to it; the customer owns the wiring beyond."
+    },
+    {
+      "type": "idea",
+      "title": "Why it matters",
+      "body": "An unclear demarc means a section is left out, or counted twice. Mark it on every design, even when it's obvious."
+    },
+    {
+      "type": "recap",
+      "title": "Demarc rules",
+      "items": [
+        "Two demarcs per service",
+        "CO: the entrance splice",
+        "Customer: usually the ONT",
+        "Draw it explicitly"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next design review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "At the back of a central office, a black outdoor cable ends in a splice tray and a yellow indoor cable carries on. Two different teams built either side of that splice.\n\nSwipe for how outside plant and inside plant differ, and where the demarc sits at each end.\n\nDay 63 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next design review.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

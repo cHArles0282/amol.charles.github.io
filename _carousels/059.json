@@ -1,0 +1,81 @@
+{
+  "post": 59,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why copper is retiring",
+      "sub": "Twisted pair, DSL and the switch-off"
+    },
+    {
+      "type": "stake",
+      "title": "Six hundred pairs, and one pair to find.",
+      "body": "Beside it runs a slim fiber cable that will make the hunt unnecessary."
+    },
+    {
+      "type": "idea",
+      "title": "Why it's twisted",
+      "body": "Noise hits both wires equally and cancels, because the signal is the difference between them. Twists cut crosstalk."
+    },
+    {
+      "type": "idea",
+      "title": "Pairs in groups",
+      "body": "Pairs bundle into binder groups of 25 with a colour code, then into cables of hundreds or thousands of pairs."
+    },
+    {
+      "type": "table",
+      "title": "DSL generations",
+      "head": [
+        "Tech",
+        "Downstream",
+        "Reach"
+      ],
+      "rows": [
+        [
+          "ADSL2+",
+          "~24 Mbps",
+          "A few km"
+        ],
+        [
+          "VDSL2",
+          "~100 Mbps",
+          "~1 km or less"
+        ],
+        [
+          "G.fast",
+          "Up to gigabit",
+          "A few hundred m"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "More speed, less reach",
+      "body": "Each DSL generation uses more bandwidth and reaches a shorter distance. That's why FTTN and FTTC exist."
+    },
+    {
+      "type": "idea",
+      "title": "Why it's retiring",
+      "body": "Corroding joints, flooded pits, water in the sheath, copper theft, ageing exchanges and retiring technicians."
+    },
+    {
+      "type": "recap",
+      "title": "Copper in 4 lines",
+      "items": [
+        "The twist cancels noise",
+        "DSL rides above voice",
+        "Speed falls with distance",
+        "Upkeep is the real cost"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next legacy network review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Open an old street pit and you'll find a cable with hundreds of twisted pairs and a technician hunting for one of them.\n\nCopper carried the world's phone calls for a century. Swipe for how twisted pair and DSL work, and why operators are switching it off.\n\nDay 59 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next legacy network review.\n\n#fiberoptics #FTTH #telecom"
+}
