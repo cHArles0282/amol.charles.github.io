@@ -1,0 +1,91 @@
+{
+  "post": 78,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "One route, two drawing sets",
+      "sub": "Permit drawings vs construction drawings"
+    },
+    {
+      "type": "stake",
+      "title": "Same route. Different readers.",
+      "body": "A thin stamped set for the reviewer. A thick, pencil-marked set for the crew."
+    },
+    {
+      "type": "idea",
+      "title": "Who reads the permit set",
+      "body": "A road owner's reviewer: where it sits against the ROW line, how deep, how it's placed, what it crosses, how it's restored."
+    },
+    {
+      "type": "idea",
+      "title": "Who reads the construction set",
+      "body": "The foreman, splicer and inspector: what to build, how much material, where it goes, and how fibers connect."
+    },
+    {
+      "type": "table",
+      "title": "What each shows",
+      "head": [
+        "Element",
+        "Permit",
+        "Construction"
+      ],
+      "rows": [
+        [
+          "ROW and offsets",
+          "Always",
+          "Yes"
+        ],
+        [
+          "Fiber count",
+          "Usually not",
+          "Yes"
+        ],
+        [
+          "Splices, slack",
+          "No",
+          "Yes"
+        ],
+        [
+          "Traffic plan",
+          "Often",
+          "Referenced"
+        ],
+        [
+          "Bill of materials",
+          "No",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "One frozen, one living",
+      "body": "The permit set freezes on approval. The construction set keeps changing as the field pushes back."
+    },
+    {
+      "type": "idea",
+      "title": "Where trouble starts",
+      "body": "Crews building from the permit set, or a 'small' change skipped. A handhole moved across the ROW line fails inspection."
+    },
+    {
+      "type": "recap",
+      "title": "Keep them straight",
+      "items": [
+        "Same base map and alignment",
+        "Keep the permit set simple",
+        "Keep the construction set current",
+        "Revise the permit when alignment moves"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next design package",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Two drawing sets on a truck dashboard: a thin one with a city stamp, a thick one covered in pencil notes. Same route, not the same document.\n\nSwipe for why permit and construction drawings exist separately, and where crews get into trouble.\n\nDay 78 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next design package.\n\n#fiberoptics #telecom #rightofway"
+}

@@ -1,0 +1,85 @@
+{
+  "post": 74,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why rail crossings take longest",
+      "sub": "Railroad crossing permits for fiber"
+    },
+    {
+      "type": "stake",
+      "title": "Both sides finished. A gap at the tracks.",
+      "body": "Everyone is waiting on one approval."
+    },
+    {
+      "type": "idea",
+      "title": "The corridor is private",
+      "body": "In the US it usually belongs to a company. It's a licence on their terms: fees, insurance, standards and timing."
+    },
+    {
+      "type": "table",
+      "title": "What railroads require",
+      "head": [
+        "Requirement",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Bored, no open cut",
+          "Protect the track bed"
+        ],
+        [
+          "Depth below rail",
+          "Avoid settlement"
+        ],
+        [
+          "Steel casing",
+          "Replace without re-entry"
+        ],
+        [
+          "Near perpendicular",
+          "Shortest path"
+        ],
+        [
+          "Railroad flagger",
+          "They control trains"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Reviewed by a consultant",
+      "body": "An outside engineer checks the plan and bills you, comments come in rounds, then legal and real estate take over."
+    },
+    {
+      "type": "idea",
+      "title": "Flaggers are scarce",
+      "body": "Booked weeks out. If your bore pits aren't ready on the day, the flagger leaves and the date is gone."
+    },
+    {
+      "type": "idea",
+      "title": "Little reason to hurry",
+      "body": "A small fee, some risk, and no public pressure. The railroad is in no rush."
+    },
+    {
+      "type": "recap",
+      "title": "Beat the delay",
+      "items": [
+        "Find every crossing early",
+        "Apply before the design is done",
+        "Check if road ROW continues through",
+        "Use the railroad's standard sheet"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next route study",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "The fiber route is finished on both sides of the tracks. In between, a few dozen metres where nothing has happened.\n\nSwipe for why railroad crossings are the slowest fiber approvals, and how to stop them holding up the whole build.\n\nDay 74 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next route study.\n\n#fiberoptics #telecom #rightofway"
+}

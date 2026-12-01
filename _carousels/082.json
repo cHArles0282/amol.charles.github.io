@@ -1,0 +1,57 @@
+{
+  "post": 82,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber arrives last",
+      "sub": "Designing around gas, water and power"
+    },
+    {
+      "type": "stake",
+      "title": "Fiber has to fit between everything already there.",
+      "body": "Most underground design effort goes into avoiding what's in the ground."
+    },
+    {
+      "type": "idea",
+      "title": "Gas worries most",
+      "body": "A nicked plastic gas service may not leak at once, and a leak can travel along a conduit into a basement."
+    },
+    {
+      "type": "idea",
+      "title": "Power, water, sewer",
+      "body": "Power can kill through a drill rod. A broken water main floods the trench. Sewers are rarely located accurately."
+    },
+    {
+      "type": "idea",
+      "title": "The cross bore",
+      "body": "An HDD bore passes through a sewer lateral unseen. Years later a plumber's cutter hits it. If it's gas, it can explode."
+    },
+    {
+      "type": "idea",
+      "title": "Camera the laterals",
+      "body": "Many utilities now require camera inspection of sewer laterals wherever bores cross them."
+    },
+    {
+      "type": "recap",
+      "title": "Design the conflict out",
+      "items": [
+        "Overlay utility records first",
+        "Walk the route for surface clues",
+        "Pick the less crowded side",
+        "Pothole every crossing",
+        "Specify depth and separation",
+        "Stop and call if the field differs"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next underground design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Gas on one side of the street, water on the other, a service line every few houses. Fiber is the last utility to arrive and has to fit between them all.\n\nSwipe for how each utility fails differently, what a cross bore is, and how to design conflicts out.\n\nDay 82 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next underground design.\n\n#fiberoptics #telecom #safety"
+}

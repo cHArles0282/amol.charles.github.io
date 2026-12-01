@@ -1,0 +1,77 @@
+{
+  "post": 83,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The gap on every pole",
+      "sub": "NESC basics for fiber designers"
+    },
+    {
+      "type": "stake",
+      "title": "That empty gap on the pole is in the code.",
+      "body": "It's written into the National Electrical Safety Code."
+    },
+    {
+      "type": "idea",
+      "title": "What the NESC is",
+      "body": "IEEE standard C2 for utility supply and communication lines. States adopt it, sometimes with their own changes."
+    },
+    {
+      "type": "idea",
+      "title": "NESC vs NEC",
+      "body": "The NESC covers the utility side up to the service point. Inside the building, the NEC takes over."
+    },
+    {
+      "type": "table",
+      "title": "Zones on a pole",
+      "head": [
+        "Zone",
+        "Holds"
+      ],
+      "rows": [
+        [
+          "Supply space",
+          "Power, transformers"
+        ],
+        [
+          "Worker safety zone",
+          "Nothing: a clear gap"
+        ],
+        [
+          "Communication space",
+          "Phone, cable TV, fiber"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "The 40-inch gap",
+      "body": "Commonly cited as 40 inches at the pole between power and comms, less at midspan. Check your state's adopted edition."
+    },
+    {
+      "type": "idea",
+      "title": "Clearance and loading",
+      "body": "Minimum heights over roads, driveways, rail and water. Ice and wind districts set how much load a pole can carry."
+    },
+    {
+      "type": "recap",
+      "title": "What designers use daily",
+      "items": [
+        "Attachment height per pole",
+        "Midspan sag and clearance",
+        "Separation from power",
+        "Loading on crowded poles"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next pole survey",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Power at the top, a clear gap, then telephone, cable TV and fiber below. That gap isn't wasted space. It's in the code.\n\nSwipe for the NESC basics every aerial fiber designer needs: the zones on a pole, clearances and loading.\n\nDay 83 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next pole survey.\n\n#fiberoptics #telecom #safety"
+}

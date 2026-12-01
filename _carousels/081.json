@@ -1,0 +1,89 @@
+{
+  "post": 81,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Call before you dig",
+      "sub": "How 811 utility locates prevent strikes"
+    },
+    {
+      "type": "stake",
+      "title": "Nobody has dug yet, but the ground is mapped.",
+      "body": "Flags in the grass and coloured paint on the sidewalk. That's 811 at work."
+    },
+    {
+      "type": "idea",
+      "title": "How 811 works",
+      "body": "Open a ticket with the state one-call centre. Every member utility in the area marks its buried lines with paint and flags."
+    },
+    {
+      "type": "idea",
+      "title": "The tolerance zone",
+      "body": "A band either side of each mark where only hand digging or vacuum excavation is allowed."
+    },
+    {
+      "type": "table",
+      "title": "The colour code",
+      "head": [
+        "Colour",
+        "Marks"
+      ],
+      "rows": [
+        [
+          "Red",
+          "Electric power"
+        ],
+        [
+          "Yellow",
+          "Gas, oil, steam"
+        ],
+        [
+          "Orange",
+          "Communications"
+        ],
+        [
+          "Blue",
+          "Drinking water"
+        ],
+        [
+          "Green",
+          "Sewer"
+        ],
+        [
+          "White",
+          "Proposed dig"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Paint white first",
+      "body": "Marking your route in white before calling tells the locator exactly where to look."
+    },
+    {
+      "type": "idea",
+      "title": "Where 811 falls short",
+      "body": "Marks show position, not depth. They fade. Private lines aren't marked. Pothole every crossing anyway."
+    },
+    {
+      "type": "recap",
+      "title": "Strike-free habits",
+      "items": [
+        "Call before every dig",
+        "Refresh expired tickets",
+        "Respect the tolerance zone",
+        "Pothole every crossing"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next dig",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Small flags in the grass and lines of yellow, red and orange paint on the sidewalk, a week before anyone digs. The ground has been mapped.\n\nSwipe for how the 811 one-call system works, what the colours mean, and where it falls short.\n\nDay 81 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next dig.\n\n#fiberoptics #telecom #safety"
+}

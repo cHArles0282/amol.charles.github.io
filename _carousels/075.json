@@ -1,0 +1,62 @@
+{
+  "post": 75,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Where every cone goes",
+      "sub": "City permits and traffic control plans"
+    },
+    {
+      "type": "stake",
+      "title": "Someone decided where each cone sits.",
+      "body": "Behind every coned-off street is a permit and a traffic control plan."
+    },
+    {
+      "type": "idea",
+      "title": "What the city reviews",
+      "body": "Placement against curb, trees and utilities, the method, pavement cuts, traffic and pedestrians, hours and inspections."
+    },
+    {
+      "type": "idea",
+      "title": "The traffic control plan",
+      "body": "A drawing of how traffic and pedestrians stay safe. In the US it follows the MUTCD part on temporary traffic control."
+    },
+    {
+      "type": "idea",
+      "title": "Use the tables",
+      "body": "Taper length and sign spacing depend on the speed limit. Use the published typical layouts; never guess."
+    },
+    {
+      "type": "idea",
+      "title": "Match it to the design",
+      "body": "The top reviewer comment: the TCP doesn't match the drawings. One TCP sheet per affected street sheet."
+    },
+    {
+      "type": "idea",
+      "title": "Restoration closes it",
+      "body": "Inspectors check compaction and patches. Many cities hold a bond until restoration passes."
+    },
+    {
+      "type": "recap",
+      "title": "A good TCP shows",
+      "items": [
+        "Work zone and traffic direction",
+        "Advance warning signs",
+        "Taper length",
+        "Flagger positions",
+        "Pedestrian route",
+        "Work hours"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next permit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "One lane coned off, a flagger with a stop/slow paddle, a crew feeding conduit into a plow. Someone planned exactly where every cone sits.\n\nSwipe for what city reviewers check, and what a good traffic control plan shows.\n\nDay 75 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next permit.\n\n#fiberoptics #telecom #rightofway"
+}

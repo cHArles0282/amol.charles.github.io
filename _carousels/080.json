@@ -1,0 +1,86 @@
+{
+  "post": 80,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber to every gram panchayat",
+      "sub": "BharatNet, India's rural backbone"
+    },
+    {
+      "type": "stake",
+      "title": "A grey box on a village office wall.",
+      "body": "Fed by fiber pulled through dozens of kilometres of duct from the nearest town."
+    },
+    {
+      "type": "idea",
+      "title": "What it is",
+      "body": "India's national program to connect gram panchayats with fiber. It began as NOFN, funded by what is now Digital Bharat Nidhi."
+    },
+    {
+      "type": "idea",
+      "title": "Block to panchayat",
+      "body": "The state operator already reaches block headquarters. BharatNet extends fiber from each block to its panchayats."
+    },
+    {
+      "type": "idea",
+      "title": "How it's built",
+      "body": "GPON: an OLT at the block, splitters, and an ONT at each panchayat. Armoured cable in PLB HDPE duct along the road."
+    },
+    {
+      "type": "table",
+      "title": "How the approach changed",
+      "head": [
+        "",
+        "Early",
+        "Later"
+      ],
+      "rows": [
+        [
+          "Topology",
+          "Linear chain",
+          "Rings"
+        ],
+        [
+          "Media",
+          "Underground only",
+          "Plus aerial, radio"
+        ],
+        [
+          "Last mile",
+          "Panchayat office",
+          "Wi-Fi, homes"
+        ],
+        [
+          "Upkeep",
+          "Later",
+          "In the contract"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Why it's hard",
+      "body": "Road widening cuts shallow cable, panchayat power is unreliable, and one cut on a chain took out every village beyond."
+    },
+    {
+      "type": "recap",
+      "title": "Lessons for any rural build",
+      "items": [
+        "Design rings, not chains",
+        "Plan for road works",
+        "Power matters at the far end",
+        "Build maintenance into the deal"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next rural design",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A grey box on a village panchayat wall, an orange cable, a blinking green light. Behind it, dozens of kilometres of fiber from the nearest town.\n\nSwipe for how BharatNet brings fiber to India's gram panchayats, and the lessons it holds for any rural build.\n\nDay 80 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next rural design.\n\n#fiberoptics #telecom #rightofway"
+}

@@ -1,0 +1,60 @@
+{
+  "post": 77,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "RoW approvals in India",
+      "sub": "From many forms to one portal"
+    },
+    {
+      "type": "stake",
+      "title": "The folder on site still matters.",
+      "body": "If an official stops the work, the permission letter and fee receipt come out first."
+    },
+    {
+      "type": "idea",
+      "title": "The legal framework",
+      "body": "Central rules: the 2016 RoW Rules under the Telegraph Act, now new rules under the Telecommunications Act 2023."
+    },
+    {
+      "type": "idea",
+      "title": "Deemed approval",
+      "body": "If a complete application isn't acted on within the set period, permission is treated as granted."
+    },
+    {
+      "type": "idea",
+      "title": "Who grants it",
+      "body": "Municipal bodies, state PWDs, NHAI, Indian Railways, forest departments, gram panchayats and private owners."
+    },
+    {
+      "type": "idea",
+      "title": "One online window",
+      "body": "The GatiShakti Sanchar portal files and tracks RoW requests to central and state authorities in one place."
+    },
+    {
+      "type": "idea",
+      "title": "Different from the US",
+      "body": "Restoration is paid up front and done by the authority. Fees are set by rule. Deemed approval has no US equivalent."
+    },
+    {
+      "type": "recap",
+      "title": "A complete application",
+      "items": [
+        "Route map with chainages",
+        "Trench length or pole count",
+        "Restoration method",
+        "Matching fee calculation"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next RoW filing",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A crew lays orange duct along an Indian village road. The supervisor keeps one folder close: the permission letter and the restoration receipt.\n\nSwipe for how telecom right of way works in India now, from deemed approval to the GatiShakti Sanchar portal.\n\nDay 77 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next RoW filing.\n\n#fiberoptics #telecom #rightofway"
+}
