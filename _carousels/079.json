@@ -1,0 +1,78 @@
+{
+  "post": 79,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber where the copper stopped",
+      "sub": "The BEAD program, in plain terms"
+    },
+    {
+      "type": "stake",
+      "title": "Roads private investment never reached.",
+      "body": "Many new rural pedestals trace back to one federal program."
+    },
+    {
+      "type": "idea",
+      "title": "Where the money flows",
+      "body": "From the Infrastructure Act, through NTIA, to each state. States run their own grant programs under NTIA rules."
+    },
+    {
+      "type": "table",
+      "title": "Who can be served",
+      "head": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        [
+          "Unserved",
+          "Below 25/3 Mbps"
+        ],
+        [
+          "Underserved",
+          "Below 100/20 Mbps"
+        ],
+        [
+          "Served",
+          "100/20 Mbps or better"
+        ]
+      ],
+      "note": "Priority goes to unserved, then underserved."
+    },
+    {
+      "type": "idea",
+      "title": "The map can be challenged",
+      "body": "Before awards, states run a challenge process. A location wrongly shown as served can be challenged into eligibility."
+    },
+    {
+      "type": "idea",
+      "title": "How awards work",
+      "body": "Providers bid on project areas. The rules first preferred fiber, then became more technology-neutral and cost-focused."
+    },
+    {
+      "type": "idea",
+      "title": "What designers face",
+      "body": "Every eligible address must be passed. Routes follow the address list, and permits become the schedule risk."
+    },
+    {
+      "type": "recap",
+      "title": "BEAD in 4 lines",
+      "items": [
+        "Federal money, state programs",
+        "Eligibility location by location",
+        "Build to every address",
+        "Check current state guidance"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next funded build",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "On a gravel county road, the copper line on the poles thins out and stops at a farmhouse. Lately, fiber pedestals have started appearing beyond it.\n\nSwipe for how the BEAD program funds fiber in unserved areas, and what it means for designers. The rules have changed over time, so check current state guidance.\n\nDay 79 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next funded build.\n\n#fiberoptics #telecom #rightofway"
+}

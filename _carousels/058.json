@@ -1,0 +1,83 @@
+{
+  "post": 58,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber, coax and DOCSIS",
+      "sub": "How cable broadband networks work"
+    },
+    {
+      "type": "stake",
+      "title": "There's fiber in your cable network too.",
+      "body": "Hybrid fiber-coax still delivers broadband to millions of homes."
+    },
+    {
+      "type": "idea",
+      "title": "Fiber for the long haul",
+      "body": "From the headend, fiber carries the full RF signal kilometres out to an optical node in the street."
+    },
+    {
+      "type": "idea",
+      "title": "Coax for the last stretch",
+      "body": "The node turns light into RF on hardline coax. Amplifiers boost it and taps feed each house through a drop."
+    },
+    {
+      "type": "idea",
+      "title": "Shared from the node",
+      "body": "Everyone on a node shares its capacity. Historically that was hundreds to a couple of thousand homes."
+    },
+    {
+      "type": "table",
+      "title": "DOCSIS generations",
+      "head": [
+        "Version",
+        "What it added"
+      ],
+      "rows": [
+        [
+          "3.0",
+          "Bonded channels"
+        ],
+        [
+          "3.1",
+          "OFDM, multi-gig downstream"
+        ],
+        [
+          "4.0",
+          "1.8 GHz, up to 10/6 Gbps"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "The weak spot: upstream",
+      "body": "Traditionally just 5 to 42 MHz in North America, noisy and shared. Mid- and high-split plans widen it."
+    },
+    {
+      "type": "idea",
+      "title": "Fiber keeps moving deeper",
+      "body": "Node splits, then node-plus-zero with no amplifiers. Take it all the way and it becomes FTTH."
+    },
+    {
+      "type": "recap",
+      "title": "The HFC path",
+      "items": [
+        "Headend and CMTS",
+        "Fiber to the node",
+        "Coax with amplifiers",
+        "Taps and drops",
+        "Modem at home"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next network comparison",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A silver box on the strand, thick aluminium-jacketed coax, and a grey cabinet with a power meter. Not a fiber network, but there's fiber in it.\n\nSwipe for how hybrid fiber-coax works, what DOCSIS does, and why cable operators keep pushing fiber deeper.\n\nDay 58 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next network comparison.\n\n#fiberoptics #FTTH #telecom"
+}

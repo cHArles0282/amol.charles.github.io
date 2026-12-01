@@ -1,0 +1,81 @@
+{
+  "post": 76,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Pink flags in a damp field",
+      "sub": "Environmental reviews for fiber builds"
+    },
+    {
+      "type": "stake",
+      "title": "That bend in the route kept the project legal.",
+      "body": "Environmental review is the part engineers tend to discover late."
+    },
+    {
+      "type": "idea",
+      "title": "When NEPA applies",
+      "body": "When there's a federal connection: funding or a federal permit. Private builds in road corridors usually skip it."
+    },
+    {
+      "type": "idea",
+      "title": "Three levels",
+      "body": "Categorical exclusion, environmental assessment, or full impact statement. Fiber in existing ROW is usually the lightest."
+    },
+    {
+      "type": "table",
+      "title": "Laws that apply anyway",
+      "head": [
+        "Concern",
+        "Who"
+      ],
+      "rows": [
+        [
+          "Wetlands, streams",
+          "US Army Corps"
+        ],
+        [
+          "Endangered species",
+          "Fish and Wildlife"
+        ],
+        [
+          "Historic sites",
+          "Section 106"
+        ],
+        [
+          "Parks",
+          "Park authorities"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "India and Australia",
+      "body": "India: forest clearance is often the slowest rural approval. Australia: the EPBC Act plus state rules."
+    },
+    {
+      "type": "idea",
+      "title": "Bore under, don't trench through",
+      "body": "Entry and exit pits on dry ground can turn a months-long permit into a short notification."
+    },
+    {
+      "type": "recap",
+      "title": "Screen early",
+      "items": [
+        "Overlay wetland and habitat maps",
+        "Flag every stream crossing",
+        "Choose low-impact methods",
+        "Write a short screening memo"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next rural route",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A line of stakes with pink flagging across an ordinary-looking damp field. It marks a wetland, and the fiber route bends around it.\n\nSwipe for when environmental review applies to fiber builds, and how to get through it without months of delay.\n\nDay 76 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next rural route.\n\n#fiberoptics #telecom #rightofway"
+}

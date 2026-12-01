@@ -1,0 +1,57 @@
+{
+  "post": 96,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Designed overnight in India",
+      "sub": "How offshore fiber design works"
+    },
+    {
+      "type": "stake",
+      "title": "Photographed in Texas at 3 p.m. Drawn by morning.",
+      "body": "That loop is now ordinary for US and Australian fiber programs."
+    },
+    {
+      "type": "idea",
+      "title": "Why it moved offshore",
+      "body": "Cost, yes. Also scale: thousands of repetitive jobs. And the clock: work gets done while the client sleeps."
+    },
+    {
+      "type": "idea",
+      "title": "Inputs decide quality",
+      "body": "Survey data, pole photos, GIS layers, addresses and the client standard go in. Drawings, BOM and splice plans come out."
+    },
+    {
+      "type": "idea",
+      "title": "Feet vs metres",
+      "body": "US jobs are in feet, Australian and Indian jobs in metres. Fix the units in templates so nobody has to think."
+    },
+    {
+      "type": "idea",
+      "title": "The hard part: context",
+      "body": "A designer may never have stood under a US pole line. Photos, and onshore reviewers who explain why, close the gap."
+    },
+    {
+      "type": "recap",
+      "title": "What makes it work",
+      "items": [
+        "A written client standard",
+        "A trained offshore lead",
+        "Two-stage QC",
+        "A shared tracker",
+        "A daily overlap window",
+        "Secure data handling"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next offshore setup",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A pole photographed on a Texas street at 3 p.m. is on a design screen in India by dinner time, and on a drawing by the next morning.\n\nSwipe for how US and Australian fiber design gets done from India, and what separates the teams that do it well.\n\nDay 96 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next offshore setup.\n\n#fiberoptics #telecom #careers"
+}

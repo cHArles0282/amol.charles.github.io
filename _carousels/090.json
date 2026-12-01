@@ -1,0 +1,77 @@
+{
+  "post": 90,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "What GR-771 really means",
+      "sub": "Telcordia GR-20, GR-771 and GR-326"
+    },
+    {
+      "type": "stake",
+      "title": "Submittals pass or fail on three lines.",
+      "body": "GR-20 on the cable. GR-771 on the closure. GR-326 on the connectors."
+    },
+    {
+      "type": "idea",
+      "title": "Where GRs came from",
+      "body": "Bellcore, now Telcordia, wrote Generic Requirements that any supplier could design to and any carrier could buy against."
+    },
+    {
+      "type": "idea",
+      "title": "Requirements and objectives",
+      "body": "Requirements are mandatory, objectives are desirable. An independent lab tests the product and writes a report."
+    },
+    {
+      "type": "table",
+      "title": "The big three",
+      "head": [
+        "GR",
+        "Tests"
+      ],
+      "rows": [
+        [
+          "GR-20",
+          "Cable strength, bend, water"
+        ],
+        [
+          "GR-771",
+          "Closure sealing, heat, impact"
+        ],
+        [
+          "GR-326",
+          "Connector loss after aging"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Weeks of abuse",
+      "body": "Closures cycle between freezing and heat under water pressure, then get dropped, crushed and reopened."
+    },
+    {
+      "type": "idea",
+      "title": "Outside North America",
+      "body": "IEC test methods, plus operators' own specs. India's TEC publishes generic requirements in a similar way."
+    },
+    {
+      "type": "recap",
+      "title": "Reading a GR claim",
+      "items": [
+        "Check the issue number",
+        "Ask for the test report",
+        "Requirements beat objectives",
+        "It's a report, not a certificate"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next submittal review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Almost every closure data sheet says it meets Telcordia GR-771. Submittals are often approved or rejected on that single line.\n\nSwipe for what GR-20, GR-771 and GR-326 actually test, and how to read a GR claim properly.\n\nDay 90 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next submittal review.\n\n#fiberoptics #telecom #safety"
+}

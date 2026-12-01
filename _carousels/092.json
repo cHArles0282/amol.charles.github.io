@@ -1,0 +1,57 @@
+{
+  "post": 92,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The clock on every drawing",
+      "sub": "SLAs in telecom design delivery"
+    },
+    {
+      "type": "stake",
+      "title": "A boring crew is waiting on your drawing.",
+      "body": "Every hour costs money, and the SLA clock started yesterday."
+    },
+    {
+      "type": "idea",
+      "title": "What a design SLA is",
+      "body": "A commitment on turnaround from a complete job to an approved package, often paired with first-pass acceptance."
+    },
+    {
+      "type": "idea",
+      "title": "Complete means complete",
+      "body": "The clock should start only with survey data, photos, addresses and constraints. Return incomplete jobs."
+    },
+    {
+      "type": "idea",
+      "title": "Measured per job type",
+      "body": "A drop design gets a short target, a full distribution area a longer one. Revisions and client questions pause it."
+    },
+    {
+      "type": "idea",
+      "title": "How SLAs go wrong",
+      "body": "Clocks started on bad data, 'delivered' meaning merely submitted, or time targets met by cutting review."
+    },
+    {
+      "type": "recap",
+      "title": "How teams hit them",
+      "items": [
+        "Triage every job on arrival",
+        "Use standard work",
+        "Separate design and review",
+        "Batch similar jobs",
+        "Daily at-risk dashboard",
+        "Protect rework capacity"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next delivery review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A boring crew parked at 7 a.m., rig ready, cones out, waiting on a revised drawing. Every hour costs money.\n\nSwipe for what a design SLA really measures, how it goes wrong, and the six habits of teams that hit their targets.\n\nDay 92 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next delivery review.\n\n#fiberoptics #telecom #careers"
+}

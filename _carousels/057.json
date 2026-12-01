@@ -1,0 +1,80 @@
+{
+  "post": 57,
+  "group": 6,
+  "day_label": "Architecture",
+  "cover_image": "assets/images/posts/057-central-office-pop-and-fdh-where-a-fiber-photo.jpg",
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Where a fiber network begins",
+      "sub": "Central office, POP and FDH"
+    },
+    {
+      "type": "stake",
+      "title": "A windowless brick building on a quiet street.",
+      "body": "Every phone line and fiber in the district ends inside it."
+    },
+    {
+      "type": "idea",
+      "title": "Central office",
+      "body": "The operator's main building, called the exchange in Australia, India and the UK. OLTs, routers, batteries, a generator."
+    },
+    {
+      "type": "idea",
+      "title": "The ODF",
+      "body": "Outside cables enter through a vault and land on the optical distribution frame: one labelled port per feeder fiber."
+    },
+    {
+      "type": "idea",
+      "title": "Point of presence",
+      "body": "A function, not a building type: anywhere an operator has equipment and connects to the network. A cage, a hut, a room."
+    },
+    {
+      "type": "idea",
+      "title": "Fiber distribution hub",
+      "body": "The street cabinet that receives the feeder, holds the splitters and sends distribution cables out. No power."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "Facility",
+        "Powered",
+        "Serves"
+      ],
+      "rows": [
+        [
+          "Central office",
+          "Yes",
+          "A town or district"
+        ],
+        [
+          "POP",
+          "Yes",
+          "Varies"
+        ],
+        [
+          "FDH",
+          "No",
+          "A few hundred homes"
+        ]
+      ]
+    },
+    {
+      "type": "recap",
+      "title": "In one line each",
+      "items": [
+        "The CO or POP makes the light",
+        "The FDH divides it",
+        "Everything after carries it home"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next network walk",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A plain brick building with no windows, a generator behind a fence and manhole covers outside. Every fiber in the district ends in there.\n\nSwipe for the central office, the point of presence and the fiber distribution hub: what sits inside each, and how they connect.\n\nDay 57 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next network walk.\n\n#fiberoptics #FTTH #telecom"
+}

@@ -1,0 +1,62 @@
+{
+  "post": 73,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Fiber along the highway",
+      "sub": "State DOT permits, along and across"
+    },
+    {
+      "type": "stake",
+      "title": "Highways are a different world from city streets.",
+      "body": "Their own permit, their own standards, their own views on what goes under the pavement."
+    },
+    {
+      "type": "idea",
+      "title": "Who manages it",
+      "body": "US: each state DOT, under a utility accommodation policy that follows FHWA guidance. India: NHAI and state PWDs."
+    },
+    {
+      "type": "idea",
+      "title": "Along the highway",
+      "body": "Longitudinal runs sit near the outer ROW line, clear of pavement, ditches and the clear zone. Interstates often say no."
+    },
+    {
+      "type": "idea",
+      "title": "Across the highway",
+      "body": "Almost always bored, near a right angle, below the ditch line. Some agencies also want a casing pipe."
+    },
+    {
+      "type": "idea",
+      "title": "Watch for widening",
+      "body": "If a widening is planned, you may have to place outside the future ROW, or agree to relocate at your own cost."
+    },
+    {
+      "type": "idea",
+      "title": "Common rejections",
+      "body": "Stationing that doesn't match. Shallow bores under ditches. Peak-hour lane closures. Handholes in the clear zone."
+    },
+    {
+      "type": "recap",
+      "title": "A DOT package includes",
+      "items": [
+        "Location map with mile markers",
+        "Plan view with ROW and offsets",
+        "Profile at each crossing",
+        "Method and conduit details",
+        "MUTCD traffic control plan",
+        "Restoration, insurance, form"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next highway crossing",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A drill rig on a highway shoulder, an arrow board blinking, a drill head crossing the lanes underground. Behind it sits a stack of approvals.\n\nSwipe for how state DOT permits work for fiber along and across highways, and what gets packages rejected.\n\nDay 73 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next highway crossing.\n\n#fiberoptics #telecom #rightofway"
+}

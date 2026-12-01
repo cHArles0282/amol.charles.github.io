@@ -1,0 +1,79 @@
+{
+  "post": 84,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why fiber changes colour indoors",
+      "sub": "NEC Articles 770 and 800 for fiber"
+    },
+    {
+      "type": "stake",
+      "title": "Black cable outside. Yellow cable inside.",
+      "body": "That change isn't a supplier preference. The electrical code requires it."
+    },
+    {
+      "type": "idea",
+      "title": "Where the NEC takes over",
+      "body": "On the premises side of the service point. Once fiber enters a building, the electrical inspector can ask to see it."
+    },
+    {
+      "type": "idea",
+      "title": "It's about fire",
+      "body": "Jackets burn, smoke and carry flame between floors. Nearly every rule traces back to limiting that spread."
+    },
+    {
+      "type": "table",
+      "title": "Fiber cable listings",
+      "head": [
+        "Marking",
+        "Permitted in"
+      ],
+      "rows": [
+        [
+          "OFNP, OFCP",
+          "Plenums (air spaces)"
+        ],
+        [
+          "OFNR, OFCR",
+          "Risers between floors"
+        ],
+        [
+          "OFN, OFNG, OFC",
+          "General, one floor"
+        ]
+      ],
+      "note": "N = nonconductive, C = conductive. A higher rating can replace a lower one."
+    },
+    {
+      "type": "idea",
+      "title": "Outdoor cable stops short",
+      "body": "Unlisted outside cable can only run a short distance inside, commonly cited as 50 feet, before a listed cable takes over."
+    },
+    {
+      "type": "idea",
+      "title": "Bond the metal",
+      "body": "Armoured or messenger cable must be bonded to building ground at the entrance. All-dielectric cable needs no protection."
+    },
+    {
+      "type": "recap",
+      "title": "Indoor fiber rules",
+      "items": [
+        "Use listed cable",
+        "Match the rating to the space",
+        "Transition near the entrance",
+        "Bond metallic members",
+        "Remove abandoned cable"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next building entry",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Outdoor black cable comes in from the street, stops at a small grey box, and a yellow cable carries on inside. The electrical code requires that change.\n\nSwipe for what NEC Articles 770 and 800 mean for fiber: cable ratings, the entrance transition, and bonding.\n\nDay 84 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next building entry.\n\n#fiberoptics #telecom #safety"
+}

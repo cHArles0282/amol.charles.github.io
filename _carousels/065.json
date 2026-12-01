@@ -1,0 +1,62 @@
+{
+  "post": 65,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "What the survey must bring back",
+      "sub": "Field survey for fiber design"
+    },
+    {
+      "type": "stake",
+      "title": "The pole looked fine on satellite.",
+      "body": "The photo showed a transformer, two power crossings and no free space. The route moved."
+    },
+    {
+      "type": "idea",
+      "title": "Why survey at all",
+      "body": "Confirm the route is buildable, capture data to size hardware, and flag permits, crossings and method changes."
+    },
+    {
+      "type": "idea",
+      "title": "Pole data",
+      "body": "Tag, owner, height, condition, and every attachment with its height. Note guys, risers, transformers, streetlights."
+    },
+    {
+      "type": "idea",
+      "title": "Underground assets",
+      "body": "Manhole and handhole locations, lid condition, total and free ducts, and whether chambers are flooded."
+    },
+    {
+      "type": "idea",
+      "title": "Photos and location",
+      "body": "A wide shot, a tag close-up, and both directions along the route. A GPS point for every asset."
+    },
+    {
+      "type": "idea",
+      "title": "Common gaps",
+      "body": "Photos with no scale. Heights not marked as measured or estimated. A route walked from one side only."
+    },
+    {
+      "type": "recap",
+      "title": "Survey checklist",
+      "items": [
+        "Pole data and attachments",
+        "Spans and clearances",
+        "Underground assets",
+        "Obstacles and surfaces",
+        "Photos and GPS",
+        "Building entry details"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next survey",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "On satellite imagery the pole looked perfect. The surveyor's photo showed a transformer, two power crossings and no free space.\n\nSatellite isn't a survey. Swipe for what a fiber designer needs back from every field survey.\n\nDay 65 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next survey.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

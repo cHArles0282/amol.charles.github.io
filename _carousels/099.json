@@ -1,0 +1,89 @@
+{
+  "post": 99,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "A career in fiber design",
+      "sub": "OSP roles and how to grow"
+    },
+    {
+      "type": "stake",
+      "title": "Nothing on the pole was labelled.",
+      "body": "And nothing in the degree had explained it. That's where an OSP career begins."
+    },
+    {
+      "type": "table",
+      "title": "The roles",
+      "head": [
+        "Role",
+        "Does"
+      ],
+      "rows": [
+        [
+          "Field surveyor",
+          "Pole data, photos"
+        ],
+        [
+          "CAD drafter",
+          "Draws to standard"
+        ],
+        [
+          "OSP designer",
+          "Routes, cables, splices"
+        ],
+        [
+          "QC reviewer",
+          "Checks packages"
+        ],
+        [
+          "Permitting",
+          "Applications"
+        ],
+        [
+          "Project manager",
+          "Capacity, client"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "The entry ticket",
+      "body": "CAD or GIS. Learn one well and the other adequately, and you can start."
+    },
+    {
+      "type": "idea",
+      "title": "Three skills that matter",
+      "body": "Fiber arithmetic, reading the field from a photo, and close attention to the client's standard."
+    },
+    {
+      "type": "idea",
+      "title": "Communication counts",
+      "body": "A clear query to a surveyor or a client saves everyone a day."
+    },
+    {
+      "type": "idea",
+      "title": "Portfolio beats certificate",
+      "body": "Certifications help, but employers weigh a record of clean, accepted work more heavily."
+    },
+    {
+      "type": "recap",
+      "title": "A common path",
+      "items": [
+        "Surveyor or drafter",
+        "Designer",
+        "Senior designer or QC lead",
+        "Design or project manager"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your career plan",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Power at the top, a black cable on a strand, a grey closure, a coil of slack. Nothing labelled, and nothing in the degree explained it.\n\nSwipe for the roles in OSP fiber design, the skills that matter, and how people grow from drafter to manager.\n\nDay 99 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your career plan.\n\n#fiberoptics #telecom #careers"
+}

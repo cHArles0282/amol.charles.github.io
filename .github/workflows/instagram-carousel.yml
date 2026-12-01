@@ -1,0 +1,119 @@
+name: Post daily carousel to Instagram
+
+# Posts the carousel for that day's blog post to the Instagram account behind IG_ACCESS_TOKEN.
+# Slides are rendered here and served from the `ig-media` branch (raw.githubusercontent.com),
+# so Instagram can fetch them over HTTPS without depending on the website or its DNS.
+
+on:
+  schedule:
+    - cron: "0 14 * * *"     # 19:30 IST daily: post the carousel
+    - cron: "17 3 * * 1"     # Mondays 08:47 IST: renew the Instagram token
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: upload and check everything, but do not publish"
+        type: boolean
+        default: true
+      day:
+        description: "Post a specific day number instead of today's (optional)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 14 * * *'
+    runs-on: ubuntu-latest
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check the Instagram token is set
+        id: token
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::notice::IG_ACCESS_TOKEN secret is not set yet, so nothing was posted."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pick today's carousel
+        id: pick
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          git fetch -q --depth 1 origin ig-media 2>/dev/null && git show origin/ig-media:posted.txt > "$RUNNER_TEMP/posted.txt" 2>/dev/null || touch "$RUNNER_TEMP/posted.txt"
+          day=$(python scripts/instagram_post.py pick --posted-file "$RUNNER_TEMP/posted.txt" ${{ inputs.day && format('--day {0}', inputs.day) || '' }})
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "Selected: $day"
+
+      - uses: actions/setup-node@v4
+        if: steps.pick.outputs.day != 'none' && steps.pick.outputs.day != ''
+        with:
+          node-version: "20"
+
+      - name: Render slides
+        if: steps.pick.outputs.day != 'none' && steps.pick.outputs.day != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --silent playwright@1.48.2
+          npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE"
+          day="${{ steps.pick.outputs.day }}"; n=$(printf %03d "$day")
+          # Days 1-70: Light Path (dark). Days 71-100: Cross-Section (light).
+          style=lightpath; [ "$day" -ge 71 ] && style=section
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/render_carousel_v2.js "$n" "$RUNNER_TEMP/slides" "$style"
+
+      - name: Upload slides to the ig-media branch
+        if: steps.pick.outputs.day != 'none' && steps.pick.outputs.day != ''
+        run: |
+          m="$RUNNER_TEMP/media"; mkdir -p "$m" && cd "$m"
+          git init -q -b ig-media
+          cp "$RUNNER_TEMP"/slides/*.jpg "$RUNNER_TEMP/posted.txt" .
+          git add . && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Slides for day ${{ steps.pick.outputs.day }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ig-media
+
+      - name: Post to Instagram
+        if: steps.pick.outputs.day != 'none' && steps.pick.outputs.day != ''
+        run: |
+          python scripts/instagram_post.py post --day "${{ steps.pick.outputs.day }}" \
+            --slides-dir "$RUNNER_TEMP/slides" \
+            --base-url "https://raw.githubusercontent.com/${{ github.repository }}/ig-media" \
+            --posted-file "$RUNNER_TEMP/posted.txt" $([ "$DRY_RUN" = "true" ] && echo --dry-run)
+
+      - name: Record the day as posted
+        if: steps.pick.outputs.day != 'none' && steps.pick.outputs.day != '' && env.DRY_RUN != 'true'
+        run: |
+          cd "$RUNNER_TEMP/media"
+          cp "$RUNNER_TEMP/posted.txt" . && git add posted.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Posted day ${{ steps.pick.outputs.day }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ig-media
+
+  refresh-token:
+    if: github.event.schedule == '17 3 * * 1'
+    runs-on: ubuntu-latest
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renew the token and save it back
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then echo "::notice::No Instagram token set yet."; exit 0; fi
+          new=$(python scripts/instagram_post.py refresh)
+          echo "::add-mask::$new"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Token renewed but GH_SECRETS_PAT is not set, so it could not be saved. Add a new IG_ACCESS_TOKEN within 60 days."
+            exit 0
+          fi
+          printf '%s' "$new" | gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}"
+          echo "Saved the renewed Instagram token."

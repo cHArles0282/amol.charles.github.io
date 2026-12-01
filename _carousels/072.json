@@ -1,0 +1,77 @@
+{
+  "post": 72,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Where fiber is allowed to go",
+      "sub": "Right-of-way and easements explained"
+    },
+    {
+      "type": "stake",
+      "title": "Not where the cable fits. Where it's allowed.",
+      "body": "Nearly every route decision starts with an invisible line behind the curb."
+    },
+    {
+      "type": "idea",
+      "title": "Public right-of-way",
+      "body": "Land held for roads and services, usually wider than the pavement. Australia calls it the road reserve. Don't assume it ends at the sidewalk."
+    },
+    {
+      "type": "table",
+      "title": "Easement types",
+      "head": [
+        "Type",
+        "Allows"
+      ],
+      "rows": [
+        [
+          "Public utility easement",
+          "Any franchised utility"
+        ],
+        [
+          "Private easement",
+          "A named party, defined strip"
+        ],
+        [
+          "Prescriptive",
+          "Depends on the record"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Why pedestals sit in yards",
+      "body": "A public utility easement often runs just inside the lot line. The homeowner owns it; the utility has a recorded right."
+    },
+    {
+      "type": "idea",
+      "title": "Easements have edges",
+      "body": "They cover the strip described, nothing more. A handhole a metre outside is trespass, noticed or not."
+    },
+    {
+      "type": "idea",
+      "title": "No ROW, no easement?",
+      "body": "You need the owner's consent. For backbone routes that means negotiation, a survey and payment. The slowest path."
+    },
+    {
+      "type": "recap",
+      "title": "On every design sheet",
+      "items": [
+        "Show the ROW line",
+        "Show the easement line",
+        "Place everything inside one",
+        "Aerial routes need land rights too"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next route study",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Telecom pedestals line up along the same invisible line on almost every suburban street. That line is the edge of the public right-of-way.\n\nSwipe for how right-of-way and easements decide where fiber can legally go.\n\nDay 72 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next route study.\n\n#fiberoptics #telecom #rightofway"
+}

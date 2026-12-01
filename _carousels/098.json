@@ -1,0 +1,89 @@
+{
+  "post": 98,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Three technologies, one street",
+      "sub": "NBN Australia's technology mix"
+    },
+    {
+      "type": "stake",
+      "title": "Three houses, three technologies, one name on the bill.",
+      "body": "That's Australia's National Broadband Network."
+    },
+    {
+      "type": "idea",
+      "title": "How the mix happened",
+      "body": "Fibre to the premises first, then a mix reusing copper and coax to go faster, now swinging back to fibre."
+    },
+    {
+      "type": "table",
+      "title": "The NBN mix",
+      "head": [
+        "Tech",
+        "Last link"
+      ],
+      "rows": [
+        [
+          "FTTP",
+          "Fibre into the home"
+        ],
+        [
+          "FTTC",
+          "Short copper from a pit"
+        ],
+        [
+          "FTTN",
+          "Copper from a cabinet"
+        ],
+        [
+          "HFC",
+          "Coax from a node"
+        ],
+        [
+          "Fixed wireless",
+          "Radio to a tower"
+        ],
+        [
+          "Satellite",
+          "Radio to orbit"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "FTTC's clever trick",
+      "body": "The pit unit is powered by the customer's modem over the copper pair, so no mains power is needed in the street."
+    },
+    {
+      "type": "idea",
+      "title": "Why FTTN gets upgraded",
+      "body": "VDSL speed falls as copper length grows, so node areas are the main target for fibre upgrades."
+    },
+    {
+      "type": "idea",
+      "title": "Designing for NBN",
+      "body": "Work through existing pits and ducts. Pit and duct records matter as much as pole data does in the US."
+    },
+    {
+      "type": "recap",
+      "title": "Remember",
+      "items": [
+        "FTTP is a PON, like FTTH",
+        "FTTC: fibre to the pit",
+        "FTTN: fibre to the cabinet",
+        "History explains the street"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next NBN job",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A green node cabinet, a pit with a curb unit, and coax on a pole, all within fifty metres. Three technologies, one network.\n\nSwipe for NBN Australia's technology mix, from FTTP to fixed wireless, and what it means for fibre designers.\n\nDay 98 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next NBN job.\n\n#fiberoptics #telecom #careers"
+}

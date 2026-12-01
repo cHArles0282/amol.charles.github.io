@@ -1,0 +1,85 @@
+{
+  "post": 61,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "What is outside plant?",
+      "sub": "The street half of a fiber network"
+    },
+    {
+      "type": "stake",
+      "title": "If rain falls on it, it's outside plant.",
+      "body": "Or if dirt can be shovelled over it. That's where most of the money and risk sit."
+    },
+    {
+      "type": "idea",
+      "title": "Where it starts and ends",
+      "body": "From the cable leaving the central office to where service enters the customer's premises."
+    },
+    {
+      "type": "table",
+      "title": "The building blocks",
+      "head": [
+        "Element",
+        "Job"
+      ],
+      "rows": [
+        [
+          "Feeder cable",
+          "CO to the neighbourhood"
+        ],
+        [
+          "FDH",
+          "Splitters, feeder to distribution"
+        ],
+        [
+          "Distribution cable",
+          "Along streets past homes"
+        ],
+        [
+          "Terminal",
+          "Where drops connect"
+        ],
+        [
+          "Drop cable",
+          "Last link to the home"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Aerial",
+      "body": "Lashed to strand or self-supporting ADSS. Fast and cheap, but exposed to vehicles, storms and trees."
+    },
+    {
+      "type": "idea",
+      "title": "Underground and buried",
+      "body": "Duct with manholes and handholes costs more but lasts. Direct-buried is common rurally and slow to repair."
+    },
+    {
+      "type": "idea",
+      "title": "What drives the budget",
+      "body": "Not the cable. Trenching, boring, pole make-ready, permits, traffic control and restoration."
+    },
+    {
+      "type": "recap",
+      "title": "OSP in 4 lines",
+      "items": [
+        "Everything outside the walls",
+        "Feeder, distribution, drop",
+        "Aerial, underground or buried",
+        "Design decides the cost"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your first OSP project",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A dome closure on the strand, a green pedestal on a lawn, a telecom cover in the footpath. That's outside plant, and it's where most of a fiber project's money goes.\n\nSwipe for what OSP includes, the three ways cable is placed, and what really drives the budget.\n\nDay 61 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your first OSP project.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

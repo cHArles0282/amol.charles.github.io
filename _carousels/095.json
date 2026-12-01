@@ -1,0 +1,86 @@
+{
+  "post": 95,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Per job, per LU, per foot?",
+      "sub": "How OSP design work is billed"
+    },
+    {
+      "type": "stake",
+      "title": "Twelve houses. One job. A few hundred feet.",
+      "body": "Any one of those could be the number on the invoice."
+    },
+    {
+      "type": "table",
+      "title": "Four billing models",
+      "head": [
+        "Model",
+        "Counts",
+        "Fits"
+      ],
+      "rows": [
+        [
+          "Per job",
+          "Each package",
+          "Drops, reroutes"
+        ],
+        [
+          "Per LU",
+          "Homes passed",
+          "FTTH distribution"
+        ],
+        [
+          "Per foot",
+          "Route length",
+          "Feeders, backbone"
+        ],
+        [
+          "Hourly",
+          "Time spent",
+          "Studies, rework"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Per job",
+      "body": "Simple to administer, but jobs aren't equal. Most contracts tier them into small, medium and large."
+    },
+    {
+      "type": "idea",
+      "title": "Per living unit",
+      "body": "Fits FTTH programs. Dense apartments pay well, sparse rural areas don't, so rates vary by area type."
+    },
+    {
+      "type": "idea",
+      "title": "Per foot, or hourly",
+      "body": "Footage suits long feeder routes. Hourly suits work that can't be scoped, but gives the client the least certainty."
+    },
+    {
+      "type": "idea",
+      "title": "Every model pushes behaviour",
+      "body": "Toward speed, dense areas, longer routes, or less efficiency. A quality target in the same contract keeps it honest."
+    },
+    {
+      "type": "recap",
+      "title": "Choosing a model",
+      "items": [
+        "Match it to the work type",
+        "Make the risk visible",
+        "Tier per-job rates",
+        "Add a first-pass target"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next contract",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A cul-de-sac with twelve houses: twelve living units, a few hundred feet of route, one job, maybe a day of design. Any of those could be what you bill.\n\nSwipe for the four ways OSP design is billed, and how each one quietly shapes behaviour.\n\nDay 95 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next contract.\n\n#fiberoptics #telecom #careers"
+}

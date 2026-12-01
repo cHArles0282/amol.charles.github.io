@@ -1,0 +1,61 @@
+{
+  "post": 67,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The document the network runs on",
+      "sub": "Splice plans and splice diagrams"
+    },
+    {
+      "type": "stake",
+      "title": "Join the wrong pair and a house goes dark.",
+      "body": "The only thing between the splicer and that mistake is the splice plan."
+    },
+    {
+      "type": "idea",
+      "title": "Plan vs diagram",
+      "body": "The plan is a table per closure: fibers in, fibers out, what's joined. The diagram shows the same as a picture."
+    },
+    {
+      "type": "idea",
+      "title": "Every fiber has an address",
+      "body": "Tube number plus position, both by TIA-598 colour. Fiber 15 is tube 2 (orange), fiber 3 (green)."
+    },
+    {
+      "type": "idea",
+      "title": "Three things at a closure",
+      "body": "Expressed: the tube passes through uncut. Spliced through: cut and rejoined. Dropped: to a terminal or splitter."
+    },
+    {
+      "type": "idea",
+      "title": "Tray numbers matter",
+      "body": "A splice is easy to find in a plan and hard to find in a 12-tray closure with no index."
+    },
+    {
+      "type": "idea",
+      "title": "Where it breaks",
+      "body": "Fibers swapped in the field and never recorded. Years later someone trusts the plan and traces the wrong path."
+    },
+    {
+      "type": "recap",
+      "title": "Keep it honest",
+      "items": [
+        "One plan per closure",
+        "State the colour code used",
+        "Record tray and slot",
+        "Splicer marks it up on the day",
+        "Designer updates the master"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next splice job",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Inside a closure: two cables, dozens of hair-thin fibers, and no room for guesswork. Join the wrong pair and a house three streets away goes dark.\n\nSwipe for what a splice plan contains, how fibers are addressed, and why as-built updates matter.\n\nDay 67 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next splice job.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

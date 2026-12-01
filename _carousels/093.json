@@ -1,0 +1,81 @@
+{
+  "post": 93,
+  "group": 10,
+  "day_label": "Careers",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Get the design right once",
+      "sub": "First-pass acceptance and rework"
+    },
+    {
+      "type": "stake",
+      "title": "A 24-fiber splice. A 12-fiber cable.",
+      "body": "A two-minute desk fix became a half-day of lost crew time."
+    },
+    {
+      "type": "idea",
+      "title": "What first-pass means",
+      "body": "The share of packages accepted without being sent back. 10 submitted and 3 returned means 70% first-pass."
+    },
+    {
+      "type": "table",
+      "title": "Where rework comes from",
+      "head": [
+        "Defect",
+        "Usual cause"
+      ],
+      "rows": [
+        [
+          "Field data",
+          "Old survey"
+        ],
+        [
+          "Fiber math",
+          "Counts not checked"
+        ],
+        [
+          "Standards",
+          "Untrained on client format"
+        ],
+        [
+          "Constructability",
+          "Designed from the map"
+        ],
+        [
+          "Documentation",
+          "Rushed package"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Process, not genius",
+      "body": "Very few returns are hard engineering problems. They're attention and process problems, and those can be fixed."
+    },
+    {
+      "type": "idea",
+      "title": "The cost multiplies",
+      "body": "At the desk: minutes. After permitting: a resubmission. During the build: idle crews. After go-live: an outage."
+    },
+    {
+      "type": "recap",
+      "title": "Raise the first-pass rate",
+      "items": [
+        "Mirror the client's checklist",
+        "Reconcile counts in a sheet",
+        "Second-person review",
+        "Log returns by defect",
+        "Review the log monthly"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next QC review",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A splicer in a bucket truck, closure open, holding a diagram that calls for a 24-fiber cable. The cable in hand has twelve.\n\nSwipe for what first-pass acceptance means, where rework really comes from, and five habits that raise the rate.\n\nDay 93 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next QC review.\n\n#fiberoptics #telecom #careers"
+}

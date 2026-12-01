@@ -1,0 +1,81 @@
+{
+  "post": 85,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Rules that keep crews alive",
+      "sub": "OSHA basics for telecom field crews"
+    },
+    {
+      "type": "stake",
+      "title": "A ladder in the trench. Spoil set well back.",
+      "body": "Those aren't habits. They're federal rules."
+    },
+    {
+      "type": "idea",
+      "title": "Two rulebooks, one crew",
+      "body": "Telecom work: 29 CFR 1910.268. Trenching and construction: 29 CFR 1926. Meet whichever is stricter for the task."
+    },
+    {
+      "type": "table",
+      "title": "Trench rules",
+      "head": [
+        "Depth",
+        "Requirement"
+      ],
+      "rows": [
+        [
+          "Any",
+          "Competent person inspects daily"
+        ],
+        [
+          "4 ft or more",
+          "Ladder within 25 ft"
+        ],
+        [
+          "5 ft or more",
+          "Slope, shore or trench box"
+        ],
+        [
+          "Any",
+          "Spoil 2 ft back from the edge"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Shallow still kills",
+      "body": "Most fiber trenches are shallow, which tempts crews to skip steps. A chest-deep collapse can still crush a person."
+    },
+    {
+      "type": "idea",
+      "title": "Test the pole first",
+      "body": "Rot at the ground line is invisible from the road. Test a pole before anyone climbs it."
+    },
+    {
+      "type": "idea",
+      "title": "In the bucket",
+      "body": "Harness lanyard to the bucket or boom, never the pole or strand. Outriggers down before the boom goes up."
+    },
+    {
+      "type": "recap",
+      "title": "Every site, every day",
+      "items": [
+        "Locate and protect utilities",
+        "Test the air in vaults",
+        "Hard hat, hi-vis, eyes, gloves",
+        "Traffic control on roads"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next site visit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A ladder sticking out of the trench. The spoil pile set well back. A trench box in the deeper cut. Those aren't habits, they're federal rules.\n\nSwipe for the OSHA rules that shape nearly every day a telecom field crew spends on site.\n\nDay 85 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next site visit.\n\n#fiberoptics #telecom #safety"
+}

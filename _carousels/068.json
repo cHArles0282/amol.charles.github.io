@@ -1,0 +1,86 @@
+{
+  "post": 68,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "BOM or BOQ?",
+      "sub": "Two bills, two different jobs"
+    },
+    {
+      "type": "stake",
+      "title": "Same design, two lists, both called a bill.",
+      "body": "Mix them up and something gets counted twice, or not at all."
+    },
+    {
+      "type": "idea",
+      "title": "BOM: what to buy",
+      "body": "Every physical item: cable by type and length, closures, terminals, splitters, cabinets, strand, consumables."
+    },
+    {
+      "type": "idea",
+      "title": "BOQ: what work is done",
+      "body": "Measured, priced work items: metres trenched, cable placed, poles attached, splices made, footpath restored."
+    },
+    {
+      "type": "table",
+      "title": "Side by side",
+      "head": [
+        "",
+        "BOM",
+        "BOQ"
+      ],
+      "rows": [
+        [
+          "Lists",
+          "Products",
+          "Work activities"
+        ],
+        [
+          "Example",
+          "Closure, 1 each",
+          "Fiber splice, 48 each"
+        ],
+        [
+          "Includes labour",
+          "No",
+          "Yes, in the rate"
+        ],
+        [
+          "Used for",
+          "Ordering, stock",
+          "Tender, payment"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "One closure, both lists",
+      "body": "One line on the BOM. On the BOQ: installation, splices and maybe a pole attachment, each priced."
+    },
+    {
+      "type": "idea",
+      "title": "The slack trap",
+      "body": "BOM length includes slack. BOQ placement is usually route length. Copy one into the other and money leaks."
+    },
+    {
+      "type": "recap",
+      "title": "Remember",
+      "items": [
+        "BOM is the shopping list",
+        "BOQ is the work order",
+        "Both come from the LLD",
+        "Watch slack and consumables"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next estimate",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "Two reels of cable were ordered from one list. The trench will be paid for from another. Both came from the same design, and both are called a bill.\n\nSwipe for BOM vs BOQ, with examples, and the slack mistake that leaks money.\n\nDay 68 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next estimate.\n\n#fiberoptics #outsideplant #fiberdesign"
+}

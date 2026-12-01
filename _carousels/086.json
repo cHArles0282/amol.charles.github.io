@@ -1,0 +1,82 @@
+{
+  "post": 86,
+  "group": 9,
+  "day_label": "Safety & codes",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Never look into the fiber",
+      "sub": "Laser safety for fiber technicians"
+    },
+    {
+      "type": "stake",
+      "title": "Nothing glows. Nothing's warm. It can still blind you.",
+      "body": "Fiber light is infrared, and your eye gets no warning."
+    },
+    {
+      "type": "idea",
+      "title": "Invisible on purpose",
+      "body": "Networks use 1310, 1490, 1550 and 1577 nm. Human vision ends around 700 nm. You see nothing."
+    },
+    {
+      "type": "idea",
+      "title": "No blink, no pain",
+      "body": "Infrared skips the blink reflex and focuses onto the retina. The first sign can be a blind spot days later."
+    },
+    {
+      "type": "table",
+      "title": "Where higher power hides",
+      "head": [
+        "Source",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Optical amplifiers",
+          "Many times normal power"
+        ],
+        [
+          "1550 nm video overlay",
+          "Amplified for many homes"
+        ],
+        [
+          "PON feeder side",
+          "Before the split"
+        ],
+        [
+          "OTDR testing",
+          "Unexpected pulses"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Video scope, not microscope",
+      "body": "A video scope puts a camera between your eye and the fiber. A direct-view scope puts a lens there."
+    },
+    {
+      "type": "idea",
+      "title": "Watch the shards",
+      "body": "Cleaved glass slivers enter skin unfelt and won't show on an X-ray. Work over a dark mat and bin them."
+    },
+    {
+      "type": "recap",
+      "title": "Fiber safety habits",
+      "items": [
+        "Assume every fiber is live",
+        "Prove it with a power meter",
+        "Inspect with a video scope",
+        "Cap every open port",
+        "Never point a VFL at anyone"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next cabinet visit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A technician unplugs an alarming connector and holds it up to the light. Nothing glows. Every instinct says it's safe to look closer.\n\nIt isn't. Swipe for why fiber light is dangerous, where the high powers hide, and the habits that keep eyes safe.\n\nDay 86 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next cabinet visit.\n\n#fiberoptics #telecom #safety"
+}

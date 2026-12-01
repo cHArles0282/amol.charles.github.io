@@ -1,0 +1,85 @@
+{
+  "post": 71,
+  "group": 8,
+  "day_label": "Permitting",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Why fiber builds sit waiting",
+      "sub": "What a telecom permit is"
+    },
+    {
+      "type": "stake",
+      "title": "The reel is ready. The crew has gone. Nobody may dig.",
+      "body": "Most stalls have nothing to do with engineering. They're waiting on a permit."
+    },
+    {
+      "type": "idea",
+      "title": "What a permit is",
+      "body": "Written permission from whoever controls the land to do specific work, a specific way, in a specific window."
+    },
+    {
+      "type": "idea",
+      "title": "Not a design approval",
+      "body": "Reviewers check road damage, drainage, other utilities and traffic. Fiber counts and splice plans aren't their concern."
+    },
+    {
+      "type": "table",
+      "title": "Who issues them",
+      "head": [
+        "Authority",
+        "Controls"
+      ],
+      "rows": [
+        [
+          "City",
+          "Streets, sidewalks"
+        ],
+        [
+          "County",
+          "Rural roads"
+        ],
+        [
+          "State DOT",
+          "Highways"
+        ],
+        [
+          "Railroad",
+          "Rail corridor"
+        ],
+        [
+          "Pole owner",
+          "Poles, conduit"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Why projects wait",
+      "body": "Review queues, incomplete packages, conflicts with planned roadworks, and conditions the crew can't meet."
+    },
+    {
+      "type": "idea",
+      "title": "Resubmittals restart the clock",
+      "body": "A missing offset, or a traffic plan that doesn't match the drawings, sends the whole package back."
+    },
+    {
+      "type": "recap",
+      "title": "Faster approvals",
+      "items": [
+        "Show the ROW line and offsets",
+        "Method, depth and crossings",
+        "Match the traffic plan",
+        "Submit early, reply the same week"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your next permit package",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "A reel of conduit on a trailer, faded locate paint, and a crew that's moved to another street. Nobody dug, because nobody was allowed to yet.\n\nSwipe for what a telecom permit actually is, who issues it, and why fiber projects end up waiting on one.\n\nDay 71 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your next permit package.\n\n#fiberoptics #telecom #rightofway"
+}

@@ -1,0 +1,77 @@
+{
+  "post": 70,
+  "group": 7,
+  "day_label": "OSP design",
+  "cover_image": null,
+  "cover_alt": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The software behind fiber design",
+      "sub": "GIS, CAD and automated planning"
+    },
+    {
+      "type": "stake",
+      "title": "Nobody on site cares which software made it.",
+      "body": "But in the office, the design passed through three or four programs."
+    },
+    {
+      "type": "idea",
+      "title": "CAD vs GIS",
+      "body": "A CAD line is a line. A GIS line is a cable that knows its fiber count, owner, install date and end closure."
+    },
+    {
+      "type": "table",
+      "title": "Common tools",
+      "head": [
+        "Tool",
+        "Role"
+      ],
+      "rows": [
+        [
+          "AutoCAD",
+          "Construction sheets"
+        ],
+        [
+          "ArcGIS",
+          "Enterprise records, analysis"
+        ],
+        [
+          "QGIS",
+          "Free base mapping, survey data"
+        ],
+        [
+          "Comsof Fiber",
+          "Automated route planning"
+        ]
+      ]
+    },
+    {
+      "type": "idea",
+      "title": "Automated isn't finished",
+      "body": "Planning tools generate routes fast, but don't know the alley they chose is a private driveway."
+    },
+    {
+      "type": "idea",
+      "title": "Formats are the workflow",
+      "body": "Shapefile and GeoPackage for GIS, DWG and DXF for CAD, KML and KMZ for field teams' phones."
+    },
+    {
+      "type": "recap",
+      "title": "A typical flow",
+      "items": [
+        "GIS base layers and survey",
+        "Automated planning",
+        "Designer review",
+        "CAD construction drawings",
+        "As-built back into GIS"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save this for your design toolkit",
+      "body": "Full article: link in bio"
+    }
+  ],
+  "caption": "On site, the design is a PDF on a phone. Back in the office it passed through three or four programs, each holding part of the truth.\n\nSwipe for CAD vs GIS, the common fiber design tools, and the file formats that tie them together.\n\nDay 70 of 100 Days of Fiber. Full article: link in bio.\n\nSave this for your design toolkit.\n\n#fiberoptics #outsideplant #fiberdesign"
+}
