@@ -1,9 +1,8 @@
 """Shared Instagram API helper for instagram_post.py and instagram_insights.py.
 
-Accepts either kind of token in IG_ACCESS_TOKEN:
-  IGAA...  Instagram API with Instagram Login  -> graph.instagram.com
-  EAA...   Instagram API with Facebook Login   -> graph.facebook.com (finds the Instagram account
-           through the linked Facebook Page, or uses IG_USER_ID if set)
+Works with whatever token Meta issued in IG_ACCESS_TOKEN (IGAA... or EAA...). The token type is found by
+testing it: graph.instagram.com first (Instagram Login), then graph.facebook.com (Facebook Login), where
+the Instagram account is IG_USER_ID if set, otherwise found through the linked Facebook Page.
 Stray spaces, line breaks, quotes or a "Bearer " prefix pasted with the token are removed.
 """
 import json, os, re, sys, urllib.error, urllib.parse, urllib.request
@@ -18,9 +17,9 @@ def _clean(raw):
 
 
 TOKEN = _clean(os.environ.get("IG_ACCESS_TOKEN", ""))
-KIND = "facebook" if TOKEN.startswith("EAA") else "instagram"
-BASE = os.environ.get("IG_API_BASE") or (
-    f"https://graph.facebook.com/{VERSION}" if KIND == "facebook" else f"https://graph.instagram.com/{VERSION}")
+IG_BASE = os.environ.get("IG_API_BASE") or f"https://graph.instagram.com/{VERSION}"
+FB_BASE = os.environ.get("IG_API_BASE_FB") or os.environ.get("IG_API_BASE") or f"https://graph.facebook.com/{VERSION}"
+KIND, BASE = "instagram", IG_BASE   # settled by account()
 
 
 def request(method, path, **params):
@@ -50,20 +49,28 @@ def must(method, path, **params):
 
 
 def account():
-    """Returns dict(id, username, followers_count, media_count) for the Instagram account behind the token."""
+    """Find which API accepts the token and return dict(id, username, followers_count, media_count)."""
+    global KIND, BASE
     fields = "username,followers_count,media_count"
     if not TOKEN:
         sys.exit("IG_ACCESS_TOKEN is empty.")
-    if KIND == "instagram":
-        d = must("GET", "me", fields="user_id," + fields)
+    errors = []
+    KIND, BASE = "instagram", IG_BASE
+    d, err = request("GET", "me", fields="user_id," + fields)
+    if d and d.get("user_id"):
         return {"id": d["user_id"], **{k: d.get(k) for k in fields.split(",")}}
+    errors.append(f"Instagram API: {err}")
+    KIND, BASE = "facebook", FB_BASE
     if os.environ.get("IG_USER_ID"):
-        d = must("GET", os.environ["IG_USER_ID"], fields="id," + fields)
-        return {"id": d["id"], **{k: d.get(k) for k in fields.split(",")}}
-    pages = must("GET", "me/accounts", fields=f"name,instagram_business_account{{id,{fields}}}", limit=100)
-    for p in pages.get("data", []):
+        d, err = request("GET", os.environ["IG_USER_ID"], fields="id," + fields)
+        if d and d.get("id"):
+            return {"id": d["id"], **{k: d.get(k) for k in fields.split(",")}}
+        errors.append(f"Facebook API with IG_USER_ID: {err}")
+    pages, err = request("GET", "me/accounts", fields=f"name,instagram_business_account{{id,{fields}}}", limit=100)
+    for p in (pages or {}).get("data", []):
         ig = p.get("instagram_business_account")
         if ig:
             return {"id": ig["id"], **{k: ig.get(k) for k in fields.split(",")}}
-    sys.exit("This Facebook token can't see a Page with a linked Instagram account. Add the pages_show_list and "
-             "pages_read_engagement permissions, or add an IG_USER_ID secret with the Instagram account's ID.")
+    errors.append(f"Facebook API page lookup: {err or 'no Page with a linked Instagram account'}")
+    sys.exit(f"Neither Instagram nor Facebook accepted this token ({len(TOKEN)} characters, starts {TOKEN[:3]}...).\n"
+             + "\n".join(errors) + "\nGenerate a new token and update the IG_ACCESS_TOKEN Actions secret.")

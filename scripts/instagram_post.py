@@ -101,6 +101,7 @@ def cmd_post(args):
 
 def cmd_refresh(args):
     """Extend the long-lived token by 60 days; prints the new token for the workflow to store."""
+    ig_api.account()   # find out which API the token belongs to
     if ig_api.KIND == "facebook":
         print("EAA… Facebook tokens can't be renewed this way; generate a new long-lived token before it expires.", file=sys.stderr)
         sys.exit(3)
