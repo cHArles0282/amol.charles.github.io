@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the day's carousel to Instagram through the Instagram API (Instagram Login).
+"""Publish the day's carousel to Instagram (Instagram Login IGAA… or Facebook Login EAA… tokens, see ig_api.py).
 
 Steps, run by .github/workflows/instagram-carousel.yml:
   pick   -> print the post number whose carousel should go out today (latest blog post not yet on Instagram)
@@ -12,8 +12,9 @@ Environment:
 import argparse, glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
+import ig_api
+
 ROOT = Path(__file__).resolve().parent.parent
-API = f"https://graph.instagram.com/{os.environ.get('IG_API_VERSION', 'v21.0')}"
 
 
 def latest_published_post():
@@ -25,20 +26,7 @@ def latest_published_post():
 
 
 def call(method, path, **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    data = urllib.parse.urlencode(params).encode()
-    url = f"{API}/{path}"
-    if method == "GET":
-        req = urllib.request.Request(f"{url}?{data.decode()}")
-    else:
-        req = urllib.request.Request(url, data=data, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        body = e.read().decode(errors="replace")
-        body = body.replace(os.environ["IG_ACCESS_TOKEN"], "***")
-        sys.exit(f"Instagram API error on {method} {path}: HTTP {e.code} {body}")
+    return ig_api.must(method, path, **params)
 
 
 def wait_finished(container_id, label):
@@ -86,8 +74,8 @@ def cmd_post(args):
         sys.exit(f"Instagram carousels need 2 to 10 images; found {len(slides)}")
     urls = [f"{args.base_url.rstrip('/')}/{p.name}" for p in slides]
 
-    me = call("GET", "me", fields="user_id,username")
-    uid = me["user_id"]
+    me = ig_api.account()
+    uid = me["id"]
     print(f"Posting day {n} as @{me['username']} ({len(urls)} slides)")
     for u in urls:
         wait_reachable(u)
@@ -113,7 +101,10 @@ def cmd_post(args):
 
 def cmd_refresh(args):
     """Extend the long-lived token by 60 days; prints the new token for the workflow to store."""
-    q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": os.environ["IG_ACCESS_TOKEN"]})
+    if ig_api.KIND == "facebook":
+        print("EAA… Facebook tokens can't be renewed this way; generate a new long-lived token before it expires.", file=sys.stderr)
+        sys.exit(3)
+    q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": ig_api.TOKEN})
     with urllib.request.urlopen(f"https://graph.instagram.com/refresh_access_token?{q}", timeout=60) as r:
         tok = json.load(r)
     print(tok["access_token"])
