@@ -11,21 +11,15 @@ Usage: python scripts/instagram_insights.py [--days 7] [--out report.md]
 import argparse, datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
+import ig_api
+
 ROOT = Path(__file__).resolve().parent.parent
-API = os.environ.get("IG_API_BASE", f"https://graph.instagram.com/{os.environ.get('IG_API_VERSION', 'v21.0')}")
 DAY_RE = re.compile(r"Day (\d+) of 100 Days of Fiber")
 MEDIA_METRICS = ["reach", "saved", "shares", "total_interactions", "views"]
 
 
 def get(path, **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
-    try:
-        with urllib.request.urlopen(url, timeout=60) as r:
-            return json.load(r), None
-    except urllib.error.HTTPError as e:
-        body = e.read().decode(errors="replace").replace(os.environ["IG_ACCESS_TOKEN"], "***")
-        return None, f"HTTP {e.code}: {body[:300]}"
+    return ig_api.request("GET", path, **params)
 
 
 def media_insights(mid):
@@ -62,19 +56,17 @@ def main():
     since = now - dt.timedelta(days=args.days)
     notes = []
 
-    me, err = get("me", fields="user_id,username,followers_count,media_count")
-    if not me:
-        sys.exit(f"Could not read the account: {err}")
+    me = ig_api.account()
+    uid = me["id"]
 
     # Recent media (two pages is plenty for a 100-day series)
-    media, page = [], get("me/media", fields="id,caption,media_type,timestamp,permalink,like_count,comments_count", limit=50)[0]
+    media, page = [], get(f"{uid}/media", fields="id,caption,media_type,timestamp,permalink,like_count,comments_count", limit=50)[0]
     while page:
         media += page.get("data", [])
         nxt = page.get("paging", {}).get("next")
         if not nxt or len(media) >= 150:
             break
-        with urllib.request.urlopen(nxt, timeout=60) as r:
-            page = json.load(r)
+        page = get(nxt)[0]
 
     rows = []
     for m in media:
@@ -99,7 +91,7 @@ def main():
         params = dict(metric=metric, period="day", since=int(since.timestamp()), until=int(now.timestamp()))
         if metric != "follower_count":
             params["metric_type"] = "total_value"
-        d, _ = get("me/insights", **params)
+        d, _ = get(f"{uid}/insights", **params)
         if d and d.get("data"):
             x = d["data"][0]
             acct[metric] = x.get("total_value", {}).get("value") if "total_value" in x else sum(v.get("value", 0) for v in x.get("values", []))

@@ -109,7 +109,7 @@ jobs:
       - name: Renew the token and save it back
         run: |
           if [ -z "$IG_ACCESS_TOKEN" ]; then echo "::notice::No Instagram token set yet."; exit 0; fi
-          new=$(python scripts/instagram_post.py refresh)
+          new=$(python scripts/instagram_post.py refresh) || { echo "::warning::Token not renewed automatically (EAA Facebook token or renewal error). Generate a new token before it expires."; exit 0; }
           echo "::add-mask::$new"
           if [ -z "$GH_TOKEN" ]; then
             echo "::warning::Token renewed but GH_SECRETS_PAT is not set, so it could not be saved. Add a new IG_ACCESS_TOKEN within 60 days."
