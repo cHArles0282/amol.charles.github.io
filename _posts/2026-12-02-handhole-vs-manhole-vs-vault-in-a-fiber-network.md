@@ -1,4 +1,5 @@
 ---
+date: 2026-12-02 12:43:01 +0530
 title: "Handhole vs Manhole vs Vault in a Fiber Network"
 excerpt: "The difference between a handhole, a manhole and a vault in fiber networks, covering size, access, safety rules and where each one is used."
 categories:
