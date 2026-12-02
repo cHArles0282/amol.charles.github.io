@@ -1,0 +1,39 @@
+name: Weekly Instagram insights
+
+# Every Sunday 09:43 IST: reach, saves, shares and follower numbers for the 100 Days of Fiber carousels.
+# The report appears on the run's summary page and as a downloadable artifact.
+
+on:
+  schedule:
+    - cron: "13 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days to cover"
+        type: string
+        default: "7"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the report
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::notice::IG_ACCESS_TOKEN secret is not set yet, so there is no report."
+            exit 0
+          fi
+          python scripts/instagram_insights.py --days "${{ inputs.days || '7' }}" --out instagram-weekly-report.md
+          cat instagram-weekly-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-weekly-report
+          path: instagram-weekly-report.md
+          if-no-files-found: ignore
+          retention-days: 90
