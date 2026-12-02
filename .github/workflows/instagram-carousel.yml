@@ -7,6 +7,7 @@ name: Post daily carousel to Instagram
 on:
   schedule:
     - cron: "0 14 * * *"     # 19:30 IST daily: post the carousel
+    - cron: "37 15 * * *"    # 21:07 IST backup if GitHub dropped the 19:30 run (posted.txt prevents repeats)
     - cron: "17 3 * * 1"     # Mondays 08:47 IST: renew the Instagram token
   workflow_dispatch:
     inputs:
@@ -28,7 +29,7 @@ concurrency:
 
 jobs:
   post:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 14 * * *'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 14 * * *' || github.event.schedule == '37 15 * * *'
     runs-on: ubuntu-latest
     env:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

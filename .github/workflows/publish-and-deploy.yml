@@ -4,6 +4,8 @@ on:
   schedule:
     # Every day 03:07 UTC = 08:37 IST. GitHub may start scheduled runs a few minutes late.
     - cron: "7 3 * * *"
+    # Backup at 11:07 IST in case GitHub drops the morning run; it does nothing if today's post is already out.
+    - cron: "37 5 * * *"
   workflow_dispatch:
     inputs:
       publish:
@@ -34,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: next
-        run: python scripts/publish_next.py
+        run: python scripts/publish_next.py ${{ github.event_name == 'schedule' && '--once-per-day' || '' }}
       - name: Commit
         if: steps.next.outputs.published != ''
         env:

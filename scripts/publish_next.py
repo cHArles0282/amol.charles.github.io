@@ -42,12 +42,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--once-per-day", action="store_true",
+                    help="do nothing if a post dated today already exists (used by the scheduled and backup runs)")
     args = ap.parse_args()
     items = queued()
     if not items:
         print("Queue is empty: nothing to publish.")
         return
     now = datetime.datetime.now(TZ)
+    if args.once_per_day and list(POSTS.glob(f"{now:%Y-%m-%d}-*.md")):
+        print(f"A post for {now:%Y-%m-%d} is already published; nothing to do.")
+        return
     titles = [publish(p, now, args.dry_run) for p in items[: args.count]]
     print(f"{len(items) - len(titles)} posts left in the queue.")
     out = os.environ.get("GITHUB_OUTPUT")
