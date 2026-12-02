@@ -32,5 +32,8 @@ GitHub → Settings → Pages → Build and deployment → Source: **GitHub Acti
   branch; `posted.txt` there records which days are already on Instagram, so nothing is posted twice.
 - Manual run: Actions → "Post daily carousel to Instagram" → Run workflow. "Dry run" (on by default) builds the
   carousel on Instagram but does not publish it.
+- `.github/workflows/instagram-insights.yml` builds a weekly report every Sunday at 09:43 IST (reach, saves, shares,
+  likes, comments and save rate per carousel, plus the all-time top 5). Open the run in the Actions tab to read it.
+  The token needs the `instagram_business_manage_insights` permission.
 - The token is renewed every Monday. Saving the renewed token needs a `GH_SECRETS_PAT` secret
   (fine-grained token, this repo only, permission "Secrets: read and write").
