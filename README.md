@@ -22,6 +22,11 @@ Telecom and fiber blog, built with Jekyll (Minimal Mistakes) and deployed to Git
 
 GitHub → Settings → Pages → Build and deployment → Source: **GitHub Actions**. Custom domain: **amolcharles.com** (set in the same Pages screen, with Enforce HTTPS).
 
+## Reels on blog posts
+
+Add `reel: https://www.instagram.com/reel/XXXX/` (or `reel_youtube: VIDEO_ID`) to a post's front matter and the video
+appears at the top of the post. Works for queued posts too.
+
 ## Instagram carousels and LinkedIn PDFs
 
 - `_carousels/NNN.json` holds the slide copy and caption for post NNN (cover, stake, one idea per slide, recap, CTA).

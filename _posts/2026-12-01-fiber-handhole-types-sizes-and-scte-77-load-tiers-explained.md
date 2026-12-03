@@ -14,6 +14,7 @@ header:
   image: /assets/images/posts/001-fiber-handhole-types-sizes-and-scte-77-l-card.png
   teaser: /assets/images/posts/001-fiber-handhole-types-sizes-and-scte-77-l-card.png
   og_image: /assets/images/posts/001-fiber-handhole-types-sizes-and-scte-77-l-card.png
+reel: https://www.instagram.com/reel/DgcGybHC4TL/
 queue_number: 1
 ---
 

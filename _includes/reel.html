@@ -1,0 +1,23 @@
+{%- comment -%}
+  Short video for a post. Set one of these in the post's front matter:
+    reel: https://www.instagram.com/reel/XXXXXXXX/   (Instagram reel or post link)
+    reel_youtube: VIDEO_ID                            (YouTube Short, for when reels are also on YouTube)
+{%- endcomment -%}
+{%- if page.reel or page.reel_youtube -%}
+<section class="post-reel" style="margin:0 0 2em;text-align:center">
+  <p style="font-weight:700;margin-bottom:.6em">▶ Watch the 30-second version</p>
+  {%- if page.reel_youtube %}
+  <div style="position:relative;max-width:360px;margin:0 auto;aspect-ratio:9/16">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ page.reel_youtube }}" title="{{ page.title | escape }}" loading="lazy"
+      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"
+      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {%- else %}
+  <blockquote class="instagram-media" data-instgrm-permalink="{{ page.reel }}" data-instgrm-version="14"
+    style="max-width:400px;min-width:280px;width:100%;margin:0 auto">
+    <a href="{{ page.reel }}" target="_blank" rel="noopener">Watch this reel on Instagram</a>
+  </blockquote>
+  <script async src="https://www.instagram.com/embed.js"></script>
+  {%- endif %}
+</section>
+{%- endif -%}
