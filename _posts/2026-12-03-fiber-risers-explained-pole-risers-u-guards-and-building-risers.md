@@ -1,4 +1,5 @@
 ---
+date: 2026-12-03 07:30:30 +0530
 title: "Fiber Risers Explained: Pole Risers, U-Guards and Building Risers"
 excerpt: "Pole risers, U-guards, riser conduit and building risers explained, with what each protects and how US, Indian and Australian practice differs."
 categories:
