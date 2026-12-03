@@ -1,7 +1,8 @@
 {%- comment -%}
-  Short video for a post. Set one of these in the post's front matter:
-    reel: https://www.instagram.com/reel/XXXXXXXX/   (Instagram reel or post link)
-    reel_youtube: VIDEO_ID                            (YouTube Short, for when reels are also on YouTube)
+  Short video for a post, set in the post's front matter:
+    reel_youtube: VIDEO_ID                            (YouTube Short: shown as the player)
+    reel: https://www.instagram.com/reel/XXXXXXXX/   (Instagram reel: the player if there is no YouTube ID,
+                                                      otherwise an "Also on Instagram" link under it)
 {%- endcomment -%}
 {%- if page.reel or page.reel_youtube -%}
 <section class="post-reel" style="margin:0 0 2em;text-align:center">
@@ -12,6 +13,17 @@
       style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"
       allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
+  {%- if page.reel %}
+  <p style="margin-top:.8em;font-size:.9em"><a href="{{ page.reel }}" target="_blank" rel="noopener">Also on Instagram: watch and follow the series →</a></p>
+  {%- endif %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoObject","name":{{ page.title | jsonify }},
+   "description":{{ page.excerpt | strip_html | strip_newlines | jsonify }},
+   "thumbnailUrl":"https://i.ytimg.com/vi/{{ page.reel_youtube }}/hqdefault.jpg",
+   "uploadDate":"{{ page.date | date_to_xmlschema }}",
+   "embedUrl":"https://www.youtube.com/embed/{{ page.reel_youtube }}",
+   "contentUrl":"https://www.youtube.com/shorts/{{ page.reel_youtube }}"}
+  </script>
   {%- else %}
   <blockquote class="instagram-media" data-instgrm-permalink="{{ page.reel }}" data-instgrm-version="14"
     style="max-width:400px;min-width:280px;width:100%;margin:0 auto">
