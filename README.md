@@ -24,8 +24,9 @@ GitHub → Settings → Pages → Build and deployment → Source: **GitHub Acti
 
 ## Reels on blog posts
 
-Add `reel: https://www.instagram.com/reel/XXXX/` (or `reel_youtube: VIDEO_ID`) to a post's front matter and the video
-appears at the top of the post. Works for queued posts too.
+Add `reel_youtube: VIDEO_ID` and/or `reel: https://www.instagram.com/reel/XXXX/` to a post's front matter.
+With a YouTube ID the Short is the player (plus video data for Google) and Instagram becomes an "Also on Instagram" link;
+with only an Instagram link, the reel itself is embedded. Works for queued posts too.
 
 ## Instagram carousels and LinkedIn PDFs
 

@@ -16,6 +16,7 @@ header:
   teaser: /assets/images/posts/002-handhole-vs-manhole-vs-vault-in-a-fiber--photo.jpg
   og_image: /assets/images/posts/002-handhole-vs-manhole-vs-vault-in-a-fiber--photo.jpg
 reel: https://www.instagram.com/reel/DgemHqYCH3N/
+reel_youtube: LEVdenQVx8Y
 queue_number: 2
 ---
 
