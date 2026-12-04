@@ -17,46 +17,62 @@ header:
 queue_number: 16
 ---
 
-Picture a pole that needs three cables moved before a new fiber line can be attached. Under the traditional approach, the cable company sends a truck one week, the telephone company sends one the next month, and a third attacher gets to it when it can. The same pole is visited three times, traffic is controlled three times, and the new attacher waits for the slowest party.
+In normal make-ready, every existing attacher moves its own cable, one after another. For example, the cable TV company sends a truck one week, the telephone company comes next month, and a third company comes when it is free. The same pole is visited three times. Traffic control is done three times. The new attacher waits for the slowest company.
 
-One-touch make-ready, usually shortened to OTMR, was created to end that cycle. One crew touches the pole once and does all of the simple rearrangement at the same time.
+One-touch make-ready (OTMR) was made to stop this. One team touches the pole one time and does all the simple moving work together. In this post I will explain how OTMR works.
 
 ## The problem it solves
 
-Make-ready is the work of shifting existing attachments so a new cable fits. Under traditional rules every attacher moves its own cable, in sequence, on its own schedule. The result, in my experience, is that make-ready becomes the longest and least predictable stage of an aerial fiber build.
+Make-ready is the work of moving existing cables so the new cable fits. Under the old rules, every attacher moves its own cable, in order, on its own schedule.
 
+In my experience, because of this, make-ready becomes the longest and most unpredictable stage of an aerial fiber project.
 
 <figure>
   <img src="{{ "/assets/images/posts/016-one-touch-make-ready-otmr-and-faster-pol-diagram.jpg" | relative_url }}" alt="Diagram: One-Touch Make-Ready (OTMR) and Faster Pole Attachments">
   <figcaption>One-Touch Make-Ready (OTMR) and Faster Pole Attachments</figcaption>
 </figure>
 
-## How OTMR works, and what it leaves out
+## How OTMR works
 
-Under OTMR the new attacher hires a contractor that the pole owner has already approved. That contractor surveys the poles, prepares the make-ready design, and then performs all of the simple make-ready work in the communication space in a single visit, including moving cables that belong to other companies.
+The new attacher hires a contractor that the pole owner has already approved. This contractor:
 
-The process is built around notice. Existing attachers are told when the survey will happen and are invited to attend. After the design is complete, they receive the plan and a window to object or to do the work themselves. Once the work is done they are notified again and can inspect the result. The new attacher is liable for any damage.
+1. Surveys the poles.
+2. Prepares the make-ready design.
+3. Does all the simple make-ready work in the telecom space in one visit. This includes moving cables that belong to other companies.
 
-OTMR is limited to simple make-ready in the communication space. It does not include work in the supply space near power conductors, which stays with the electric utility, and it does not include complex make-ready such as pole replacements, relocations that need splicing, or moves likely to cause an outage.
+The process depends on giving notice to existing attachers:
+
+- They are told when the survey will happen, and they can attend.
+- After the design is ready, they get the plan and some time to object or to do the work themselves.
+- After the work is done, they are told again and can inspect the result.
+
+The new attacher is responsible for any damage.
+
+## What OTMR does not cover
+
+OTMR is only for **simple** make-ready in the **telecom space**. It does not cover:
+
+- Work in the power space near power conductors. This stays with the electricity company.
+- Complex make-ready, like pole replacement, moves that need splicing, or moves that may cause an outage.
 
 ## Where the rules come from
 
-Cities such as Louisville and Nashville adopted local OTMR ordinances in 2016. In 2018 the Federal Communications Commission (FCC) adopted OTMR nationally for simple make-ready on poles under its jurisdiction. States that regulate their own pole attachments, and poles owned by cooperatives and municipal utilities, are not automatically covered, so the rules still vary from place to place.
+Cities like Louisville and Nashville made local OTMR rules in 2016. In 2018, the FCC (Federal Communications Commission) made OTMR a national rule for simple make-ready on poles under its control.
 
-There is no direct equivalent in India or Australia, where make-ready is negotiated with the pole owner. The idea of a single contractor doing all the rearrangement under one permission is still useful.
+But states that make their own pole rules, and poles owned by cooperatives and city utilities, are not automatically covered. So the rules are still different from place to place.
 
-## Traditional and OTMR compared
+There is no direct OTMR rule in India or Australia. There, make-ready is discussed with the pole owner. But the idea of one contractor doing all the moving under one permission is still useful.
 
-| Aspect | Traditional make-ready | One-touch make-ready |
+## Comparison
+
+| | Normal make-ready | One-touch make-ready |
 |---|---|---|
 | Who moves existing cables | Each attacher, separately | One approved contractor |
-| Number of pole visits | One per attacher | One in total |
-| Scope | Simple and complex work | Simple work in communication space only |
-| Schedule control | Depends on slowest attacher | Largely with the new attacher |
-| Risk for existing attachers | Handle their own cable | Rely on notice, inspection and liability rules |
+| Pole visits | One per attacher | One in total |
+| Scope | Simple and complex work | Only simple work in telecom space |
+| Who controls the schedule | Depends on the slowest attacher | Mostly the new attacher |
+| Risk for existing attachers | They handle their own cable | They depend on notice, inspection and damage rules |
 
-## Final thoughts
+## Summary
 
-OTMR shifts the balance between speed and control. New attachers gain months. Existing attachers give up some say over who handles their plant. Whether that trade is fair depends on how well the notice and inspection steps are followed.
-
-If you were an existing attacher, would you be comfortable with another company's contractor moving your cable?
+OTMR changes the balance between speed and control. New attachers save months. Existing attachers lose some control over who touches their cables. Whether this is fair depends on how well the notice and inspection steps are followed.

@@ -17,43 +17,58 @@ header:
 queue_number: 17
 ---
 
-A surveyor stands at the base of a pole with a measuring rod extended high over her head, reading off the height of each cable while a colleague types them into a tablet. To an aerial designer those numbers are the whole job, because every one of them is being checked against a clearance rule.
+When a survey team measures a pole, they record the height of every cable. For an aerial designer, these numbers are very important, because each one is checked against a clearance rule.
 
-Clearances are the minimum distances that must exist between things on and around a pole: between power and communication cables, between one communication cable and the next, and between the lowest cable and the ground. Get them wrong and the result is either a rejected permit or a hazard.
+Clearances are the minimum distances needed on and around a pole:
+
+- Between power and telecom cables.
+- Between one telecom cable and the next.
+- Between the lowest cable and the ground.
+
+If clearances are wrong, either the permit is rejected or there is a safety hazard. In this post I will explain the main clearances.
 
 ## Three zones on a pole
 
-Reading a joint-use pole from the top down, there are three zones. The supply space at the top holds the power conductors, transformers and the neutral. The communication space lower down holds telephone, cable television and fiber cables. Between them sits the communication worker safety zone, a band kept deliberately empty so that a technician working on cables below stays well away from anything energised above.
+Look at a shared pole from top to bottom. There are three zones:
 
-In the United States the National Electrical Safety Code (NESC) sets the safety zone at 40 inches at the pole, measured from the lowest supply conductor, usually the neutral, to the highest communication attachment. At mid-span, where cables sag, the required separation reduces to 30 inches. Streetlight brackets and their wiring count as supply equipment, and they are a common cause of failed clearances.
+1. **Power space (supply space).** At the top. It has the power conductors, transformers and the neutral.
+2. **Communication worker safety zone.** In the middle. This space is kept empty on purpose, so a technician working on telecom cables stays away from live power above.
+3. **Telecom space (communication space).** Lower down. It has telephone, cable TV and fiber cables.
 
+In the US, the NESC (National Electrical Safety Code) sets the safety zone at **40 inches** (about 1 m) at the pole. It is measured from the lowest power conductor (normally the neutral) to the highest telecom cable. In the middle of the span, where cables sag, the required gap is **30 inches** (about 760 mm).
+
+Streetlight brackets and their wiring count as power equipment. They are a common reason for failed clearances.
 
 <figure>
   <img src="{{ "/assets/images/posts/017-understanding-clearances-on-a-utility-po-diagram.jpg" | relative_url }}" alt="Diagram: Understanding Clearances on a Utility Pole">
   <figcaption>Understanding Clearances on a Utility Pole</figcaption>
 </figure>
 
-## Separation between communication cables
+## Gap between telecom cables
 
-Within the communication space the NESC calls for 12 inches between the attachments of different communication cables at the pole. That space gives each company room for its clamps and lets a technician work one cable without leaning on another. Overlashed cables share one strand and therefore one attachment, which is why overlashing is so popular when a pole is crowded.
+In the telecom space, the NESC asks for **12 inches** (about 300 mm) between attachments of different telecom cables at the pole. This gives each company space for its clamps. It also lets a technician work on one cable without leaning on another.
 
-## Ground and road clearances
+Overlashed cables share one strand, so they use only one attachment. That is why overlashing is popular when a pole is crowded.
 
-The lowest cable must clear whatever is beneath it, measured at the bottom of the sag, not at the pole. The NESC minimums most designers quote are:
+## Ground and road clearance
 
-| Location below the cable | Minimum clearance for communication cable |
+The lowest cable must be high enough above whatever is below it. This is measured at the lowest point of the sag, not at the pole.
+
+The NESC minimums most designers use:
+
+| Below the cable | Minimum clearance for telecom cable |
 |---|---|
-| Roads, streets, alleys and driveways | 15.5 ft |
-| Areas accessible to pedestrians only | 9.5 ft |
+| Roads, streets, lanes and driveways | 15.5 ft (about 4.7 m) |
+| Areas only for people walking | 9.5 ft (about 2.9 m) |
 
-Those figures apply under the conditions that produce the greatest sag, which means a hot summer day or a heavy ice load depending on the region. Many pole owners and road authorities ask for more than the code minimum, so I always check the local requirement before relying on the code.
+These values apply in the condition with the most sag. Depending on the area, that means a very hot summer day or heavy ice on the cable. Many pole owners and road authorities ask for more than the code minimum. So I always check the local rule before using the code value.
 
-## Practice outside the United States
+## Practice outside the US
 
-In India the Central Electricity Authority regulations set the ground clearances for overhead lines, and communication cables are expected to sit below the power conductors with a safe separation, but enforcement varies. In Australia overhead line design follows a joint Australian and New Zealand standard, and the electricity distributors specify exactly where communication cables may sit on their poles.
+**India:** the Central Electricity Authority (CEA) regulations give ground clearances for overhead lines. Telecom cables should be below the power conductors with a safe gap. But in practice, this is not always followed.
 
-## Final thoughts
+**Australia:** overhead line design follows a joint Australian and New Zealand standard. The electricity companies say exactly where telecom cables can sit on their poles.
 
-Clearances are not a box to tick at the end. They decide the attachment height, which decides whether make-ready is needed, which decides the cost and schedule of the whole build. Measure the pole properly, record the lowest sag, and respect the safety zone as if your own crew will be the next one up that pole.
+## Summary
 
-What is the worst clearance violation you have ever spotted on a pole in your area?
+Clearances are not something to check only at the end. They decide the attachment height. The height decides if make-ready is needed. And make-ready decides the cost and schedule of the whole project. Measure the pole properly, record the lowest sag, and respect the safety zone.

@@ -17,16 +17,19 @@ header:
 queue_number: 18
 ---
 
-The pole at the end of a street always looks a little different from the ones in the middle. A steel wire runs from near the top down to the ground at an angle, with a yellow plastic guard over the bottom section so nobody walks into it. If it were not there, the pole would slowly lean towards the cables and one day it would fail.
+The pole at the end of a street often looks different from the poles in the middle. A steel wire goes from near the top of the pole down to the ground at an angle. The bottom part has a yellow plastic guard so nobody walks into it. Without this wire, the pole would slowly lean towards the cables, and one day it would fail.
 
-That wire is a down guy, and the steel rod it is tied to is an anchor. Together they balance the pull of the cables.
+This wire is called a down guy, and the steel rod it is tied to is called an anchor. Together, they balance the pull of the cables. In this post I will explain why poles need them and what types are used.
 
-## Why tension has to be balanced
+## Why the tension must be balanced
 
-A messenger strand or self-supporting cable is tensioned between poles so that it does not sag too far. On a straight line of poles that tension pulls equally in both directions and the pole in the middle feels almost no net sideways force. At a corner the two pulls no longer cancel, and the pole is dragged towards the inside of the bend. At a dead-end the full tension pulls one way with nothing to balance it.
+A messenger strand or self-supporting cable is tensioned between poles so it does not sag too much.
 
-A guy takes that unbalanced load and carries it to the ground. The pole then works mostly in compression, which is what a pole is good at, instead of bending, which is what breaks it.
+- **On a straight line:** the tension pulls equally in both directions. The middle pole feels almost no sideways force.
+- **At a corner:** the two pulls do not cancel. The pole is pulled towards the inside of the bend.
+- **At a dead-end:** the full tension pulls in one direction, with nothing on the other side.
 
+A guy takes this extra load and carries it to the ground. Then the pole mostly works in compression (pushing down). A pole is good in compression. It is weak in bending, and bending is what breaks it.
 
 <figure>
   <img src="{{ "/assets/images/posts/018-why-poles-need-down-guys-and-anchors-diagram.jpg" | relative_url }}" alt="Diagram: Why Poles Need Down Guys and Anchors">
@@ -35,27 +38,31 @@ A guy takes that unbalanced load and carries it to the ground. The pole then wor
 
 ## Types of guy
 
-A down guy runs straight from the pole to an anchor in the ground. A sidewalk guy adds a horizontal strut so that the wire clears a footpath before angling down to the anchor. A span guy runs horizontally to a stub pole or another pole, which then has its own down guy.
+- **Down guy.** Goes straight from the pole to an anchor in the ground.
+- **Sidewalk guy.** Has a horizontal strut, so the wire goes over the footpath first and then angles down to the anchor.
+- **Span guy.** Goes horizontally to a stub pole or another pole. That pole then has its own down guy.
 
-Guy strand is galvanized steel wire rope, fixed to the pole with a thimble-eye bolt and to the anchor rod with a preformed guy grip or a three-bolt clamp. Where a guy passes through the supply space, strain insulators are inserted so it cannot carry voltage to the ground.
+Guy strand is galvanised steel wire rope. It is fixed to the pole with a thimble-eye bolt, and to the anchor rod with a preformed guy grip or a three-bolt clamp.
 
-## Anchors and the ground they sit in
+If the guy passes through the power space, strain insulators are added. This stops the guy from carrying voltage down to the ground.
 
-| Anchor type | Where it suits | Notes |
+## Anchors and soil
+
+| Anchor type | Suitable for | Notes |
 |---|---|---|
-| Screw or helix anchor | Most soils | Driven in by machine, quick to install |
-| Expanding anchor | Firm soils | Set in a drilled hole, expands when tightened |
-| Plate anchor | Soft or sandy soils | Large bearing area, dug in and backfilled |
-| Rock anchor | Rock | Grouted or wedged into a drilled hole |
+| Screw (helix) anchor | Most soils | Screwed in by machine, quick to install |
+| Expanding anchor | Hard soil | Placed in a drilled hole, opens out when tightened |
+| Plate anchor | Soft or sandy soil | Big bearing area, dug in and backfilled |
+| Rock anchor | Rock | Fixed with grout or wedges in a drilled hole |
 
-Holding capacity depends on soil far more than on the anchor itself. The other key number is the lead, the horizontal distance from the pole base to the anchor. A lead roughly equal to the attachment height gives a comfortable angle. A short lead makes the angle steep, which raises the tension in the guy and the downward force on the pole.
+The holding strength depends much more on the soil than on the anchor itself.
 
-## Terminology in other countries
+The other important number is the **lead**. This is the horizontal distance from the pole base to the anchor. If the lead is about equal to the attachment height, the angle is good. If the lead is short, the angle is steep. Then the tension in the guy and the downward force on the pole both increase.
 
-In India and Australia the same hardware is usually called a stay rather than a guy. You will hear stay wire, stay rod, stay plate and turnbuckle. The engineering is identical; only the words change.
+## Names in other countries
 
-## Final thoughts
+In India and Australia, the same hardware is normally called a **stay**, not a guy. You will hear stay wire, stay rod, stay plate and turnbuckle. The engineering is exactly the same. Only the words are different.
 
-Guys are easy to overlook. They are also the first thing a pole owner checks when a new cable adds tension at a corner. If your design adds load at a dead-end or a bend, assume it needs a guy until the calculation proves otherwise.
+## Summary
 
-Have you ever found a corner pole that was never guyed, and how badly was it leaning?
+Guys are easy to forget. But they are the first thing a pole owner checks when a new cable adds tension at a corner. If your design adds load at a dead-end or a bend, assume it needs a guy until the calculation shows otherwise.
