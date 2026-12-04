@@ -14,7 +14,7 @@ header:
   image: /assets/images/posts/003-fiber-risers-explained-pole-risers-u-gua-card.png
   teaser: /assets/images/posts/003-fiber-risers-explained-pole-risers-u-gua-card.png
   og_image: /assets/images/posts/003-fiber-risers-explained-pole-risers-u-gua-card.png
-reel: https://www.instagram.com/reel/Dgg7okQimJv/
+reel: https://www.instagram.com/reel/Dgg9B3Li2Me/
 reel_youtube: lst85OKbW1U
 queue_number: 3
 ---
