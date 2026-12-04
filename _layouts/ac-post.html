@@ -1,0 +1,32 @@
+---
+layout: ac-base
+---
+{%- assign t = site.data.topics | where: "name", page.categories[0] | first -%}
+{%- assign img = page.header.overlay_image | default: page.header.image -%}
+<article class="ac-post" style="--ac:{{ t.accent | default: '#ffb454' }}">
+  <header class="ac-post__head">
+    <div class="ac-wrap ac-narrow">
+      <p class="ac-kicker"><span class="ac-day ac-day--inline">Day {{ page.queue_number }}</span> {{ t.short | default: page.categories[0] }} · {{ page.date | date: "%-d %b %Y" }} · {% assign words = content | number_of_words %}{{ words | divided_by: 200 | at_least: 1 }} min read</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.excerpt %}<p class="ac-lead">{{ page.excerpt | strip_html }}</p>{% endif %}
+    </div>
+    {% if img %}<div class="ac-wrap"><img class="ac-post__img" src="{{ img | relative_url }}" alt="{{ page.title | escape }}"></div>{% endif %}
+  </header>
+
+  <div class="ac-wrap ac-narrow ac-prose">
+    {% include reel.html %}
+    {{ content }}
+  </div>
+
+  <div class="ac-wrap ac-narrow">
+    <div class="ac-author">
+      <img src="{{ '/assets/images/amol-charles.jpg' | relative_url }}" alt="Amol Charles" width="72" height="72">
+      <div><b>Amol Charles</b><p class="ac-muted">Telecom project manager, 10+ years in fiber and outside plant. Writing one fiber topic a day for 100 days.</p>
+        <div class="ac-social ac-social--sm">{% for s in site.data.social %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}</div></div>
+    </div>
+    <nav class="ac-pn">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>← Day {{ page.previous.queue_number }}</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="ac-pn__next" href="{{ page.next.url | relative_url }}"><span>Day {{ page.next.queue_number }} →</span>{{ page.next.title }}</a>{% else %}<div class="ac-pn__soon"><span>Day {{ page.queue_number | plus: 1 }} →</span>Out tomorrow at 08:37 IST</div>{% endif %}
+    </nav>
+  </div>
+</article>

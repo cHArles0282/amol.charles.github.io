@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  {% feed_meta %}
+  <meta name="theme-color" content="#07090f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/ac.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/images/amol-charles.jpg' | relative_url }}">
+</head>
+<body>
+  <header class="ac-top">
+    <div class="ac-wrap ac-top__in">
+      <a class="ac-brand" href="{{ '/' | relative_url }}"><span class="ac-brand__dot"></span>Amol Charles</a>
+      <nav class="ac-nav">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/topics/' | relative_url }}">Topics</a>
+        <a href="{{ '/all-posts/' | relative_url }}">All days</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>{{ content }}</main>
+
+  <footer class="ac-foot">
+    <svg class="ac-fiber" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 40 400 14 600 20 S900 44 1200 24"/></svg>
+    <div class="ac-wrap ac-foot__in">
+      <div>
+        <div class="ac-brand"><span class="ac-brand__dot"></span>Amol Charles</div>
+        <p class="ac-muted">Telecom project manager · 10+ years in fiber and outside plant.<br>100 Days of Fiber: one practical fiber topic a day.</p>
+      </div>
+      <div class="ac-social">
+        {% for s in site.data.social %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </div>
+    </div>
+    <div class="ac-wrap ac-muted ac-small">© {{ site.time | date: '%Y' }} Amol Charles</div>
+  </footer>
+</body>
+</html>

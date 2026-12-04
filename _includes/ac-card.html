@@ -1,0 +1,13 @@
+{%- assign p = include.post -%}
+{%- assign t = site.data.topics | where: "name", p.categories[0] | first -%}
+<a class="ac-card{% if include.big %} ac-card--big{% endif %}" href="{{ p.url | relative_url }}" style="--ac:{{ t.accent | default: '#ffb454' }}">
+  <div class="ac-card__img" style="background-image:url('{{ p.header.teaser | default: p.header.image | relative_url }}')">
+    <span class="ac-day">Day {{ p.queue_number }}</span>
+    {% if p.reel_youtube or p.reel %}<span class="ac-reel">▶ Reel</span>{% endif %}
+  </div>
+  <div class="ac-card__body">
+    <span class="ac-chip">{{ t.short | default: p.categories[0] }}</span>
+    <h3>{{ p.title }}</h3>
+    {% if include.big %}<p>{{ p.excerpt | strip_html | truncate: 170 }}</p>{% endif %}
+  </div>
+</a>
