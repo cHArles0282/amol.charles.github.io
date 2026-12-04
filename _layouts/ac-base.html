@@ -5,41 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
   {% feed_meta %}
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#060911">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/ac.css' | relative_url }}">
-  <link rel="icon" href="{{ '/assets/images/amol-charles.jpg' | relative_url }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/images/amol-charles-studio.png' | relative_url }}">
 </head>
 <body>
-  <header class="ac-top">
-    <div class="ac-wrap ac-top__in">
-      <a class="ac-brand" href="{{ '/' | relative_url }}"><span class="ac-brand__dot"></span>Amol Charles</a>
-      <nav class="ac-nav">
-        <a href="{{ '/' | relative_url }}">Home</a>
-        <a href="{{ '/topics/' | relative_url }}">Topics</a>
-        <a href="{{ '/all-posts/' | relative_url }}">All days</a>
-        <a href="{{ '/about/' | relative_url }}">About</a>
+  {%- assign done = site.posts.size -%}
+  {%- assign done_pad = done -%}
+  {%- if done < 10 -%}{%- assign done_pad = "0" | append: done -%}{%- endif -%}
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="{{ '/' | relative_url }}">
+        <span class="brand-node" aria-hidden="true"></span>
+        <span>Amol Charles</span>
+        <span class="brand-sub mono">OSP · 10+ YRS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-btn{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Overview</a>
+        <a class="nav-btn{% if page.url == '/all-posts/' or page.layout == 'ac-post' %} active{% endif %}" href="{{ '/all-posts/' | relative_url }}">Field Notes</a>
+        <a class="nav-btn" href="{{ '/#osp-tools' | relative_url }}">OSP Tools</a>
+        <a class="nav-btn{% if page.url == '/topics/' %} active{% endif %}" href="{{ '/topics/' | relative_url }}">Curriculum</a>
+        <a class="nav-btn{% if page.url == '/about/' %} active{% endif %}" href="{{ '/about/' | relative_url }}">About</a>
       </nav>
+
+      <div class="nav-actions">
+        <span class="day-status-pill" title="100 Days of Fiber active daily series">
+          <span class="live-dot" aria-hidden="true"></span>
+          DAY {{ done_pad }} / 100
+        </span>
+        <button type="button" class="btn-secondary btn-sm" data-open-connect>
+          Connect ↗
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="nav-btn{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}" style="white-space:nowrap">Overview</a>
+      <a class="nav-btn{% if page.url == '/all-posts/' or page.layout == 'ac-post' %} active{% endif %}" href="{{ '/all-posts/' | relative_url }}" style="white-space:nowrap">Field Notes</a>
+      <a class="nav-btn" href="{{ '/#osp-tools' | relative_url }}" style="white-space:nowrap">OSP Tools</a>
+      <a class="nav-btn{% if page.url == '/topics/' %} active{% endif %}" href="{{ '/topics/' | relative_url }}" style="white-space:nowrap">Curriculum</a>
+      <a class="nav-btn{% if page.url == '/about/' %} active{% endif %}" href="{{ '/about/' | relative_url }}" style="white-space:nowrap">About</a>
+    </nav>
   </header>
 
   <main>{{ content }}</main>
 
-  <footer class="ac-foot">
-    <svg class="ac-fiber" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 40 400 14 600 20 S900 44 1200 24"/></svg>
-    <div class="ac-wrap ac-foot__in">
-      <div>
-        <div class="ac-brand"><span class="ac-brand__dot"></span>Amol Charles</div>
-        <p class="ac-muted">Telecom project manager · 10+ years in fiber and outside plant.<br>100 Days of Fiber: one practical fiber topic a day.</p>
-      </div>
-      <div class="ac-social">
-        {% for s in site.data.social %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link" style="margin-bottom:10px">
+            <span class="brand-node" aria-hidden="true"></span>
+            <span>Amol Charles</span>
+          </div>
+          <p style="margin:0 0 6px;color:var(--text-body);font-size:0.94rem">
+            Telecom Project Manager · 10+ years in fiber &amp; outside plant (OSP).
+          </p>
+          <p style="margin:0 0 16px;color:var(--muted);font-size:0.88rem">
+            100 Days of Fiber: one practical fiber topic a day across US, Australian, and Indian OSP standards.
+          </p>
+          <div class="mono" style="font-size:0.76rem;color:var(--muted)">© {{ site.time | date: '%Y' }} Amol Charles</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <a class="nav-btn" href="{{ '/' | relative_url }}">Overview</a>
+            <a class="nav-btn" href="{{ '/all-posts/' | relative_url }}">Field Notes</a>
+            <a class="nav-btn" href="{{ '/#osp-tools' | relative_url }}">OSP Tools</a>
+            <a class="nav-btn" href="{{ '/topics/' | relative_url }}">Curriculum</a>
+            <a class="nav-btn" href="{{ '/about/' | relative_url }}">About</a>
+            <button type="button" class="nav-btn" data-open-connect>Connect</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            {% for s in site.data.social %}
+            <a class="social-chip" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }} ↗</a>
+            {% endfor %}
+            <a class="social-chip" href="{{ '/feed.xml' | relative_url }}">RSS</a>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="ac-wrap ac-muted ac-small">© {{ site.time | date: '%Y' }} Amol Charles</div>
   </footer>
+
+  <!-- Connect Modal -->
+  <div id="connect-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Connect with Amol Charles" hidden>
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div>
+          <div class="mono" style="font-size:0.73rem;color:var(--amber)">CONNECT &amp; SUBSCRIBE</div>
+          <h2 class="display-font" style="margin:4px 0 0;font-size:1.35rem">Connect with Amol Charles</h2>
+        </div>
+        <button type="button" id="close-connect-btn" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--text-body);margin:0 0 18px">
+        Reach out on LinkedIn for telecom project management or OSP engineering discussions, suggest a topic for the 100-day series, or follow daily reels and carousels.
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
+        <a class="btn-secondary btn-sm" href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn-secondary btn-sm" href="https://www.youtube.com/@MuyarchiEdu" target="_blank" rel="noopener">YouTube ↗</a>
+        <a class="btn-secondary btn-sm" href="https://www.instagram.com/amolcharles_official/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+
+      <div style="background:rgba(6,9,17,0.55);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:18px">
+        <label for="connect-topic-note" class="field-label" style="margin-bottom:8px">
+          Draft a Topic Request or Project Note (Copies to Clipboard)
+        </label>
+        <textarea id="connect-topic-note" rows="3" placeholder="e.g., Could you cover micro-trenching depth rules or PON split loss calculations in an upcoming day?"
+          style="width:100%;background:rgba(15,22,38,0.85);border:1px solid var(--border);border-radius:9px;padding:10px;color:var(--text);font-family:inherit;font-size:0.88rem;resize:vertical;margin-bottom:10px"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <button type="button" id="copy-note-btn" class="btn-primary btn-sm">Copy note</button>
+          <a href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener" class="section-link" style="font-size:0.84rem">Open LinkedIn DM ↗</a>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:0.82rem;color:var(--muted)" class="mono">https://amolcharles.com/feed.xml</div>
+        <button type="button" id="copy-rss-btn" class="btn-secondary btn-sm">Copy RSS</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ '/assets/js/ac.js' | relative_url }}"></script>
 </body>
 </html>

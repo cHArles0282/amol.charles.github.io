@@ -1,0 +1,144 @@
+<section class="section-block" id="osp-tools">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Interactive OSP Engineering Toolkit</div>
+        <h2 class="section-title">Turn field notes into instant design decisions</h2>
+      </div>
+      <span class="mono" style="font-size:0.78rem;color:var(--muted)">Grounded in Days 1–4 · US · AU · IN Standards</span>
+    </div>
+
+    <div class="tools-panel" id="osp-toolkit-root">
+      <div class="tools-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="color:var(--amber);font-weight:700">◈</span>
+          <strong class="display-font" id="tool-title" style="font-size:1.02rem">Enclosure &amp; SCTE 77 Load Tier Selector</strong>
+        </div>
+
+        <div class="tool-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" class="tool-tab active" data-tool-tab="enclosure">01 · Handhole / Vault</button>
+          <button type="button" role="tab" aria-selected="false" class="tool-tab" data-tool-tab="pathway">02 · Conduit &amp; Riser</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Enclosure -->
+      <div class="tools-grid" id="tool-panel-enclosure">
+        <div class="tools-inputs">
+          <div>
+            <span class="field-label">1. Surface Placement &amp; Traffic Exposure</span>
+            <div class="choice-grid" data-choice-group="placement">
+              <button type="button" class="choice-pill" data-value="lawn">Lawn / Greenstrip</button>
+              <button type="button" class="choice-pill active" data-value="sidewalk">Sidewalk / Pedestrian</button>
+              <button type="button" class="choice-pill" data-value="driveway">Driveway (Occasional)</button>
+              <button type="button" class="choice-pill" data-value="parking">Parking / Deliberate Traffic</button>
+              <button type="button" class="choice-pill" data-value="roadway">Travelled Roadway</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">2. Network Function at Node</span>
+            <div class="choice-grid" data-choice-group="fn">
+              <button type="button" class="choice-pill" data-value="pull">Pull Point / Drop</button>
+              <button type="button" class="choice-pill active" data-value="dist">Distribution Splice + Slack</button>
+              <button type="button" class="choice-pill" data-value="backbone">Backbone Duct Junction</button>
+              <button type="button" class="choice-pill" data-value="equip">Below-Grade Equipment</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-output">
+          <div class="spec-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <span class="mono" style="font-size:0.74rem;color:var(--cyan)">RECOMMENDED SPECIFICATION</span>
+              <span style="color:var(--emerald)">✓</span>
+            </div>
+            <h3 class="display-font" id="enc-structure" style="margin:8px 0 4px;font-size:1.25rem">Handhole (Surface-Access Only)</h3>
+            <div class="mono" id="enc-regions" style="font-size:0.78rem;color:var(--muted)">US: Handhole · AU: Numbered Pit · IN: RCC / Brick Chamber</div>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-item-k">Load Rating</div>
+                <div class="spec-item-v" id="enc-rating" style="color:var(--amber)">ANSI/SCTE 77 Tier 8 (8,000 lb)</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-item-k">Material</div>
+                <div class="spec-item-v" id="enc-material">Polymer Concrete (Fiberglass-Reinforced)</div>
+              </div>
+              <div class="spec-item" style="grid-column:1 / -1">
+                <div class="spec-item-k">Sizing Guidance</div>
+                <div class="spec-item-v" id="enc-size">24 × 36 in or 30 × 48 in (≤ 36&quot; depth for slack)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="safety-alert" id="enc-safety">
+            No person enters (≤ 36&quot; depth). Watch manual lid lifting and local pedestrian/driveway traffic control.
+          </div>
+
+          <div style="display:flex;justify-content:flex-end">
+            <a id="enc-ref-link" href="{{ '/blog/fiber-handhole-types-sizes-and-scte-77-load-tiers-explained/' | relative_url }}" class="section-link">
+              Read Day 1 engineering breakdown →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Pathway -->
+      <div class="tools-grid" id="tool-panel-pathway" hidden>
+        <div class="tools-inputs">
+          <div>
+            <span class="field-label">1. Installation Method / Transition</span>
+            <div class="choice-grid" data-choice-group="method">
+              <button type="button" class="choice-pill" data-value="trench">Open-Cut Trench / Duct Bank</button>
+              <button type="button" class="choice-pill active" data-value="hdd">Directional Drill (HDD) / Plough</button>
+              <button type="button" class="choice-pill" data-value="subdivide">Subdivide Existing 4&quot; Conduit</button>
+              <button type="button" class="choice-pill" data-value="pole">Pole Underground-to-Aerial Riser</button>
+              <button type="button" class="choice-pill" data-value="building">Multi-Storey Building Riser</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">2. Operating Standard / Country</span>
+            <div class="choice-grid" data-choice-group="region">
+              <button type="button" class="choice-pill active" data-value="US">United States</button>
+              <button type="button" class="choice-pill" data-value="AU">Australia</button>
+              <button type="button" class="choice-pill" data-value="IN">India</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-output">
+          <div class="spec-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <span class="mono" style="font-size:0.74rem;color:var(--cyan)">PATHWAY SPECIFICATION</span>
+              <span style="color:var(--emerald)">✓</span>
+            </div>
+            <h3 class="display-font" id="path-product" style="margin:8px 0 4px;font-size:1.18rem;color:var(--amber)">
+              Continuous HDPE Duct — SDR 11 or SDR 13.5
+            </h3>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-item-k">Delivery Form</div>
+                <div class="spec-item-v" id="path-form">Long continuous reels (smooth, ribbed, or pre-lubricated)</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-item-k">Joining / Mounting</div>
+                <div class="spec-item-v" id="path-joining">Mechanical couplers or butt fusion</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="safety-alert" id="path-notes" style="border-color:rgba(56,189,248,0.28);background:rgba(56,189,248,0.08);color:#e0f2fe">
+            Lower SDR = thicker wall. Flexible reel lengths eliminate mid-bore joints behind directional drills and cable ploughs.
+          </div>
+
+          <div style="display:flex;justify-content:flex-end">
+            <a id="path-ref-link" href="{{ '/blog/pvc-hdpe-and-innerduct-choosing-conduit-types-for-fiber-routes/' | relative_url }}" class="section-link">
+              Read Day 4 field guide →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

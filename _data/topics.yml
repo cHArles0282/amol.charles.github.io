@@ -1,11 +1,51 @@
 # The 10 topic blocks of 100 Days of Fiber, in order. Colours match the carousel designs.
-- {name: "Underground infrastructure",           short: "Underground",   days: "1–10",   accent: "#ffb454"}
-- {name: "Aerial construction and poles",        short: "Aerial & poles", days: "11–20",  accent: "#ff9f43"}
-- {name: "Construction methods",                 short: "Construction",  days: "21–30",  accent: "#b8e04a"}
-- {name: "Fiber cable and splicing",             short: "Cable & splicing", days: "31–40", accent: "#3ee6d0"}
-- {name: "Testing and quality",                  short: "Testing",       days: "41–50",  accent: "#a98bff"}
-- {name: "Network architecture",                 short: "Architecture",  days: "51–60",  accent: "#4cb6ff"}
-- {name: "OSP design and engineering",           short: "OSP design",    days: "61–70",  accent: "#ff7eb6"}
-- {name: "Permitting, right-of-way and funding", short: "Permitting",    days: "71–80",  accent: "#5be38f"}
-- {name: "Safety, codes and standards",          short: "Safety & codes", days: "81–90", accent: "#ffd23f"}
-- {name: "Telecom project delivery and careers", short: "Careers",       days: "91–100", accent: "#f7c873"}
+- name: "Underground infrastructure"
+  short: "Underground"
+  days: "1–10"
+  accent: "#ffb454"
+  summary: "Handholes, manholes, vaults, risers, rigid PVC, HDPE ducts, innerduct, and subsurface protection standards."
+- name: "Aerial construction and poles"
+  short: "Aerial & poles"
+  days: "11–20"
+  accent: "#ff9f43"
+  summary: "Pole loading analysis, make-ready engineering, strand & lashing, sag/tension, and joint-use NESC clearances."
+- name: "Construction methods"
+  short: "Construction"
+  days: "21–30"
+  accent: "#b8e04a"
+  summary: "Horizontal directional drilling (HDD), open-cut trenching, micro-trenching, cable pulling vs air blowing."
+- name: "Fiber cable and splicing"
+  short: "Cable & splicing"
+  days: "31–40"
+  accent: "#3ee6d0"
+  summary: "Single-mode fiber types, loose tube vs ribbon, mid-span ring cuts, fusion splicing, and closure tray management."
+- name: "Testing and quality"
+  short: "Testing"
+  days: "41–50"
+  accent: "#a98bff"
+  summary: "OTDR traces, dead zones, insertion loss & ORL testing, connector endface inspection, and acceptance closeout."
+- name: "Network architecture"
+  short: "Architecture"
+  days: "51–60"
+  accent: "#4cb6ff"
+  summary: "PON optical budgets, split ratios, FDH/OLT placement, ring vs hub-and-spoke topologies, and MDU distribution."
+- name: "OSP design and engineering"
+  short: "OSP design"
+  days: "61–70"
+  accent: "#ff7eb6"
+  summary: "High-level vs low-level design (HLD/LLD), GIS staking, splice matrices, BOMs, and slack loop budgeting."
+- name: "Permitting, right-of-way and funding"
+  short: "Permitting"
+  days: "71–80"
+  accent: "#5be38f"
+  summary: "Right-of-way (ROW) permits, DOT crossings, rail/waterway easements, utility locate coordination, and traffic control."
+- name: "Safety, codes and standards"
+  short: "Safety & codes"
+  days: "81–90"
+  accent: "#ffd23f"
+  summary: "OSHA confined space rules, NESC/NEC clearances, laser eye safety, and field workzone protection."
+- name: "Telecom project delivery and careers"
+  short: "Careers"
+  days: "91–100"
+  accent: "#f7c873"
+  summary: "Breaking into OSP engineering, transitioning from field to PM, and delivering multi-region telecom builds."

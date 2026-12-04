@@ -1,30 +1,111 @@
 ---
 layout: ac-base
 ---
-<section class="ac-wrap ac-section ac-pagehead">
-  <p class="ac-kicker">100 Days of Fiber</p>
-  <h1>{{ page.title }}</h1>
+{% if page.list == "topics" %}
+<section class="section-block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">100 Days of Fiber · Syllabus</div>
+        <h1 class="section-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem)">{{ page.title }}</h1>
+      </div>
+      <span class="mono" style="font-size:0.8rem;color:var(--muted)">10 modules · 100 daily topics</span>
+    </div>
+
+    <div style="display:grid;gap:36px">
+      {% for t in site.data.topics %}
+      <section id="{{ t.short | slugify }}" style="--ac:{{ t.accent }};padding-top:16px;border-top:1px solid var(--border)">
+        <div class="section-head" style="margin-bottom:18px">
+          <div>
+            <div class="mono" style="font-size:0.74rem;color:{{ t.accent }};font-weight:700;margin-bottom:4px">
+              MODULE {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} · DAYS {{ t.days }}
+            </div>
+            <h2 class="display-font" style="margin:0;font-size:1.5rem">{{ t.short }}</h2>
+            {% if t.summary %}<p style="margin:6px 0 0;color:var(--muted);font-size:0.94rem">{{ t.summary }}</p>{% endif %}
+          </div>
+          {%- assign tp = site.posts | where_exp: "p", "p.categories[0] == t.name" | reverse -%}
+          <span class="mono" style="font-size:0.78rem;color:{% if tp.size > 0 %}#34d399{% else %}var(--muted){% endif %}">
+            {% if tp.size > 0 %}{{ tp.size }} of 10 live{% else %}Coming in days {{ t.days }}{% endif %}
+          </span>
+        </div>
+
+        {% if tp.size > 0 %}
+          <div class="posts-grid">{% for p in tp %}{% include ac-card.html post=p %}{% endfor %}</div>
+        {% else %}
+          <div style="padding:18px 20px;border-radius:12px;background:var(--surface);border:1px dashed var(--border);color:var(--muted);font-size:0.9rem">
+            Scheduled for sequential release in Days {{ t.days }}. Follow via <a href="{{ '/feed.xml' | relative_url }}" style="color:var(--amber)">RSS</a> or <a href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener" style="color:var(--amber)">LinkedIn</a>.
+          </div>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
-{% if page.list == "topics" %}
-<div class="ac-wrap">
-  {% for t in site.data.topics %}
-  <section class="ac-section" id="{{ t.short | slugify }}" style="--ac:{{ t.accent }}">
-    <div class="ac-h2row"><h2 class="ac-h2"><span class="ac-swatch"></span>{{ t.short }} <span class="ac-muted ac-small">Days {{ t.days }}</span></h2></div>
-    {%- assign tp = site.posts | where_exp: "p", "p.categories[0] == t.name" | reverse -%}
-    {% if tp.size > 0 %}<div class="ac-grid">{% for p in tp %}{% include ac-card.html post=p %}{% endfor %}</div>
-    {% else %}<p class="ac-muted">Coming up in days {{ t.days }}.</p>{% endif %}
-  </section>
-  {% endfor %}
-</div>
 {% elsif page.list == "all" %}
-<div class="ac-wrap ac-section">
-  <ol class="ac-list">
-    {% for p in site.posts %}{%- assign t = site.data.topics | where: "name", p.categories[0] | first -%}
-    <li style="--ac:{{ t.accent }}"><a href="{{ p.url | relative_url }}"><span class="ac-day">Day {{ p.queue_number }}</span><b>{{ p.title }}</b><span class="ac-chip">{{ t.short }}</span>{% if p.reel_youtube or p.reel %}<span class="ac-reel ac-reel--inline">▶</span>{% endif %}</a></li>
-    {% endfor %}
-  </ol>
-</div>
+<section class="section-block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">100 Days of Fiber · Archive</div>
+        <h1 class="section-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem)">All Published Field Notes</h1>
+      </div>
+      <span class="mono" style="font-size:0.8rem;color:var(--muted)">
+        {{ site.posts.size }} of 100 days live
+      </span>
+    </div>
+
+    <div class="search-bar-wrap">
+      <div class="search-input-box">
+        <span style="color:var(--muted)">⌕</span>
+        <input type="text" id="archive-search" class="search-input" placeholder="Search standards or topics (e.g. SCTE 77, HDPE, NESC, OSHA, Australia)...">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="choice-pill active" data-archive-filter="all">All ({{ site.posts.size }})</button>
+        <button type="button" class="choice-pill" data-archive-filter="reel">Has Video Reel</button>
+      </div>
+    </div>
+
+    <div class="posts-grid" id="archive-grid">
+      {% for p in site.posts %}
+      <div class="archive-item"
+           data-search="{{ p.title | downcase | escape }} {{ p.excerpt | strip_html | downcase | escape }} {{ p.categories | join: ' ' | downcase | escape }} {{ p.tags | join: ' ' | downcase | escape }}"
+           data-reel="{% if p.reel_youtube or p.reel %}true{% else %}false{% endif %}">
+        {% include ac-card.html post=p %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div id="archive-empty" hidden style="padding:40px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:16px;color:var(--muted)">
+      No published field notes match your search. Try searching for HDPE, SCTE 77, NESC, or Manhole.
+    </div>
+  </div>
+</section>
+
 {% else %}
-<div class="ac-wrap ac-narrow ac-prose ac-section">{{ content }}</div>
+<section class="section-block">
+  <div class="container">
+    <div class="about-hero-grid">
+      <div>
+        <div class="kicker-tag" style="margin-bottom:16px">100 Days of Fiber · {{ page.title }}</div>
+        <div class="article-prose">{{ content }}</div>
+      </div>
+
+      <aside class="author-card" style="text-align:center">
+        <div class="portrait-frame" style="width:150px;height:150px;margin:0 auto 18px;border-radius:24px">
+          <img src="{{ '/assets/images/amol-charles-studio.png' | relative_url }}" alt="Amol Charles">
+        </div>
+        <h2 class="author-name" style="font-size:1.35rem">Amol Charles</h2>
+        <p class="author-role">Telecom Project Manager</p>
+        <p class="mono" style="font-size:0.78rem;color:var(--muted);margin:8px 0 16px">US · AUSTRALIA · INDIA</p>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px">
+          {% for s in site.data.social %}
+          <a class="social-chip" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% include ac-regions.html %}
 {% endif %}

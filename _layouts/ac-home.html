@@ -3,46 +3,215 @@ layout: ac-base
 ---
 {%- assign latest = site.posts | first -%}
 {%- assign done = site.posts.size -%}
-<section class="ac-hero">
-  <div class="ac-wrap ac-hero__in">
-    <div class="ac-hero__text">
-      <p class="ac-kicker">100 Days of Fiber</p>
-      <h1>Fiber networks, explained <span class="ac-glow">in plain English.</span></h1>
-      <p class="ac-lead">One practical fiber and telecom topic a day, from handholes to pole loading to PON budgets. Written by a telecom project manager with 10+ years in fiber and outside plant.</p>
-      <div class="ac-progress" aria-label="Day {{ done }} of 100">
-        <div class="ac-progress__bar"><i style="width:{{ done }}%"></i></div>
-        <span><b>Day {{ done }}</b> / 100</span>
+{%- assign progress_pct = done | at_least: 6 -%}
+
+<section class="hero-section tech-grid-bg">
+  <svg aria-hidden="true" viewBox="0 0 1200 480" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.24;pointer-events:none" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="fiberLine1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffb454" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#ffb454" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 390 L260 390 L310 340 L740 340 L790 290 L1200 290" fill="none" stroke="url(#fiberLine1)" stroke-width="1.5"/>
+    <path d="M0 430 L410 430 L460 380 L940 380 L990 330 L1200 330" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1" stroke-dasharray="6 6"/>
+  </svg>
+
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker-row">
+        <span class="kicker-tag">100 Days of Fiber</span>
+        <span class="kicker-sub">Practical OSP Engineering · US · AU · IN</span>
       </div>
-      <div class="ac-btns">
-        <a class="ac-btn" href="{{ latest.url | relative_url }}">Read today's post →</a>
-        <a class="ac-btn ac-btn--ghost" href="https://www.instagram.com/amolcharles_official/" target="_blank" rel="noopener">Follow on Instagram</a>
+
+      <h1 class="hero-h1">
+        Fiber networks, explained <span class="hero-accent">in plain English.</span>
+      </h1>
+
+      <p class="hero-lead">
+        One practical fiber and outside plant topic a day — from handholes and conduit to pole loading, splicing, and PON budgets. Written from 10+ years delivering OSP projects across the US, Australia, and India.
+      </p>
+
+      <div class="telemetry-strip" aria-label="Day {{ done }} of 100">
+        <div class="telemetry-top">
+          <span style="color:var(--amber);font-weight:600">100 DAYS OF FIBER · PROGRESS TELEMETRY</span>
+          <span style="color:var(--text-body)">Day {{ done }} of 100 ({{ done }}% live)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:{{ progress_pct }}%"></div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn-primary" href="{{ latest.url | relative_url }}">
+          Read Day {{ latest.queue_number }}: Latest Note →
+        </a>
+        <a class="btn-secondary" href="#osp-tools">
+          ⚙ OSP Field Calculators
+        </a>
+      </div>
+
+      <div class="social-strip">
+        <span>Follow daily drops:</span>
+        {% for s in site.data.social %}
+        <a class="social-chip" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }} ↗</a>
+        {% endfor %}
+        <a class="social-chip" href="{{ '/feed.xml' | relative_url }}">RSS</a>
       </div>
     </div>
-    <img class="ac-hero__photo" src="{{ '/assets/images/amol-charles.jpg' | relative_url }}" alt="Amol Charles" width="240" height="240">
+
+    <!-- Executive OSP Credential Card -->
+    <aside class="author-card" aria-label="Author credentials and regional standards" id="hero-region-card">
+      <div class="author-header">
+        <div class="portrait-frame">
+          <img src="{{ '/assets/images/amol-charles-studio.png' | relative_url }}" alt="Amol Charles" width="84" height="84">
+        </div>
+        <div>
+          <h2 class="author-name">Amol Charles</h2>
+          <p class="author-role">Telecom Project Manager</p>
+          <div class="author-exp">10+ yrs fiber &amp; outside plant</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:0.78rem;color:var(--muted)">
+        <span class="mono">◎ FIELD PRACTICE BY REGION</span>
+        <span class="mono" id="hero-region-label" style="color:#ffb454">United States</span>
+      </div>
+
+      <div class="region-tabs" role="tablist" aria-label="Operating regions">
+        <button type="button" role="tab" aria-selected="true" class="region-tab active" data-hero-region="US">US · USA</button>
+        <button type="button" role="tab" aria-selected="false" class="region-tab" data-hero-region="AU">AU · Australia</button>
+        <button type="button" role="tab" aria-selected="false" class="region-tab" data-hero-region="IN">IN · India</button>
+      </div>
+
+      <div class="region-standards" id="hero-region-standards">
+        <span class="std-pill">ANSI/SCTE 77</span>
+        <span class="std-pill">AASHTO H-20</span>
+        <span class="std-pill">NESC</span>
+        <span class="std-pill">NEC OFNR / OFNP</span>
+        <span class="std-pill">OSHA 1910.146</span>
+      </div>
+
+      <p class="region-note" id="hero-region-note">
+        Polymer concrete sidewalk handholes rated by SCTE 77 Tiers (5, 8, 15, 22) and precast H-20 vaults in travelled lanes.
+      </p>
+
+      <div class="author-footer">
+        <a class="section-link" href="{{ '/about/' | relative_url }}">About &amp; regional standards →</a>
+        <a href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener" class="mono" style="font-size:0.75rem;color:var(--muted)">LinkedIn ↗</a>
+      </div>
+    </aside>
   </div>
-  <svg class="ac-fiber ac-fiber--hero" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C250 60 380 20 600 28 S950 70 1200 30"/></svg>
 </section>
 
-<section class="ac-wrap ac-section">
-  <h2 class="ac-h2">Today</h2>
-  {% include ac-card.html post=latest big=true %}
-</section>
-
-<section class="ac-wrap ac-section">
-  <div class="ac-h2row"><h2 class="ac-h2">Recent days</h2><a href="{{ '/all-posts/' | relative_url }}">All days →</a></div>
-  <div class="ac-grid">
-    {% for p in site.posts offset: 1 limit: 9 %}{% include ac-card.html post=p %}{% endfor %}
+<!-- Featured Today Card -->
+<section class="section-block-tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Today’s Release · {{ latest.date | date: "%-d %b %Y" }}</div>
+        <h2 class="section-title">Featured Field Note</h2>
+      </div>
+      <span class="mono" style="font-size:0.78rem;color:var(--cyan)">Day {{ latest.queue_number | plus: 1 }} → Out tomorrow at 08:37 IST</span>
+    </div>
+    {% include ac-card.html post=latest big=true %}
   </div>
 </section>
 
-<section class="ac-wrap ac-section">
-  <div class="ac-h2row"><h2 class="ac-h2">The 10 topics</h2><a href="{{ '/topics/' | relative_url }}">Browse →</a></div>
-  <div class="ac-topics">
-    {% for t in site.data.topics %}
-      {%- assign n = 0 -%}{%- for p in site.posts -%}{%- if p.categories[0] == t.name -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-      <a class="ac-topic" href="{{ '/topics/' | relative_url }}#{{ t.short | slugify }}" style="--ac:{{ t.accent }}">
-        <span class="ac-topic__days">Days {{ t.days }}</span><b>{{ t.short }}</b><span class="ac-muted">{{ n }} of 10 live</span>
-      </a>
-    {% endfor %}
+<!-- Recent Days -->
+<section class="section-block-tight" style="padding-top:12px">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">100 Days of Fiber · Archive</div>
+        <h2 class="section-title">Recent days</h2>
+      </div>
+      <a class="section-link" href="{{ '/all-posts/' | relative_url }}">Browse all field notes →</a>
+    </div>
+    <div class="posts-grid">
+      {% for p in site.posts offset: 1 limit: 6 %}{% include ac-card.html post=p %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include ac-tools.html %}
+{% include ac-regions.html %}
+
+<!-- Interactive 100-Day Curriculum Roadmap -->
+<section class="section-block" id="curriculum">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">100-Day Syllabus Architecture</div>
+        <h2 class="section-title">From underground ducts to network launch</h2>
+      </div>
+      <a class="section-link" href="{{ '/topics/' | relative_url }}">Full syllabus view →</a>
+    </div>
+
+    <div class="roadmap-layout">
+      <div class="roadmap-active-box" id="roadmap-detail-panel" style="border-color:rgba(255,180,84,0.4)">
+        {% for t in site.data.topics %}
+          {%- assign tp = site.posts | where_exp: "p", "p.categories[0] == t.name" -%}
+          <div class="roadmap-detail-pane" data-module-pane="{{ t.short | slugify }}"{% unless forloop.first %} hidden{% endunless %}>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span class="mono" style="font-size:0.76rem;font-weight:700;color:{{ t.accent }};letter-spacing:0.06em;text-transform:uppercase">
+                MODULE {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} · DAYS {{ t.days }}
+              </span>
+              {% if tp.size > 0 %}
+                <span class="day-status-pill"><span class="live-dot"></span>{{ tp.size }}/10 LIVE</span>
+              {% else %}
+                <span class="mono" style="font-size:0.72rem;color:var(--muted);padding:4px 10px;border-radius:999px;border:1px solid var(--border)">SCHEDULED</span>
+              {% endif %}
+            </div>
+
+            <h3 class="display-font" style="font-size:1.55rem;margin:0 0 10px">{{ t.short }}</h3>
+            <p style="color:var(--text-body);font-size:0.95rem;margin:0 0 20px">{{ t.summary }}</p>
+
+            {% if tp.size > 0 %}
+              <div style="display:grid;gap:10px">
+                <div class="mono" style="font-size:0.72rem;color:var(--muted)">PUBLISHED FIELD NOTES IN THIS MODULE</div>
+                {% for p in tp %}
+                <a href="{{ p.url | relative_url }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:10px;background:rgba(6,9,17,0.55);border:1px solid var(--border);color:var(--text)">
+                  <div>
+                    <span class="mono" style="font-size:0.74rem;color:var(--amber);margin-right:8px">DAY {{ p.queue_number }}</span>
+                    <span style="font-size:0.9rem;font-weight:600">{{ p.title }}</span>
+                  </div>
+                  <span style="color:var(--muted)">→</span>
+                </a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div style="padding:16px;border-radius:12px;background:rgba(6,9,17,0.5);border:1px solid var(--border);display:grid;gap:12px">
+                <div style="color:{{ t.accent }};font-size:0.88rem;font-weight:600">✦ Releasing sequentially in Days {{ t.days }}</div>
+                <p style="margin:0;font-size:0.86rem;color:var(--muted)">
+                  Follow on LinkedIn, Instagram, or subscribe via RSS so each day’s article, 10-slide carousel, and reel lands as it publishes.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <a class="btn-secondary btn-sm" href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+                  <a class="btn-secondary btn-sm" href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="roadmap-list">
+        {% for t in site.data.topics %}
+          {%- assign tp = site.posts | where_exp: "p", "p.categories[0] == t.name" -%}
+          <button type="button" class="module-tile{% if forloop.first %} selected{% endif %}" style="--mod-accent:{{ t.accent }}" data-module-btn="{{ t.short | slugify }}" data-module-accent="{{ t.accent }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+              <span class="mono" style="font-size:0.72rem;color:{{ t.accent }};font-weight:600">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} · DAYS {{ t.days }}</span>
+              <span class="mono" style="font-size:0.7rem;color:{% if tp.size > 0 %}#34d399{% else %}var(--muted){% endif %}">
+                {% if tp.size > 0 %}{{ tp.size }}/10 live{% else %}Upcoming{% endif %}
+              </span>
+            </div>
+            <div class="display-font" style="font-size:1.02rem;font-weight:700;color:var(--text)">{{ t.short }}</div>
+            <div style="font-size:0.8rem;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ t.summary }}</div>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 </section>

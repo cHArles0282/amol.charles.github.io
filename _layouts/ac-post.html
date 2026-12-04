@@ -3,30 +3,118 @@ layout: ac-base
 ---
 {%- assign t = site.data.topics | where: "name", page.categories[0] | first -%}
 {%- assign img = page.header.overlay_image | default: page.header.image -%}
-<article class="ac-post" style="--ac:{{ t.accent | default: '#ffb454' }}">
-  <header class="ac-post__head">
-    <div class="ac-wrap ac-narrow">
-      <p class="ac-kicker"><span class="ac-day ac-day--inline">Day {{ page.queue_number }}</span> {{ t.short | default: page.categories[0] }} · {{ page.date | date: "%-d %b %Y" }} · {% assign words = content | number_of_words %}{{ words | divided_by: 200 | at_least: 1 }} min read</p>
-      <h1>{{ page.title }}</h1>
-      {% if page.excerpt %}<p class="ac-lead">{{ page.excerpt | strip_html }}</p>{% endif %}
-    </div>
-    {% if img %}<div class="ac-wrap"><img class="ac-post__img" src="{{ img | relative_url }}" alt="{{ page.title | escape }}"></div>{% endif %}
-  </header>
+{%- assign words = content | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+{%- assign use_svg = false -%}
+{%- if page.queue_number == 1 or page.queue_number == 3 or page.queue_number == 4 -%}
+  {%- assign use_svg = true -%}
+{%- endif -%}
 
-  <div class="ac-wrap ac-narrow ac-prose">
-    {% include reel.html %}
-    {{ content }}
+<div class="reading-progress" id="reading-progress" style="width:0%"></div>
+
+<div class="container" style="padding-top:28px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <a class="btn-secondary btn-sm" href="{{ '/all-posts/' | relative_url }}">← All Field Notes</a>
+    <button type="button" class="btn-secondary btn-sm" id="share-article-btn">Share article</button>
   </div>
 
-  <div class="ac-wrap ac-narrow">
-    <div class="ac-author">
-      <img src="{{ '/assets/images/amol-charles.jpg' | relative_url }}" alt="Amol Charles" width="72" height="72">
-      <div><b>Amol Charles</b><p class="ac-muted">Telecom project manager, 10+ years in fiber and outside plant. Writing one fiber topic a day for 100 days.</p>
-        <div class="ac-social ac-social--sm">{% for s in site.data.social %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}</div></div>
-    </div>
-    <nav class="ac-pn">
-      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>← Day {{ page.previous.queue_number }}</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-      {% if page.next %}<a class="ac-pn__next" href="{{ page.next.url | relative_url }}"><span>Day {{ page.next.queue_number }} →</span>{{ page.next.title }}</a>{% else %}<div class="ac-pn__soon"><span>Day {{ page.queue_number | plus: 1 }} →</span>Out tomorrow at 08:37 IST</div>{% endif %}
-    </nav>
+  <div class="article-layout" style="--ac:{{ t.accent | default: '#ffb454' }}">
+    <article id="article-content">
+      <header style="margin-bottom:28px">
+        <div class="meta-row" style="margin-bottom:14px">
+          <span class="day-badge">DAY {{ page.queue_number }}</span>
+          <span class="topic-badge">{{ t.short | default: page.categories[0] }}</span>
+          <span class="meta-sep">· {{ page.date | date: "%-d %b %Y" }}</span>
+          <span class="meta-sep">· {{ mins }} min read</span>
+        </div>
+
+        <h1 class="display-font" style="font-size:clamp(1.85rem,3.8vw,2.75rem);line-height:1.12;letter-spacing:-0.03em;margin:0 0 16px">
+          {{ page.title }}
+        </h1>
+
+        {% if page.excerpt %}
+        <p style="font-size:1.12rem;color:var(--text-body);margin:0 0 24px;line-height:1.65">
+          {{ page.excerpt | strip_html }}
+        </p>
+        {% endif %}
+
+        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#080d18;padding:{% if use_svg %}14px{% else %}0{% endif %}">
+          {% if use_svg %}
+            {% if page.queue_number == 4 %}{% include ac-schematic.html type="conduit" height="240" %}
+            {% elsif page.queue_number == 3 %}{% include ac-schematic.html type="riser" height="240" %}
+            {% else %}{% include ac-schematic.html type="handhole" height="240" %}{% endif %}
+          {% elsif img %}
+            <img src="{{ img | relative_url }}" alt="{{ page.title | escape }}" style="width:100%;max-height:420px;object-fit:cover">
+          {% endif %}
+        </div>
+      </header>
+
+      {% include reel.html %}
+
+      <div class="article-prose" id="article-prose-body">
+        {{ content }}
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <nav style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:42px;padding-top:26px;border-top:1px solid var(--border)">
+        {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}" style="text-align:left;padding:16px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text)">
+          <div class="mono" style="font-size:0.74rem;color:var(--amber);margin-bottom:5px">← DAY {{ page.previous.queue_number }}</div>
+          <div style="font-weight:600;font-size:0.94rem">{{ page.previous.title }}</div>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}" style="text-align:right;padding:16px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text)">
+          <div class="mono" style="font-size:0.74rem;color:var(--amber);margin-bottom:5px">DAY {{ page.next.queue_number }} →</div>
+          <div style="font-weight:600;font-size:0.94rem">{{ page.next.title }}</div>
+        </a>
+        {% else %}
+        <div style="text-align:right;padding:16px 18px;border-radius:12px;background:rgba(15,22,38,0.55);border:1px dashed var(--border);color:var(--muted)">
+          <div class="mono" style="font-size:0.74rem;color:var(--cyan);margin-bottom:5px">UP NEXT</div>
+          <div style="font-weight:600;font-size:0.92rem">Day {{ page.queue_number | plus: 1 }} → Out tomorrow at 08:37 IST</div>
+        </div>
+        {% endif %}
+      </nav>
+    </article>
+
+    <!-- Sticky Sidebar -->
+    <aside class="article-sidebar">
+      <div class="sidebar-box" id="toc-box" hidden>
+        <div class="mono" style="font-size:0.73rem;color:var(--amber);margin-bottom:10px">ON THIS PAGE</div>
+        <div id="article-toc-links"></div>
+      </div>
+
+      {% if page.tags.size > 0 %}
+      <div class="sidebar-box">
+        <div class="mono" style="font-size:0.73rem;color:var(--cyan);margin-bottom:10px">STANDARDS &amp; TOPICS</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          {% for tag in page.tags %}<span class="std-pill">{{ tag }}</span>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="sidebar-box">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="portrait-frame" style="width:52px;height:52px;border-radius:12px">
+            <img src="{{ '/assets/images/amol-charles-studio.png' | relative_url }}" alt="Amol Charles">
+          </div>
+          <div>
+            <div class="display-font" style="font-weight:700;font-size:0.98rem">Amol Charles</div>
+            <div style="font-size:0.78rem;color:var(--amber)">Telecom Project Manager</div>
+          </div>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);line-height:1.5">
+          10+ years in fiber and outside plant. Writing one practical fiber topic a day for 100 days.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          {% for s in site.data.social %}
+          <a class="social-chip" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }} →</a>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
   </div>
-</article>
+</div>
