@@ -1,0 +1,30 @@
+---
+layout: ac-base
+---
+<section class="ac-wrap ac-section ac-pagehead">
+  <p class="ac-kicker">100 Days of Fiber</p>
+  <h1>{{ page.title }}</h1>
+</section>
+
+{% if page.list == "topics" %}
+<div class="ac-wrap">
+  {% for t in site.data.topics %}
+  <section class="ac-section" id="{{ t.short | slugify }}" style="--ac:{{ t.accent }}">
+    <div class="ac-h2row"><h2 class="ac-h2"><span class="ac-swatch"></span>{{ t.short }} <span class="ac-muted ac-small">Days {{ t.days }}</span></h2></div>
+    {%- assign tp = site.posts | where_exp: "p", "p.categories[0] == t.name" | reverse -%}
+    {% if tp.size > 0 %}<div class="ac-grid">{% for p in tp %}{% include ac-card.html post=p %}{% endfor %}</div>
+    {% else %}<p class="ac-muted">Coming up in days {{ t.days }}.</p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% elsif page.list == "all" %}
+<div class="ac-wrap ac-section">
+  <ol class="ac-list">
+    {% for p in site.posts %}{%- assign t = site.data.topics | where: "name", p.categories[0] | first -%}
+    <li style="--ac:{{ t.accent }}"><a href="{{ p.url | relative_url }}"><span class="ac-day">Day {{ p.queue_number }}</span><b>{{ p.title }}</b><span class="ac-chip">{{ t.short }}</span>{% if p.reel_youtube or p.reel %}<span class="ac-reel ac-reel--inline">▶</span>{% endif %}</a></li>
+    {% endfor %}
+  </ol>
+</div>
+{% else %}
+<div class="ac-wrap ac-narrow ac-prose ac-section">{{ content }}</div>
+{% endif %}

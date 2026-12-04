@@ -1,0 +1,11 @@
+# The 10 topic blocks of 100 Days of Fiber, in order. Colours match the carousel designs.
+- {name: "Underground infrastructure",           short: "Underground",   days: "1–10",   accent: "#ffb454"}
+- {name: "Aerial construction and poles",        short: "Aerial & poles", days: "11–20",  accent: "#ff9f43"}
+- {name: "Construction methods",                 short: "Construction",  days: "21–30",  accent: "#b8e04a"}
+- {name: "Fiber cable and splicing",             short: "Cable & splicing", days: "31–40", accent: "#3ee6d0"}
+- {name: "Testing and quality",                  short: "Testing",       days: "41–50",  accent: "#a98bff"}
+- {name: "Network architecture",                 short: "Architecture",  days: "51–60",  accent: "#4cb6ff"}
+- {name: "OSP design and engineering",           short: "OSP design",    days: "61–70",  accent: "#ff7eb6"}
+- {name: "Permitting, right-of-way and funding", short: "Permitting",    days: "71–80",  accent: "#5be38f"}
+- {name: "Safety, codes and standards",          short: "Safety & codes", days: "81–90", accent: "#ffd23f"}
+- {name: "Telecom project delivery and careers", short: "Careers",       days: "91–100", accent: "#f7c873"}
