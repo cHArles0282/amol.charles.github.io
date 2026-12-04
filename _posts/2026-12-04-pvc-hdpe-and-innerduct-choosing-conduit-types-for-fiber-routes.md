@@ -1,4 +1,5 @@
 ---
+date: 2026-12-04 09:36:47 +0530
 title: "PVC, HDPE and Innerduct: Choosing Conduit Types for Fiber Routes"
 excerpt: "A practical guide to the conduit types used in fiber networks, covering rigid PVC, HDPE and innerduct, and where each belongs on an underground route."
 categories:
