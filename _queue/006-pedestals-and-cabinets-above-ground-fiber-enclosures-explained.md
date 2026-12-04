@@ -17,16 +17,23 @@ header:
 queue_number: 6
 ---
 
-At the corner of a lawn, right on the property line, there is a green plastic post about knee high with a lift-off cover. Half a block away on a concrete pad sits a grey steel box the size of a refrigerator, with a padlock and a vent. Both belong to the same fiber network, and both exist because some things are easier to do above the ground than below it.
+In a fiber network, some equipment is kept under the ground and some is kept above the ground. Pedestals and cabinets are the two main above-ground enclosures. In this post I will explain what each one is, what goes inside, and where to place them.
 
-Underground access is dry, hidden and safe from vehicles, but it means lifting lids and kneeling in mud. Above-ground enclosures trade some exposure for speed of access. Knowing which to use, and where, is a core part of fiber to the home (FTTH) design.
+Underground boxes are safe from vehicles and they are hidden. But to work on them, the technician has to open a heavy lid and sit in mud. Above-ground boxes are easy and fast to open. The problem is that they are open to damage. So in FTTH design, we must decide carefully which one to use and where.
 
 ## Pedestals
 
-A pedestal is a small enclosure, usually polymer, mounted on a stake or a base set into the ground. Cables come up from buried conduit stubs through the open bottom. Inside you will find one of a few things: a splice closure where a distribution cable is branched, a multiport service terminal (MST) with pre-connectorised ports for customer drops, or simply the slack and connections for a handful of drops.
+A pedestal is a small box, normally made of plastic or polymer. It is about knee height. It stands on a stake or a base fixed in the ground. The cables come up from the buried duct into the box from the bottom.
 
-Pedestals are cheap, quick to install and quick to open, so they are the workhorse of residential and rural distribution. The trade-off is that they are visible and vulnerable. Mowers, string trimmers, snow ploughs and reversing cars all find them. I try to place them at property lines, away from driveway sight lines and clear of where a car door will swing.
+Inside a pedestal, you will normally find one of these:
 
+- A splice closure, where the distribution cable is branched.
+- An MST (multiport service terminal). It has ready-made connector ports for customer drop cables.
+- Slack and connections for a few drop cables.
+
+Pedestals are cheap. They are quick to install and quick to open. That is why they are used a lot in residential and rural areas.
+
+The problem is that people can see them and hit them. Grass cutting machines, vehicles taking reverse, and snow ploughs (in cold countries) damage them often. I always try to place a pedestal on the property boundary line. Keep it away from the driveway and away from the place where a car door opens.
 
 <figure>
   <img src="{{ "/assets/images/posts/006-pedestals-and-cabinets-above-ground-fibe-diagram.jpg" | relative_url }}" alt="Diagram: Pedestals and Cabinets: Above-Ground Fiber Enclosures Explained">
@@ -35,21 +42,40 @@ Pedestals are cheap, quick to install and quick to open, so they are the workhor
 
 ## Cabinets
 
-A cabinet is a larger enclosure, metal or composite, on a concrete pad or a pole, and it houses something more than splices. In a passive optical network, the typical occupant is the fiber distribution hub (FDH), where feeder fibers meet optical splitters, often 1:32, and the split outputs are patched to distribution fibers on connector panels. That patching is why cabinets exist. A technician can connect a new distribution leg or test a port without cutting anything.
+A cabinet is a bigger box. It is made of metal or composite material. It is fixed on a concrete base (plinth) or on a pole. It holds more than just splices.
 
-Cabinets are sized by distribution ports, with 288 and 432 port units common. Some cabinets house active electronics, which brings in power, batteries, cooling and a different set of maintenance rules. Every cabinet needs a ground rod, a lock, ventilation that keeps water out, and a plinth high enough to sit above flood and snow levels.
+In a PON network, the cabinet normally has the FDH (fiber distribution hub). In the FDH:
+
+- The feeder fibers come in.
+- They go into optical splitters, often 1:32.
+- The splitter outputs are connected to the distribution fibers on connector panels.
+
+This patching is the main reason we use a cabinet. A technician can connect a new customer area or test a port without cutting any fiber.
+
+Cabinet size is given by the number of distribution ports. 288-port and 432-port cabinets are common. Some cabinets also have active equipment inside. Then you need power, batteries and cooling, and the maintenance is different.
+
+Every cabinet needs:
+
+- An earthing rod.
+- A lock.
+- Ventilation that does not let water in.
+- A plinth high enough to stay above flood water level.
 
 | | Pedestal | Cabinet |
 |---|---|---|
-| Typical size | Knee to waist height | Waist to chest height, on a pad |
-| What is inside | Splice closure, terminal, drop slack | Splitters, cross-connect panels, sometimes electronics |
-| Placement | Property line, lot corner | Street corner, easement, near feeder route |
-| Weak point | Mowers and vehicles | Vandalism, heat, flooding |
+| Size | Knee to waist height | Waist to chest height, on a plinth |
+| Inside | Splice closure, terminal, drop slack | Splitters, patch panels, sometimes active equipment |
+| Where to place | Property boundary, plot corner | Street corner, near the feeder route |
+| Main risk | Grass cutters and vehicles | Theft and damage, heat, flooding |
 
-## Regional differences
+## How it is done in different countries
 
-The same functions sit in different hardware around the world. In India, where much of the distribution is aerial, the common equivalent of a pedestal is a pole-mounted or wall-mounted fiber access terminal (FAT) box, and splitters often live in those boxes rather than in a street cabinet. In Australia, FTTH networks use footpath cabinets for the distribution hub and put terminals in pits, so pedestals are rarer than in the United States.
+The work is the same everywhere, but the hardware is different.
 
-## Final thoughts
+In India, most distribution is aerial (on poles). So instead of a pedestal, we normally use a FAT box (fiber access terminal) fixed on a pole or on a wall. The splitters are often kept inside these FAT boxes, not in a street cabinet.
 
-Above-ground enclosures are where most of the day-to-day work on a fiber network happens, so their placement affects every service call for the next twenty years. Put them where a technician can park, stand, and open the door without stepping into traffic. What is the worst place you have seen a pedestal or cabinet installed?
+In Australia, the FTTH network uses footpath cabinets for the distribution hub, and the terminals are kept in pits. So pedestals are less common there than in the US.
+
+## Summary
+
+Most of the daily maintenance work in a fiber network happens at these above-ground boxes. So where you place them affects every service visit for the next 20 years. Place them where the technician can park the vehicle, stand safely and open the door without standing on the road.
