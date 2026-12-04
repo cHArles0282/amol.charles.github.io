@@ -20,42 +20,64 @@ reel_youtube: LEVdenQVx8Y
 queue_number: 2
 ---
 
-Downtown, at a busy intersection, a crew sets cones around a round cast-iron cover, drops a tripod and a ventilation blower beside it, and a technician in a harness climbs down a ladder. Three blocks away on a residential street, another technician kneels on the grass, lifts a rectangular lid with a hook, and works with both arms in the hole. Same network, same fiber, very different structures.
+People often use the words handhole, manhole and vault as if they mean the same thing. But they are different structures. The difference affects the cost, the safety process, and what work can be done at that point. In this post I will explain each one and when to use it.
 
-The words handhole, manhole and vault get used loosely. The distinction matters because it drives cost, safety procedure, and what can physically be done at that point in the route.
+A simple example: at a busy junction in the city, a team puts cones around a round cover, sets up a tripod and an air blower, and a technician wearing a harness goes down a ladder. On a small residential street, another technician sits on the grass, opens a rectangular lid and works with both hands inside the box. Same network, same fiber, but very different structures.
 
-## Handhole: work from the surface
+## Handhole: work from the top
 
-A handhole is a shallow box, usually no more than about 36 inches deep, that nobody enters. A technician opens the lid and works from above. It holds splice closures, slack loops, and drop connections, and it serves as a pull point on a duct run. It is the cheapest access structure, so on distribution routes you will find them every few hundred feet. The main hazards are manual handling and traffic.
+A handhole is a shallow box, normally not more than about 36 inches (900 mm) deep. Nobody goes inside it. The technician opens the lid and works from the top.
 
+It holds:
+
+- Splice closures.
+- Slack loops.
+- Drop connections.
+
+It is also used as a pull point on a duct route. It is the cheapest access structure, so on distribution routes you will find one every few hundred feet. The main risks are lifting heavy lids and traffic.
 
 <figure>
   <img src="{{ "/assets/images/posts/002-handhole-vs-manhole-vs-vault-in-a-fiber--diagram.jpg" | relative_url }}" alt="Diagram: Handhole vs Manhole vs Vault in a Fiber Network">
   <figcaption>Handhole vs Manhole vs Vault in a Fiber Network</figcaption>
 </figure>
 
-## Manhole: a person goes in
+## Manhole: a person goes inside
 
-A manhole is an underground room, typically precast concrete, with a neck and a round cover at the surface. A person climbs down a ladder and works inside. Duct banks enter on several walls, cables are supported on racks, and large splice cases are mounted on those racks. Manholes belong on backbone and feeder routes in cities, especially at junctions where duct banks meet.
+A manhole is an underground room, normally made of precast concrete. It has a narrow neck and a round cover at the top. A person goes down by ladder and works inside.
 
-In the United States, a manhole is treated as a permit-required confined space under Occupational Safety and Health Administration (OSHA) rules. That means atmospheric testing, forced ventilation, an attendant at the surface, and a rescue plan before anyone enters. That procedure is the real cost of a manhole.
+Duct banks enter from different walls. Cables are supported on racks, and big splice cases are fixed on those racks. Manholes are used on backbone and feeder routes in cities, mainly at junctions where many duct banks meet.
 
-## Vault: room for equipment
+In the US, a manhole is a "permit-required confined space" under OSHA rules. Before anyone goes in, you need:
 
-A vault is a larger or purpose-built chamber that houses equipment rather than just splices. Think of a below-grade splitter cabinet, an entrance facility under a building, or a chamber with doors and steps rather than a single round cover. In telecom the term is applied loosely, and in some regions vault and manhole are interchangeable. In my experience, vaults appear in historic districts where above-ground cabinets are not permitted, and at large building entrances.
+- Gas testing of the air inside.
+- Forced ventilation with a blower.
+- A person standing at the top to watch.
+- A rescue plan.
 
-## Choosing between them
+This safety process is the real cost of a manhole, more than the concrete.
+
+## Vault: space for equipment
+
+A vault is a bigger chamber, made to hold equipment, not only splices. For example:
+
+- An underground splitter cabinet.
+- The cable entry room below a building.
+- A chamber with doors and steps instead of one round cover.
+
+In telecom, the word "vault" is used loosely. In some places, vault and manhole mean the same thing. In my experience, vaults are used in heritage areas where above-ground cabinets are not allowed, and at the entrance of big buildings.
+
+## How to choose
 
 | | Handhole | Manhole | Vault |
 |---|---|---|---|
-| Access | From the surface | Person enters by ladder | Person enters, often by hatch or stairs |
-| Typical depth | Up to about 36 inches | Several feet, full standing height | Varies, often standing height |
-| Typical use | Drops, distribution splices, slack, pull points | Duct bank junctions, backbone splice cases | Below-grade equipment, building entrances |
-| Safety | Manual handling, traffic control | Confined space permit, gas test, ventilation | As for manhole, plus equipment hazards |
-| Relative cost | Low | High | Highest |
+| Access | From the top | Person goes in by ladder | Person goes in, often by hatch or steps |
+| Depth | Up to about 36 inches | Several feet, full standing height | Varies, often standing height |
+| Used for | Drops, distribution splices, slack, pull points | Duct bank junctions, backbone splice cases | Underground equipment, building entry |
+| Safety | Lifting, traffic control | Confined space permit, gas test, ventilation | Same as manhole, plus equipment risks |
+| Cost | Low | High | Highest |
 
-Terminology shifts by country. In India, "chamber" and "manhole" often cover both the small and the large structure, and many are built on site in brick or reinforced cement concrete (RCC). In Australia the small box is a pit, classified by a size number, and manhole is reserved for the entry type.
+The names change from country to country. In India, the words "chamber" and "manhole" are often used for both small and big structures. Many are built at site with brick or RCC. In Australia, the small box is called a pit, with a size number, and "manhole" is used only for the type a person goes into.
 
-## Final thoughts
+## Summary
 
-A good rule is to specify the smallest structure that lets the next technician do the job safely. Put manholes where duct banks converge, handholes everywhere else, and vaults only when equipment has to go underground. Where have you seen a manhole placed when a handhole would have done the job, or the reverse?
+Use the smallest structure that lets the next technician do the work safely. Put manholes where duct banks meet, handholes everywhere else, and vaults only when equipment must go underground.

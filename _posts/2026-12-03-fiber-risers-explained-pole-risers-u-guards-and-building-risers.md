@@ -19,36 +19,57 @@ reel_youtube: lst85OKbW1U
 queue_number: 3
 ---
 
-Look at the base of a wooden utility pole at a street corner and you may see a grey or galvanised channel running up from the ground to a little above head height. A cable enters it at the bottom and leaves at the top to join the cables strung along the street. That channel is a riser, and the pole is a riser pole.
+At the bottom of many electric poles, you will see a grey or galvanised channel going up from the ground to a little above head height. A cable goes into it at the bottom and comes out at the top to join the cables on the poles. This channel is called a riser, and the pole is called a riser pole. In this post I will explain pole risers, U-guards and building risers.
 
-Risers are where a network changes from underground to aerial, or climbs between floors of a building. They are easy to overlook on a drawing, yet they are where cables get hit by mowers, vehicles and curious hands.
+A riser is the place where the network changes from underground to aerial, or goes up between floors in a building. It is easy to miss on a drawing. But it is the place where cables get hit by vehicles, grass cutters and people.
 
-## Why cables climb a pole
+## Why the cable goes up the pole
 
-A feeder may run underground along a main road and feed an aerial network in the side streets, or a road crossing may be bored while everything either side is on poles. At each transition the cable leaves the duct through a long-radius sweep at the pole base and rises to the communications attachment height.
+Some common cases:
 
-The lowest few feet of that climb are exposed. In the United States the National Electrical Safety Code (NESC) requires mechanical protection for cable on a pole where it could be damaged, typically to about eight feet above ground. The two common ways to provide it are U-guards and riser conduit.
+- The feeder cable runs underground along the main road, but the side streets have an aerial network.
+- A road crossing is done by boring, but both sides of the road are on poles.
+
+At each change point, the cable comes out of the duct through a long-radius bend (sweep) at the pole base. Then it goes up to the communication cable height on the pole.
+
+The bottom few feet of the pole are the risky part. In the US, the NESC (National Electrical Safety Code) asks for mechanical protection of the cable on the pole where it can get damaged, normally up to about 8 feet (2.4 m) above ground. There are two common ways to protect it: U-guards and riser conduit.
 
 ## U-guards
 
-A U-guard is a U-shaped channel, usually galvanised steel or rigid plastic, strapped or lagged to the pole over the cable, usually in eight or ten foot lengths. The cable sits inside, covered on three sides. U-guards are quick to fit and easy to retrofit. The weakness is that they are not sealed, so water gets in, and a determined person can lever one open.
+A U-guard is a U-shaped channel, made of galvanised steel or hard plastic. It is fixed to the pole over the cable. It comes in 8 or 10 foot lengths. The cable sits inside and is covered on three sides.
+
+**Good points:** quick to fix, and easy to add on an existing pole.
+
+**Weak points:** it is not sealed, so water can go in. And someone can pull it open.
 
 ## Riser conduit
 
-Riser conduit is a full pipe, usually Schedule 40 or Schedule 80 polyvinyl chloride (PVC) or galvanised rigid steel, mounted on standoff brackets. A sweep at the bottom joins the underground duct and a cap or weatherhead at the top keeps rain out. It gives complete enclosure and better protection against vehicle strikes, but adding a cable later means pulling through the pipe, so I size riser conduit for future cables from the start.
+Riser conduit is a full pipe. It is normally Schedule 40 or Schedule 80 PVC, or galvanised steel pipe. It is fixed on the pole with standoff brackets. At the bottom, a bend joins it to the underground duct. At the top, a cap or weatherhead stops rain water.
 
-| Feature | U-guard | Riser conduit |
+**Good points:** the cable is fully covered, and it gives better protection if a vehicle hits the pole.
+
+**Weak points:** to add a cable later, you must pull it through the pipe. So I always size the riser conduit for future cables from the start.
+
+| | U-guard | Riser conduit |
 |---|---|---|
-| Protection | Three sides, open to pole | Fully enclosed |
-| Adding cable later | Easy, lift and lay in | Must pull through |
-| Vehicle impact | Fair | Good, especially steel |
+| Protection | Three sides, open to the pole | Fully covered |
+| Adding cable later | Easy, open and lay in | Must pull through |
+| Vehicle hit | OK | Good, mainly steel |
 
-On joint-use poles the riser stays in the communications space, below the power attachments, with the clearances the NESC requires. In India, poles are often concrete and the climb is commonly made in galvanised iron (GI) pipe. In Australia the same separation applies, with the detail set by the pole owner.
+On poles shared with power lines, the riser must stay in the communication space, below the power lines, with the gap the NESC asks for.
+
+In India, poles are often concrete, and we normally use GI (galvanised iron) pipe for the riser. In Australia, the same separation rule applies, and the pole owner gives the details.
 
 ## Building risers
 
-Inside a multi-storey building, a riser is the vertical pathway between floors: a shaft, a sleeve through each slab, or conduit. In the United States the National Electrical Code (NEC) requires cable in that pathway to be riser-rated, marked OFNR (optical fiber nonconductive riser), or plenum-rated OFNP where the path passes through air-handling space. Every floor penetration must be fire-stopped once the cable is in. In India and Australia the usual expectation is a low smoke zero halogen (LSZH) jacket inside buildings, with the same fire-stopping.
+Inside a building with many floors, the riser is the vertical path between floors. It can be a shaft, a sleeve through each floor slab, or a conduit.
 
-## Final thoughts
+In the US, the NEC (National Electrical Code) says the cable in this path must be riser-rated. It is marked **OFNR** (optical fiber nonconductive riser). If the path goes through an air-handling space, the cable must be plenum-rated, marked **OFNP**.
 
-A riser is a few feet of hardware that protects thousands of feet of cable on either side of it. Specify the guard or conduit, the sweep radius and the height, and draw it. Which have you had more trouble with in the field, U-guards or riser conduit?
+After the cable is installed, every hole through the floor must be sealed with fire-stop material.
+
+In India and Australia, the normal rule is to use cable with an LSZH jacket (low smoke zero halogen) inside buildings, with the same fire-stopping.
+
+## Summary
+
+A riser is only a few feet of hardware, but it protects thousands of feet of cable on both sides. In your design, clearly mention the guard or conduit type, the bend radius and the height, and show it on the drawing.
