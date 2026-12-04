@@ -17,18 +17,23 @@ header:
 queue_number: 12
 ---
 
-Walk past an aerial fiber build and you will often hear it before you see it. A lashing machine clicks and whirs as a lineman pulls it along the strand with a rope, wrapping a thin stainless wire around the new cable in a tight spiral. Behind the machine, the cable that was hanging loose a minute ago is now locked to the steel above it.
+In the US, most aerial telecom cables hang from a steel wire called the messenger strand. The fiber cable is tied to this strand with a thin wire wound in a spiral. This is called lashing. In this post I will explain how strand and lashing work.
 
-That steel is the messenger strand, and the spiral is the lashing. Between them they carry most aerial telecom cables in North America.
+On site, a lineman pulls a lashing machine along the strand with a rope. The machine wraps a thin stainless steel wire around the new cable and the strand. After the machine passes, the loose cable is tightly fixed to the steel strand above it.
 
 ## The messenger strand carries the load
 
-A fiber cable on its own has very little tensile strength. The messenger strand, usually just called strand, takes that job instead. It is a galvanized steel wire rope, normally seven wires twisted together, tensioned between poles to a designed sag.
+A fiber cable alone is not very strong in tension. So the messenger strand (or just "strand") carries the load.
 
-Strand is specified by breaking strength. In the United States the common telecom sizes are written as 6.6M and 10M, where M stands for thousands of pounds. At each pole the strand sits in a three-bolt clamp on a thimble-eye bolt through the pole. At the end of a run or at a corner it is dead-ended, and a down guy carries the unbalanced pull to an anchor in the ground.
+- It is a galvanised steel wire rope.
+- Normally it has 7 wires twisted together.
+- It is tensioned between poles to a designed sag.
 
-Because strand is metal, it is bonded and grounded. In the United States the National Electrical Safety Code (NESC) sets out where communication strand must be bonded to the power neutral and grounded.
+Strand is specified by its breaking strength. In the US, common telecom sizes are **6.6M** and **10M**. Here "M" means thousand pounds.
 
+At each pole, the strand sits in a three-bolt clamp fixed with a bolt through the pole. At the end of the line or at a corner, the strand is dead-ended. A down guy (stay wire) takes the extra pull down to an anchor in the ground.
+
+Because the strand is metal, it must be bonded and earthed. In the US, the NESC (National Electrical Safety Code) says where the telecom strand must be bonded to the power neutral and earthed.
 
 <figure>
   <img src="{{ "/assets/images/posts/012-how-strand-and-lashing-support-aerial-fi-diagram.jpg" | relative_url }}" alt="Diagram: How Strand and Lashing Support Aerial Fiber Cable">
@@ -37,28 +42,31 @@ Because strand is metal, it is bonded and grounded. In the United States the Nat
 
 ## How lashing works
 
-Lashing wire is a thin stainless steel wire. The lashing machine rides on the strand with the fiber cable held beneath it, and a spinning head wraps the wire around both cable and strand. Single lashing uses one wire. Double lashing uses two wires spiralling in opposite directions for heavier cables or bundles that already hold several cables.
+Lashing wire is a thin stainless steel wire. The lashing machine moves on the strand, with the fiber cable held below it. A rotating head wraps the wire around both the cable and the strand.
 
-At each pole the lashing wire is cut and secured with a lashing wire clamp on either side.
+- **Single lashing:** one wire.
+- **Double lashing:** two wires going in opposite directions. Used for heavy cables, or when the bundle already has many cables.
 
-Overlashing is a big reason this method survives. When a new fiber cable is added to a route that already has a lashed copper or coaxial cable, the crew lashes the new cable onto the existing bundle. No new strand, no new pole hardware, and often a simpler permit.
+At each pole, the lashing wire is cut and fixed with a lashing wire clamp on both sides.
 
-## A lashed span, step by step
+**Overlashing** is a big reason this method is still popular. When a new fiber cable is added to a route that already has a lashed copper or coaxial cable, the team lashes the new cable on top of the existing bundle. No new strand, no new pole hardware, and often an easier permit.
 
-1. Install pole hardware and place the strand through the clamps.
+## Steps for one lashed span
+
+1. Fix the pole hardware and place the strand in the clamps.
 2. Tension the strand to the designed sag and dead-end it.
-3. Bond and ground the strand where the design requires.
+3. Bond and earth the strand where the design says.
 4. Pull the fiber cable along the strand.
 5. Lash the cable with the machine.
-6. Clamp the lashing wire and dress the cable at each pole.
-7. Inspect sag, clearances and hardware before the splicers arrive.
+6. Fix the lashing wire clamps and dress the cable neatly at each pole.
+7. Check sag, clearances and hardware before the splicing team comes.
 
-## Practice in other markets
+## Practice in other countries
 
-In my experience the strand-and-lash method is the default for telecom in the United States, where joint-use rules and existing strand make it practical. In India, self-supporting designs such as figure-8 cable, which has its own steel messenger moulded into the jacket, are far more common because they go up quickly with fewer parts. Australian operators use both approaches depending on the pole owner's rules.
+In my experience, strand and lashing is the normal method for telecom in the US, because the joint-use rules and the existing strand make it practical.
 
-## Final thoughts
+In India, self-supporting cables are much more common. For example, figure-8 cable has its own steel messenger wire moulded into the same jacket. It goes up quickly with fewer parts. In Australia, both methods are used, depending on the pole owner's rules.
 
-The strand-and-lash system is simple, repairable and easy to expand. Understanding it helps a designer read an existing pole line and plan a new attachment that fits.
+## Summary
 
-Have you worked with lashed cable, and do you see overlashing as a sensible shortcut or a long-term maintenance headache?
+The strand and lashing system is simple, easy to repair and easy to expand. If you understand it, you can read an existing pole line and plan a new attachment that fits.

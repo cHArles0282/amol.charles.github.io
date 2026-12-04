@@ -17,18 +17,22 @@ header:
 queue_number: 13
 ---
 
-Two aerial fiber routes can look identical from the sidewalk. Get closer and the difference is obvious. One hangs beneath a steel strand, wrapped every few inches by a spiral of lashing wire. The other hangs on its own, gripped at each pole by a helical dead-end with nothing above it.
+For aerial fiber, there are two main designs. In the first, the cable hangs below a steel strand and is tied to it with lashing wire. In the second, the cable hangs on its own, held at each pole by a helical grip, with nothing above it. The second one is ADSS. Choosing between ADSS and lashed cable is one of the first decisions on an aerial project. In this post I will compare both.
 
-The second cable is ADSS. Choosing between ADSS and lashed cable is one of the first design decisions on an aerial fiber project.
+## What is different about ADSS
 
-## What makes ADSS different
+ADSS means **all-dielectric self-supporting**. The cable has no metal at all.
 
-ADSS stands for all-dielectric self-supporting. The cable contains no metal at all. Its strength comes from aramid yarns under the outer jacket, which carry the tension across the span, while the fibers sit in loose tubes around a non-metallic central member. Because nothing in it conducts, the cable needs no bonding or grounding.
+- Its strength comes from aramid yarn below the outer jacket. This yarn carries the tension across the span.
+- The fibers sit in loose tubes around a non-metallic central member.
+- Because nothing inside conducts electricity, the cable does not need bonding or earthing.
 
-That property also lets ADSS be installed in the supply space on power poles, close to energised conductors, as long as the jacket is track-resistant. Tracking is a slow surface erosion caused by the electric field near high-voltage lines, and an ordinary jacket can fail from it over the years.
+Because of this, ADSS can also be installed in the power space on electric poles, close to live conductors. But the jacket must be track-resistant. "Tracking" is slow damage on the jacket surface caused by the electric field near high-voltage lines. A normal jacket can fail from this over the years.
 
-ADSS hangs on its own hardware. At dead-ends a preformed helical grip wraps around the jacket and transfers the tension into a thimble on the pole. Sag and tension must be calculated for the specific cable, because over-tensioning stresses the fibers and under-tensioning breaks clearances at mid-span.
+ADSS hangs on its own hardware. At dead-ends, a preformed helical grip wraps around the cable and transfers the tension to the pole. Sag and tension must be calculated for that exact cable:
 
+- Too much tension puts stress on the fibers.
+- Too little tension makes the cable sag too low in the middle of the span, and the clearance fails.
 
 <figure>
   <img src="{{ "/assets/images/posts/013-adss-or-lashed-fiber-cable-choosing-the--diagram.jpg" | relative_url }}" alt="Diagram: ADSS or Lashed Fiber Cable? Choosing the Right Aerial Design">
@@ -37,29 +41,32 @@ ADSS hangs on its own hardware. At dead-ends a preformed helical grip wraps arou
 
 ## What lashed cable gives you
 
-Lashed cable relies on a galvanized steel messenger strand to carry the load, with the fiber cable lashed to it by stainless wire. The cable itself can be a cheaper, lighter design because it carries no tension, and adding a second or third cable later is easy: the crew overlashes the new cable onto the existing bundle.
+In lashed cable, a galvanised steel messenger strand carries the load. The fiber cable is tied to it with stainless steel wire.
 
-The cost is more parts and more rules. Strand must be tensioned, guyed, bonded and grounded, and the whole assembly must stay in the communication space.
+- The fiber cable can be cheaper and lighter, because it does not carry tension.
+- Adding a second or third cable later is easy. The team overlashes the new cable on the existing bundle.
 
-## Side by side
+The problem is more parts and more rules. The strand must be tensioned, guyed, bonded and earthed. And the whole assembly must stay in the telecom space on the pole.
 
-| Attribute | ADSS | Lashed to strand |
+## Comparison
+
+| | ADSS | Lashed to strand |
 |---|---|---|
 | Strength member | Aramid yarn inside the cable | Steel messenger strand |
-| Metal in the system | None | Yes, must be bonded and grounded |
-| Adding cables later | Each new cable needs its own hardware | Overlash onto existing bundle |
-| Supply-space installation | Possible with track-resistant jacket | Not permitted |
-| Span lengths | Long spans possible | Limited by strand and sag |
-| Installation effort | Pull, tension, few parts | Strand first, then lash |
+| Metal in the system | None | Yes, must be bonded and earthed |
+| Adding cables later | Each new cable needs its own hardware | Overlash on the existing bundle |
+| Can go in power space | Yes, with track-resistant jacket | No |
+| Span length | Long spans possible | Limited by strand and sag |
+| Installation | Pull, tension, few parts | Strand first, then lashing |
 
 ## Which one, and where
 
-In the United States, lashed cable remains the default for telephone and cable operators because the strand is often already there. ADSS appears on electric utility routes, long river or highway crossings, and rural broadband builds with no existing strand.
+**US:** lashed cable is still the normal choice for telephone and cable TV companies, because the strand is often already on the poles. ADSS is used on electricity company routes, long river or highway crossings, and rural broadband projects where there is no strand.
 
-In India, self-supporting cable dominates. ADSS is common on longer spans, and figure-8 cable, which has a steel messenger moulded into the same jacket as the fiber, is everywhere on last-mile routes. In Australia the pole owner's rules usually decide.
+**India:** self-supporting cable is the most common. ADSS is used on longer spans. Figure-8 cable, which has a steel messenger moulded into the same jacket as the fiber, is used everywhere on last-mile routes.
 
-## Final thoughts
+**Australia:** normally the pole owner's rules decide.
 
-Neither design is better in every case. Lashed cable rewards routes that will keep growing, while ADSS rewards routes with no existing strand, long spans or a need to sit in the power space.
+## Summary
 
-Which design do you see more often on the pole lines near you, and why do you think the operators there chose it?
+Neither design is best for every case. Lashed cable is good for routes that will keep growing. ADSS is good for routes with no existing strand, long spans, or where the cable must go in the power space.

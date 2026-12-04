@@ -17,46 +17,61 @@ header:
 queue_number: 11
 ---
 
-Stand on almost any suburban street in the United States and look up. The wooden pole on the corner is carrying more than most people realise. Power conductors sit at the top on a crossarm, a transformer hangs below them, and further down a bundle of black cables runs along a steel strand, and somewhere in that bundle is probably a fiber cable.
+Before designing aerial fiber, we must understand the pole. On a normal street pole in the US, power lines are at the top on a crossarm, a transformer hangs below, and lower down there is a bundle of black cables on a steel wire. One of those cables is probably fiber.
 
-Before I design a single span of aerial fiber, I want to know what that pole is, how tall it is, what it is made of, and who owns it.
+Before I design even one span of aerial fiber, I want to know four things about the pole: its class, its height, its material and its owner. In this post I will explain each one.
 
-## What a pole class means
+## Pole class
 
-In the United States, wood poles are specified under ANSI O5.1, the American National Standards Institute standard for wood poles. Each pole has a length and a class. The class is a strength rating set by the minimum circumference at the top and at a point near the ground line. A lower class number means a thicker, stronger pole. Most distribution poles I see on telecom work are Class 4 or Class 5.
+In the US, wood poles follow the ANSI O5.1 standard. Every pole has a length and a class.
 
-| Class | Minimum top circumference | Typical use |
+The class is a strength rating. It is based on the minimum circumference (girth) at the top of the pole and near the ground line. **Lower class number = thicker and stronger pole.** Most distribution poles I see on telecom work are Class 4 or Class 5.
+
+| Class | Minimum top circumference | Common use |
 |---|---|---|
 | 1 | 27 in | Heavy junction or crossing poles |
 | 2 | 25 in | Heavy distribution, corners |
 | 3 | 23 in | Distribution with transformers |
-| 4 | 21 in | Common distribution pole |
-| 5 | 19 in | Light distribution, communication-only lines |
-
+| 4 | 21 in | Normal distribution pole |
+| 5 | 19 in | Light distribution, telecom-only lines |
 
 <figure>
   <img src="{{ "/assets/images/posts/011-utility-pole-basics-every-fiber-designer-diagram.jpg" | relative_url }}" alt="Diagram: Utility Pole Basics Every Fiber Designer Should Know">
   <figcaption>Utility Pole Basics Every Fiber Designer Should Know</figcaption>
 </figure>
 
-## Heights and setting depth
+## Height and setting depth
 
-Distribution poles are commonly 35, 40 or 45 feet long, but not all of that is above ground. A widely used rule of thumb is that the setting depth equals ten percent of the pole length plus two feet. A 40-foot pole therefore has about six feet in the ground and 34 feet of usable height. Forget that and your clearances will not work.
+Distribution poles are normally 35, 40 or 45 feet long. But not all of this length is above the ground.
 
-## Materials around the world
+A common rule for setting depth:
 
-Wood dominates in North America. Southern yellow pine, Douglas fir and western red cedar are the usual species, pressure-treated with preservatives such as CCA (chromated copper arsenate) to slow decay. Steel, concrete and fiberglass composite poles are used where wood is impractical or fire risk is high.
+**Setting depth = 10% of pole length + 2 feet**
 
-In India most distribution poles are PCC (pre-stressed cement concrete) or steel tubular poles, and wood is rare. In Australia hardwood timber was traditional, but steel and concrete are now common, partly because of termites and bushfire exposure.
+So a 40-foot pole has about 6 feet in the ground and 34 feet above the ground. If you forget this, your clearance calculations will be wrong.
+
+## Pole materials in different countries
+
+**North America:** mostly wood. Common types are southern yellow pine, Douglas fir and western red cedar. The wood is pressure-treated with chemicals like CCA (chromated copper arsenate) so it does not rot quickly. Steel, concrete and fiberglass poles are used where wood is not practical or where fire risk is high.
+
+**India:** most distribution poles are PCC (pre-stressed cement concrete) or steel tubular poles. Wood poles are rare.
+
+**Australia:** hardwood timber was used earlier. Now steel and concrete are common, partly because of termites and bushfires.
 
 ## Who owns the pole
 
-Ownership decides who you ask for permission and who you pay. In the United States a pole usually belongs to the electric utility or the incumbent telephone company, and sometimes the two own poles jointly along one line. The owner sets the attachment rules, runs the application process and charges an annual rental per pole. A small metal tag near eye level normally identifies the owner and the pole number.
+The owner decides who gives you permission and who you pay rent to.
 
-In India, poles are mostly owned by state electricity distribution companies or municipal bodies, and telecom operators attach under right-of-way permissions. In Australia the electricity distributors own most poles.
+In the US, a pole normally belongs to the electricity company or the old telephone company. Sometimes both own poles together on one line. The owner:
 
-## Final thoughts
+- Makes the attachment rules.
+- Handles the application process.
+- Charges yearly rent for each pole.
 
-A pole is a structural element, not just a convenient place to hang cable. Class, height, material and owner each change what you are allowed to do and what the pole can safely carry. Get those four facts into your survey notes early and the rest of the aerial design becomes far more predictable.
+A small metal tag at eye level normally shows the owner name and pole number.
 
-Which pole material do you see most on the streets where you live, and has it ever caused you an attachment headache?
+In India, poles are mostly owned by state electricity distribution companies or municipal bodies. Telecom operators attach their cables under right-of-way (RoW) permissions. In Australia, electricity distribution companies own most poles.
+
+## Summary
+
+A pole is a structure. It is not just a place to hang cable. The class, height, material and owner each change what you are allowed to do and how much load the pole can carry safely. Write these four facts in your survey notes early, and the rest of the aerial design becomes much easier.
