@@ -16,33 +16,78 @@ header:
 queue_number: 5
 ---
 
-A crew is set up on a footpath with a compressor on a trailer and a machine about the size of a sewing machine clamped to a tube no thicker than a garden hose. There is no winch and no pull rope. A technician feeds a thin cable into the machine, air hisses, and the cable starts moving. Twenty minutes later a colleague radios from a pit several hundred metres away to say it has arrived.
+Microduct and air-blown fiber is a very common method to build FTTH networks now. In the old method, we pull the cable through a big duct using a rope. In this method, we lay small tubes in the ground one time. Later, we push the cable inside the tube using air pressure. We do it only when we need the cable.
 
-That is air-blown fiber in a microduct, and once you have seen it work you wonder why anyone still pulls cable with a rope.
+## What is a microduct
 
-## What a microduct is
+A microduct is a small plastic tube made of HDPE. The outside size is about 5 mm to 16 mm. The size is written as outside size / inside size. For example, 7/5.5 mm, 10/8 mm, 12/10 mm and 14/10 mm. These are the common sizes.
 
-A microduct is a small plastic tube, usually high-density polyethylene (HDPE), with an outside diameter from about 5 mm up to around 16 mm. Sizes are written as outside over inside diameter, so 7/5.5 mm, 10/8 mm, 12/10 mm and 14/10 mm are all common. Microducts come singly or as bundles of several tubes inside an outer sheath. Thick-wall versions are direct buried or micro-trenched; thin-wall versions are installed inside a conventional conduit to subdivide it.
+Microducts come in two types:
 
-The cables inside are microcables, built with the same fibers as any outdoor cable but with a much thinner jacket, so a cable carrying dozens or even a few hundred fibers fits an 8 mm bore.
+- Single tube.
+- Bundle. Many small tubes are packed inside one outer cover.
+
+Thick-wall bundles are laid directly in the ground or in a micro-trench. Thin-wall tubes are put inside an existing big duct. This divides one big duct into many small paths. It is a cheap way to use an old duct again.
+
+The cable used inside is called microcable. The fiber is the same as normal outdoor cable. Only the outer jacket is thin. Because of this, even a cable with 100 or more fibers can go inside an 8 mm tube.
 
 ## How blowing works
 
-A blowing machine has a pair of drive wheels or belts that push the cable into the duct, and a sealed head through which compressed air enters. The air flows along the duct past the cable and the viscous drag along the cable's whole length carries it forward. Unlike a rope pull, where all the force concentrates at the pulling eye and multiplies at every bend, the force is spread along the cable. That is why blowing distances of many hundreds of metres, and over a kilometre on a straight route, are routine. For longer routes, you blow from the middle in both directions or pick up the cable at an intermediate pit and blow on.
+First, understand the problem with rope pulling. When we pull with a rope, all the force comes on the front end of the cable. At every bend, the force becomes more. So for long routes we need many pits in between, and the cable can get damaged.
 
-## Why it speeds up deployment
+Blowing is different. The machine has two wheels. The wheels push the cable into the tube. At the same time, air flows inside the tube. The air moves along the full length of the cable and carries it forward. So the force is spread on the whole cable, not on one point.
 
-1. Install the duct bundle once, then blow cables only where and when customers sign up. The civil work, which is most of the cost, is done one time.
-2. A blow is far quicker than a pull and needs fewer intermediate access points, so fewer pits and smaller ones.
-3. Micro-trenching or a narrow slot cut in the road surface is enough for a bundle, which is easier to get permitted in a city than a full trench.
-4. Upgrades are simple. A cable can be blown out and a higher-count one blown in through the same tube.
+Because of this, one blow can go 500 to 800 metres easily. If the route is straight and the tube is clean, it can go more than 1 km. The machine speed is normally 50 to 80 metres per minute. The compressor pressure is around 10 bar.
 
-## What has to be right
+For a longer route, we start from the middle pit and blow to both sides. Or we take the cable out at a pit and blow again from there.
 
-Blowing is unforgiving of a bad duct. Every tube must be clean, dry, continuous and sealed with end caps from the day it is installed. Before a blow, the crew pressure-tests the tube and sends a small sponge or test ball through to prove it. Tight bends, crushed sections and water stop a cable dead.
+## Why it saves money
 
-Microduct has been standard in Europe for years and is widely used in Australia and India, where it suits dense urban areas with restricted road opening. In the United States it is now common in greenfield fiber to the home (FTTH) builds, with conventional conduit still dominant elsewhere.
+The blowing speed is good, but the main saving is something else. The work is divided into two parts.
 
-## Final thoughts
+Part 1 is civil work. Digging, laying the tube bundle, closing the tube ends and filling the trench. This is done only one time. In any underground project, civil work takes most of the money.
 
-Microduct turns the fiber build into two separate jobs: civils once, cable many times. For a network that grows in steps, that changes how the money is spent. Have you worked on a project where blowing replaced pulling, and what surprised you most?
+Part 2 is cable work. We blow cable only when there is a need. For example:
+
+- A new area or society asks for connection.
+- A company wants a separate fiber path.
+- The 48-fiber cable is full and we need a 144-fiber cable.
+
+For this, no new digging is needed. No new road cutting permission is needed. A 7-way bundle means 7 chances to add cable from the same trench.
+
+So the money is not blocked in fiber that nobody is using.
+
+Other benefits:
+
+- Less number of pits are needed, and the pits can be smaller.
+- A micro-trench is only 20 to 30 mm wide and about 300 mm deep. It is easier to get permission from the local authority for this, compared to an open trench.
+- To change a cable later, we blow out the old one and blow in the new one. No new civil work.
+
+## What must be correct
+
+Blowing is fast, but the tube must be in good condition. If the tube is bad, the cable will stop in the middle.
+
+Common problems are:
+
+- Water inside the tube.
+- Mud or dust inside the tube.
+- A crushed or damaged tube.
+- A very sharp bend.
+- A missing or loose coupler at a joint.
+
+If any one of these is there, the cable will get stuck. Then we have to dig again to find the fault. This takes time and money.
+
+So follow these steps from the first day:
+
+1. Close every tube end with an end cap as soon as it is laid.
+2. Do a pressure test on every tube before blowing.
+3. Write down the test result with the tube colour. This avoids confusion later.
+4. Send a sponge or test ball through the tube to check it is clear.
+
+In my experience, open tube ends at site are one of the main reasons why blowing fails.
+
+## Where it is used
+
+In Europe this method is used for many years. In India and Australia also it is common now, mainly in cities where road cutting is difficult. In the US it is growing in new FTTH projects, but many projects still use normal duct and rope pulling.
+
+If your network will grow step by step, microduct is a good choice. You pay for civil work one time, and you add cable when customers come.
