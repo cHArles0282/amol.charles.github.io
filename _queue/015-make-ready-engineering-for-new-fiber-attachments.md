@@ -17,16 +17,20 @@ header:
 queue_number: 15
 ---
 
-A fiber survey crew stops at a pole and finds three communication cables stacked within a few inches of each other, the lowest one barely clearing a driveway. There is simply no room for a fourth. The pole is sound, the route is right, but the new cable cannot go up until something moves.
+Sometimes a survey team reaches a pole and finds three telecom cables very close to each other. The lowest one is just above a driveway. There is no space for a fourth cable. The pole is good and the route is correct, but the new cable cannot go up until some existing cables are moved.
 
-That moving is make-ready. Make-ready engineering is the design work that figures out what has to shift, by how much, who does it and what it will cost, before a new attacher is allowed on the pole.
+This moving work is called make-ready. Make-ready engineering is the design work that finds out what must move, by how much, who will do it and what it will cost. All this must be done before a new attacher is allowed on the pole. In this post I will explain how it works.
 
-## Why make-ready exists
+## Why make-ready is needed
 
-Every pole has a fixed amount of usable height, and clearance rules fix where cables may sit within it. In the United States the National Electrical Safety Code (NESC) requires a communication worker safety zone of 40 inches between the lowest power conductor and the highest communication cable, and 12 inches between separate communication attachments at the pole.
+Every pole has a fixed usable height. Clearance rules decide where cables can sit within that height.
 
-Existing attachers rarely placed their cables with future neighbours in mind. So when a new cable arrives, the make-ready engineer must find or create a slot that satisfies every clearance above and below it.
+In the US, the NESC (National Electrical Safety Code) asks for:
 
+- **40 inches** (about 1 m) of safety zone between the lowest power conductor and the highest telecom cable.
+- **12 inches** (about 300 mm) between different telecom attachments at the pole.
+
+The existing attachers did not place their cables thinking about future cables. So when a new cable comes, the make-ready engineer must find or create a space that meets every clearance above and below it.
 
 <figure>
   <img src="{{ "/assets/images/posts/015-make-ready-engineering-for-new-fiber-att-diagram.jpg" | relative_url }}" alt="Diagram: Make-Ready Engineering for New Fiber Attachments">
@@ -35,29 +39,36 @@ Existing attachers rarely placed their cables with future neighbours in mind. So
 
 ## Simple and complex make-ready
 
-Work in the communication space that only involves moving existing cables up or down on the same pole, without splicing or cutting, is usually treated as simple make-ready.
+**Simple make-ready:** work in the telecom space where existing cables are only moved up or down on the same pole. No splicing, no cutting.
 
-Complex make-ready covers anything riskier: moving power equipment, relocating a cable that would need splicing, re-hanging service drops to many houses, or replacing the pole because no arrangement will fit. Pole replacement is the expensive case. The owner sets a taller or stronger pole beside the old one, each attacher transfers its cable across, and the old pole is removed last. The period when both stand side by side is known as double wood.
+**Complex make-ready:** anything with more risk. For example:
+
+- Moving power equipment.
+- Moving a cable that needs splicing.
+- Re-hanging service drops to many houses.
+- Replacing the pole, because no arrangement fits.
+
+Pole replacement is the costly case. The owner puts a taller or stronger pole next to the old one. Each attacher moves its cable to the new pole. The old pole is removed last. The time when both poles stand side by side is called "double wood".
 
 ## What a make-ready design contains
 
-1. A pole profile for each pole showing every existing attachment and its measured height.
-2. The proposed height of the new cable.
-3. The required move for each existing attachment, with its new height.
-4. Any guying, bonding or hardware changes caused by the moves.
+1. A pole profile for each pole, showing every existing attachment and its measured height.
+2. The planned height of the new cable.
+3. The move needed for each existing attachment, with its new height.
+4. Any guy, bonding or hardware changes because of the moves.
 5. Pole replacements, with the new length and class.
-6. An estimate of cost by attacher, since each party moves its own cable and bills the new attacher.
+6. A cost estimate for each attacher. Each company moves its own cable and sends the bill to the new attacher.
 
-A good design also fixes the order of work. Power moves first, then each communication attacher from the top down, so that nobody is asked to move into space that is still occupied.
+A good design also gives the order of work. Power moves first. Then each telecom attacher moves, from the top down. This way, nobody is asked to move into a space that is still occupied.
 
-## Costs, timelines and the new attacher
+## Cost and time
 
-The new attacher pays for make-ready. That principle is the same almost everywhere. In the United States the FCC sets time limits for each stage of the process on regulated poles, which gives the attacher some leverage when existing attachers are slow.
+The new attacher pays for make-ready. This rule is the same almost everywhere.
 
-In India and Australia the idea is the same but the process is less formal. Rearrangement is often negotiated pole by pole with the electricity distributor, and in India it is common to find cables that were never permitted at all, which complicates every decision.
+In the US, the FCC sets time limits for each step on regulated poles. This helps the new attacher when existing attachers are slow.
 
-## Final thoughts
+In India and Australia, the idea is the same but the process is less formal. Moving cables is often discussed pole by pole with the electricity company. In India, we often find cables that were never permitted at all. This makes every decision more difficult.
 
-Make-ready is where aerial fiber projects gain or lose months. The engineering itself is simple arithmetic about heights, but the coordination between owners and attachers is not. Measure carefully, document everything and plan the order of work as carefully as the heights.
+## Summary
 
-What is the most awkward pole arrangement you have had to untangle to fit a new cable?
+Make-ready is where aerial fiber projects gain or lose months. The engineering is simple height calculation. The difficult part is coordination between owners and attachers. Measure carefully, record everything, and plan the order of work as carefully as the heights.
