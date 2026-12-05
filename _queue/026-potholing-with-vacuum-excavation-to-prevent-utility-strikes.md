@@ -17,16 +17,22 @@ header:
 queue_number: 26
 ---
 
-The day before a drill rig arrives, a different truck shows up, with a big tank on the back, a long hose, and a lot of noise. A worker points a wand at the grass where a yellow paint line crosses the planned bore, and within minutes there is a clean, square hole with a plastic gas pipe at the bottom, undamaged. Someone measures the depth, writes it down, takes a photo, and fills the hole in.
-
-That is potholing, and it is the cheapest insurance a construction crew can buy.
+Potholing means digging a small hole to see an existing utility with your own eyes before drilling or ploughing near it. Today it is mostly done with vacuum excavation, which uses water or air to loosen the soil and a vacuum to suck it out. Potholing is the cheapest protection a construction team can have. In this post I will explain why paint marks are not enough and how to record a pothole properly.
 
 ## Why paint marks are not enough
 
-Utility locating services mark the ground with paint and flags. In the United States the color code comes from the American Public Works Association (APWA): red for electric, yellow for gas, orange for communications, blue for potable water, green for sewer, and white for proposed excavation. Those marks are useful, but they come with a tolerance zone. The utility is somewhere within a band either side of the line, and the mark says nothing reliable about depth.
+Utility locating services mark the ground with paint and flags. In the US, the colour code comes from the APWA (American Public Works Association):
 
-A drill head or plow blade does not work in bands. It is at one exact point and depth. The only way to know that point is clear is to see the utility.
+- Red: electric
+- Yellow: gas
+- Orange: communication
+- Blue: drinking water
+- Green: sewer
+- White: planned digging
 
+These marks are useful, but they have a tolerance zone. The utility is somewhere within a band on either side of the line. And the mark does not tell you the depth correctly.
+
+A drill head or plough blade does not work in bands. It is at one exact point and depth. The only way to know that point is safe is to see the utility.
 
 <figure>
   <img src="{{ "/assets/images/posts/026-potholing-with-vacuum-excavation-to-prev-diagram.jpg" | relative_url }}" alt="Diagram: Potholing With Vacuum Excavation to Prevent Utility Strikes">
@@ -35,25 +41,45 @@ A drill head or plow blade does not work in bands. It is at one exact point and 
 
 ## How vacuum excavation works
 
-Vacuum excavation breaks up the soil with pressurized water (hydro excavation) or compressed air (air excavation) and sucks the loosened material into a tank on the truck. Neither uses a hard edge, so a plastic gas service or buried power cable is not cut the way a shovel or backhoe tooth would cut it. Air excavation leaves dry spoil that can go straight back in the hole; hydro is faster in hard or clay soils but produces slurry to dispose of.
+Vacuum excavation breaks the soil using:
+
+- **Pressurised water** (hydro excavation), or
+- **Compressed air** (air excavation).
+
+The loose soil is sucked into a tank on the truck. No sharp tool is used, so a plastic gas pipe or buried power cable does not get cut like it would with a spade or JCB bucket.
+
+- **Air excavation** leaves dry soil that can go straight back into the hole.
+- **Hydro excavation** is faster in hard or clay soil, but it makes slurry that must be disposed of.
 
 ## What a good pothole record contains
 
-The point of potholing is the record, not the hole. In subsurface utility engineering, described in the ASCE 38 standard from the American Society of Civil Engineers, exposing a utility gives the highest data quality level.
+The main purpose of potholing is the record, not the hole.
 
-| Quality level | How the data was obtained | What you can trust |
-| --- | --- | --- |
-| D | Existing records only | Approximate presence |
-| C | Records plus surface features such as valves and manholes | Rough horizontal position |
-| B | Surface geophysical survey, such as electromagnetic locating | Horizontal position |
-| A | Physically exposed by potholing and surveyed | Horizontal and vertical position, size, material |
+The ASCE 38 standard (American Society of Civil Engineers) gives quality levels for utility data. Exposing the utility gives the highest level.
 
-For each pothole I expect at least the utility type and material, its diameter, the depth to the top of the pipe, the horizontal offset from a fixed reference such as the curb, and a photo with a tape in it. That record goes into the bore plan and later the as-built.
+| Quality level | How the data was collected | What you can trust |
+|---|---|---|
+| D | Old records only | The utility may be there |
+| C | Records plus surface features like valves and manholes | Rough position |
+| B | Survey with a locator from the surface | Horizontal position |
+| A | Exposed by potholing and surveyed | Horizontal and vertical position, size, material |
+
+For each pothole, I expect at least:
+
+1. Utility type and material.
+2. Diameter.
+3. Depth to the top of the pipe.
+4. Horizontal distance from a fixed point, like the kerb.
+5. A photo with a measuring tape in it.
+
+This record goes into the bore plan and later into the as-built drawing.
 
 ## Practice by country
 
-In the United States, calling 811 before digging is required by law in every state, and potholing within the tolerance zone is standard on drilled routes. Australia has Before You Dig Australia, which supplies asset owners' plans rather than field marks, so potholing carries even more weight. In India there is no single locate service and records are often incomplete, so hand-dug trial pits are the normal way to confirm services, and the design should budget for them.
+- **US:** calling 811 before digging is required by law in every state. Potholing inside the tolerance zone is normal on drilling routes.
+- **Australia:** Before You Dig Australia gives the asset owners' plans, not marks on the ground. So potholing is even more important.
+- **India:** there is no single locating service, and records are often incomplete. Hand-dug trial pits are the normal way to confirm services. The design should include budget for them.
 
-## Final thoughts
+## Summary
 
-Every utility strike I have heard about had the same story: someone was sure they knew where it was. A pothole replaces being sure with knowing. How does your team decide which crossings get potholed and which get drilled on trust?
+Most utility strikes happen when someone is sure they know where the utility is. A pothole changes "I am sure" to "I know".
