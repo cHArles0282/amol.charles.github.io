@@ -1,4 +1,5 @@
 ---
+date: 2026-12-05 11:11:44 +0530
 title: "Microduct and Air-Blown Fiber: Faster Ways to Build FTTH Networks"
 excerpt: "How microducts and air-blown fiber work, why they speed up fiber to the home deployment, and the conditions that make or break a successful cable blow."
 categories:
