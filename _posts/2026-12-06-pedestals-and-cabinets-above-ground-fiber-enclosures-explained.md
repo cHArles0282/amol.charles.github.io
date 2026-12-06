@@ -1,4 +1,5 @@
 ---
+date: 2026-12-06 17:12:38 +0530
 title: "Pedestals and Cabinets: Above-Ground Fiber Enclosures Explained"
 excerpt: "What fiber pedestals and cabinets do, what sits inside each, where they are placed, and how designers choose between above-ground and below-ground access."
 categories:
