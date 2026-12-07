@@ -1,4 +1,5 @@
 ---
+date: 2026-12-07 18:35:27 +0530
 title: "Duct Sizing for Fiber: The 40% Fill Rule and Jam Ratio Explained"
 excerpt: "How fiber designers choose conduit size, with the 40 percent fill guideline, a fill ratio calculation, and why jam ratio matters with three cables."
 categories:
