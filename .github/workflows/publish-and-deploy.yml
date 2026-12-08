@@ -6,6 +6,9 @@ on:
     - cron: "7 3 * * *"
     # Backup at 11:07 IST in case GitHub drops the morning run; it does nothing if today's post is already out.
     - cron: "37 5 * * *"
+    # Extra backups at 12:37 and 15:37 IST: GitHub sometimes drops both morning runs. The once-per-day guard prevents double posts.
+    - cron: "7 7 * * *"
+    - cron: "7 10 * * *"
   workflow_dispatch:
     inputs:
       publish:
