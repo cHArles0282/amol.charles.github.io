@@ -1,0 +1,87 @@
+---
+title: "Feet and Inches Calculator"
+permalink: /tools/feet-inches/
+layout: ac-tool
+description: "Add, subtract, multiply and divide lengths in feet, inches and fractions, and convert between feet-inches and metres. Made for pole heights, clearances and span measurements."
+related_days: [11, 17]
+---
+<div class="tools-panel" data-calc="feet-inches">
+  <div class="tools-header">
+    <strong class="display-font">Feet · inches · fractions</strong>
+    <div class="choice-grid" data-pills="fi-mode">
+      <button type="button" class="choice-pill active" data-value="calc">Calculate</button>
+      <button type="button" class="choice-pill" data-value="convert">Metric to feet-inches</button>
+    </div>
+  </div>
+  <div class="tools-grid">
+    <div class="tools-inputs">
+      <div id="fi-calc">
+        <span class="field-label">Length A</span>
+        <div class="calc-fields">
+          <div class="calc-field"><label for="a-ft">Feet</label><input id="a-ft" class="calc-input" type="number" step="any" value="23"></div>
+          <div class="calc-field"><label for="a-in">Inches</label><input id="a-in" class="calc-input" type="number" step="any" value="7"></div>
+          <div class="calc-field"><label for="a-frac">Fraction</label><select id="a-frac" class="calc-select"></select></div>
+        </div>
+        <label style="display:block;margin-top:8px;font-size:.82rem;color:var(--muted)"><input type="checkbox" id="a-neg"> Negative</label>
+
+        <div class="calc-field" style="margin:16px 0">
+          <label for="op">Operation</label>
+          <select id="op" class="calc-select">
+            <option value="+">+ Add a length</option>
+            <option value="-">− Subtract a length</option>
+            <option value="*">× Multiply by a number</option>
+            <option value="/">÷ Divide by a number</option>
+            <option value="ratio">÷ Divide by a length (ratio)</option>
+          </select>
+        </div>
+
+        <div id="b-length">
+          <span class="field-label">Length B</span>
+          <div class="calc-fields">
+            <div class="calc-field"><label for="b-ft">Feet</label><input id="b-ft" class="calc-input" type="number" step="any" value="4"></div>
+            <div class="calc-field"><label for="b-in">Inches</label><input id="b-in" class="calc-input" type="number" step="any" value="11"></div>
+            <div class="calc-field"><label for="b-frac">Fraction</label><select id="b-frac" class="calc-select"></select></div>
+          </div>
+          <label style="display:block;margin-top:8px;font-size:.82rem;color:var(--muted)"><input type="checkbox" id="b-neg"> Negative</label>
+        </div>
+        <div id="b-number" hidden>
+          <div class="calc-field"><label for="b-num">Number</label><input id="b-num" class="calc-input" type="number" step="any" value="2"></div>
+        </div>
+      </div>
+
+      <div id="fi-convert" hidden>
+        <span class="field-label">Metric length</span>
+        <div class="calc-fields">
+          <div class="calc-field"><label for="cv-value">Value</label><input id="cv-value" class="calc-input" type="number" step="any" value="4.72"></div>
+          <div class="calc-field"><label for="cv-unit">Unit</label>
+            <select id="cv-unit" class="calc-select"><option value="1">metres</option><option value="0.01">centimetres</option><option value="0.001">millimetres</option></select></div>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label for="precision">Round answer to nearest</label>
+        <select id="precision" class="calc-select">
+          <option value="2">1/2 inch</option><option value="4">1/4 inch</option><option value="8">1/8 inch</option>
+          <option value="16" selected>1/16 inch</option><option value="32">1/32 inch</option><option value="64">1/64 inch</option>
+        </select>
+      </div>
+      <ul id="fi-errors" class="calc-errors" hidden></ul>
+    </div>
+    <div class="tools-output">
+      <div class="spec-card">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">RESULT</span>
+        <div id="fi-result" class="calc-big">–</div>
+        <div id="fi-note" class="calc-sub"></div>
+        <div id="fi-details" class="spec-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="calc-method">
+  <h2>How it works</h2>
+  <p>Every length is changed to inches first (1 foot = 12 inches), the calculation is done, and the answer is changed back to feet, inches and the nearest fraction you selected. Metric values use the exact definition 1 inch = 25.4 mm (1 foot = 0.3048 m).</p>
+  <span class="calc-formula">Total inches = feet × 12 + inches + fraction
+23' 7" + 4' 11" = 283" + 59" = 342" = 28' 6"</span>
+  <p>When the exact answer is not a whole fraction (for example 10' ÷ 7), the feet-inches answer is rounded, and the decimal answers below it show the exact value.</p>
+</div>

@@ -1,0 +1,61 @@
+---
+title: "Cable Sag and Ground Clearance Calculator"
+permalink: /tools/sag-clearance/
+layout: ac-tool
+description: "Calculate the sag of an aerial cable from its weight and tension using the exact catenary formula, find the lowest point of the span, and check it against road or footpath clearance. Supports unequal pole heights and ice loading."
+related_days: [17, 20, 13]
+---
+<div class="tools-panel" data-calc="sag">
+  <div class="tools-header">
+    <strong class="display-font">Sag · lowest point · clearance</strong>
+  </div>
+  <div class="tools-grid">
+    <div class="tools-inputs">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="sag-units">Units</label>
+          <select id="sag-units" class="calc-select"><option value="imperial">US (ft, lb)</option><option value="metric">Metric (m, kg)</option></select></div>
+        <div class="calc-field"><label for="sag-span">Span length (<span data-sl></span>)</label><input id="sag-span" class="calc-input" type="number" min="0" step="any" value="150"></div>
+      </div>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="sag-h1">Attachment height, pole 1 (<span data-sl></span>)</label><input id="sag-h1" class="calc-input" type="number" min="0" step="any" value="20"></div>
+        <div class="calc-field"><label for="sag-h2">Attachment height, pole 2 (<span data-sl></span>)</label><input id="sag-h2" class="calc-input" type="number" min="0" step="any" value="20"></div>
+      </div>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="sag-w">Cable weight (<span data-sw></span>)</label><input id="sag-w" class="calc-input" type="number" min="0" step="any" value="0.5"></div>
+        <div class="calc-field"><label for="sag-t">Horizontal tension (<span data-sf></span>)</label><input id="sag-t" class="calc-input" type="number" min="0" step="any" value="1000"></div>
+      </div>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="sag-od">Cable outside diameter (<span data-sd></span>)</label><input id="sag-od" class="calc-input" type="number" min="0" step="any" value="0.6"></div>
+        <div class="calc-field"><label for="sag-ice">Radial ice, optional (<span data-sd></span>)</label><input id="sag-ice" class="calc-input" type="number" min="0" step="any" value="0"></div>
+      </div>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="sag-req">Required clearance</label>
+          <select id="sag-req" class="calc-select"><option value="road">Road / street / driveway (15.5 ft)</option><option value="pedestrian">Pedestrian only (9.5 ft)</option><option value="custom">Custom (local rule)</option></select></div>
+        <div class="calc-field"><label for="sag-req-val">Minimum height (<span data-sl></span>)</label><input id="sag-req-val" class="calc-input" type="number" min="0" step="any"></div>
+      </div>
+      <p class="calc-sub" style="margin:0">For the weight and diameter, use the cable data sheet. For lashed cable, add the strand and lashing weight. Enter the tension for the condition you are checking (for example hot summer or ice).</p>
+      <ul id="sag-errors" class="calc-errors" hidden></ul>
+    </div>
+    <div class="tools-output">
+      <div class="spec-card">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">LOWEST CABLE HEIGHT</span>
+        <div id="sag-result" class="calc-big">–</div>
+        <div id="sag-result-alt" class="calc-sub"></div>
+        <div style="margin-top:10px"><span id="sag-status" class="calc-status" hidden></span></div>
+        <div id="sag-details" class="spec-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="calc-method">
+  <h2>How it works</h2>
+  <p>A hanging cable takes the shape of a <strong>catenary</strong>. This calculator uses the exact catenary formula, not the short-cut, so it stays correct for long spans and unequal pole heights.</p>
+  <span class="calc-formula">a = horizontal tension ÷ weight per length
+Level span sag = a × (cosh(span ÷ 2a) − 1)
+Short-cut (parabola) = weight × span² ÷ (8 × tension)</span>
+  <p>For poles at different heights, the calculator solves for where the lowest point is. If one pole is much lower, the lowest point can be at that pole itself.</p>
+  <p><strong>Ice:</strong> NESC uses glaze ice at 57 lb/ft³ (about 913 kg/m³). Ice weight per length = 57 × π × t × (d + t) ÷ 144 lb/ft, with t (radial ice) and d (cable diameter) in inches.</p>
+  <p><strong>Clearance:</strong> 15.5 ft over roads, streets and driveways and 9.5 ft over areas for pedestrians only are the common NESC minimums for communication cables in the US. India (CEA rules), Australia and local authorities have their own values, so choose "Custom" and type your local rule.</p>
+  <p><strong>Important:</strong> this calculator gives the sag for the tension you enter. It does not work out how the tension changes with temperature (a change-of-state calculation). Use the tension for the worst condition from your cable maker's sag-tension chart or your design software.</p>
+</div>

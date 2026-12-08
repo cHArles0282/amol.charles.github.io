@@ -1,0 +1,38 @@
+---
+layout: ac-base
+---
+<link rel="stylesheet" href="{{ '/assets/css/tools.css' | relative_url }}">
+<section class="section-block">
+  <div class="container">
+    <a class="btn-secondary btn-sm" href="{{ '/tools/' | relative_url }}">← All OSP calculators</a>
+    <div style="margin:22px 0 18px">
+      <div class="section-kicker">OSP Field Calculator</div>
+      <h1 class="section-title" style="font-size:clamp(1.7rem,3.4vw,2.4rem)">{{ page.title }}</h1>
+      {% if page.description %}<p class="calc-lead">{{ page.description }}</p>{% endif %}
+    </div>
+
+    {{ content }}
+
+    {% if page.related_days %}
+    <div class="calc-related">
+      <div class="field-label">Learn the theory</div>
+      <div class="calc-related-list">
+        {% for d in page.related_days %}
+          {%- assign rp = site.posts | where: "queue_number", d | first -%}
+          {% if rp %}
+            <a class="social-chip" href="{{ rp.url | relative_url }}">Day {{ d }}: {{ rp.title }} →</a>
+          {% else %}
+            <span class="social-chip" style="opacity:.7">Day {{ d }} post: coming soon in the 100-day series</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <p class="calc-disclaimer">
+      These calculators do exact maths on the values you enter, using the method shown on each page. Real projects must follow the pole owner's, road authority's or operator's own standard, and designs should be checked by a qualified engineer. Nothing you type is stored or sent anywhere; everything runs in your browser.
+    </p>
+  </div>
+</section>
+<script src="{{ '/assets/js/osp-calc.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/osp-tools-ui.js' | relative_url }}"></script>

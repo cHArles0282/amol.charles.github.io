@@ -1,0 +1,68 @@
+---
+title: "Duct Fill and Jam Ratio Calculator"
+permalink: /tools/duct-fill/
+layout: ac-tool
+description: "Check whether your cables fit a duct within the 53% / 31% / 40% fill limits, and whether three cables are at risk of jamming during the pull."
+related_days: [7, 10]
+---
+<div class="tools-panel" data-calc="duct">
+  <div class="tools-header">
+    <strong class="display-font">Duct fill · jam ratio</strong>
+  </div>
+  <div class="tools-grid">
+    <div class="tools-inputs">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="duct-unit">Unit</label>
+          <select id="duct-unit" class="calc-select"><option value="mm">mm</option><option value="in">inches</option></select></div>
+        <div class="calc-field"><label for="duct-preset">Duct (sets inside diameter)</label>
+          <select id="duct-preset" class="calc-select">
+            <option value="">Custom: type the ID</option>
+            <option value="26">PLB HDPE 32/26 mm</option>
+            <option value="33" selected>PLB HDPE 40/33 mm</option>
+            <option value="42">PLB HDPE 50/42 mm</option>
+            <option value="5.5">Microduct 7/5.5 mm</option>
+            <option value="8">Microduct 10/8 mm</option>
+            <option value="10">Microduct 12/10 mm</option>
+            <option value="10">Microduct 14/10 mm</option>
+          </select></div>
+        <div class="calc-field"><label for="duct-id">Duct inside diameter (<span data-du></span>)</label><input id="duct-id" class="calc-input" type="number" min="0" step="any" value="33"></div>
+      </div>
+      <p class="calc-sub" style="margin:0">Use the real inside diameter from the duct data sheet, not the trade size. A 2-inch duct does not have a 2-inch inside diameter.</p>
+      <div>
+        <span class="field-label">Cables in this duct (include future cables)</span>
+        <div id="duct-rows" class="calc-rows"></div>
+        <button type="button" id="duct-add" class="btn-secondary btn-sm calc-add" style="margin-top:8px">+ Add cable size</button>
+      </div>
+      <ul id="duct-errors" class="calc-errors" hidden></ul>
+    </div>
+    <div class="tools-output">
+      <div class="spec-card">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">FILL RATIO</span>
+        <div id="duct-result" class="calc-big">–</div>
+        <div id="duct-result-alt" class="calc-sub"></div>
+        <div style="margin-top:10px"><span id="duct-status" class="calc-status" hidden></span></div>
+        <div id="duct-details" class="spec-grid"></div>
+      </div>
+      <div class="spec-card" id="duct-jam" hidden>
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">JAM RATIO (3 CABLES)</span>
+        <div style="margin-top:10px"><span id="jam-status" class="calc-status"></span></div>
+        <p id="jam-text" class="calc-sub" style="font-size:.88rem;color:var(--text-body)"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="calc-method">
+  <h2>How it works</h2>
+  <span class="calc-formula">Fill % = total cable area ÷ duct inside area × 100
+Area of a circle = π × D² ÷ 4</span>
+  <table>
+    <thead><tr><th>Number of cables</th><th>Maximum fill</th></tr></thead>
+    <tbody><tr><td>1</td><td>53%</td></tr><tr><td>2</td><td>31%</td></tr><tr><td>3 or more</td><td>40%</td></tr></tbody>
+  </table>
+  <p>These limits come from NEC Chapter 9, Table 1, and are the normal planning rule for telecom ducts too.</p>
+  <p><strong>Jam ratio</strong> is checked only when there are exactly 3 cables of about the same size (within 5%). The duct becomes slightly oval at bends, so the inside diameter is multiplied by 1.05:</p>
+  <span class="calc-formula">Jam ratio = 1.05 × duct ID ÷ cable OD
+Risk zone: 2.8 to 3.2</span>
+  <p>Example: 3 cables of 0.5" in a duct with 1.5" ID gives 1.05 × 1.5 ÷ 0.5 = 3.15. That is in the jam zone, even though the fill is only 33%.</p>
+</div>
