@@ -79,22 +79,58 @@
   // lineType: 'deadend' | 'angle'; angleDeg = line deflection angle at the pole
   // Method: horizontal load of each cable -> moment about the ground line -> guy at guyHeight with lead.
   // The pole is treated as not resisting bending (the guy takes all of it): the usual conservative hand method.
+  // Wind pressure units. 1 psf = 47.88025898 Pa.
+  var PA_PER_PSF = 47.88025898;
+  function pressureToPa(p, unit) { return unit === 'Pa' ? p : p * PA_PER_PSF; }
+  function lenToM(x, unit) { return unit === 'm' ? x : x * M_PER_FT; }
+  function diaToM(x, unit) { return unit === 'mm' ? x / 1000 : x * MM_PER_IN / 1000; }
+
+  // Wind force on a cable (or bundle) over its wind span.
+  // F = P x (d + 2 x radial ice) x wind span, on the projected area of a round surface.
+  function windOnCable(o) {
+    var d = diaToM((o.diameter || 0) + 2 * (o.iceRadial || 0), o.diaUnit);
+    var n = pressureToPa(o.pressure, o.pressureUnit) * d * lenToM(o.windSpan, o.lengthUnit);
+    return convertForce(n, 'N', o.forceUnit || 'lbf');
+  }
+
+  // Wind force on the pole above ground (tapered round pole = trapezoid in side view).
+  // Returns the force and the height of its centre (centroid of the trapezoid).
+  function windOnPole(o) {
+    var H = o.height, dt = o.topDia, dg = o.groundDia;
+    if (!(H > 0 && dt > 0 && dg > 0)) return { force: 0, height: 0 };
+    var areaM2 = lenToM(H, o.lengthUnit) * (diaToM(dt, o.diaUnit) + diaToM(dg, o.diaUnit)) / 2;
+    var n = pressureToPa(o.pressure, o.pressureUnit) * areaM2;
+    return { force: convertForce(n, 'N', o.forceUnit || 'lbf'), height: H * (dg + 2 * dt) / (3 * (dg + dt)) };
+  }
+
   function guyCalc(o) {
     var errors = [];
     if (!(o.guyHeight > 0)) errors.push('Guy attachment height must be more than 0.');
     if (!(o.lead > 0)) errors.push('Lead (pole to anchor distance) must be more than 0.');
     if (o.lineType === 'angle' && !(o.angleDeg > 0 && o.angleDeg <= 180)) errors.push('Line angle must be between 0 and 180 degrees.');
+    var tLF = o.tensionLF === undefined ? 1 : o.tensionLF;
+    var wLF = o.windLF === undefined ? 1 : o.windLF;
+    if (!(tLF > 0)) errors.push('Load factor on cable tension must be more than 0.');
+    if (!(wLF > 0)) errors.push('Load factor on wind must be more than 0.');
     var rows = (o.attachments || []).filter(function (a) { return a && a.tension > 0 && a.height > 0; });
     if (!rows.length) errors.push('Enter at least one cable with tension and height.');
     if (errors.length) return { errors: errors };
 
     var factor = o.lineType === 'angle' ? 2 * Math.sin((o.angleDeg * Math.PI / 180) / 2) : 1;
-    var moment = 0, horizontalTotal = 0;
+    var moment = 0, cableHorizontal = 0, windHorizontal = 0, windMoment = 0;
     var loads = rows.map(function (a) {
-      var h = a.tension * factor;
-      horizontalTotal += h;
+      var h = a.tension * factor * tLF;
+      cableHorizontal += h;
       moment += h * a.height;
-      return { horizontal: h, height: a.height };
+      return { horizontal: h, height: a.height, source: 'cable' };
+    });
+    (o.extraLoads || []).forEach(function (x) {
+      if (!(x && x.horizontal > 0 && x.height > 0)) return;
+      var h = x.horizontal * wLF;
+      windHorizontal += h;
+      windMoment += h * x.height;
+      moment += h * x.height;
+      loads.push({ horizontal: h, height: x.height, source: x.label || 'wind' });
     });
     var guyHorizontal = moment / o.guyHeight;
     var guyLength = Math.sqrt(o.guyHeight * o.guyHeight + o.lead * o.lead);
@@ -103,7 +139,10 @@
     return {
       factor: factor,
       loads: loads,
-      horizontalTotal: horizontalTotal,
+      cableHorizontal: cableHorizontal,
+      windHorizontal: windHorizontal,
+      windMoment: windMoment,
+      horizontalTotal: cableHorizontal + windHorizontal,
       moment: moment,
       guyHorizontal: guyHorizontal,
       guyTension: guyTension,
@@ -114,6 +153,13 @@
       leadToHeight: o.lead / o.guyHeight
     };
   }
+
+  // NESC Rule 250B district loading (wind pressure on round surfaces and radial ice).
+  var NESC_DISTRICTS = {
+    heavy: { psf: 4, iceIn: 0.5, label: 'NESC Heavy (4 psf, 0.5 in ice)' },
+    medium: { psf: 4, iceIn: 0.25, label: 'NESC Medium (4 psf, 0.25 in ice)' },
+    light: { psf: 9, iceIn: 0, label: 'NESC Light (9 psf, no ice)' }
+  };
 
   // ASTM A475 Extra High Strength (EHS) galvanized strand, minimum breaking strength (lbf)
   var EHS_STRAND = [
@@ -318,6 +364,7 @@
     convertForce: convertForce,
     ftInToInches: ftInToInches, formatFtIn: formatFtIn, ftInOperate: ftInOperate, inchesBreakdown: inchesBreakdown, metresToInches: metresToInches,
     guyCalc: guyCalc, strandCheck: strandCheck, EHS_STRAND: EHS_STRAND,
+    windOnCable: windOnCable, windOnPole: windOnPole, NESC_DISTRICTS: NESC_DISTRICTS, PA_PER_PSF: PA_PER_PSF,
     ductFill: ductFill, fillLimitPct: fillLimitPct, maxEqualCableOd: maxEqualCableOd,
     lossBudget: lossBudget, PON_CLASSES: PON_CLASSES, SPLITTER_TYPICAL: SPLITTER_TYPICAL, splitterIdealDb: splitterIdealDb,
     TIA_COLORS: TIA_COLORS, tiaPosition: tiaPosition, fiberLookup: fiberLookup, fiberNumberFrom: fiberNumberFrom,

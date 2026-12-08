@@ -2,7 +2,7 @@
 title: "Down Guy and Anchor Pull Calculator"
 permalink: /tools/guy-anchor/
 layout: ac-tool
-description: "Find the guy wire tension, anchor pull and extra down load on the pole for a dead-end or a line angle, then check which guy strand size is strong enough."
+description: "Find the guy wire tension, anchor pull and extra down load on the pole for a dead-end or a line angle, with optional wind load on cables and pole, then check which guy strand size is strong enough."
 related_days: [18, 20]
 ---
 <div class="tools-panel" data-calc="guy">
@@ -26,7 +26,7 @@ related_days: [18, 20]
         <p class="calc-sub" style="margin:6px 0 0">Deflection = how much the line turns at this pole. Straight line = 0°, right-angle corner = 90°. Do not enter the inside angle (a 30° turn has an inside angle of 150°).</p>
       </div>
       <div>
-        <span class="field-label">Cables on the pole (tension in <span data-fu></span>, height in <span data-lu></span>)</span>
+        <span class="field-label">Cables on the pole (tension in <span data-fu></span>, height in <span data-lu></span>, diameter in <span data-du></span>)</span>
         <div id="guy-rows" class="calc-rows"></div>
         <button type="button" id="guy-add" class="btn-secondary btn-sm calc-add" style="margin-top:8px">+ Add cable</button>
       </div>
@@ -34,6 +34,36 @@ related_days: [18, 20]
         <div class="calc-field"><label for="guy-height">Guy attachment height (<span data-lu></span>)</label><input id="guy-height" class="calc-input" type="number" min="0" step="any" value="22"></div>
         <div class="calc-field"><label for="guy-lead">Lead: pole to anchor (<span data-lu></span>)</label><input id="guy-lead" class="calc-input" type="number" min="0" step="any" value="22"></div>
         <div class="calc-field"><label for="guy-allow">Allowed % of strand breaking strength</label><input id="guy-allow" class="calc-input" type="number" min="1" max="100" step="any" value="50"></div>
+        <div class="calc-field"><label for="guy-tlf">Load factor on cable tension</label><input id="guy-tlf" class="calc-input" type="number" min="0" step="any" value="1"></div>
+      </div>
+      <div class="calc-wind">
+        <label class="calc-check"><input type="checkbox" id="wind-on"> Add wind load</label>
+        <div id="wind-deadend-note" class="calc-sub" hidden>At a dead-end the guy is in line with the cable. Wind blows across the line, so it pushes sideways to this guy. A side guy or the pole itself takes the wind, not the down guy. Wind is added only for a line angle.</div>
+        <div id="wind-wrap" hidden>
+          <div class="calc-fields">
+            <div class="calc-field"><label for="wind-preset">Loading</label>
+              <select id="wind-preset" class="calc-select">
+                <option value="heavy">NESC Heavy: 4 psf + 0.5 in ice</option>
+                <option value="medium">NESC Medium: 4 psf + 0.25 in ice</option>
+                <option value="light">NESC Light: 9 psf, no ice</option>
+                <option value="custom">Custom</option>
+              </select></div>
+            <div class="calc-field"><label for="wind-pu">Pressure unit</label>
+              <select id="wind-pu" class="calc-select"><option value="psf">psf</option><option value="Pa">Pa</option></select></div>
+            <div class="calc-field"><label for="wind-p">Wind pressure (<span data-pu></span>)</label><input id="wind-p" class="calc-input" type="number" min="0" step="any" value="4"></div>
+            <div class="calc-field"><label for="wind-ice">Radial ice (<span data-du></span>)</label><input id="wind-ice" class="calc-input" type="number" min="0" step="any" value="0.5"></div>
+            <div class="calc-field"><label for="wind-back">Back span (<span data-lu></span>)</label><input id="wind-back" class="calc-input" type="number" min="0" step="any" value="150"></div>
+            <div class="calc-field"><label for="wind-ahead">Ahead span (<span data-lu></span>)</label><input id="wind-ahead" class="calc-input" type="number" min="0" step="any" value="150"></div>
+            <div class="calc-field"><label for="guy-wlf">Load factor on wind</label><input id="guy-wlf" class="calc-input" type="number" min="0" step="any" value="1"></div>
+          </div>
+          <p class="calc-sub" style="margin:6px 0 0">Wind span = average of back and ahead span. Enter the cable diameter in each cable row above. A row with no diameter gets no wind.</p>
+          <label class="calc-check" style="margin-top:10px"><input type="checkbox" id="pole-wind-on"> Add wind on the pole</label>
+          <div id="pole-wind-wrap" class="calc-fields" hidden>
+            <div class="calc-field"><label for="pole-h">Pole height above ground (<span data-lu></span>)</label><input id="pole-h" class="calc-input" type="number" min="0" step="any" value="34"></div>
+            <div class="calc-field"><label for="pole-dt">Top diameter (<span data-du></span>)</label><input id="pole-dt" class="calc-input" type="number" min="0" step="any" value="6.7"></div>
+            <div class="calc-field"><label for="pole-dg">Ground line diameter (<span data-du></span>)</label><input id="pole-dg" class="calc-input" type="number" min="0" step="any" value="10.5"></div>
+          </div>
+        </div>
       </div>
       <ul id="guy-errors" class="calc-errors" hidden></ul>
     </div>
@@ -64,5 +94,13 @@ Line angle: side load = 2 × T × sin(angle ÷ 2)</span>
   <span class="calc-formula">Guy tension = horizontal force × √(guy height² + lead²) ÷ lead
 Down load on pole = horizontal force × guy height ÷ lead</span>
   <p>This is the standard hand method. It assumes the guy takes all the load and the pole takes none in bending, which is on the safe side. When the lead equals the height (1:1, 45°), guy tension is 1.414 × the horizontal force. A shorter lead makes the guy tension and the pole down load go up quickly.</p>
+  <p><strong>4. Wind load (optional, line angle only).</strong> Wind pushes on each cable over half of the back span and half of the ahead span. Ice makes the cable look bigger to the wind. The calculator takes the worst case: wind blowing toward the outside of the corner, the same way the cables pull, so it adds to the guy load.</p>
+  <span class="calc-formula">Wind on cable = pressure × (cable diameter + 2 × radial ice) × wind span
+Wind span     = (back span + ahead span) ÷ 2
+Wind on pole  = pressure × height × (top dia + ground dia) ÷ 2, acting at
+                height × (ground dia + 2 × top dia) ÷ (3 × (top dia + ground dia))</span>
+  <p>Each wind force is multiplied by its height and added to the moment in step 2. The full wind span is used, without reducing it for the corner angle, so the result is a little on the safe side. The NESC presets are the Rule 250B district loads (Heavy, Medium, Light). Poles above 60 ft (18 m) also need the NESC extreme wind check, which is not covered here.</p>
+  <p><strong>Ice and cable tension.</strong> Ice and wind also make the cable heavier, so its tension goes up. Enter the cable tension for the same loaded condition (from the cable sag chart or your design tool). The calculator does not raise the tension by itself.</p>
+  <p><strong>Load factors.</strong> Both are 1 by default, which means working loads. For an NESC strength check, enter the load factors for your construction grade from NESC Table 253-1, or your pole owner's standard. Then set the allowed % to the strength factor your standard uses for guys.</p>
   <p><strong>Strand check.</strong> Breaking strengths are the ASTM A475 minimums for Extra High Strength (EHS) galvanized strand. The "allowed %" is your design limit. Many utilities use 50% or less, but the pole owner's standard decides. In India and Australia the guy is usually called a stay wire.</p>
 </div>
