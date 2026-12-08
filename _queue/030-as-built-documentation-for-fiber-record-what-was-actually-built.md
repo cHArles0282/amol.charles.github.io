@@ -16,38 +16,53 @@ header:
 queue_number: 30
 ---
 
-A repair technician pulls up to a street two years after the build, drawing in hand. The drawing shows a handhole at the corner. There is no handhole at the corner. After twenty minutes with a locator and a probe bar, it turns up under new mulch a few meters down the side street, where the crew moved it to avoid a tree root. Nobody wrote that down.
-
-That is the gap between a design and an as-built, and a surprising amount of a network's long-term cost hides there.
+An as-built is the record of what was actually built, not what was designed. These two are often different. For example, the drawing shows a handhole at the corner, but the team moved it a few metres down the side street to avoid a tree root, and nobody wrote it down. Two years later, a repair technician spends a long time searching for it. In this post I will explain what an as-built contains and how to collect it properly.
 
 ## What an as-built is
 
-An as-built is the record of what was actually constructed, as opposed to what was designed. On a fiber build it is not one drawing but a set of records that let someone who was not there find and work on the plant. Most operators now keep the route record in a geographic information system (GIS); redlines are the older method, marked-up design sheets showing every deviation.
+On a fiber project, the as-built is not one drawing. It is a set of records that lets someone who was not on site find and work on the network.
 
-| Record | What it captures | Who uses it later |
-| --- | --- | --- |
-| Route redlines or GIS update | Actual path, offsets from curb, depth at crossings | Locators, future designers |
-| Structure records | Handhole, pedestal and pole locations, coordinates, photos | Repair crews |
-| Conduit and duct records | Which duct holds which cable, which are spare | Future builds |
-| Splice records | Fiber-by-fiber connections at every closure and splitter | Service activation, fault finding |
-| Test results | Optical time-domain reflectometer (OTDR) traces and loss measurements | Acceptance, fault comparison |
+Most operators now keep the route record in a GIS (geographic information system). The older method is redlines, which are design drawings marked up by hand to show every change.
 
-## Why it matters
+| Record | What it shows | Who uses it later |
+|---|---|---|
+| Route redlines or GIS update | Actual path, distance from kerb, depth at crossings | Locating teams, future designers |
+| Structure records | Handhole, pedestal and pole locations, coordinates, photos | Repair teams |
+| Duct records | Which duct has which cable, which ducts are spare | Future projects |
+| Splice records | Fiber-to-fiber connections at every closure and splitter | Service activation, fault finding |
+| Test results | OTDR traces and loss readings | Acceptance, comparing faults |
 
-The first reason is locating. In the United States, when someone calls 811 before digging, the operator must mark its underground plant. If the record is wrong, the mark is wrong, and the next excavator cuts the cable. The second is repair. A fault distance on an OTDR trace is only useful if you know where it lands on the street. The third is growth. Every future design starts from the existing record; if it says a duct is spare and it is not, the design fails on day one.
+## Why it is important
 
-There is also payment. On most builds the as-built package is a condition of final acceptance, and in my experience it is the most common reason a closeout is held up.
+1. **Locating.** In the US, when someone calls 811 before digging, the operator must mark its underground cables. If the record is wrong, the mark is wrong, and the next excavator cuts the cable.
+2. **Repair.** The OTDR shows the fault distance. This is useful only if you know where that distance is on the street.
+3. **Future growth.** Every new design starts from the existing record. If it says a duct is spare and it is not, the new design fails on day one.
+4. **Payment.** On most projects, the as-built package is needed for final acceptance. In my experience, it is the most common reason for delay in project closure.
 
 ## What gets missed
 
-The deviations that matter are small and easily forgotten: a bore that went deeper than planned, a closure placed one handhole along from the design, a splitter port swapped during activation, a slack loop coiled somewhere unexpected. None look important on the day. All cost hours later.
+The changes that matter are small and easy to forget:
 
-Practice varies. In India, as-builts on many access networks are still paper or scanned sheets, and fiber records and route records often live apart. Australian and US operators increasingly require a GIS update and digital splice records before the contractor is paid.
+- A bore that went deeper than planned.
+- A closure placed in the next handhole, not the one in the design.
+- A splitter port changed during activation.
+- A slack loop kept in an unexpected place.
 
-## How to make it happen
+None of these look important on the day. All of them cost hours later.
 
-Collect it in the field, the same day, by the person who did the work: a photo of every open handhole with a tape in it, a global positioning system (GPS) coordinate, a measured offset from a fixed feature, and the splice sheet updated at the closure. Make this part of the daily routine, not a task left for the end, because by then nobody remembers.
+Practice is different by country. In India, as-builts on many access networks are still on paper or scanned sheets, and fiber records and route records are often kept separately. Australian and US operators now often ask for a GIS update and digital splice records before paying the contractor.
 
-## Final thoughts
+## How to collect it properly
 
-A network is only as good as its record, because the record is what the next person has to work with. How does your team capture as-builts in the field, and does it survive to the final package?
+Collect it at site, on the same day, by the person who did the work:
+
+- A photo of every open handhole with a measuring tape in it.
+- A GPS coordinate.
+- A measured distance from a fixed point, like a kerb or a building corner.
+- The splice sheet updated at the closure.
+
+Make this part of the daily routine. Do not leave it for the end of the project, because by then nobody remembers.
+
+## Summary
+
+A network is only as good as its records, because the records are what the next person works with.
