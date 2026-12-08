@@ -1,4 +1,5 @@
 ---
+date: 2026-12-09 00:54:34 +0530
 title: "Tracer Wire and Warning Tape: How Buried Fiber Gets Found Again"
 excerpt: "Why buried fiber cannot be located on its own, and how tracer wire, warning tape, marker balls and one-call services let crews find it before they dig."
 categories:
