@@ -16,39 +16,57 @@ header:
 queue_number: 28
 ---
 
-Two handholes, a block apart, both open. At one, a crew has a winch on a tripod and a rope disappearing into a conduit, with someone watching a tension gauge. At the other, on another day, a compressor is running and a small machine clamped to a bright orange duct feeds cable into it with a steady hiss. Both crews are doing the same job: getting fiber from one end of a conduit to the other.
-
-Pulling and blowing are the two ways to do it, and they are not interchangeable.
+There are two ways to put fiber cable inside a duct: pulling and blowing. Both do the same job, getting the cable from one end of the duct to the other. But they are not the same, and you cannot always use one in place of the other. In this post I will compare both methods.
 
 ## Pulling
 
-Pulling is the older method. A pull rope or tape is installed in the conduit first, often blown in with a foam carrier or placed when the conduit was laid. The cable is attached to the rope through a pulling eye and a swivel so it does not twist, and a winch at the far end takes up the rope while the cable is fed in at the near end, with lubricant applied as it enters.
+Pulling is the older method.
 
-The limiting factor is tension. Every bend in the route multiplies the force needed, and that force is concentrated at the cable's strength members. Each cable has a maximum pulling tension published by its manufacturer, and exceeding it can stretch the fibers inside without visible damage. On longer or bendier routes the crew pulls in stages, figure-eighting the cable on the ground at intermediate points.
+1. A pull rope or tape is put in the duct first. It may be blown in with a foam carrier, or placed when the duct was laid.
+2. The cable is connected to the rope through a pulling eye and a swivel, so it does not twist.
+3. A winch at the far end pulls the rope. The cable is fed in at the near end, with lubricant applied as it goes in.
+
+The main limit is **tension**. Every bend on the route multiplies the force needed. This force comes on the cable's strength members. Each cable has a maximum pulling tension given by the manufacturer. If you go above it, the fibers inside can stretch without any visible damage.
+
+On long routes or routes with many bends, the team pulls in stages. At middle points, they lay the cable on the ground in a figure-8 shape and then feed it forward.
 
 ## Blowing
 
-Blowing, also called jetting, pushes the cable into the duct with a pair of drive wheels while a compressor forces air down the duct at high speed. The moving air drags along the whole length of the cable, so the force is spread out rather than concentrated at the front. The cable effectively floats, with little friction at bends.
+Blowing (also called jetting) works differently. A machine pushes the cable into the duct with two drive wheels. At the same time, a compressor sends air down the duct at high speed.
 
-This is why blowing can reach long distances in one setup and why it is the standard method for microducts, which are too small for a rope. The duct has to be clean, dry, and pressure-tight. A kinked or crushed duct that would let a rope through will stop a blow dead.
+The moving air drags the cable along its whole length. So the force is spread out, not concentrated at the front. The cable almost floats, with very little friction at bends.
 
-## Choosing between them
+This is why blowing can cover long distances in one setup. It is also the standard method for microducts, which are too small for a rope.
 
-| Factor | Pulling | Blowing |
-| --- | --- | --- |
-| Duct type | Conventional conduit | Microduct or lubricated conduit |
+But the duct must be clean, dry and pressure-tight. A bent or crushed duct may still let a rope through, but it will stop a blow completely.
+
+## Comparison
+
+| | Pulling | Blowing |
+|---|---|---|
+| Duct type | Normal conduit | Microduct or lubricated duct |
 | Route with many bends | Poor | Good |
-| Force on cable | Concentrated at front, high | Distributed, low |
-| Equipment | Winch, rope, swivel, lubricant | Blowing head, compressor |
-| Clean, sealed duct | Helpful | Essential |
+| Force on cable | High, at the front | Low, spread out |
+| Equipment | Winch, rope, swivel, lubricant | Blowing machine, compressor |
+| Clean, sealed duct | Helpful | Must have |
 | Removing cable later | Difficult | Often possible |
 
-Practice differs by market. In India, blowing into permanently lubricated high-density polyethylene (PLB HDPE) duct is standard for long-haul and access routes, with 40/33 mm the most common size. In the United States, pulling into larger conduit is still common in older plant, while new fiber-to-the-home (FTTH) builds lean heavily on microduct and blowing. Australian builds use both, often blowing into existing duct originally built for copper.
+Practice is different by country:
+
+- **India:** blowing into PLB HDPE duct (permanently lubricated) is standard for long-distance and access routes. 40/33 mm is the most common size.
+- **US:** pulling into bigger conduit is still common in older networks. New FTTH projects mostly use microduct and blowing.
+- **Australia:** both are used, often blowing into existing ducts that were built for copper.
 
 ## What damages cable
 
-Most installation damage comes from the same few mistakes regardless of method: exceeding the bend radius at the entry point, ignoring the tension or speed limit, and running cable through a duct full of water or grit. A cable pulled too hard or blown too fast can test fine on the day and fail years later.
+Most installation damage comes from the same few mistakes, whatever the method:
 
-## Final thoughts
+- Bending the cable too tightly at the entry point.
+- Going over the tension or speed limit.
+- Putting cable through a duct full of water or dirt.
 
-I think of pulling as the method you use when you have to and blowing as the one you design for. If you have both options, which one does your crew reach for first, and why?
+A cable pulled too hard or blown too fast may test OK on the day and still fail years later.
+
+## Summary
+
+I think of pulling as the method you use when you have no other choice, and blowing as the method you should design for.

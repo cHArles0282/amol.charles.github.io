@@ -17,14 +17,26 @@ header:
 queue_number: 29
 ---
 
-Nobody calls the city to say the fiber works. They call to say the sidewalk panel is cracked, the lawn has a brown stripe through it, or the patch in the road has sunk enough to rattle their car. In my experience, the public judges a fiber build almost entirely by what the ground looks like a month after the crew has left.
+People do not call the city to say the fiber is working. They call to say the footpath is cracked, the lawn has a brown line through it, or the road patch has sunk. In my experience, people judge a fiber project mostly by how the ground looks one month after the team has left.
 
-Restoration is also where the money leaks out. A trench that was cheap to dig becomes expensive when it has to be repaired twice.
+Restoration is also where money is lost. A trench that was cheap to dig becomes costly when it has to be repaired twice. In this post I will explain how to restore lawns, roads and footpaths properly, and how to close the permit.
 
-## Soft surfaces: lawns and verges
+## Soft surfaces: lawns and grass areas
 
-Grass is the most common surface and the one most often done badly. The problem is settlement. Backfill that is not compacted in layers will sink over the following months, leaving a visible trough along the route. Topsoil that was mixed with the subsoil during excavation will not grow grass. Good practice is simple: keep the turf and topsoil separate from the spoil, compact the backfill in lifts, replace the topsoil, and either relay the original turf or seed and cover it. Then water it, or arrange for the homeowner to. A bore that only disturbed small pits at each end is much easier to put right than a plowed or trenched line.
+Grass is the most common surface, and also the one most often done badly. The main problem is settlement (sinking).
 
+- If backfill is not compacted in layers, it will sink over the next few months and leave a visible line along the route.
+- If top soil is mixed with the lower soil during digging, grass will not grow.
+
+Good practice is simple:
+
+1. Keep the grass and top soil separate from the other dug soil.
+2. Fill back and compact in layers.
+3. Put the top soil back.
+4. Re-lay the original grass, or put seed and cover it.
+5. Water it, or ask the house owner to water it.
+
+A bore that disturbed only small pits at each end is much easier to restore than a ploughed or trenched line.
 
 <figure>
   <img src="{{ "/assets/images/posts/029-site-restoration-after-fiber-constructio-diagram.jpg" | relative_url }}" alt="Diagram: Site Restoration After Fiber Construction: Pavement, Lawns, Sidewalks">
@@ -33,24 +45,35 @@ Grass is the most common surface and the one most often done badly. The problem 
 
 ## Hard surfaces: asphalt and concrete
 
-Pavement repair is governed by the permit, and the permit usually says more than people read. Most road authorities require saw-cut edges, backfill with a specified material compacted in layers, a base course, and a patch that is flush with the surrounding surface. Many require the surface cut to be wider than the trench below it, sometimes called a T-cut, so the patch sits on undisturbed pavement rather than on the backfill. Concrete sidewalks are generally replaced panel by panel, joint to joint, not patched in the middle of a panel.
+Road repair is controlled by the permit, and the permit usually says more than people read. Most road authorities ask for:
 
-Micro-trenches have their own rules: the slot is filled with a grout or sealant rather than asphalt, and the quality of that seal decides whether the road authority will ever let you do it again.
+- Saw-cut edges.
+- Backfill with a specified material, compacted in layers.
+- A base layer.
+- A patch that is level with the road around it.
 
-## Closing out the permit
+Many authorities ask for the surface cut to be wider than the trench below. This is sometimes called a **T-cut**. The patch then sits on undisturbed road, not on the loose backfill.
 
-A restoration is not finished when the crew thinks it looks fine. It is finished when the owner of the surface says so. The closeout steps I expect on any build are:
+Concrete footpaths are normally replaced full panel by full panel, from joint to joint. They are not patched in the middle of a panel.
 
-1. Walk the route with the inspector, comparing before and after photos taken from the same spots.
-2. Fix the punch list, including anything the homeowners have reported, before asking for sign-off.
+Micro-trenches have their own rules. The slot is filled with grout or sealant, not asphalt. The quality of that seal decides whether the road authority will allow you to do micro-trenching again.
+
+## Closing the permit
+
+Restoration is not finished when the team thinks it looks fine. It is finished when the owner of the surface says so. The closing steps I expect on any project:
+
+1. Walk the route with the inspector. Compare before and after photos taken from the same spots.
+2. Fix the punch list, including complaints from house owners, before asking for sign-off.
 3. Submit the closeout package: photos, compaction or material records if required, and the as-built route.
-4. Note the warranty or maintenance period in the project file, because the authority can call you back for settlement within it.
-5. Release the permit bond or deposit only after that period has passed.
+4. Note the warranty or maintenance period in the project file. The authority can call you back for sinking during this time.
+5. Get the permit deposit back only after that period is over.
 
-## How this differs by country
+## How it is done in different countries
 
-In the United States, the contractor restores the surface to the permit specification and the city inspects it; a maintenance bond often covers later settlement. In India, the municipality usually collects a reinstatement charge up front and may do the road repair itself, so the operator's control over quality is limited and the timing can be slow. In Australia, local councils publish reinstatement specifications and often inspect to them closely, with the contractor doing the work.
+- **US:** the contractor restores the surface as per the permit, and the city inspects it. A maintenance bond often covers later sinking.
+- **India:** the municipality usually collects a road restoration charge in advance and may do the road repair itself. So the operator has little control over quality, and it can be slow.
+- **Australia:** local councils publish restoration specifications and inspect closely. The contractor does the work.
 
-## Final thoughts
+## Summary
 
-Restoration is the only part of a fiber build that most people ever see, so it is worth treating as a deliverable rather than a cleanup. What is the restoration complaint you hear most often, and what finally fixed it?
+Restoration is the only part of a fiber project that most people ever see. So treat it as a deliverable, not as cleaning up at the end.
