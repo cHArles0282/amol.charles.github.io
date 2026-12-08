@@ -28,6 +28,7 @@
         <a class="nav-btn{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Overview</a>
         <a class="nav-btn{% if page.url == '/all-posts/' or page.layout == 'ac-post' %} active{% endif %}" href="{{ '/all-posts/' | relative_url }}">Field Notes</a>
         <a class="nav-btn{% if page.url contains '/tools/' %} active{% endif %}" href="{{ '/tools/' | relative_url }}">OSP Tools</a>
+        <a class="nav-btn{% if page.url contains '/visuals/' %} active{% endif %}" href="{{ '/visuals/' | relative_url }}">Visuals</a>
         <a class="nav-btn{% if page.url == '/topics/' %} active{% endif %}" href="{{ '/topics/' | relative_url }}">Curriculum</a>
         <a class="nav-btn{% if page.url == '/about/' %} active{% endif %}" href="{{ '/about/' | relative_url }}">About</a>
       </nav>
@@ -47,6 +48,7 @@
       <a class="nav-btn{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}" style="white-space:nowrap">Overview</a>
       <a class="nav-btn{% if page.url == '/all-posts/' or page.layout == 'ac-post' %} active{% endif %}" href="{{ '/all-posts/' | relative_url }}" style="white-space:nowrap">Field Notes</a>
       <a class="nav-btn{% if page.url contains '/tools/' %} active{% endif %}" href="{{ '/tools/' | relative_url }}" style="white-space:nowrap">OSP Tools</a>
+      <a class="nav-btn{% if page.url contains '/visuals/' %} active{% endif %}" href="{{ '/visuals/' | relative_url }}" style="white-space:nowrap">Visuals</a>
       <a class="nav-btn{% if page.url == '/topics/' %} active{% endif %}" href="{{ '/topics/' | relative_url }}" style="white-space:nowrap">Curriculum</a>
       <a class="nav-btn{% if page.url == '/about/' %} active{% endif %}" href="{{ '/about/' | relative_url }}" style="white-space:nowrap">About</a>
     </nav>
@@ -76,6 +78,7 @@
             <a class="nav-btn" href="{{ '/' | relative_url }}">Overview</a>
             <a class="nav-btn" href="{{ '/all-posts/' | relative_url }}">Field Notes</a>
             <a class="nav-btn{% if page.url contains '/tools/' %} active{% endif %}" href="{{ '/tools/' | relative_url }}">OSP Tools</a>
+            <a class="nav-btn{% if page.url contains '/visuals/' %} active{% endif %}" href="{{ '/visuals/' | relative_url }}">Visuals</a>
             <a class="nav-btn" href="{{ '/topics/' | relative_url }}">Curriculum</a>
             <a class="nav-btn" href="{{ '/about/' | relative_url }}">About</a>
             <button type="button" class="nav-btn" data-open-connect>Connect</button>

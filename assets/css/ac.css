@@ -1282,3 +1282,20 @@ img {
     display: flex;
   }
 }
+
+/* Six nav links: drop the brand subtitle on mid widths, switch to the scrolling nav earlier. */
+@media (max-width: 1120px) {
+  .brand-sub { display: none; }
+  .nav-btn { padding: 7px 10px; }
+}
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .mobile-nav { display: flex; }
+}
+@media (max-width: 400px) {
+  .nav-inner { gap: 6px; }
+  .nav-actions { gap: 6px; }
+  .brand-link { gap: 9px; }
+  .day-status-pill { padding: 4px 7px; }
+  .nav-actions .btn-sm { padding-left: 10px; padding-right: 10px; }
+}
