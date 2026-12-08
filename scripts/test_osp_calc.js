@@ -135,5 +135,26 @@ near(C.iceWeightPerLength('imperial', 0.6, 0.5), 57 * Math.PI * 0.5 * 1.1 / 144,
 near(C.iceWeightPerLength('metric', 0.6 * 25.4, 0.5 * 25.4), C.iceWeightPerLength('imperial', 0.6, 0.5) * 0.45359237 / 0.3048, 1e-9, 'ice weight metric = imperial');
 eq(C.sagCalc({ span: 0, weight: 1, tension: 1, h1: 1, h2: 1 }).errors.length > 0, true, 'sag validation');
 
+// ---------- Wind ----------
+near(C.windOnCable({ pressure: 4, pressureUnit: 'psf', diameter: 1, iceRadial: 0, diaUnit: 'in', windSpan: 150, lengthUnit: 'ft', forceUnit: 'lbf' }), 50, 1e-9, 'wind 4 psf x 1 in x 150 ft = 50 lbf');
+near(C.windOnCable({ pressure: 4, pressureUnit: 'psf', diameter: 1, iceRadial: 0.5, diaUnit: 'in', windSpan: 150, lengthUnit: 'ft', forceUnit: 'lbf' }), 100, 1e-9, 'wind with 0.5 in ice doubles 1 in cable');
+near(C.windOnCable({ pressure: 4 * C.PA_PER_PSF, pressureUnit: 'Pa', diameter: 25.4, iceRadial: 12.7, diaUnit: 'mm', windSpan: 45.72, lengthUnit: 'm', forceUnit: 'lbf' }), 100, 1e-6, 'metric wind same as imperial');
+near(C.windOnCable({ pressure: 500, pressureUnit: 'Pa', diameter: 20, iceRadial: 0, diaUnit: 'mm', windSpan: 50, lengthUnit: 'm', forceUnit: 'kN' }), 0.5, 1e-12, '500 Pa x 0.02 m x 50 m = 500 N');
+let wp = C.windOnPole({ pressure: 4, pressureUnit: 'psf', height: 34, topDia: 6.68, groundDia: 10.5, diaUnit: 'in', lengthUnit: 'ft', forceUnit: 'lbf' });
+near(wp.force, 4 * 34 * (6.68 + 10.5) / 2 / 12, 1e-9, 'pole wind force');
+near(wp.force, 97.35, 0.01, 'pole wind about 97.3 lbf');
+near(wp.height, 34 * (10.5 + 2 * 6.68) / (3 * 17.18), 1e-9, 'pole wind centroid');
+near(C.windOnPole({ pressure: 4, pressureUnit: 'psf', height: 34, topDia: 8, groundDia: 8, diaUnit: 'in', lengthUnit: 'ft' }).height, 17, 1e-12, 'straight pole centroid at mid height');
+g = C.guyCalc({ lineType: 'angle', angleDeg: 30, guyHeight: 25, lead: 25, attachments: [{ tension: 2000, height: 25 }],
+  extraLoads: [{ horizontal: 100, height: 25 }, { horizontal: wp.force, height: wp.height }] });
+near(g.cableHorizontal, 4000 * Math.sin(Math.PI / 12), 1e-9, 'combined cable side load');
+near(g.windHorizontal, 100 + wp.force, 1e-9, 'combined wind side load');
+near(g.guyHorizontal, (g.cableHorizontal * 25 + 100 * 25 + wp.force * wp.height) / 25, 1e-9, 'combined guy horizontal');
+near(g.guyTension, g.guyHorizontal * Math.SQRT2, 1e-9, 'combined guy tension at 1:1');
+let g1 = C.guyCalc({ lineType: 'angle', angleDeg: 30, guyHeight: 25, lead: 25, attachments: [{ tension: 2000, height: 25 }], extraLoads: [{ horizontal: 100, height: 25 }], tensionLF: 1.65, windLF: 2.5 });
+near(g1.guyHorizontal, 4000 * Math.sin(Math.PI / 12) * 1.65 + 250, 1e-9, 'load factors applied separately');
+eq(C.guyCalc({ lineType: 'deadend', guyHeight: 10, lead: 10, attachments: [{ tension: 1, height: 1 }], windLF: 0 }).errors.length > 0, true, 'load factor validation');
+eq(C.NESC_DISTRICTS.heavy.psf === 4 && C.NESC_DISTRICTS.heavy.iceIn === 0.5 && C.NESC_DISTRICTS.light.psf === 9, true, 'NESC district values');
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

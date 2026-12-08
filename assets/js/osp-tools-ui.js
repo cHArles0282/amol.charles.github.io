@@ -124,18 +124,20 @@
   if (kind === 'guy') {
     var line = pills('guy-line', run2);
     var att = rows('guy-rows', 'guy-add', function (v) {
-      return '<div class="calc-field"><label>Cable tension</label><input class="calc-input" type="number" min="0" step="any" value="' + (v.t || '') + '"></div>' +
-             '<div class="calc-field"><label>Attachment height</label><input class="calc-input" type="number" min="0" step="any" value="' + (v.h || '') + '"></div>' +
+      return '<div class="calc-field"><label>Tension</label><input class="calc-input" type="number" min="0" step="any" value="' + (v.t || '') + '"></div>' +
+             '<div class="calc-field"><label>Height</label><input class="calc-input" type="number" min="0" step="any" value="' + (v.h || '') + '"></div>' +
+             '<div class="calc-field"><label>Diameter</label><input class="calc-input" type="number" min="0" step="any" value="' + (v.d || '') + '"></div>' +
              '<button type="button" class="calc-row-btn" aria-label="Remove cable">✕</button>';
     }, 6, function () { run2(); });
-    att.add({ t: 1500, h: 22 });
+    att.add({ t: 1500, h: 22, d: 1 });
     // Changing units converts the numbers already typed, so the physical values stay the same.
-    var lastFu = val('force-unit'), lastLu = val('length-unit');
+    var lastFu = val('force-unit'), lastLu = val('length-unit'), lastPu = val('wind-pu');
     function convertInputs(selector, k, digits) {
       root.querySelectorAll(selector).forEach(function (i) {
         var v = Number(i.value); if (i.value !== '' && isFinite(v)) i.value = +(v * k).toFixed(digits);
       });
     }
+    function diaUnit() { return val('length-unit') === 'm' ? 'mm' : 'in'; }
     $('force-unit').addEventListener('change', function () {
       var fu = val('force-unit'); if (fu === lastFu) return;
       convertInputs('#guy-rows .calc-row .calc-field:nth-child(1) input', C.convertForce(1, lastFu, fu), 3);
@@ -144,31 +146,87 @@
     $('length-unit').addEventListener('change', function () {
       var lu = val('length-unit'); if (lu === lastLu) return;
       var k = lu === 'm' ? C.units.M_PER_FT : 1 / C.units.M_PER_FT;
-      convertInputs('#guy-rows .calc-row .calc-field:nth-child(2) input, #guy-height, #guy-lead', k, 3);
+      convertInputs('#guy-rows .calc-row .calc-field:nth-child(2) input, #guy-height, #guy-lead, #wind-back, #wind-ahead, #pole-h', k, 3);
+      var kd = lu === 'm' ? C.units.MM_PER_IN : 1 / C.units.MM_PER_IN;
+      convertInputs('#guy-rows .calc-row .calc-field:nth-child(3) input, #wind-ice, #pole-dt, #pole-dg', kd, 3);
       lastLu = lu;
     });
+    $('wind-pu').addEventListener('change', function () {
+      var pu = val('wind-pu'); if (pu === lastPu) return;
+      convertInputs('#wind-p', pu === 'Pa' ? C.PA_PER_PSF : 1 / C.PA_PER_PSF, 3);
+      lastPu = pu;
+    });
+    $('wind-preset').addEventListener('change', function () {
+      var d = C.NESC_DISTRICTS[val('wind-preset')]; if (!d) return;
+      $('wind-p').value = val('wind-pu') === 'Pa' ? +(d.psf * C.PA_PER_PSF).toFixed(1) : d.psf;
+      $('wind-ice').value = diaUnit() === 'mm' ? +(d.iceIn * C.units.MM_PER_IN).toFixed(2) : d.iceIn;
+    });
+    ['wind-p', 'wind-ice'].forEach(function (id) { $(id).addEventListener('input', function () { $('wind-preset').value = 'custom'; }); });
+
+    function clearGuy() { setText('guy-result', '–'); setText('guy-result-alt', ''); setHtml('guy-details', ''); setHtml('guy-strand', ''); show('guy-status', false); }
     function run2() {
       var lt = line() || 'deadend';
       show('guy-angle-wrap', lt === 'angle');
-      var fu = val('force-unit'), lu = val('length-unit');
+      var fu = val('force-unit'), lu = val('length-unit'), du = diaUnit(), pu = val('wind-pu');
       document.querySelectorAll('[data-fu]').forEach(function (e) { e.textContent = fu; });
       document.querySelectorAll('[data-lu]').forEach(function (e) { e.textContent = lu; });
+      document.querySelectorAll('[data-du]').forEach(function (e) { e.textContent = du; });
+      document.querySelectorAll('[data-pu]').forEach(function (e) { e.textContent = pu; });
       var fd = fu === 'kN' ? 2 : 0;
+      var windOn = $('wind-on').checked;
+      var useWind = windOn && lt === 'angle';
+      show('wind-deadend-note', windOn && lt !== 'angle');
+      show('wind-wrap', useWind);
+      show('pole-wind-wrap', $('pole-wind-on').checked);
+
+      var raw = att.read();
+      var extra = [], werr = [], windSpan = NaN;
+      if (useWind) {
+        var p = num('wind-p'), ice = isNaN(num('wind-ice')) ? 0 : num('wind-ice');
+        windSpan = (num('wind-back') + num('wind-ahead')) / 2;
+        if (!(p > 0)) werr.push('Wind pressure must be more than 0.');
+        if (ice < 0) werr.push('Radial ice cannot be negative.');
+        if (!(num('wind-back') >= 0 && num('wind-ahead') >= 0 && windSpan > 0)) werr.push('Enter the back span and ahead span (at least one more than 0).');
+        if (!werr.length) {
+          raw.forEach(function (x) {
+            if (x[0] > 0 && x[1] > 0 && x[2] > 0) {
+              extra.push({ label: 'wind-cable', height: x[1], horizontal: C.windOnCable({ pressure: p, pressureUnit: pu, diameter: x[2], iceRadial: ice, diaUnit: du, windSpan: windSpan, lengthUnit: lu, forceUnit: fu }) });
+            }
+          });
+          if ($('pole-wind-on').checked) {
+            var pw = C.windOnPole({ pressure: p, pressureUnit: pu, height: num('pole-h'), topDia: num('pole-dt'), groundDia: num('pole-dg'), diaUnit: du, lengthUnit: lu, forceUnit: fu });
+            if (pw.force > 0) extra.push({ label: 'wind-pole', height: pw.height, horizontal: pw.force });
+            else werr.push('Enter pole height, top diameter and ground line diameter for wind on the pole.');
+          }
+        }
+      }
       var r = C.guyCalc({
         lineType: lt, angleDeg: num('guy-angle'), guyHeight: num('guy-height'), lead: num('guy-lead'),
-        attachments: att.read().map(function (x) { return { tension: x[0], height: x[1] }; })
+        tensionLF: num('guy-tlf'), windLF: useWind ? num('guy-wlf') : 1,
+        attachments: raw.map(function (x) { return { tension: x[0], height: x[1] }; }),
+        extraLoads: extra
       });
-      errors('guy-errors', r.errors);
-      if (r.errors) { setText('guy-result', '–'); setHtml('guy-details', ''); setHtml('guy-strand', ''); show('guy-status', false); return; }
+      var allErr = (r.errors || []).concat(werr);
+      errors('guy-errors', allErr);
+      if (allErr.length) { clearGuy(); return; }
       setText('guy-result', fmt(r.guyTension, fd) + ' ' + fu);
       setText('guy-result-alt', fu === 'lbf' ? fmt(C.convertForce(r.guyTension, 'lbf', 'kN'), 2) + ' kN' : fmt(C.convertForce(r.guyTension, fu, 'lbf'), 0) + ' lbf');
-      setHtml('guy-details',
+      var windCable = 0, windPole = 0, poleH = 0;
+      r.loads.forEach(function (l) { if (l.source === 'wind-cable') windCable += l.horizontal; if (l.source === 'wind-pole') { windPole += l.horizontal; poleH = l.height; } });
+      var html =
         item('Anchor pull (along guy)', fmt(r.anchorPull, fd) + ' ' + fu) +
         item('Down load added to pole', fmt(r.verticalOnPole, fd) + ' ' + fu) +
-        item('Total cable side load', fmt(r.horizontalTotal, fd) + ' ' + fu) +
-        item('Guy angle from ground', fmt(r.guyAngleDeg, 1) + '°') +
+        item('Cable side load', fmt(r.cableHorizontal, fd) + ' ' + fu);
+      if (useWind) {
+        html += item('Wind on cables', fmt(windCable, fd) + ' ' + fu) +
+          ($('pole-wind-on').checked ? item('Wind on pole', fmt(windPole, fd) + ' ' + fu + ' at ' + fmt(poleH, 1) + ' ' + lu) : '') +
+          item('Total side load', fmt(r.horizontalTotal, fd) + ' ' + fu) +
+          item('Wind span', fmt(windSpan, 1) + ' ' + lu);
+      }
+      html += item('Guy angle from ground', fmt(r.guyAngleDeg, 1) + '°') +
         item('Lead : height', fmt(r.leadToHeight, 2) + ' : 1') +
-        item('Guy wire length', fmt(r.guyLength, 2) + ' ' + lu));
+        item('Guy wire length', fmt(r.guyLength, 2) + ' ' + lu);
+      setHtml('guy-details', html);
       if (r.leadToHeight >= 1) status('guy-status', 'ok', '✓ Lead is at least equal to height: good angle');
       else if (r.leadToHeight >= 0.5) status('guy-status', 'warn', '! Short lead: guy tension is higher. Increase lead if possible');
       else status('guy-status', 'bad', '✕ Very short lead: guy tension and pole down load are very high');
