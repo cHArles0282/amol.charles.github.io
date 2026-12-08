@@ -17,19 +17,33 @@ header:
 queue_number: 41
 ---
 
-Stand next to a technician at an open pedestal and you will hear numbers that sound like a weather report. "Minus twenty-three point four at the terminal." "We lost half a dB at that closure." The meter shows a minus sign, and the new drafter beside them wonders whether minus is good or bad.
+In this post I will explain how light is lost inside fiber, and why we use decibels (dB) to measure it. New people often hear readings like "minus 23.4 at the terminal" and get confused. Is minus good or bad? After this post, these numbers will be easy to understand.
 
-It is a fair question. Almost everything in fiber testing comes back to one idea: light goes in at one end, less comes out at the other, and we describe the difference in decibels. Once that clicks, OTDR (optical time domain reflectometer) traces, loss budgets and acceptance sheets become readable.
+The basic idea is simple. Light goes in at one end. Less light comes out at the other end. We write the difference in dB. Once you understand this, OTDR (optical time domain reflectometer) traces, loss budgets and test sheets become easy to read.
 
-## Why glass loses light at all
+## Why fiber loses light
 
-Optical fiber is extraordinarily clear, but not perfect. Three things take light away.
+Glass fiber is very clear, but not perfect. Light is lost in three main ways.
 
-The first is scattering. Tiny density variations in the glass scatter a small fraction of the light in all directions. This is Rayleigh scattering, the main loss in modern single-mode fiber, and longer wavelengths scatter less. That is the physics behind a number designers memorise: standard single-mode fiber (ITU-T G.652) loses roughly 0.35 dB per kilometre at 1310 nm and around 0.2 dB per kilometre at 1550 nm.
+**1. Scattering**
+- Very small changes inside the glass send a little light in all directions.
+- This is called Rayleigh scattering. It is the biggest loss in modern single-mode fiber.
+- Longer wavelengths scatter less.
 
-The second is absorption. Impurities, especially traces of water, absorb light at specific wavelengths. Modern low water peak fiber has largely removed the old problem around 1383 nm.
+This is why standard single-mode fiber (ITU-T G.652) has these typical losses:
 
-The third is bending. Light that meets the core-cladding boundary too steeply escapes, and bend loss is also worse at longer wavelengths.
+| Wavelength | Typical loss |
+| --- | --- |
+| 1310 nm | about 0.35 dB per km |
+| 1550 nm | about 0.2 dB per km |
+
+**2. Absorption**
+- Impurities in the glass absorb light at some wavelengths. Water is the main one.
+- Old fiber had a high loss around 1383 nm because of water. Modern "low water peak" fiber has mostly removed this problem.
+
+**3. Bending**
+- If the fiber is bent too tightly, light hits the core edge at a steep angle and leaks out.
+- Bend loss is also higher at longer wavelengths.
 
 
 <figure>
@@ -37,31 +51,59 @@ The third is bending. Light that meets the core-cladding boundary too steeply es
   <figcaption>How Fiber Loses Light and Why We Measure It in dB</figcaption>
 </figure>
 
-## What a decibel actually is
+## What is a decibel
 
-A decibel (dB) is not a quantity of light. It is a ratio on a logarithmic scale: ten times the base-ten logarithm of output power divided by input power. The result is a short table worth memorising.
+A decibel is not an amount of light. It is a **ratio** between output power and input power, on a log scale:
 
-| Loss in dB | Power remaining |
-|---|---|
-| 0 dB | 100 percent |
-| 1 dB | about 79 percent |
-| 3 dB | about 50 percent |
-| 10 dB | 10 percent |
-| 20 dB | 1 percent |
-| 30 dB | 0.1 percent |
+```
+Loss (dB) = 10 × log10 (input power ÷ output power)
+```
 
-Engineers use dB because losses simply add. Fiber, splices and a splitter can each be written in dB and summed, arithmetic you can do on a tailgate.
+You do not need to calculate the log every time. Just remember this table:
 
-## dB versus dBm
+| Loss in dB | Power left at the end |
+| --- | --- |
+| 0 dB | 100% |
+| 1 dB | about 79% |
+| 3 dB | about 50% |
+| 10 dB | 10% |
+| 20 dB | 1% |
+| 30 dB | 0.1% |
 
-Here is where the minus sign comes from. A power meter reads dBm, power compared with a fixed reference of one milliwatt. Zero dBm is one milliwatt. Minus 3 dBm is half a milliwatt. Minus 30 dBm is one microwatt. So minus 23.4 dBm is not negative light; it is a small but healthy amount of power.
+The big advantage of dB is that **losses simply add**. Fiber loss, splice loss, connector loss and splitter loss are all in dB, so you just add them. You can do it on paper at site.
 
-The rule I give every new tester: dBm is a level, dB is a difference. Subtract two dBm readings and you get a loss in dB. Mixing them up is the most common error on test sheets.
+**Example:** 10 km of fiber at 1310 nm (3.5 dB) + 6 splices at 0.1 dB (0.6 dB) + 2 connectors at 0.3 dB (0.6 dB) = **4.7 dB** total.
+
+## dB and dBm are different
+
+This is where the minus sign comes from.
+
+- A power meter shows **dBm**. This is power compared with a fixed value of 1 milliwatt (mW).
+- 0 dBm = 1 mW
+- −3 dBm = 0.5 mW
+- −30 dBm = 0.001 mW (1 microwatt)
+
+So −23.4 dBm does not mean "negative light". It means a small but normal amount of power, which is fine for an ONT.
+
+The rule I tell every new tester:
+
+> **dBm is a level. dB is a difference.**
+
+If you subtract one dBm reading from another, the answer is a loss in dB. For example, source = −2 dBm and meter at far end = −20 dBm, so link loss = 18 dB. Mixing up dB and dBm is the most common mistake on test sheets.
 
 ## Why we test at more than one wavelength
 
-Because loss depends on wavelength, one reading never tells the whole story. Most access networks are tested at 1310 nm and 1550 nm, sometimes also at 1625 nm. A link that passes at 1310 nm but fails at 1550 nm almost always has a bend somewhere, because bends punish the longer wavelength more. The physics is identical in the United States, India and Australia; what differs is the paperwork, since each operator's acceptance specification sets the wavelengths and the pass threshold.
+Loss changes with wavelength, so one reading does not tell the full story. Most access networks are tested at **1310 nm and 1550 nm**, and sometimes also at **1625 nm**.
 
-## Final thoughts
+If a link passes at 1310 nm but fails at 1550 nm, there is almost always a tight bend somewhere. Bends affect the longer wavelength much more.
 
-Decibels feel abstract until you tie them to the question that matters: how much light arrives at the far end, and is it enough? Which part of dB arithmetic confused you most when you started, and what finally made it make sense?
+The physics is the same in India, the US and Australia. What changes is the paperwork: each operator's acceptance specification decides which wavelengths to test and what the pass limit is.
+
+## Summary
+
+- Fiber loses light by scattering, absorption and bending.
+- Typical single-mode loss is about 0.35 dB/km at 1310 nm and 0.2 dB/km at 1550 nm.
+- dB is a ratio. 3 dB means half the power is lost, 10 dB means only 10% is left.
+- Losses in dB can be added directly.
+- dBm is a power level compared with 1 mW. dB is the difference between two levels.
+- Test at 1310 and 1550 nm. A failure only at 1550 nm usually means a bend.

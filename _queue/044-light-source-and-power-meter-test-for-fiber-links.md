@@ -17,13 +17,21 @@ header:
 queue_number: 44
 ---
 
-Two technicians, two ends of a feeder cable, one phone call. "I'm on fiber seven, 1310, go." "Reading minus eight point two." They write it down, swap jumpers and move to fiber eight. No screens full of curves, just a laser in a box at one end and a detector in a box at the other. This is the light source and power meter test, often shortened to LSPM, and it is the most honest test there is.
+In this post I will explain the light source and power meter test, also called the LSPM test. It is the simplest fiber test, and also the most honest one.
 
-An optical time domain reflectometer (OTDR) estimates loss from backscatter. The power meter estimates nothing. It puts a known amount of light in one end and measures what comes out the other. The difference is the insertion loss of the link, which is what the loss budget predicted and what the equipment cares about.
+The setup is simple. One technician stands at one end of the cable with a light source (a laser in a box). The other technician stands at the far end with a power meter. They talk on the phone, test one fiber, write the reading, and move to the next fiber.
 
-## The idea of a reference
+An OTDR (optical time domain reflectometer) calculates loss from backscatter. The power meter does not calculate anything. It puts a known amount of light in one end and measures what comes out at the other end. The difference is the **insertion loss** of the link. This is the number the loss budget predicted, and it is the number the equipment cares about.
 
-The source does not produce a perfectly known power, so the test starts by measuring it. Connect the source to the meter with a short test jumper and tell the meter that this reading is zero. Insert the link between the jumper and the meter, and the display now shows the loss of the link in decibels. A combined instrument that does this at both ends is an optical loss test set, or OLTS.
+## What is a reference
+
+We do not know the exact power of the source, so first we measure it. This is called **setting the reference**:
+
+1. Connect the source to the meter with a short test jumper.
+2. Tell the meter that this reading is zero (set reference).
+3. Now put the link between the jumper and the meter. The meter will show the loss of the link in dB.
+
+An instrument that does this from both ends together is called an **OLTS (optical loss test set)**.
 
 
 <figure>
@@ -31,26 +39,41 @@ The source does not produce a perfectly known power, so the test starts by measu
   <figcaption>Light Source and Power Meter Test for Fiber Links</figcaption>
 </figure>
 
-## The procedure
+## Test procedure step by step
 
-1. Inspect and clean every connector that will be mated, including those on your test jumpers.
-2. Turn the source on and let it stabilise; set the same wavelength on source and meter.
-3. Connect source to meter through one test jumper and set the reference to zero.
-4. Leave that jumper attached to the source until the whole test is done.
-5. Connect the jumper to the link under test, and the meter to the far end with a second jumper.
-6. Record the loss at each required wavelength, typically 1310 nm and 1550 nm, and in both directions if the specification asks.
-7. Compare each result to the link loss budget and flag anything close to the limit.
+1. Inspect and clean every connector that will be connected, including your own test jumpers.
+2. Switch on the source and wait a few minutes so it becomes stable. Set the **same wavelength** on the source and the meter.
+3. Connect the source to the meter with one test jumper and set the reference to zero.
+4. **Do not remove that jumper from the source** until the full test is finished.
+5. Connect the jumper to the link. At the far end, connect the meter with a second jumper.
+6. Note the loss at each required wavelength, usually 1310 nm and 1550 nm. Test in both directions if the specification asks for it.
+7. Compare each result with the loss budget. Mark any fiber that is close to the limit.
 
-## Why the one-jumper reference matters
+## Why the one-jumper reference is used
 
-This is the one-jumper reference method, and it is preferred for a reason. The reference is taken with a single connection, so when the link is inserted, both of its end connectors are included in the measured loss. Two- and three-jumper references quietly remove one or both end connectors from the result, making a link look better than it is. The operator's acceptance document usually names the method, and results are not comparable if you pick a different one.
+The method above is called the **one-jumper reference method**. It is preferred for a good reason:
 
-## Mistakes I see on real test sheets
+- The reference is taken with only one connection.
+- So when the link is added, **both end connectors of the link** are included in the reading.
 
-Wrong wavelength on one instrument is the classic; the meter reads a number either way, so nobody notices. Mating an angled physical contact (APC, green) connector to an ultra physical contact (UPC, blue) one produces a large loss and can damage both end faces. Recording dBm instead of dB happens when a technician forgets to reference. Comparing the 1550 nm result against the 1310 nm limit is a desk error rather than a field one.
+Two-jumper and three-jumper reference methods remove one or both end connectors from the result. The link then looks better than it really is. The operator's acceptance document usually says which method to use. If you use a different method, your results cannot be compared.
 
-In the United States a simpler variant is common for drops: a single power reading at the customer's optical network terminal (ONT) against a threshold. In India I have seen the same on high-volume rollouts. It is quick, but no substitute for a referenced insertion loss test on feeder and distribution sections.
+## Common mistakes on test sheets
 
-## Final thoughts
+1. **Wrong wavelength on one instrument.** The meter still shows a number, so nobody notices.
+2. **Connecting APC (green) to UPC (blue).** This gives high loss and can damage both end faces.
+3. **Writing dBm instead of dB.** This happens when the technician forgets to set the reference. dBm is a power level, dB is a loss.
+4. **Comparing the 1550 nm result with the 1310 nm limit.** This is an office mistake, not a field mistake.
 
-The power meter test is boring, and that is its strength: it answers the one question that matters with no interpretation required. Which do you trust more for sign-off, the OTDR trace or the power meter, and why?
+## Quick test at the customer end
+
+For drop cables, many operators in the US and in India use a simpler check: one power reading in dBm at the customer's ONT (optical network terminal), compared with a minimum level. It is fast and good for high-volume work. But it is not a replacement for a proper referenced insertion loss test on feeder and distribution cables.
+
+## Summary
+
+- The LSPM test puts known light in one end and measures what comes out of the other end.
+- Always set a reference first, and do not disturb the source jumper after that.
+- The one-jumper reference method includes both end connectors, so it gives the true loss.
+- Use the same wavelength on both instruments, and test at 1310 nm and 1550 nm.
+- Do not mix dB and dBm, and do not connect APC to UPC.
+- OTDR finds where the problems are. The power meter confirms the real loss.
