@@ -16,44 +16,71 @@ header:
 queue_number: 39
 ---
 
-Look up at a pole on a fiber route and you may spot a black cylinder strapped to the strand, a little larger than a thermos. Look into a pit on the footpath and you will see its cousin on a bracket with cables looping around it. These are splice closures, and every outdoor fusion splice lives inside one.
+In this post I will explain splice closures and splice trays. Every outdoor fusion splice is kept inside a closure. You see them hanging on the strand between poles, and you see them on brackets inside pits and chambers on the footpath.
 
-In my experience, closures are where good splicing is either preserved for decades or ruined in one wet winter. The splice is tiny; the box around it is what the network depends on.
+The splice itself is very small. The closure around it is what protects it for 20 or 25 years. In my experience, a good splice can be spoiled in one rainy season if the closure is not closed properly.
 
-## What a closure has to do
+## What a closure must do
 
-A closure has four jobs. It keeps water and dirt away from bare fiber. It clamps the cable sheath so no pulling force reaches the glass. It bonds and grounds any metallic armor or strength member. And it organizes the fibers so a technician can find one splice years later without disturbing the rest.
+A splice closure has four main jobs:
 
-## Dome vs inline
+1. **Keep water and dust out.** Bare fiber must never get wet.
+2. **Hold the cable sheath tightly.** Any pull on the cable must go to the closure body, not to the glass.
+3. **Bond and earth the metal parts.** If the cable has steel armour or a metal strength member, it must be connected to earthing.
+4. **Keep fibers in order.** A technician should be able to find one splice after five years without disturbing the other splices.
 
-The two main families are named for how the cables enter.
+## Dome closure and inline closure
 
-| Feature | Dome closure | Inline closure |
+There are two main types. The name comes from how the cables enter.
+
+| Point | Dome closure | Inline closure |
 | --- | --- | --- |
-| Shape | Vertical cylinder, removable dome | Horizontal, splits lengthwise |
-| Cable entry | All cables through one base | Cables enter both ends |
-| Typical location | Pits, handholes, manholes, pole mount | Aerial strand, direct burial, cabinets |
-| Re-entry | Lift the dome | Open the lid |
-| Branching | Easy, many base ports | Limited by end ports |
+| Shape | Standing cylinder with a cover (dome) on top | Long box lying flat, opens along its length |
+| Cable entry | All cables enter from one base | Cables enter from both ends |
+| Common place | Pits, handholes, manholes, pole mounting | On aerial strand, direct burial, cabinets |
+| How to open | Remove the dome | Open the top half |
+| Adding branches | Easy, the base has many ports | Limited, only the end ports |
 
-A dome closure is the usual choice underground. Every cable comes through a sealed base and the trays stack upward inside the dome. Adding a branch later means opening one more port, which is why domes are common at branch points in the US, in Australian pits and in Indian chambers alike.
+**Dome closure.** All cables come in through one sealed base. The trays stand one above the other inside the dome. If you need a new branch later, you open one more port in the base. That is why dome closures are used at most branch points underground, in India, the US and Australia.
 
-An inline closure suits a cable passing straight through, such as a reel-end joint on an aerial span. The cable enters one end and leaves the other, so the closure hangs on the strand with little extra slack, which is why aerial networks in the US and India use them widely.
+**Inline closure.** This is good when the cable goes straight through, for example a joint at the end of a drum on an aerial route. The cable comes in from one end and goes out from the other end. The closure hangs on the strand and needs less extra slack.
 
-## Trays and how fibers are organized
+## Splice trays
 
-Inside either type, the work happens on trays. A tray is a flat plastic plate with a holder for twelve or twenty-four splice sleeves and a routing path that keeps every fiber above its minimum bend radius. Trays stack on a hinge so each lifts away to expose the one beneath.
+The real work is done on the trays. A splice tray is a flat plastic plate. It has:
 
-Most crews put one buffer tube, or one ribbon, per tray, in color order from the bottom up. Incoming fibers are routed in on one side, spliced in the holder and routed out to the outgoing tube on the other. A good splicer leaves a loop of slack so the splice can be remade later.
+- a holder for 12 or 24 splice sleeves (protectors), and
+- a path for routing fibers, so no fiber is bent below its minimum bend radius.
 
-Not every tube is cut. A tube that does not branch here is passed through uncut and stored in the basket at the base. That is an express tube, and it saves twelve splices and twelve small losses at every closure it passes.
+Trays are fixed on a hinge. You can lift one tray to reach the tray below it.
 
-## Sealing
+Most teams follow these simple rules:
 
-Ports are sealed with heat-shrink sleeves, compression grommets or gel blocks. Heat-shrink is reliable but needs a torch and skill; gel seals are quicker to re-enter. The seal is the part most likely to fail if rushed, so it deserves inspection time.
+1. Put one buffer tube (or one ribbon) on one tray.
+2. Fill trays in colour order, from bottom to top.
+3. Bring incoming fibers in from one side, splice them in the holder, and take them out to the outgoing tube on the other side.
+4. Leave a small loop of extra fiber on the tray, so the splice can be redone later.
 
-## Final thoughts
+## Express tubes
 
-A closure is a small building for glass. Choose the shape for the cable path, size it for the trays you will need in ten years, and treat the seal as the most important splice of all.
+Not every tube is cut at every closure. If a tube does not need to branch at this point, we leave it uncut and coil it in the storage basket at the bottom. This is called an **express tube**.
 
-Do you prefer dome or inline closures on your routes, and what drove that choice?
+An express tube saves 12 splices at that closure. That also means 12 fewer small losses on the link.
+
+## Sealing the closure
+
+The cable ports are sealed with one of these:
+
+- **Heat-shrink sleeves.** Very reliable, but you need a torch and some skill.
+- **Compression grommets.** Rubber parts tightened around the cable.
+- **Gel seals.** Quick to open and close again.
+
+The seal is the part that fails most often when the work is rushed. Always spend time to check it before you close the pit or leave the pole.
+
+## Summary
+
+- A closure protects splices from water, pulling force and damage, and keeps fibers in order.
+- Dome closures suit pits and branch points. Inline closures suit straight-through joints on aerial routes.
+- Use one tube per tray, in colour order, with a little slack left for future work.
+- Do not cut tubes that do not branch. Store them as express tubes.
+- Choose a closure size for the trays you will need in 10 years, and check the seal carefully.

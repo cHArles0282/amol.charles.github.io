@@ -16,42 +16,71 @@ header:
 queue_number: 40
 ---
 
-Look behind the small white box on a wall where fiber enters a home and you will find a thin yellow cord with a green plug. In the office data room down the road, the same yellow cord ends in a blue plug half the size. Both carry single-mode fiber, yet plugging one into the other is one of the quickest ways to ruin a link.
+In this post I will explain the common fiber connectors (SC, LC and MPO) and the difference between UPC and APC polish. This is basic knowledge, but connector mistakes cause a lot of unexplained loss in the field.
 
-In my experience, connector mistakes cause more mysterious loss than bad splices, because connectors look alike and dirt and polish type are invisible until you test.
+In my experience, more problems come from connectors than from bad splices. Connectors look similar to each other, and dirt or the wrong polish type cannot be seen with the eye. You find out only when you test.
 
-## The common connector bodies
+## How a connector works
 
-A connector holds the fiber end in a ceramic ferrule and presses two ferrules face to face inside an adapter. Three bodies cover most of what you will meet.
+A connector holds the fiber end inside a small ceramic tube called a **ferrule**. Inside an adapter, two ferrules are pressed face to face, so the two fiber cores line up and light can pass.
 
-| Connector | Ferrule size | Latch | Where you see it |
+## The three common connector types
+
+| Connector | Ferrule size | Locking | Where you see it |
 | --- | --- | --- | --- |
-| SC | 2.5 mm | Push-pull | FTTH terminals, ONTs, outside plant panels |
-| LC | 1.25 mm | Small clip, like a phone plug | Transceivers, high-density patch panels |
-| MPO | Flat multi-fiber ferrule | Push-pull with key | 12 or 24 fiber ribbon links, data centers |
+| SC | 2.5 mm | Push and pull | FTTH terminals, ONTs, outdoor panels |
+| LC | 1.25 mm | Small clip, like a phone jack | SFP transceivers, high-density patch panels |
+| MPO | One flat ferrule with many fibers | Push and pull, with a key | 12 or 24 fiber ribbon links, data centres |
 
-SC, the subscriber connector, is square and sturdy, which suits field terminals and customer equipment. LC, the Lucent connector, has half the ferrule diameter, so twice as many fit on a panel, which is why it dominates equipment racks. MPO, the multi-fiber push-on, holds a whole ribbon in one ferrule and is the standard for parallel optics and pre-terminated cabling. Older bayonet ST and screw-on FC types still appear on legacy equipment.
+- **SC (subscriber connector).** Square and strong. Good for field terminals and the customer's ONT (optical network terminal).
+- **LC (Lucent connector).** The ferrule is half the size of SC, so double the number of ports fit on one panel. That is why LC is used on most equipment racks and SFP modules.
+- **MPO (multi-fiber push-on).** One ferrule holds a full ribbon of 12 or 24 fibers. It is used for parallel optics and ready-made (pre-terminated) cabling.
+
+You may still see older **ST** (twist lock) and **FC** (screw type) connectors on old equipment.
 
 ## UPC and APC polish
 
-The ferrule end face is polished so the two fiber cores touch directly, which is called physical contact. Two polishes are in common use.
+The end of the ferrule is polished so the two fiber cores touch each other directly. This is called physical contact. There are two common polish types.
 
-Ultra physical contact (UPC) is a slightly domed, flat-facing polish. It gives low loss, but any light reflected at the junction travels straight back toward the source. UPC connectors are blue on single-mode.
+**UPC (ultra physical contact)**
+- The end face is flat, with a very small curve.
+- Loss is low, but light that reflects at the joint goes straight back toward the laser.
+- On single-mode fiber, UPC connectors are **blue**.
 
-Angled physical contact (APC) polishes the face at an angle of 8 degrees. Reflected light is sent into the cladding and lost rather than bouncing back down the core. APC connectors are green on single-mode. Return loss, which measures how little light comes back, is typically 50 dB or better for UPC and 60 dB or better for APC.
+**APC (angled physical contact)**
+- The end face is polished at an angle of **8 degrees**.
+- Reflected light goes into the cladding and is lost. It does not go back down the core.
+- On single-mode fiber, APC connectors are **green**.
 
-## Why the green ones matter
+**Return loss** tells us how little light comes back from the joint. A higher number is better.
 
-Reflections hurt some systems more than others. Passive optical networks (PON) that deliver fiber to the home carry downstream signals, and in some designs an analog video wavelength, over long unamplified links. Back-reflections into the laser cause noise and, in analog video, visible interference. That is why FTTH networks in the US, Australia and India use green APC connectors from the central office to the customer. One blue UPC plug in that chain can wreck return loss for every customer behind it.
+| Polish | Typical return loss |
+| --- | --- |
+| UPC | 50 dB or better |
+| APC | 60 dB or better |
 
-Never mate APC to UPC. The angled face meets the flat face at a corner, leaving an air gap that causes high loss and can chip the ferrule. Adapters are color coded to help, but a determined person can still force them.
+## Why FTTH uses green APC connectors
 
-## Cleaning and inspection
+Some systems are more sensitive to reflection than others. A PON (passive optical network) for FTTH has long links with no amplifier. Some PON designs also carry an analog video signal (RF video overlay). Light reflected back into the laser creates noise, and in analog video it shows as disturbance on the TV picture.
 
-A fiber core is far smaller than a grain of sand, and a speck of dust blocks a surprising amount of light. Inspect with a scope before every mating, clean with a click cleaner or lint-free wipe, and inspect again. Most "bad connectors" I have seen were dirty connectors.
+That is why FTTH networks in India, the US and Australia use green APC connectors from the OLT side right up to the customer. If even one blue UPC connector is in that path, it can spoil the return loss for every customer behind it.
 
-## Final thoughts
+**Never connect APC to UPC.** The angled face meets the flat face only at one edge. This leaves an air gap, which gives high loss and can even damage the ferrule. Adapters are colour coded to stop this, but people still force them.
 
-Learn the three bodies, remember blue is UPC and green is APC, and treat the end face like a lens. Those habits prevent most connector problems.
+## Clean and inspect every time
 
-Which connector mix-up have you seen most often in the field, and how did it get caught?
+The fiber core is smaller than a grain of sand. Even one small dust particle can block a lot of light. Follow these steps every time you connect:
+
+1. Inspect the end face with a fiber scope.
+2. Clean it with a click cleaner or a lint-free wipe.
+3. Inspect again before you plug it in.
+
+Most "bad connectors" I have seen were only dirty connectors.
+
+## Summary
+
+- SC is big and strong (field and ONT). LC is small (equipment and dense panels). MPO carries 12 or 24 fibers in one ferrule.
+- Blue means UPC. Green means APC with an 8 degree angle.
+- FTTH networks use APC because reflection disturbs PON lasers and RF video.
+- Never mate APC with UPC.
+- Inspect, clean and inspect again before every connection.

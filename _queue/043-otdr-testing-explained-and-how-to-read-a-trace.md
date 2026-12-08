@@ -17,15 +17,18 @@ header:
 queue_number: 43
 ---
 
-It is nearly midnight in a splice van parked behind a cabinet. The only light is a screen showing a line that slopes gently downwards, with a few small steps and one tall spike near the right-hand side. The technician points at the spike: "That's your break, about four hundred metres past the last closure." To anyone new, it looks like a stock chart. To the technician, it is a map of the fiber.
+In this post I will explain OTDR testing and how to read an OTDR trace. OTDR means optical time domain reflectometer. Even if you never operate one yourself, as a designer or supervisor you will see OTDR reports every week, so it is good to know how to read them.
 
-That instrument is an optical time domain reflectometer, or OTDR, and reading its trace is a skill worth having even if you never operate one yourself.
+An OTDR trace looks like a line going slowly down, with some small steps and spikes. To a new person it looks like a share market chart. To an experienced technician, it is a map of the fiber. It shows where the splices, connectors and faults are, and how far away they are.
 
-## How an OTDR sees along the fiber
+## How an OTDR works
 
-An OTDR works like radar. It fires a short laser pulse into the fiber and listens. Two things come back. The first is Rayleigh backscatter, the faint glow of light scattered backwards by the glass itself, arriving continuously as the pulse travels. The second is Fresnel reflection, a sharper echo from anywhere the light meets an abrupt change in refractive index: a connector, a crack or the end of a broken fiber.
+An OTDR works like a radar. It sends a short laser pulse into the fiber and then listens for light coming back. Two types of light come back:
 
-The instrument converts the time of each echo into distance using the fiber's index of refraction (IOR). Enter the wrong IOR and every distance is wrong by the same proportion, a common source of arguments between test sheet and sheath markings.
+1. **Rayleigh backscatter.** The glass scatters a very small amount of light backwards all along the fiber. This comes back continuously as the pulse travels. It makes the sloping line on the trace.
+2. **Fresnel reflection.** A sharp reflection where the light meets a sudden change, such as a connector, a crack or the open end of a broken fiber. It makes a spike on the trace.
+
+The OTDR measures the time taken for each reflection and converts it into distance. For this it uses the fiber's **IOR (index of refraction)**. If the IOR setting is wrong, all distances will be wrong by the same percentage. This is a common reason why the OTDR distance does not match the meter marking on the cable sheath.
 
 
 <figure>
@@ -33,28 +36,57 @@ The instrument converts the time of each echo into distance using the fiber's in
   <figcaption>OTDR Testing Explained and How to Read a Trace</figcaption>
 </figure>
 
-## Reading the trace
+## How to read the trace
 
-| What you see | What it usually is |
-|---|---|
-| Steady downward slope | Normal fiber attenuation |
-| Small step down, no spike | Fusion splice or a bend |
-| Spike with a step down | Connector or mechanical splice |
-| Large spike then noise | End of fiber, or a break |
-| Step upwards (a gainer) | Splice between fibers with different backscatter |
+| What you see on the trace | What it usually means |
+| --- | --- |
+| Steady downward slope | Normal fiber loss |
+| Small step down, no spike | Fusion splice, or a bend |
+| Spike and a step down | Connector or mechanical splice |
+| Big spike, then only noise | End of the fiber, or a break |
+| Step going up (called a "gainer") | Splice between two fibers with different backscatter |
 
-The slope gives attenuation per kilometre. A bend looks like a splice, except that it is much worse at 1550 nm than at 1310 nm, which is why testing at two wavelengths is standard practice.
+- The **slope** tells you the loss per km.
+- A **bend** looks like a splice, but its loss is much higher at 1550 nm than at 1310 nm. This is why we test at two wavelengths.
+- A **gainer** is not real gain. Test from the other end too and take the average to get the true splice loss.
 
-## Settings that decide whether the result is real
+## Settings that matter
 
-Pulse width is the main trade-off. A short pulse resolves events close together but cannot reach far. A long pulse reaches further but blurs nearby events into one. Related are dead zones, the short stretch after any reflection where the OTDR is blinded and cannot see a second event.
+**Pulse width** is the main setting.
 
-That is why launch and receive cables matter. A launch cable of a few hundred metres between the OTDR and the link moves the instrument's own dead zone out of the way so the first connector of the real link can be measured. A receive cable does the same for the last one. Skipping them is the most common reason a report looks fine but misses both end connectors.
+| Pulse width | Good for | Problem |
+| --- | --- | --- |
+| Short pulse | Seeing events that are close together | Cannot see very far |
+| Long pulse | Testing long distances | Events close together merge into one |
 
-## Where the OTDR fits
+**Dead zone.** Just after any reflection, the OTDR is "blind" for a short distance and cannot see another event there.
 
-An OTDR measures from one end and infers loss from backscatter. It is superb for locating events, but it does not measure how much light actually reaches the far end. For that, a light source and power meter test is still required. In my experience the deliverables differ more by operator than by country: in the United States, India and Australia alike, a typical acceptance package includes traces at two wavelengths plus a power meter result, with bidirectional traces on backbone routes.
+## Launch and receive cables
 
-## Final thoughts
+Because of the dead zone, we use extra cables at both ends:
 
-An OTDR trace is a story told in distance and decibels, and once you can read it, a fault that would take a day to find by guesswork takes an hour. What was the first trace feature that fooled you, and how did you learn to recognise it?
+- A **launch cable** of a few hundred metres goes between the OTDR and the link. It moves the OTDR's own dead zone away, so the first connector of the real link can be measured.
+- A **receive cable** at the far end does the same for the last connector.
+
+If you skip these cables, the report may look fine, but it does not measure the two end connectors. This is one of the most common mistakes.
+
+## What the OTDR cannot do
+
+An OTDR tests from one end and calculates loss from backscatter. It is excellent for finding where events are. But it does not measure how much light actually reaches the far end. For that you still need a light source and power meter test (Day 44).
+
+A typical acceptance package, in India, the US or Australia, includes:
+
+- OTDR traces at two wavelengths (1310 and 1550 nm)
+- a power meter result for each fiber
+- bidirectional (both ends) OTDR traces on backbone routes
+
+The exact list depends on the operator's specification.
+
+## Summary
+
+- An OTDR sends a pulse and reads the light that comes back, to make a map of the fiber.
+- Slope = fiber loss. Small step = splice or bend. Spike = connector or break.
+- A bend is much worse at 1550 nm than at 1310 nm.
+- Set the correct IOR, or all distances will be wrong.
+- Choose pulse width carefully, and always use launch and receive cables.
+- The OTDR finds faults. The power meter confirms the real end-to-end loss.
