@@ -16,38 +16,47 @@ header:
 queue_number: 34
 ---
 
-The first time you strip a fiber cable it feels like peeling an onion with a knife you are afraid to use. Score the black jacket, pull the ripcord, and out come layers of yarn, tape, a stiff rod down the middle and a bundle of colored tubes that look far too fragile to carry a city's internet. Each layer is there for a reason.
+When you strip a fiber cable for the first time, you find many layers: the black jacket, yarn, tape, a hard rod in the middle and a bundle of coloured tubes. Each layer has a purpose. On projects I have worked on, most cable damage happens because someone did not respect one of these layers, usually the strength member or the bend radius. In this post I will explain each layer, from outside to inside.
 
-On projects I have worked on, most cable damage traces back to someone not respecting one of these layers, usually the strength member or the bend radius.
+## From outside to inside
 
-## From the outside in
+This is the order in a normal loose tube outdoor cable:
 
-This is the order you meet them in a typical loose tube outside plant cable.
+1. **Outer jacket.** Usually black polyethylene. It protects against sunlight and moisture. It has printed length marks, so the team can record the cable length at each closure.
+2. **Ripcord.** A thin, strong thread under the jacket. When you pull it, the jacket opens cleanly without a blade touching the tubes.
+3. **Armour (if present).** A corrugated steel tape that protects against crushing and rats. It must be bonded and earthed at closures.
+4. **Water-blocking layer.** Either swelling tape and yarn (dry cable) or gel (gel-filled cable). If water enters through a cut, the material swells and stops the water moving along the cable.
+5. **Strength yarn.** Aramid fibers that take the pulling tension during installation, so the glass never takes the load.
+6. **Buffer tubes.** Small plastic tubes in the standard 12-colour order. Each tube holds up to 12 coated fibers. Empty positions are filled with solid filler rods so the cable stays round.
+7. **Central strength member.** A glass-reinforced plastic (FRP) rod or steel wire in the centre. It stops the cable from bending too much and from shrinking in cold weather. Non-metallic designs are preferred near power lines.
 
-1. Outer jacket. Usually black polyethylene, which resists sunlight and moisture. Printed length marks let crews record footage at each closure.
-2. Ripcord. A thin, strong thread under the jacket. Pull it and the jacket splits cleanly without a blade touching the tubes.
-3. Armor, if present. A corrugated steel tape for crush and rodent protection. It must be bonded and grounded at closures.
-4. Water-blocking layer. Either swellable tape and yarn (a dry cable) or gel (a flooded cable). If water enters a cut, the blocking swells and stops it travelling along the core.
-5. Strength yarn. Aramid fibers that take the pulling tension during installation so the glass never does.
-6. Buffer tubes. Small plastic tubes, colored in the standard twelve-color sequence, each holding up to twelve coated fibers. Unused positions are filled with solid filler rods so the core stays round.
-7. Central strength member. A glass-reinforced plastic rod or steel wire at the center that resists bending and cold-weather contraction. All-dielectric designs are preferred near power lines.
+## The fibers
 
-## The fibers themselves
+Inside each tube, the fibers are very small.
 
-Inside each tube the fibers are tiny. The glass core and cladding together measure 125 microns, roughly the width of a coarse human hair, and a soft acrylate coating brings each fiber to about 250 microns. The coating is colored to identify the fiber. Gel or dry powder inside the tube keeps water away from the glass, and that is why every splice begins with a cleaning wipe.
+- The glass core and cladding together are **125 microns**, about the width of a thick human hair.
+- A soft acrylate coating makes each fiber about **250 microns**.
+- The coating is coloured to identify the fiber.
 
-## Fiber counts and what they mean
+Gel or dry powder inside the tube keeps water away from the glass. That is why every splice starts with cleaning.
 
-Cables are built in multiples of twelve. Common counts in the field are 12, 24, 48, 72, 96, 144 and 288. Feeder and backbone routes go higher, and ribbon construction pushes well past a thousand fibers in a single sheath.
+## Fiber counts
 
-A distribution cable serving a neighborhood might need only 24 or 48 fibers, while the feeder behind it may need 288 or more. In the US it is common to install more fibers than the immediate need to avoid a second dig. In India and Australia the same logic applies, though duct space and budget often push designs toward tighter counts.
+Cables are made in multiples of 12. Common counts at site are 12, 24, 48, 72, 96, 144 and 288. Feeder and backbone routes use higher counts. Ribbon cables can carry more than a thousand fibers in one cable.
 
-## Handling rules that follow from the construction
+A distribution cable for a small area may need only 24 or 48 fibers. The feeder cable behind it may need 288 or more.
 
-The construction explains the field rules. Pull on the strength member, never on the tubes. Keep the cable above its minimum bend radius, usually quoted as a multiple of cable diameter. Seal cut ends on gel-filled cables, since an open end invites water. Ground the armor if there is any.
+In the US, it is common to install more fibers than needed today, to avoid digging again later. In India and Australia the same logic applies, but duct space and budget often push designs to lower counts.
 
-## Final thoughts
+## Handling rules
 
-A fiber cable is mostly protection. The glass is a small fraction of the cross-section, and everything around it exists to keep tension, water, rodents and bends away. Once you can name the layers, the data sheet stops looking like a parts list and starts reading like a set of promises.
+The construction explains the site rules:
 
-Which layer of a fiber cable surprised you most the first time you stripped one?
+- Pull on the strength member, never on the tubes.
+- Keep the cable above its minimum bend radius. This is usually given as a multiple of the cable diameter.
+- Seal the cut ends of gel-filled cables. An open end lets water in.
+- Earth the armour, if there is armour.
+
+## Summary
+
+A fiber cable is mostly protection. The glass is a very small part of the cable. Everything around it is there to keep away tension, water, rats and sharp bends. Once you know the layers, the data sheet becomes much easier to understand.

@@ -16,51 +16,69 @@ header:
 queue_number: 33
 ---
 
-Open any splice closure and the first thing you notice is color. Twelve tubes fan out from the cable, each a different shade, and inside each tube are twelve hair-thin fibers in the same twelve shades again. A splicer can pick fiber number 87 out of a 144-count cable in seconds without a label, because the color sequence is fixed and everyone learns it early.
+When you open a splice closure, the first thing you see is colour. Twelve tubes come out of the cable, each a different colour. Inside each tube are twelve thin fibers in the same twelve colours again. A splicer can find fiber number 87 in a 144-fiber cable in a few seconds without any label, because the colour order is fixed.
 
-In my experience it is the single most useful thing a new designer can memorize. Splice diagrams, test reports and as-built records all assume you know it.
+In my experience, this is the most useful thing a new designer can memorise. Splice diagrams, test reports and as-built records all expect you to know it. In this post I will explain the colour code and how to find any fiber by its number.
 
-## The twelve colors
+## The twelve colours
 
-The sequence comes from TIA-598, the Telecommunications Industry Association standard for optical fiber color coding used across North America. The order is the same for individual fibers and for buffer tubes.
+This order comes from TIA-598, the North American standard for fiber colour coding. The same order is used for fibers and for tubes.
 
-| Position | Color |
-| --- | --- |
+| Position | Colour |
+|---|---|
 | 1 | Blue |
 | 2 | Orange |
 | 3 | Green |
 | 4 | Brown |
-| 5 | Slate |
+| 5 | Slate (grey) |
 | 6 | White |
 | 7 | Red |
 | 8 | Black |
 | 9 | Yellow |
 | 10 | Violet |
-| 11 | Rose |
+| 11 | Rose (light pink) |
 | 12 | Aqua |
 
-Most technicians learn it with a mnemonic such as "Big Orange Gorillas Bite Small White Rabbits But Yellow Violets Really Attract." Any phrase works as long as the first letters stay in order. Slate is just a grey and rose is a pale pink, which trips people up in poor light.
+Most technicians remember it with a sentence, for example: "**B**ig **O**range **G**orillas **B**ite **S**mall **W**hite **R**abbits **B**ut **Y**ellow **V**iolets **R**eally **A**ttract." Any sentence is OK, as long as the first letters stay in order.
 
-## Finding a fiber by number
+Slate is just grey, and rose is a light pink. These two confuse people in low light.
 
-Fibers are numbered in the order of tube color first, then fiber color. Tube 1 is blue and holds fibers 1 to 12. Tube 2 is orange and holds fibers 13 to 24, and so on. To find any fiber, subtract one from its number and divide by twelve. The quotient plus one is the tube, and the remainder plus one is the fiber position.
+## How to find a fiber by its number
 
-Fiber 87, for example, gives 86 divided by 12, which is 7 with a remainder of 2. Tube 7 plus 1 is tube 8, black. Position 2 plus 1 is the third color, green. So fiber 87 is green in the black tube.
+Fibers are numbered by tube colour first, then fiber colour.
 
-Cables with more than twelve tubes repeat the sequence with a marking, usually a black dashed stripe or ring on tubes 13 to 24. Fibers above twelve inside a single tube, which happens in 24-fiber tubes, are marked the same way.
+- Tube 1 is blue and has fibers 1 to 12.
+- Tube 2 is orange and has fibers 13 to 24.
+- And so on.
 
-## Ribbons and tubes with more than twelve fibers
+To find any fiber:
 
-In ribbon cable, each ribbon of twelve fibers follows the same color order from edge to edge. The ribbon itself carries a printed number or a color stripe to identify which ribbon it is. The same rule applies: ribbon number first, then fiber color within the ribbon.
+1. Subtract 1 from the fiber number.
+2. Divide by 12.
+3. Tube = quotient + 1.
+4. Fiber position = remainder + 1.
 
-## Where practice differs
+**Example: fiber 87.**
 
-TIA-598 is a North American standard, but the twelve color order has been adopted far beyond it and is common in Australia and much of Asia. It is not universal. Some European and Indian manufacturers ship cables with a different sequence, for example starting with red or placing the colors in a different order. On any project where I am not certain, I treat the cable data sheet as the only valid reference.
+- 87 − 1 = 86.
+- 86 ÷ 12 = 7, remainder 2.
+- Tube = 7 + 1 = 8, which is **black**.
+- Fiber = 2 + 1 = 3, which is **green**.
 
-The same colors also appear on connector bodies and cable jackets, but with different meanings. A yellow jacket means single-mode fiber, not fiber number nine.
+So fiber 87 is the green fiber in the black tube.
 
-## Final thoughts
+Cables with more than 12 tubes repeat the same colours with a mark, normally a black dashed stripe or ring on tubes 13 to 24. Tubes with 24 fibers mark fibers 13 to 24 in the same way.
 
-The color code is one of those things that looks trivial on paper and saves hours in the field. Learn the twelve colors, practice the tube-and-remainder arithmetic, and always confirm the sequence for cables from outside North America.
+## Ribbon cables
 
-What mnemonic did you learn for the fiber color order, and does it still work for you?
+In ribbon cable, each ribbon of 12 fibers follows the same colour order from one edge to the other. The ribbon itself has a printed number or a colour stripe to show which ribbon it is. The rule is the same: ribbon number first, then fiber colour inside the ribbon.
+
+## Where practice is different
+
+TIA-598 is a North American standard. The same 12-colour order is also common in Australia and much of Asia. But it is not used everywhere. Some European and Indian manufacturers supply cables with a different order, for example starting with red. On any project where I am not sure, I treat the cable data sheet as the only correct reference.
+
+The same colours are also used on connectors and cable jackets, but with a different meaning. A yellow jacket means single-mode fiber, not fiber number 9.
+
+## Summary
+
+The colour code looks simple on paper, but it saves hours at site. Learn the 12 colours, practise the tube and remainder calculation, and always confirm the colour order for cables from outside North America.
