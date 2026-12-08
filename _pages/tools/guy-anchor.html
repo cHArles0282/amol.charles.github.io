@@ -1,0 +1,67 @@
+---
+title: "Down Guy and Anchor Pull Calculator"
+permalink: /tools/guy-anchor/
+layout: ac-tool
+description: "Find the guy wire tension, anchor pull and extra down load on the pole for a dead-end or a line angle, then check which guy strand size is strong enough."
+related_days: [18, 20]
+---
+<div class="tools-panel" data-calc="guy">
+  <div class="tools-header">
+    <strong class="display-font">Down guy · anchor · strand</strong>
+    <div class="choice-grid" data-pills="guy-line">
+      <button type="button" class="choice-pill active" data-value="deadend">Dead-end</button>
+      <button type="button" class="choice-pill" data-value="angle">Line angle (corner)</button>
+    </div>
+  </div>
+  <div class="tools-grid">
+    <div class="tools-inputs">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="force-unit">Force unit</label>
+          <select id="force-unit" class="calc-select"><option value="lbf">lbf</option><option value="kN">kN</option><option value="kgf">kgf</option></select></div>
+        <div class="calc-field"><label for="length-unit">Length unit</label>
+          <select id="length-unit" class="calc-select"><option value="ft">ft</option><option value="m">m</option></select></div>
+      </div>
+      <div id="guy-angle-wrap" hidden>
+        <div class="calc-field"><label for="guy-angle">Line deflection angle (degrees)</label><input id="guy-angle" class="calc-input" type="number" min="0" max="180" step="any" value="30"></div>
+      </div>
+      <div>
+        <span class="field-label">Cables on the pole (tension in <span data-fu></span>, height in <span data-lu></span>)</span>
+        <div id="guy-rows" class="calc-rows"></div>
+        <button type="button" id="guy-add" class="btn-secondary btn-sm calc-add" style="margin-top:8px">+ Add cable</button>
+      </div>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="guy-height">Guy attachment height (<span data-lu></span>)</label><input id="guy-height" class="calc-input" type="number" min="0" step="any" value="22"></div>
+        <div class="calc-field"><label for="guy-lead">Lead: pole to anchor (<span data-lu></span>)</label><input id="guy-lead" class="calc-input" type="number" min="0" step="any" value="22"></div>
+        <div class="calc-field"><label for="guy-allow">Allowed % of strand breaking strength</label><input id="guy-allow" class="calc-input" type="number" min="1" max="100" step="any" value="50"></div>
+      </div>
+      <ul id="guy-errors" class="calc-errors" hidden></ul>
+    </div>
+    <div class="tools-output">
+      <div class="spec-card">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">GUY WIRE TENSION</span>
+        <div id="guy-result" class="calc-big">–</div>
+        <div id="guy-result-alt" class="calc-sub"></div>
+        <div style="margin-top:10px"><span id="guy-status" class="calc-status" hidden></span></div>
+        <div id="guy-details" class="spec-grid"></div>
+      </div>
+      <div class="spec-card">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">GUY STRAND CHECK</span>
+        <div id="guy-strand" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="calc-method">
+  <h2>How it works</h2>
+  <p><strong>1. Side load from each cable.</strong> At a dead-end, the full cable tension pulls the pole. At a corner, the pull is from both sides of the bend:</p>
+  <span class="calc-formula">Dead-end:   side load = T
+Line angle: side load = 2 × T × sin(angle ÷ 2)</span>
+  <p><strong>2. Moment at ground line.</strong> Each side load is multiplied by its height and added. The guy must balance this moment:</p>
+  <span class="calc-formula">Guy horizontal force = Σ(side load × cable height) ÷ guy height</span>
+  <p><strong>3. Guy tension and anchor pull.</strong> The guy is at an angle, so it carries more than the horizontal force:</p>
+  <span class="calc-formula">Guy tension = horizontal force × √(guy height² + lead²) ÷ lead
+Down load on pole = horizontal force × guy height ÷ lead</span>
+  <p>This is the standard hand method. It assumes the guy takes all the load and the pole takes none in bending, which is on the safe side. When the lead equals the height (1:1, 45°), guy tension is 1.414 × the horizontal force. A shorter lead makes the guy tension and the pole down load go up quickly.</p>
+  <p><strong>Strand check.</strong> Breaking strengths are the ASTM A475 minimums for Extra High Strength (EHS) galvanized strand. The "allowed %" is your design limit. Many utilities use 50% or less, but the pole owner's standard decides. In India and Australia the guy is usually called a stay wire.</p>
+</div>

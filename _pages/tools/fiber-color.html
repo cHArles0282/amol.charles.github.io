@@ -1,0 +1,56 @@
+---
+title: "Fiber Colour Code Finder (TIA-598)"
+permalink: /tools/fiber-color/
+layout: ac-tool
+description: "Type a fiber number and see its tube colour and fiber colour, or pick a tube and fiber colour to get the fiber number. Works for 12-fiber and 24-fiber tubes."
+related_days: [33, 34]
+---
+<div class="tools-panel" data-calc="color">
+  <div class="tools-header">
+    <strong class="display-font">TIA-598 colour code</strong>
+  </div>
+  <div class="tools-grid">
+    <div class="tools-inputs">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="fiber-no">Fiber number</label><input id="fiber-no" class="calc-input" type="number" min="1" step="1" value="87"></div>
+        <div class="calc-field"><label for="per-tube">Fibers per tube / ribbon</label>
+          <select id="per-tube" class="calc-select"><option value="12" selected>12</option><option value="24">24</option></select></div>
+      </div>
+      <ul id="color-errors" class="calc-errors" hidden></ul>
+      <div style="border-top:1px solid var(--border);padding-top:16px">
+        <span class="field-label">Reverse: colour to fiber number</span>
+        <div class="calc-fields">
+          <div class="calc-field"><label for="rv-tube">Tube</label><select id="rv-tube" class="calc-select"></select></div>
+          <div class="calc-field"><label for="rv-pos">Fiber in tube</label><select id="rv-pos" class="calc-select"></select></div>
+        </div>
+        <div id="rv-result" class="calc-big" style="font-size:1.4rem;margin-top:10px">–</div>
+      </div>
+    </div>
+    <div class="tools-output">
+      <div class="spec-card">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)">THIS FIBER IS</span>
+        <div id="color-result" class="calc-big" style="font-size:1.6rem;margin-top:6px">–</div>
+        <div id="color-details" class="spec-grid"></div>
+        <p id="color-warn" class="calc-sub" style="color:var(--amber)"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="calc-method">
+  <h2>How it works</h2>
+  <span class="calc-formula">Tube = whole part of ((fiber − 1) ÷ fibers per tube) + 1
+Fiber in tube = remainder of ((fiber − 1) ÷ fibers per tube) + 1
+Example: fiber 87 → 86 ÷ 12 = 7 remainder 2 → tube 8 (Black), fiber 3 (Green)</span>
+  <table>
+    <thead><tr><th>#</th><th>Colour</th><th>#</th><th>Colour</th><th>#</th><th>Colour</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Blue</td><td>5</td><td>Slate</td><td>9</td><td>Yellow</td></tr>
+      <tr><td>2</td><td>Orange</td><td>6</td><td>White</td><td>10</td><td>Violet</td></tr>
+      <tr><td>3</td><td>Green</td><td>7</td><td>Red</td><td>11</td><td>Rose</td></tr>
+      <tr><td>4</td><td>Brown</td><td>8</td><td>Black</td><td>12</td><td>Aqua</td></tr>
+    </tbody>
+  </table>
+  <p>Positions 13 to 24 use the same 12 colours with a black stripe or dash. Position 20 (black) gets a yellow stripe instead. Above position 24, TIA-598 leaves the marking to the manufacturer.</p>
+  <p>This is the North American TIA-598 order, also common in Australia and much of Asia. Some European and Indian cables use a different order, so always confirm with the cable data sheet before splicing.</p>
+</div>
