@@ -17,16 +17,21 @@ header:
 queue_number: 37
 ---
 
-A storm takes down a tree, the tree takes down a cable, and a crew is on the road at two in the morning. One technician unpacks a fusion splicer and starts looking for a dry place to set it up. The other reaches for a small plastic sleeve that needs no power and no screen. Both are about to make a splice.
-
-In my experience, the choice between fusion and mechanical splicing is less about which is better and more about what the situation allows.
+There are two ways to join fibers: fusion splicing and mechanical splicing. Think of a cable cut at 2 AM after a storm. One technician sets up a fusion splicer and looks for a dry place to work. The other takes out a small plastic sleeve that needs no power. Both will make a splice. In my experience, the choice is less about which is better and more about what the situation allows. In this post I will compare both.
 
 ## How a fusion splice works
 
-A fusion splice melts two fiber ends together. The technician strips the coating, cleans the glass, cleaves each end to a flat face, and places the two ends in the splicer. The machine aligns the cores using cameras, then fires an electric arc between two electrodes. The glass softens and fuses into a single continuous strand. A heat-shrink sleeve with a stiffening rod then protects the joint.
+A fusion splice melts two fiber ends together.
 
-The result is close to a perfect join. Typical loss is well under 0.1 dB, and reflection is so low it is hard to measure. On the outside plant networks I have worked on, in the US, Australia and India, permanent splices are fusion splices.
+1. Strip the coating.
+2. Clean the glass.
+3. Cleave each end to a flat face.
+4. Place both ends in the splicer.
+5. The machine aligns the cores using cameras.
+6. It fires an electric arc between two electrodes. The glass softens and joins into one continuous fiber.
+7. A heat-shrink sleeve with a stiff rod protects the joint.
 
+The result is almost a perfect joint. Loss is usually much less than 0.1 dB, and reflection is so low it is hard to measure. On the OSP networks I have worked on, in the US, Australia and India, all permanent splices are fusion splices.
 
 <figure>
   <img src="{{ "/assets/images/posts/037-fusion-vs-mechanical-splicing-pros-cons--diagram.jpg" | relative_url }}" alt="Diagram: Fusion vs Mechanical Splicing, Pros, Cons and When to Use Each">
@@ -35,31 +40,40 @@ The result is close to a perfect join. Typical loss is well under 0.1 dB, and re
 
 ## How a mechanical splice works
 
-A mechanical splice does not melt anything. The two cleaved fiber ends are pushed into a small housing that holds them end to end in a precision groove. A drop of index-matching gel fills the tiny gap between the faces so light crosses it without seeing a glass-to-air boundary. A clamp or cam locks the fibers in place.
+A mechanical splice does not melt anything.
 
-It takes a cleaver, a stripper and a steady hand, but no power and no splicer. Loss is higher than fusion, typically a few tenths of a dB, and reflection is also higher because the gel is not a perfect match for glass. Over years, the gel can degrade, which is why most operators treat mechanical splices as temporary.
+1. The two cleaved fiber ends are pushed into a small housing.
+2. The housing holds them end to end in a precise groove.
+3. A drop of index-matching gel fills the small gap between them, so the light crosses easily.
+4. A clamp locks the fibers in place.
 
-## Side by side
+You need a cleaver, a stripper and a steady hand, but no power and no splicer.
 
-| Factor | Fusion splice | Mechanical splice |
-| --- | --- | --- |
-| Typical loss | Well under 0.1 dB | A few tenths of a dB |
-| Reflection | Very low | Higher, gel dependent |
+Loss is higher than fusion, usually a few tenths of a dB. Reflection is also higher, because the gel does not match glass perfectly. Over the years, the gel can degrade. That is why most operators treat mechanical splices as temporary.
+
+## Comparison
+
+| | Fusion splice | Mechanical splice |
+|---|---|---|
+| Loss | Much less than 0.1 dB | A few tenths of a dB |
+| Reflection | Very low | Higher, depends on gel |
 | Equipment | Fusion splicer, cleaver, power | Cleaver and hand tools only |
-| Time per splice | Fast once set up | Fast with no setup |
-| Cost per splice | Low consumable, high machine cost | Higher consumable, no machine |
-| Lifespan | Permanent | Often treated as temporary |
+| Time per splice | Fast after setup | Fast, no setup |
+| Cost per splice | Low material cost, high machine cost | Higher material cost, no machine |
+| Life | Permanent | Often temporary |
 
-## Where each belongs
+## Where to use each one
 
-Fusion is the default for any splice that will stay in the ground, on a pole or in a cabinet. The upfront cost of the splicer is spread across thousands of splices, and the low loss keeps the optical budget healthy on long passive optical network (PON) links where every tenth of a dB counts.
+**Fusion** is the normal choice for any splice that will stay in the ground, on a pole or in a cabinet. The cost of the splicer is spread over thousands of splices. The low loss keeps the optical budget healthy on long PON links, where every 0.1 dB matters.
 
-Mechanical splices earn their place in three situations. The first is emergency restoration, where getting traffic back in minutes matters more than the last fraction of a dB. The second is small indoor jobs where carrying a splicer is impractical. The third is the field-installable connector, really a mechanical splice built into a connector body, now common at the customer end of a drop.
+**Mechanical** splices are useful in three cases:
 
-A restoration splice should be recorded and replaced with fusion when the route is properly repaired.
+1. **Emergency restoration.** Getting traffic back in minutes is more important than the last small part of a dB.
+2. **Small indoor jobs,** where carrying a splicer is not practical.
+3. **Field connectors.** These are really a mechanical splice inside a connector body. They are now common at the customer end of a drop cable.
 
-## Final thoughts
+A restoration splice should be recorded and replaced with a fusion splice when the route is properly repaired.
 
-Think of fusion as the standard and mechanical as the exception you plan for. Carry both, know the loss each one adds, and make sure the as-built records say which is where.
+## Summary
 
-Does your network allow mechanical splices anywhere permanently, or are they always a stopgap?
+Think of fusion as the standard, and mechanical as the exception you plan for. Carry both, know the loss each one adds, and make sure the as-built records show which type is where.

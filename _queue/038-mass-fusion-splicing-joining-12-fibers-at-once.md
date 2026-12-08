@@ -16,40 +16,53 @@ header:
 queue_number: 38
 ---
 
-Imagine a cable with 864 fibers arriving at a central office, and a crew with one week to splice it through. One fiber at a time, that is 864 strips, cleaves and arcs before any testing. Now imagine the same job twelve fibers at a time. That is mass fusion splicing, and it is the reason ribbon cable exists.
+Think of a cable with 864 fibers coming into a central office, and a team with one week to splice it. One fiber at a time, that is 864 strips, cleaves and splices before testing even starts. Now think of doing the same job 12 fibers at a time. That is mass fusion splicing, and it is the reason ribbon cable exists.
 
-On high-count routes I have been involved with, the splicing method is decided at the design stage, because the cable, closures and test plan all follow from it.
+On high-count routes I have worked on, the splicing method is decided at the design stage, because the cable, closures and test plan all depend on it. In this post I will explain how mass fusion splicing works and its pros and cons.
 
 ## What a ribbon is
 
-A ribbon is a group of twelve fibers, each still 250 microns in diameter, bonded side by side with a thin matrix coating into a flat strip. The fibers follow the standard color order edge to edge, and the ribbon carries a printed number or stripe. Stacked ribbons go into a central tube or individual buffer tubes, which is how a cable reaches 1,728 or 3,456 fibers in a sheath that fits a standard duct.
+A ribbon is a group of 12 fibers joined side by side into a flat strip with a thin coating.
 
-Newer rollable ribbon bonds the fibers only at intervals, so it rolls into a round bundle in the cable and flattens again at the splice.
+- Each fiber is still 250 microns in diameter.
+- The fibers follow the standard colour order from one edge to the other.
+- The ribbon has a printed number or stripe.
+
+Ribbons are stacked in a central tube or in separate tubes. This is how a cable can carry 1,728 or 3,456 fibers and still fit in a normal duct.
+
+Newer **rollable ribbon** joins the fibers only at some points. So it rolls into a round bundle inside the cable and becomes flat again at the splice.
 
 ## How a mass fusion splice is made
 
-The process mirrors a single-fiber splice, with tools that handle all twelve at once.
+The steps are the same as single-fiber splicing, but the tools handle all 12 fibers together:
 
-1. Strip the ribbon. A thermal stripper heats the matrix and coatings so they slide off together, leaving twelve bare fibers in a neat row.
-2. Clean. The bare fibers are wiped with alcohol, keeping the row intact.
-3. Cleave. A ribbon cleaver scores and snaps all twelve fibers in one motion, the step that decides most of the splice quality.
-4. Fuse. The two ribbons are placed in the splicer's V-groove fixture, which aligns the fibers by their outer cladding. One wide arc fuses all twelve pairs together.
-5. Protect. A wide heat-shrink sleeve with a reinforcing rod covers the whole joint, which is then laid into a ribbon splice tray.
+1. **Strip.** A thermal stripper heats the ribbon coating so it slides off. You get 12 bare fibers in a neat row.
+2. **Clean.** Wipe the bare fibers with alcohol, keeping the row together.
+3. **Cleave.** A ribbon cleaver cuts all 12 fibers in one action. This step decides most of the splice quality.
+4. **Fuse.** Place both ribbons in the splicer. The fixture aligns the fibers by their outer cladding. One wide arc joins all 12 pairs.
+5. **Protect.** A wide heat-shrink sleeve with a support rod covers the joint. Then it is placed in a ribbon splice tray.
 
-## The trade-offs
+## Pros and cons
 
-Mass fusion is fast, but it is not individually tuned. A single-fiber splicer can align each core using cameras. A ribbon splicer aligns twelve fibers by their cladding at once, so any slight core offset in the glass cannot be corrected. Average loss per fiber is therefore a little higher than a good single-fiber splice, though still small on modern fiber.
+**It is fast, but not adjusted for each fiber.** A single-fiber splicer aligns each core with cameras. A ribbon splicer aligns all 12 fibers by their cladding together. So any small core offset cannot be corrected. The average loss per fiber is a little higher than a good single-fiber splice, but still small on modern fiber.
 
-The bigger issue is that one bad fiber spoils the set. If one cleave is poor or one fiber has a chip, the splicer will usually estimate high loss on that fiber. The fix is to redo all twelve, still faster than twelve separate splices but frustrating when eleven were fine.
+**One bad fiber spoils the whole set.** If one cleave is bad or one fiber is chipped, the splicer will show high loss on that fiber. Then you must redo all 12. This is still faster than 12 separate splices, but frustrating when 11 were fine.
 
-Ribbon also demands careful handling; twist it too hard and the matrix cracks. Mixing ribbon and loose tube at one closure means ribbonizing single fibers with a small tool or splitting a ribbon into singles, which adds steps.
+**Ribbon needs careful handling.** If you twist it too much, the coating cracks.
+
+**Mixing ribbon and loose tube** at one closure means extra steps. You must ribbonise single fibers with a small tool, or split a ribbon into single fibers.
 
 ## Where it is used
 
-Mass fusion belongs where the fiber counts are high and the branching is low. Central office entrance cables, metro backbone rings, data center interconnects and large feeder routes are the usual homes. In the US it has been common in dense city feeders for years. In India and Australia it appears mostly on long-haul and inter-exchange routes, with loose tube still dominating the access network.
+Mass fusion is best where fiber counts are high and there is little branching:
 
-## Final thoughts
+- Central office entry cables.
+- Metro backbone rings.
+- Data centre links.
+- Big feeder routes.
 
-Twelve at a time changes the economics of a high-count build, but only if the whole chain, from cable to closure to tester, is planned around it.
+In the US, it has been common in dense city feeders for many years. In India and Australia, it is used mostly on long-distance and inter-exchange routes. Loose tube is still the main cable in the access network.
 
-Has ribbon cable reached the access network in your area, or is it still a backbone-only technology?
+## Summary
+
+Splicing 12 fibers at a time changes the cost of a high-count project. But it works only if the whole chain, from cable to closure to tester, is planned for it.
