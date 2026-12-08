@@ -1,0 +1,51 @@
+---
+title: "OSP Visual Library"
+permalink: /visuals/
+layout: ac-base
+description: "Outside plant fiber concepts explained with pictures: underground handholes, manholes and vaults, aerial guys, anchors, bolts and span guys, and fiber testing."
+---
+<link rel="stylesheet" href="{{ '/assets/css/visuals.css' | relative_url }}">
+<section class="section-block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Pictures only · Underground · Aerial · Fiber</div>
+        <h1 class="section-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem)">OSP Visual Library</h1>
+      </div>
+    </div>
+
+    <div class="vis-tabs" role="tablist">
+      <button type="button" class="choice-pill active" data-vis-tab="all">All</button>
+      {% for c in site.data.visuals %}<button type="button" class="choice-pill" data-vis-tab="{{ c.id }}">{{ c.name }}</button>{% endfor %}
+    </div>
+
+    {% for c in site.data.visuals %}
+    <div class="vis-cat" data-vis-cat="{{ c.id }}">
+      <h2 class="vis-cat-title display-font">{{ c.name }}</h2>
+      <div class="vis-chips">
+        {% for s in c.subtopics %}{% if s.images.size > 0 %}<a class="vis-chip" href="#{{ s.id }}">{{ s.name }}</a>{% else %}<span class="vis-chip empty" title="Coming soon">{{ s.name }}</span>{% endif %}{% endfor %}
+      </div>
+      {% for s in c.subtopics %}{% if s.images.size > 0 %}
+      <section class="vis-sub" id="{{ s.id }}">
+        <h3 class="vis-sub-title mono">{{ s.name }}</h3>
+        <div class="vis-grid">
+          {% for img in s.images %}
+          <button type="button" class="vis-item" data-full="{{ img.src | relative_url }}" data-alt="{{ img.alt | escape }}">
+            <img src="{{ img.src | relative_url }}" alt="{{ img.alt | escape }}" loading="lazy" decoding="async">
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="vis-lightbox" id="vis-lightbox" hidden>
+  <button type="button" class="vis-lb-btn vis-lb-close" aria-label="Close">✕</button>
+  <button type="button" class="vis-lb-btn vis-lb-prev" aria-label="Previous image">‹</button>
+  <img id="vis-lb-img" alt="">
+  <button type="button" class="vis-lb-btn vis-lb-next" aria-label="Next image">›</button>
+</div>
+<script src="{{ '/assets/js/visuals.js' | relative_url }}" defer></script>

@@ -1,0 +1,43 @@
+# OSP Visual Library (/visuals/)
+# Add an image: put the file in assets/images/visuals/<category>/ and list it under the subtopic.
+# "alt" is not shown on the page; it is read by screen readers and search engines.
+- id: underground
+  name: Underground
+  subtopics:
+    - { id: handhole, name: "Handhole (HH)", images: [] }
+    - { id: manhole, name: "Manhole (MH)", images: [] }
+    - { id: vault, name: "Vault", images: [] }
+    - { id: duct, name: "Duct & Conduit", images: [] }
+    - { id: trench, name: "Trench & Backfill", images: [] }
+    - { id: hdd, name: "HDD Boring", images: [] }
+    - { id: tracer, name: "Tracer Wire & Warning Tape", images: [] }
+    - { id: pedestal, name: "Pedestal & Cabinet", images: [] }
+- id: aerial
+  name: Aerial
+  subtopics:
+    - { id: pole, name: "Pole", images: [] }
+    - { id: guy, name: "Guy", images: [] }
+    - id: anchor
+      name: "Anchor"
+      images:
+        - { src: /assets/images/visuals/aerial/ground-anchor-types.webp, alt: "Ground anchor types: expansion anchor, single helix and double helix with extensions" }
+    - id: bolt
+      name: "Bolt"
+      images:
+        - { src: /assets/images/visuals/aerial/pole-bolt-hole-spacing.webp, alt: "Pole bolt hole spacing: parallel bolts 8 inch minimum, perpendicular bolts 4 inch minimum" }
+    - { id: guy-strand, name: "Guy Strand", images: [] }
+    - id: span-guy
+      name: "Span Guy"
+      images:
+        - { src: /assets/images/visuals/aerial/span-guy-vs-down-guy.webp, alt: "Strand-on-span guy compared with strand-on-span plus down guy and ground anchor" }
+    - { id: sidewalk-guy, name: "Sidewalk Guy", images: [] }
+    - { id: strand-lashing, name: "Strand & Lashing", images: [] }
+    - { id: slack-loop, name: "Slack Loop", images: [] }
+    - { id: clearances, name: "Clearances", images: [] }
+- id: fiber
+  name: Fiber & Testing
+  subtopics:
+    - { id: closure, name: "Splice Closure", images: [] }
+    - { id: connector, name: "Connector", images: [] }
+    - { id: splitter, name: "Splitter & PON", images: [] }
+    - { id: otdr, name: "OTDR", images: [] }

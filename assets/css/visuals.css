@@ -1,0 +1,29 @@
+/* OSP Visual Library (/visuals/) */
+.vis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 26px; }
+.vis-cat { margin-bottom: 44px; }
+.vis-cat[hidden] { display: none; }
+.vis-cat-title { font-size: 1.5rem; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.vis-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.vis-chip { font-size: 0.82rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-body); text-decoration: none; }
+.vis-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+.vis-chip.empty { opacity: 0.4; border-style: dashed; cursor: default; }
+.vis-chip.empty:hover { border-color: var(--border); color: var(--text-body); }
+.vis-sub { margin-bottom: 26px; scroll-margin-top: 90px; }
+.vis-sub-title { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin: 0 0 10px; }
+.vis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+.vis-item { display: block; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; transition: transform .15s, border-color .15s; }
+.vis-item:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.vis-item img { display: block; width: 100%; height: auto; }
+.vis-lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(4, 8, 14, 0.94); display: flex; align-items: center; justify-content: center; padding: 56px 64px; }
+.vis-lightbox[hidden] { display: none; }
+.vis-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; background: #fff; }
+.vis-lb-btn { position: absolute; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; border-radius: 999px; width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.vis-lb-btn:hover { background: rgba(255,255,255,.18); }
+.vis-lb-close { top: 12px; right: 12px; font-size: 1.1rem; }
+.vis-lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.vis-lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 520px) {
+  .vis-grid { grid-template-columns: 1fr; }
+  .vis-lightbox { padding: 56px 8px; }
+  .vis-lb-prev, .vis-lb-next { top: auto; bottom: 10px; transform: none; }
+}
