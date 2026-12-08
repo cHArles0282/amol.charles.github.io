@@ -1,4 +1,5 @@
 ---
+date: 2026-12-08 11:25:51 +0530
 title: "Depth of Cover for Buried Fiber: Why Burial Depth Matters"
 excerpt: "Why depth of cover matters for buried fiber, with typical depths under roads, sidewalks and lawns, and how US, Indian and Australian practice differs."
 categories:
