@@ -16,38 +16,76 @@ header:
 queue_number: 45
 ---
 
-A fusion splicer in a van shows an estimated loss of 0.02 dB and the splicer nods, slides the heat shrink into the oven and moves on. An hour later, at the cabinet, a patch cord shows 0.6 dB across one connector and the same technician reaches for a cleaning tool. Those two numbers, and the reactions, say a lot about what is normal.
+In this post I will explain the difference between splice loss and connector loss, the normal values for each, and when a result should be called bad.
 
-Both join two fibers end to end. The difference is permanence. A splice is made once. A connector is made to be mated and unmated, and that convenience costs light.
+A splice and a connector both join two fibers end to end. The difference is that a splice is permanent. It is made once. A connector is made to be plugged and unplugged many times. That convenience costs some light.
 
-## How each loss happens
+## How the loss happens
 
-A fusion splice melts two cleaved fiber ends together with an electric arc. Loss comes from core misalignment, a poor cleave, dirt, or a mismatch in mode field diameter between the two fibers. A mechanical splice holds the ends in a groove with index-matching gel, quicker but lossier.
+**Fusion splice**
+- The two fiber ends are cleaved (cut flat) and melted together with an electric arc.
+- Loss comes from: cores not lined up, a bad cleave, dirt, or two fibers with different mode field diameter (MFD).
 
-A connector relies on two polished ferrules pressing against each other. Loss comes from an air gap, contamination on the end face, a scratched ferrule, or lateral offset between cores. Because the surfaces are exposed every time the connector is unplugged, contamination is the most common.
+**Mechanical splice**
+- The two ends are held together in a small groove with index-matching gel.
+- It is faster to make, but the loss is higher than a fusion splice.
+
+**Connector**
+- Two polished ferrules are pressed against each other.
+- Loss comes from: an air gap, dirt on the end face, a scratched ferrule, or cores that are slightly offset.
+- The end faces are open every time the connector is unplugged, so **dirt is the most common cause**.
 
 ## Typical values
 
-| Joint type | Typical good result | Planning value | Treated as bad |
-|---|---|---|---|
-| Fusion splice | 0.02 to 0.05 dB | 0.1 dB | above 0.1 dB, or any reflection |
-| Mechanical splice | 0.1 to 0.3 dB | 0.3 dB | above 0.5 dB |
-| Mated connector pair | 0.2 to 0.3 dB | 0.5 dB | above 0.5 to 0.75 dB |
+| Joint type | Good result | Planning value | Treated as bad |
+| --- | --- | --- | --- |
+| Fusion splice | 0.02 to 0.05 dB | 0.1 dB | More than 0.1 dB, or any reflection |
+| Mechanical splice | 0.1 to 0.3 dB | 0.3 dB | More than 0.5 dB |
+| Mated connector pair | 0.2 to 0.3 dB | 0.5 dB | More than 0.5 to 0.75 dB |
 
-Connectors also have a second specification, return loss: how much light they reflect back towards the source. An ultra physical contact (UPC) connector is typically rated at 50 dB or better. An angled physical contact (APC) connector, with its 8 degree polish, reaches 60 dB or better, which is why APC is standard on passive optical networks, where reflections upset the transmitters.
+Connectors have one more specification called **return loss**. It tells how little light is reflected back toward the source. A higher number is better.
 
-## What counts as a bad result
+| Connector | Typical return loss |
+| --- | --- |
+| UPC (ultra physical contact, blue) | 50 dB or better |
+| APC (angled physical contact, green, 8 degree) | 60 dB or better |
 
-For a fusion splice, two things matter. The first is the loss figure, usually judged as the bidirectional average from OTDR (optical time domain reflectometer) traces, with 0.1 dB the most common acceptance limit I have worked to. The second is reflection. A good fusion splice shows no reflection at all; a spike at a splice point means an air gap or a crack, and the splice is redone regardless of the loss figure.
+This is why APC is used in PON (passive optical network) systems. Reflection disturbs the lasers.
 
-The number on the splicer screen is an estimate from a camera image of the fiber ends, not an optical measurement. It catches gross errors, but the OTDR has the final say.
+## When is a splice bad
 
-For connectors, the first response to a high reading is to clean and inspect, not replace. In my experience most bad connectors are dirty connectors. Only when a clean end face still reads high is it time to suspect the ferrule or the mating sleeve.
+Check two things:
 
-## A note on regional practice
+1. **The loss value.** Take the average of the OTDR (optical time domain reflectometer) readings from both ends. The most common pass limit is **0.1 dB**.
+2. **Reflection.** A good fusion splice shows **no reflection** on the OTDR. If you see a spike at a splice point, there is an air gap or a crack. Redo the splice, even if the loss number looks fine.
 
-The acceptance numbers above are fairly universal. What differs is where connectors appear. In the United States, drop terminals with hardened pre-connectorised ports are common, so a customer path has more connectors and fewer splices. Indian and Australian builds I have seen tend to splice the drop, trading convenience for lower and more stable loss. Either is fine as long as the loss budget reflects it.
+The loss shown on the splicing machine screen is only an **estimate**. The machine calculates it from a camera picture of the fiber. It catches big mistakes, but the OTDR result is the final answer.
 
-## Final thoughts
+## When is a connector bad
 
-A splice is a one-time investment in low loss; a connector is a recurring risk accepted for flexibility. Where does your organisation set the re-splice threshold, and have you ever argued about a 0.12 dB splice?
+If a connector reading is high, do not replace it first. Follow this order:
+
+1. Inspect the end face with a scope.
+2. Clean it.
+3. Inspect and test again.
+4. Only if it is clean and still reads high, suspect a damaged ferrule or adapter sleeve.
+
+In my experience, most bad connectors are just dirty connectors.
+
+## Different design habits
+
+The pass values above are almost the same everywhere. What changes is how many connectors are used.
+
+- In the US, drop terminals with ready-made (pre-connectorised) ports are common. The customer path has more connectors and fewer splices.
+- In India and Australia, many builds splice the drop cable instead. This gives lower and more stable loss, but takes more time on site.
+
+Both methods are fine, as long as the loss budget includes them correctly.
+
+## Summary
+
+- A splice is permanent. A connector can be unplugged, but it costs more loss.
+- Fusion splice: good result 0.02 to 0.05 dB, planning value 0.1 dB.
+- Connector pair: good result 0.2 to 0.3 dB, planning value 0.5 dB.
+- Any reflection at a fusion splice means redo it.
+- The splicer screen value is only an estimate. Trust the OTDR average from both ends.
+- For a high connector reading, inspect and clean first.

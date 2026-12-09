@@ -17,21 +17,25 @@ header:
 queue_number: 49
 ---
 
-A backhoe is parked beside a fresh trench, and a few metres of orange duct lie in the spoil, torn open at one end. Somebody's phone is already ringing with the outage report. Nobody needs an instrument to find this fault. Most fiber faults are not so polite. They hide inside a closure, under a cable tie, or in a locked patch panel, and the only clue is a number on a screen.
+In this post I will explain the common fiber faults, how each one looks on an OTDR, and the tools technicians use to find them.
 
-I have come to think of fault finding as a short list of suspects, each with a signature.
+Some faults are easy to find. If an excavator has cut the duct, everyone can see it. But most faults are hidden inside a closure, under a cable tie, or in a patch panel. The only clue is a number on the instrument screen. It helps to think of fault finding as a short list of suspects, and each suspect has its own signature.
 
-## The usual suspects
+## Common faults and their signatures
 
-| Fault | OTDR signature | Usual cause |
-|---|---|---|
-| Complete break | Large reflection, then noise | Excavation, vehicle strike, rodents |
-| Macrobend | Non-reflective loss, far larger at 1550 nm | Cable tie, pinched door, tight coil |
-| Bad fusion splice | Non-reflective loss, same at both wavelengths | Poor cleave, dirt, misalignment |
-| Cracked fiber or air gap | Reflection where a splice should be | Mishandling, closure stress |
-| Dirty or damaged connector | Reflective, high loss at a connector | Contamination, mismatched connectors |
+| Fault | How it looks on the OTDR | Usual cause |
+| --- | --- | --- |
+| Complete break | Big reflection, then only noise | Excavation, vehicle hit, rodents |
+| Macrobend | Loss without reflection, much bigger at 1550 nm | Cable tie, pinched door, tight coil |
+| Bad fusion splice | Loss without reflection, same at both wavelengths | Bad cleave, dirt, misalignment |
+| Cracked fiber or air gap | Reflection where a splice should be | Rough handling, stress in closure |
+| Dirty or damaged connector | Reflection with high loss at a connector | Dirt, APC mated to UPC |
 
-The pattern worth memorising is the wavelength test. A loss that grows at the longer wavelength is a bend. A loss that is the same at both is a splice. A reflection where there should be none is a crack or an air gap, or a flat ultra physical contact (UPC) connector mated to an angled physical contact (APC) one.
+Remember this simple wavelength rule:
+
+1. Loss bigger at the longer wavelength = **bend**.
+2. Loss same at both wavelengths = **splice**.
+3. Reflection where there should be none = **crack or air gap**, or a flat UPC connector mated with an angled APC connector.
 
 
 <figure>
@@ -39,22 +43,45 @@ The pattern worth memorising is the wavelength test. A loss that grows at the lo
   <figcaption>Common Fiber Faults and How Technicians Locate Them</figcaption>
 </figure>
 
-## Turning a distance into a place
+## Converting OTDR distance to a real location
 
-The OTDR (optical time domain reflectometer) gives a distance along the fiber. The street gives a distance along the cable, and they are not the same. Fiber inside a loose-tube cable is slightly longer than the cable, and the route includes slack coils the map may not show. Over a long route the difference can reach tens of metres, enough to dig in the wrong place.
+The OTDR gives the distance **along the fiber**. On the street, we measure distance **along the cable**. These are not the same:
 
-The fix is to work from known events. Closures appear on the trace at distances that match real splice points, and the fault is measured from the nearest one. Sheath markings on the cable then confirm the position on site. A good as-built record with slack lengths noted makes this quick; a bad one makes it a guess.
+- In a loose-tube cable, the fiber is a little longer than the cable.
+- The route has slack coils that may not be shown on the map.
 
-## The rest of the toolkit
+On a long route, the difference can be **tens of metres**. That is enough to dig in the wrong place.
 
-A visual fault locator (VFL) is a bright red laser that makes a nearby break or tight bend glow through the coating inside a closure or patch panel. A fiber identifier clamps on and detects live traffic through a tiny induced bend, confirming which fiber is which before anyone cuts it. A power meter at the customer end answers the simplest question: is there enough light or not?
+How to find the real location:
 
-Identity matters as much as distance. Most cables follow the TIA-598 colour sequence of blue, orange, green, brown, slate, white, red, black, yellow, violet, rose and aqua for tubes and fibers, but some use other codes, so check the datasheet first.
+1. Find the nearest known event on the trace, like a closure, and match it to the real splice point.
+2. Measure the distance to the fault from that closure.
+3. Use the **sheath meter markings** printed on the cable to confirm the spot on site.
 
-## Preventing the biggest one
+Good as-built drawings with slack lengths make this fast. Poor records make it a guess.
 
-Excavation damage is the most expensive fault on the list. In the United States, the national 811 call-before-you-dig system makes locating buried plant a required step, and Australia has a similar service. India has no equivalent, and in my experience dig-ins are more common, so marker tape and good route records matter even more there.
+## Other tools
 
-## Final thoughts
+| Tool | What it does |
+| --- | --- |
+| VFL (visual fault locator) | A bright red laser. A nearby break or tight bend glows red through the coating, inside a closure or patch panel |
+| Fiber identifier | Clamps on the fiber and detects live traffic through a small bend. Confirms the right fiber before anyone cuts it |
+| Power meter | At the customer end, tells you simply if there is enough light or not |
 
-Every fault leaves a signature, and most of the time the instrument is telling you what it is before you leave the office. What is the strangest cause of a fiber fault you have ever confirmed in the field?
+Knowing **which fiber** is as important as knowing the distance. Most cables follow the **TIA-598** colour code: blue, orange, green, brown, slate, white, red, black, yellow, violet, rose, aqua. Some cables use a different code, so check the datasheet first.
+
+## Preventing the biggest fault
+
+Excavation damage is the most costly fault.
+
+- In the US, calling **811** before digging is required, and all utilities come to mark their lines.
+- Australia has a similar service (Before You Dig Australia).
+- India does not have one national system yet. Dig-ins are common, so warning tape, marker posts and good route records are even more important.
+
+## Summary
+
+- Each fault type has its own OTDR signature.
+- Bend = more loss at 1550 nm. Splice = same loss at both wavelengths. Unexpected reflection = crack, air gap or APC/UPC mix.
+- OTDR distance is along the fiber, not the cable. Measure from the nearest known closure and confirm with sheath markings.
+- VFL, fiber identifier and power meter help confirm the fault on site.
+- Prevent dig-ins with locating services, warning tape and good records.

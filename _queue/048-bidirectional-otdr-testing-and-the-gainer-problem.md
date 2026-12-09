@@ -16,38 +16,71 @@ header:
 queue_number: 48
 ---
 
-Two trace printouts are spread on the hood of a truck. Both show the same splice at the same distance. On one, the splice appears to add light, a small step upwards of about 0.08 dB. On the other, taken from the opposite end, the same splice loses 0.25 dB, well over the acceptance limit. The splicer says the joint was perfect. The inspector says it fails. They are both looking at the truth, and both are wrong.
+In this post I will explain bidirectional OTDR testing and the "gainer" problem. This is why many specifications ask you to test each fiber from both ends.
 
-That upward step is called a gainer, and it is the best argument for testing from both ends.
+Sometimes the OTDR (optical time domain reflectometer) shows a splice that seems to **add** light, a small step **up** on the trace. From the other end, the same splice shows a high loss, more than the pass limit. The splicer says the splice is perfect. The inspector says it fails. In fact, neither single reading is correct.
 
-## Why a one-direction trace can lie
+The upward step is called a **gainer**.
 
-An OTDR (optical time domain reflectometer) does not measure the power passing through a splice. It compares the backscatter level before and after the splice and treats the drop as the loss. That works perfectly when the fiber on both sides is identical.
+## Why one direction can give a wrong result
 
-Fibers are rarely identical. Cables from different manufacturers or batches can have slightly different mode field diameters and backscatter coefficients. When light crosses from a fiber that scatters less into one that scatters more, the backscatter level jumps up and the OTDR reports a gain. From the other direction it jumps down and the OTDR reports more loss than exists. The splice has not changed. Only the viewpoint has.
+An OTDR does not measure the light passing through a splice. It compares the backscatter level **before** and **after** the splice, and calls the drop "loss". This works only when the fiber on both sides is the same.
 
-## The averaging fix
+In real life, fibers are often slightly different:
 
-The error is equal and opposite in the two directions, so the true splice loss is the average of the two. Using the traces from the hood of the truck:
+- Cables from different manufacturers or batches can have a slightly different mode field diameter (MFD).
+- So they have a slightly different backscatter level.
 
-| Event | Loss from end A | Loss from end B | Bidirectional average |
-|---|---|---|---|
-| Splice at closure 3 | minus 0.08 dB (gainer) | 0.25 dB | 0.085 dB |
+What happens:
 
-The splice passes. Without the second trace it would have been cut out and redone, probably producing another gainer from the same mismatch, and the argument would have started again.
+- Light goes from a fiber with **lower** backscatter into one with **higher** backscatter. The trace steps up and the OTDR shows a **gain**.
+- From the other end, the trace steps down more than it should and the OTDR shows **extra loss**.
 
-This is also why a splice between standard G.652 fiber and bend-insensitive G.657 fiber, common at the transition to a drop, so often looks suspicious from one end. Averaging makes it sensible.
+The splice is the same. Only the direction of testing changed.
 
-## Running the test properly
+## The fix: take the average
 
-Fit a launch cable at the near end and a receive cable at the far end, so the end connectors sit inside the measured section from both directions. Use the same wavelengths, pulse width, range and index of refraction from both ends, or the events will be hard to match. Name files by fiber number and direction; a folder of unnamed traces is nearly worthless a month later. Use analysis software that aligns the events and computes the averages, and report the averaged loss per splice while keeping both raw traces.
+The error is equal and opposite from the two ends. So the true splice loss is the **average** of both readings.
 
-With a single technician, the loopback method works well: loop two fibers together at the far end and test the pair from one end, so the OTDR sees each splice from both sides in one trace.
+```
+True splice loss = (loss from end A + loss from end B) ÷ 2
+```
 
-## When it is required
+**Example:**
 
-Bidirectional testing is standard on feeder, backbone and long-distance routes where every splice is judged individually. On distribution and drop sections, many operators accept a single-direction trace plus a power meter result, since end-to-end loss is what the budget cares about. I have seen this split applied much the same way in the United States, India and Australia; the differences are in report format rather than method.
+| Event | From end A | From end B | Average |
+| --- | --- | --- | --- |
+| Splice at closure 3 | −0.08 dB (gainer) | 0.25 dB | 0.085 dB |
 
-## Final thoughts
+(−0.08 + 0.25) ÷ 2 = 0.085 dB. The splice **passes** the 0.1 dB limit.
 
-A gainer is not a miracle, and a 0.25 dB splice from one end is not a failure until the other end has had its say. Have you ever had a splice redone three times before someone finally tested from the other direction?
+Without the second reading, this splice would be cut and redone, and the new splice would probably show the same gainer again.
+
+You will see this often where standard G.652 fiber is spliced to bend-insensitive G.657 fiber, for example at the start of a drop.
+
+## How to do the test properly
+
+1. Use a **launch cable** at the near end and a **receive cable** at the far end, so the end connectors are measured from both directions.
+2. Use the **same settings** from both ends: wavelength, pulse width, range and IOR (index of refraction).
+3. **Name every file** with the fiber number and direction, for example `F012_A-to-B`. Unnamed files are useless after one month.
+4. Use **analysis software** that matches the events from both traces and calculates the averages.
+5. Report the average loss for each splice, and keep both original traces.
+
+**Only one technician?** Use the **loopback method**. At the far end, connect two fibers together with a short jumper. Test the pair from one end. The OTDR sees each splice from both sides in one trace.
+
+## When is it required
+
+| Section | Usual requirement |
+| --- | --- |
+| Feeder, backbone, long-distance routes | Bidirectional OTDR, every splice checked |
+| Distribution and drops | Often one-direction OTDR plus a power meter test |
+
+This is similar in India, the US and Australia. The difference is mostly in the report format.
+
+## Summary
+
+- An OTDR compares backscatter before and after a splice. Different fibers give a wrong reading from one end.
+- A "gainer" is not real gain. The same splice shows extra loss from the other end.
+- True splice loss = average of the readings from both ends.
+- Use the same settings, launch and receive cables, and clear file names.
+- Bidirectional testing is standard on feeder and backbone routes.
