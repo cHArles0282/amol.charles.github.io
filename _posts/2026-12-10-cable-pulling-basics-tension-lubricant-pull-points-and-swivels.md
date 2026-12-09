@@ -1,4 +1,5 @@
 ---
+date: 2026-12-10 00:53:01 +0530
 title: "Cable Pulling Basics: Tension, Lubricant, Pull Points and Swivels"
 excerpt: "The fundamentals of pulling fiber cable through conduit: maximum pulling tension, bend radius, lubricant, pull point planning, swivels and grips."
 categories:
