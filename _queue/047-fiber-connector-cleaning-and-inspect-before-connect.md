@@ -16,40 +16,72 @@ header:
 queue_number: 47
 ---
 
-Open the door of a busy fiber distribution cabinet and you will see a wall of green ports, half with dust caps dangling on little cords, a few with no caps at all. A technician arrives with a patch cord, pulls off the cap, and plugs straight in. Nine times out of ten it works. The tenth time starts a fault that is chased for two days with an OTDR (optical time domain reflectometer) before someone looks at the end face.
+In this post I will explain why connector cleaning is so important, and the simple "inspect before connect" routine that every technician should follow.
 
-Ask anyone who has spent years on fiber what the most common fault is, and the answer is not a break. It is dirt.
+Ask any experienced fiber engineer what the most common fault is. The answer is not a cable break. It is **dirt** on the connector end face. Many times a fault is chased for two days with an OTDR, and in the end the problem is a dirty connector that nobody looked at.
 
-## Why something you cannot see matters
+## Why small dirt is a big problem
 
-The core of a single-mode fiber is about 9 micrometres across, far thinner than a human hair, and all the light travels through that spot. A dust particle is often larger than the core. On the end face it can block light, scatter it, or hold the two ferrules apart and create an air gap. Skin oil from a fingertip spreads into a film that does the same more subtly.
+- The core of single-mode fiber is only about **9 micrometres** wide. A human hair is about 70 to 100 micrometres.
+- All the light passes through this tiny core.
+- One dust particle is often **bigger than the core**.
 
-Worse, contamination transfers. Mate a clean connector to a dirty one and you have two dirty connectors. Under enough optical power, a particle trapped between ferrules can be burned into the glass, leaving a permanent pit.
+Dirt on the end face can:
 
-## The routine that prevents it
+1. Block the light.
+2. Scatter the light.
+3. Hold the two ferrules apart and create an air gap.
 
-The habit is called inspect-before-connect, and it is simple enough to teach in five minutes.
+Oil from your finger spreads into a thin film and causes the same problems.
 
-1. Inspect the end face with a fiber microscope or video probe. Never assume a capped connector is clean; caps shed material too.
-2. If it fails, dry clean with a click-type cleaner or a fresh lint-free wipe, in one direction.
-3. Inspect again.
-4. If it still fails, wet clean with a little reagent-grade isopropyl alcohol on a wipe, then dry immediately on a clean section.
-5. Inspect again, and connect only once it passes.
-6. Inspect the female side too. A probe with a bulkhead tip reaches into the port, where most cabinet dirt lives.
-7. Re-cap every port you leave open.
+Two more things make it worse:
 
-Canned air is not a cleaning tool. It can leave propellant residue and simply moves particles around.
+- **Dirt transfers.** If you connect a clean connector to a dirty one, now you have two dirty connectors.
+- **Dirt can burn in.** With high optical power, a trapped particle can burn into the glass and leave a permanent pit. Then cleaning will not help.
 
-## What clean means
+## The inspect before connect routine
 
-The pass/fail criteria most of the industry uses come from IEC 61300-3-35. It divides the end face into zones: core, cladding, adhesive ring and contact area. Each zone has limits on the number and size of scratches and defects, with the core zone strictest. Modern probes apply these rules automatically and show a green or red result, which removes most of the arguing.
+This routine takes five minutes to learn:
 
-One more rule. An ultra physical contact (UPC) connector is polished flat; an angled physical contact (APC) connector is polished at 8 degrees and is standard in passive optical networks. Never mate them to each other. Doing so damages both and produces a loss no cleaning will fix.
+1. **Inspect** the end face with a fiber scope or video probe. Do not assume a connector with a dust cap is clean. Caps also leave dirt.
+2. If it fails, **dry clean** with a click cleaner or a fresh lint-free wipe. Wipe in one direction only.
+3. **Inspect again.**
+4. If it still fails, **wet clean**: put a little reagent-grade isopropyl alcohol (IPA) on a wipe, clean, and then dry immediately on a clean part of the wipe.
+5. **Inspect again.** Connect only when it passes.
+6. **Inspect the port (female side) too.** Use a probe with a bulkhead tip to look inside the adapter. Most dirt in cabinets is inside the ports.
+7. **Put caps back** on every port you leave open.
 
-## Climate and habit
+**Do not use canned air.** It can leave propellant on the end face and only moves the dust to another place.
 
-In hot, dusty conditions such as much of India in the dry season, I have seen outdoor cabinets fill with fine dust far faster than in a temperate climate, so the routine has to run more often. The procedure is identical in the United States and Australia. What varies most is not the environment but whether the crew has a working probe in the van and the discipline to use it every time.
+## What "clean" means
 
-## Final thoughts
+Most of the industry uses the pass/fail rules from **IEC 61300-3-35**. The end face is divided into zones:
 
-A microscope costs less than a single truck roll, and it prevents the fault that causes more truck rolls than any other. Does your team inspect every connector before mating, or only when something has already gone wrong?
+| Zone | Rule |
+| --- | --- |
+| Core | Strictest. Almost no defects allowed |
+| Cladding | Some small scratches allowed |
+| Adhesive ring | Defects mostly allowed |
+| Contact area | Limited defects allowed |
+
+Modern probes check these rules automatically and show a green PASS or red FAIL. This stops most arguments on site.
+
+## Do not mix APC and UPC
+
+- UPC (ultra physical contact) connectors are polished flat and are usually blue.
+- APC (angled physical contact) connectors are polished at 8 degrees and are usually green. They are standard in PON networks.
+
+Never connect APC to UPC. It damages both connectors, and no amount of cleaning will fix the loss.
+
+## Dust and climate
+
+In hot and dusty areas, like many parts of India in the dry season, outdoor cabinets collect fine dust quickly. So the cleaning routine is needed more often there. The procedure itself is the same in India, the US and Australia. What matters most is that the team has a working scope in the van and uses it every time.
+
+## Summary
+
+- Dirt on the end face is the most common fiber fault.
+- The single-mode core is only 9 micrometres. One dust particle can block it.
+- Follow inspect, clean, inspect again, then connect. Check the port side too.
+- Dry clean first. Use IPA only if needed. Never use canned air.
+- IEC 61300-3-35 defines what "clean" means. Most probes check it automatically.
+- A fiber scope costs less than one repeat site visit.
