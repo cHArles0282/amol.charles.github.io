@@ -1,0 +1,45 @@
+---
+title: "Fiber and OSP Glossary"
+permalink: /glossary/
+layout: ac-base
+description: "Simple meanings of common fiber and outside plant (OSP) words: ADSS, APC, dB, FTTH, handhole, OLT, ONT, OTDR, PON, splice, splitter and more."
+---
+{%- assign terms = site.data.glossary | sort_natural: "term" -%}
+<section class="section-block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Simple English · {{ terms.size }} words</div>
+        <h1 class="section-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem)">Glossary</h1>
+        <p class="calc-lead">Short meanings of the words used in this course. Each word links to the day that explains it in detail.</p>
+      </div>
+    </div>
+    <input type="search" id="gloss-search" class="search-input" placeholder="Type a word, e.g. OTDR, splitter, handhole" aria-label="Search the glossary" style="max-width:520px;margin-bottom:16px">
+    <div class="gloss-letters" id="gloss-letters"></div>
+    <dl class="gloss-list" id="gloss-list">
+      {% for g in terms %}
+      <div class="gloss-item" id="{{ g.term | slugify }}" data-letter="{{ g.term | slice: 0 | upcase }}">
+        <dt><span class="gloss-term">{{ g.term }}</span>{% if g.full %}<span class="gloss-full">{{ g.full }}</span>{% endif %}</dt>
+        <dd>{{ g.def }}{% if g.day %} {% include day-link.html day=g.day %}{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    <p id="gloss-empty" class="calc-sub" hidden>No word found. Try a shorter search.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gloss-item'));
+  var box = document.getElementById('gloss-letters'), seen = {};
+  items.forEach(function (i) {
+    var L = i.getAttribute('data-letter');
+    if (!seen[L]) { seen[L] = 1; var a = document.createElement('a'); a.href = '#' + i.id; a.textContent = L; box.appendChild(a); }
+  });
+  var input = document.getElementById('gloss-search'), empty = document.getElementById('gloss-empty');
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase(), n = 0;
+    items.forEach(function (i) { var ok = !q || i.textContent.toLowerCase().indexOf(q) > -1; i.hidden = !ok; if (ok) n++; });
+    empty.hidden = n > 0; box.hidden = !!q;
+  });
+})();
+</script>

@@ -1299,3 +1299,81 @@ img {
   .day-status-pill { padding: 4px 7px; }
   .nav-actions .btn-sm { padding-left: 10px; padding-right: 10px; }
 }
+
+/* Curriculum: upcoming days list */
+.syllabus-upcoming { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.syllabus-upcoming li { display: grid; grid-template-columns: 70px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--border); color: var(--muted); font-size: 0.92rem; }
+.syllabus-upcoming .syl-day { font-size: 0.74rem; color: var(--ac, var(--muted)); opacity: 0.8; }
+.syllabus-upcoming .syl-date { font-size: 0.74rem; white-space: nowrap; }
+@media (max-width: 520px) {
+  .syllabus-upcoming li { grid-template-columns: 58px 1fr; }
+  .syllabus-upcoming .syl-date { grid-column: 2; }
+}
+
+/* Day links (live post or upcoming date) */
+.day-link { display: inline-block; font-family: var(--font-mono, monospace); font-size: 0.76rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+.day-link.live { color: var(--amber); border-color: rgba(255, 180, 84, 0.45); }
+.day-link.live:hover { background: rgba(255, 180, 84, 0.1); }
+.day-link.soon { color: var(--muted); border-style: dashed; }
+
+/* Glossary */
+.gloss-letters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.gloss-letters a { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--border); color: var(--text-body); font-weight: 600; font-size: 0.88rem; }
+.gloss-letters a:hover { border-color: var(--amber); color: var(--amber); }
+.gloss-list { margin: 0; display: grid; gap: 8px; }
+.gloss-item { padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); scroll-margin-top: 90px; }
+.gloss-item[hidden] { display: none; }
+.gloss-item dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.gloss-term { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.gloss-full { font-size: 0.82rem; color: var(--cyan); }
+.gloss-item dd { margin: 0; color: var(--text-body); font-size: 0.94rem; line-height: 1.55; }
+
+/* Start here */
+.start-page { max-width: 980px; }
+.start-step { display: grid; grid-template-columns: 48px 1fr; gap: 18px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--border); }
+.start-num { width: 44px; height: 44px; border-radius: 999px; background: var(--amber); color: #111; font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.start-step h2 { font-size: 1.35rem; margin: 6px 0 8px; }
+.start-step p { color: var(--text-body); line-height: 1.65; margin: 0 0 12px; }
+.start-figure { width: 100%; max-width: 760px; margin: 6px 0 12px; }
+.start-more { font-size: 0.9rem; }
+.start-more .day-link { margin: 0 2px; }
+.start-mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.start-mod { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); border-left: 3px solid var(--ac); color: var(--text); }
+.start-mod span { font-size: 0.7rem; color: var(--ac); }
+.start-mod strong { font-size: 0.95rem; }
+.start-mod:hover { background: rgba(255, 255, 255, 0.03); }
+.start-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+@media (max-width: 520px) {
+  .start-step { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* Post: See it / Try it */
+.rel-box { margin-top: 34px; padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.rel-head { font-size: 0.73rem; color: var(--amber); margin-bottom: 10px; letter-spacing: 0.04em; }
+.rel-vis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.rel-vis { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+.rel-vis:hover { border-color: var(--cyan); }
+.rel-vis img { display: block; width: 100%; height: auto; }
+.rel-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.rel-gloss { margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+.rel-gloss a { color: var(--amber); }
+
+/* Home: roadmap day list and visuals strip */
+.roadmap-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.roadmap-days li a, .roadmap-days li.soon { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 10px; font-size: 0.88rem; border: 1px solid var(--border); }
+.roadmap-days li a { background: rgba(6, 9, 17, 0.55); color: var(--text); font-weight: 600; }
+.roadmap-days li a span[aria-hidden] { margin-left: auto; color: var(--muted); }
+.roadmap-days li a:hover { border-color: var(--amber); }
+.roadmap-days li.soon { color: var(--muted); border-style: dashed; }
+.roadmap-days .mono { font-size: 0.72rem; color: var(--amber); min-width: 52px; }
+.roadmap-days li.soon .mono { color: var(--muted); }
+.home-vis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.home-vis-item { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; aspect-ratio: 16 / 10; }
+.home-vis-item img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.home-vis-item:hover { border-color: var(--cyan); }
+@media (max-width: 860px) { .home-vis { grid-template-columns: repeat(2, 1fr); } }
+
+/* Shorter home page on phones: show 3 recent days instead of 6 */
+@media (max-width: 680px) {
+  .home-recent .posts-grid > :nth-child(n+4) { display: none; }
+}

@@ -101,7 +101,7 @@
           size: fn === 'dist' ? '24 × 36 in or 30 × 48 in (≤ 36" depth for slack)' : '12 × 12 in or 17 × 30 in (≤ 36" depth)',
           regions: 'US: Handhole · AU: Numbered Pit · IN: RCC / Brick Chamber',
           safety: pl === 'roadway'
-            ? 'SCTE 77 covers off-roadway only—use AASHTO H-20 in travelled lanes and enforce roadway traffic control.'
+            ? 'SCTE 77 covers off-roadway only. Use AASHTO H-20 in travelled lanes and enforce roadway traffic control.'
             : 'No person enters (≤ 36" depth). Watch manual lid lifting and local pedestrian/driveway traffic control.',
           href: '/blog/fiber-handhole-types-sizes-and-scte-77-load-tiers-explained/',
           linkText: 'Read Day 1 engineering breakdown →'
@@ -135,7 +135,7 @@
         };
       } else if (m === 'hdd') {
         res = {
-          product: r === 'IN' ? 'PLB HDPE Duct — 40/33 mm or 50/42 mm (OD/ID)' : 'Continuous HDPE Duct — SDR 11 or SDR 13.5',
+          product: r === 'IN' ? 'PLB HDPE Duct, 40/33 mm or 50/42 mm (OD/ID)' : 'Continuous HDPE Duct, SDR 11 or SDR 13.5',
           form: 'Long continuous reels (smooth, ribbed, or pre-lubricated)',
           joining: 'Mechanical couplers or butt fusion',
           notes: r === 'IN'
@@ -168,7 +168,7 @@
           form: 'Vertical shaft, slab sleeve, or enclosed riser conduit',
           joining: 'Fire-stopped at every floor slab penetration',
           notes: r === 'US'
-            ? 'Never run unrated OSP gel-filled cable deep indoors—transition to OFNR/OFNP and fire-stop every floor penetration.'
+            ? 'Never run unrated OSP gel-filled cable deep indoors. Transition to OFNR/OFNP and fire-stop every floor penetration.'
             : 'Australia and India typically require LSZH jackets inside multi-storey buildings with mandatory fire-stopping.',
           href: '/blog/fiber-risers-explained-pole-risers-u-guards-and-building-risers/',
           linkText: 'Read Day 3 field guide →'
@@ -345,8 +345,8 @@
     copyNoteBtn.addEventListener('click', function () {
       var val = noteArea && noteArea.value.trim();
       var text = val
-        ? 'Hi Amol — reaching out from amolcharles.com regarding OSP / 100 Days of Fiber:\n\n' + val
-        : 'Hi Amol — following 100 Days of Fiber on amolcharles.com and would love to connect.';
+        ? 'Hi Amol, reaching out from amolcharles.com regarding OSP / 100 Days of Fiber:\n\n' + val
+        : 'Hi Amol, following 100 Days of Fiber on amolcharles.com and would love to connect.';
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
       copyNoteBtn.textContent = '✓ Copied! Paste in LinkedIn';
       setTimeout(function () { copyNoteBtn.textContent = 'Copy note'; }, 2400);

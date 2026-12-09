@@ -1,0 +1,21 @@
+{%- comment -%} "See it / Try it" box on posts: diagrams and calculators linked to this day. {%- endcomment -%}
+{%- assign rel_day = page.queue_number -%}
+{%- capture rel_vis -%}{%- for c in site.data.visuals -%}{%- for s in c.subtopics -%}{%- for img in s.images -%}{%- if img.days contains rel_day -%}
+<a class="rel-vis" href="{{ '/visuals/' | relative_url }}#{{ s.id }}"><img src="{{ img.src | relative_url }}" alt="{{ img.alt | escape }}" loading="lazy"></a>
+{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- assign rel_tools = site.pages | where: "layout", "ac-tool" | where_exp: "t", "t.related_days contains rel_day" -%}
+{%- if rel_vis != "" or rel_tools.size > 0 -%}
+<section class="rel-box" aria-label="See it and try it">
+  {%- if rel_vis != "" -%}
+  <div class="mono rel-head">SEE IT · DIAGRAMS FOR THIS TOPIC</div>
+  <div class="rel-vis-grid">{{ rel_vis }}</div>
+  {%- endif -%}
+  {%- if rel_tools.size > 0 -%}
+  <div class="mono rel-head"{% if rel_vis != "" %} style="margin-top:16px"{% endif %}>TRY IT · CALCULATORS</div>
+  <div class="rel-tools">{% for t in rel_tools %}<a class="btn-secondary btn-sm" href="{{ t.url | relative_url }}">⚙ {{ t.title }}</a>{% endfor %}</div>
+  {%- endif -%}
+  <div class="rel-gloss">Unknown word? <a href="{{ '/glossary/' | relative_url }}">Check the glossary</a></div>
+</section>
+{%- else -%}
+<div class="rel-gloss" style="margin-top:28px">Unknown word? <a href="{{ '/glossary/' | relative_url }}">Check the glossary</a></div>
+{%- endif -%}

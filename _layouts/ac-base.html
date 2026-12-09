@@ -45,6 +45,7 @@
     </div>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="nav-btn{% if page.url == '/start/' %} active{% endif %}" href="{{ '/start/' | relative_url }}" style="white-space:nowrap;color:var(--amber)">Start Here</a>
       <a class="nav-btn{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}" style="white-space:nowrap">Overview</a>
       <a class="nav-btn{% if page.url == '/all-posts/' or page.layout == 'ac-post' %} active{% endif %}" href="{{ '/all-posts/' | relative_url }}" style="white-space:nowrap">Field Notes</a>
       <a class="nav-btn{% if page.url contains '/tools/' %} active{% endif %}" href="{{ '/tools/' | relative_url }}" style="white-space:nowrap">OSP Tools</a>
@@ -81,6 +82,8 @@
             <a class="nav-btn{% if page.url contains '/visuals/' %} active{% endif %}" href="{{ '/visuals/' | relative_url }}">Visuals</a>
             <a class="nav-btn" href="{{ '/topics/' | relative_url }}">Curriculum</a>
             <a class="nav-btn" href="{{ '/about/' | relative_url }}">About</a>
+            <a class="nav-btn{% if page.url == '/start/' %} active{% endif %}" href="{{ '/start/' | relative_url }}">Start Here</a>
+            <a class="nav-btn{% if page.url == '/glossary/' %} active{% endif %}" href="{{ '/glossary/' | relative_url }}">Glossary</a>
             <button type="button" class="nav-btn" data-open-connect>Connect</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">

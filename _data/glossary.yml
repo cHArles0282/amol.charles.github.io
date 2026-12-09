@@ -1,0 +1,77 @@
+# Glossary for /glossary/. Keep definitions short and in simple English.
+# "day" links to the post that explains the term (shown only when published).
+- { term: "ADSS", full: "All-Dielectric Self-Supporting cable", def: "An aerial fiber cable with no metal that hangs between poles by itself, without a steel strand.", day: 13 }
+- { term: "Anchor", def: "A rod or plate fixed in the ground that holds the bottom end of a down guy.", day: 18 }
+- { term: "APC", full: "Angled Physical Contact", def: "A connector polished at 8 degrees so reflected light does not go back to the laser. Usually green. Standard in FTTH.", day: 40 }
+- { term: "As-built", def: "Drawings and records that show what was actually built on site, not only what was designed.", day: 30 }
+- { term: "Attenuation", def: "Loss of light power along a fiber or through a part, measured in dB.", day: 41 }
+- { term: "Backscatter", def: "The small amount of light scattered back toward the source along a fiber. An OTDR uses it to see the fiber.", day: 43 }
+- { term: "Bend radius", def: "The smallest curve a cable or fiber can take without losing light or getting damaged.", day: 46 }
+- { term: "BOM / BOQ", full: "Bill of Materials / Bill of Quantities", def: "The list of all materials (BOM) or materials plus work items and quantities (BOQ) needed to build a design.", day: 68 }
+- { term: "Buffer tube", def: "A small plastic tube inside a cable that holds and protects a group of fibers, usually 12.", day: 34 }
+- { term: "Central office (CO)", def: "The operator building where the main network equipment, such as the OLT, is kept.", day: 57 }
+- { term: "Cladding", def: "The glass layer around the fiber core. It keeps light inside the core.", day: 32 }
+- { term: "Clearance", def: "The minimum allowed distance between a cable and the ground, a road or another wire.", day: 17 }
+- { term: "Closure", def: "A sealed box that protects fiber splices outdoors, on a pole or in a pit. Dome and inline are the two main types.", day: 39 }
+- { term: "Conduit / Duct", def: "A pipe, usually PVC or HDPE, buried in the ground to carry cables.", day: 4 }
+- { term: "Connector", def: "A plug at the end of a fiber that lets it be connected and disconnected. SC, LC and MPO are common types.", day: 40 }
+- { term: "Core", def: "The centre of the fiber where light travels. About 9 micrometres in single-mode fiber.", day: 32 }
+- { term: "dB", full: "Decibel", def: "A ratio used to describe loss. 3 dB means half the light is lost. Losses in dB can be added.", day: 41 }
+- { term: "dBm", def: "Optical power compared with 1 milliwatt. 0 dBm = 1 mW. A power meter reads in dBm.", day: 41 }
+- { term: "Dead zone", def: "The short distance after a reflection where an OTDR cannot see another event.", day: 43 }
+- { term: "Depth of cover", def: "The depth of soil above a buried cable or duct.", day: 8 }
+- { term: "Down guy", def: "A steel wire from a pole down to a ground anchor. It balances the pull of the cables.", day: 18 }
+- { term: "Drop cable", def: "The last cable from the street terminal to the customer's home.", day: 56 }
+- { term: "Distribution", def: "The middle part of an FTTH network, from the splitter area to the street terminals.", day: 56 }
+- { term: "Express tube", def: "A buffer tube that passes through a closure without being cut or spliced.", day: 39 }
+- { term: "Feeder", def: "The first part of an FTTH network, from the central office to the splitter cabinet.", day: 56 }
+- { term: "FDH", full: "Fiber Distribution Hub", def: "A street cabinet that holds splitters and connects feeder fibers to distribution fibers.", day: 57 }
+- { term: "FTTH / FTTx", full: "Fiber To The Home / Fiber To The (something)", def: "Networks where fiber reaches the home (FTTH), building (FTTB), curb (FTTC) or node (FTTN).", day: 51 }
+- { term: "Fusion splice", def: "A permanent joint made by melting two fiber ends together with an electric arc. Typical loss 0.02 to 0.05 dB.", day: 37 }
+- { term: "G.652 / G.657", def: "ITU-T standards for single-mode fiber. G.652.D is standard fiber. G.657 is bend-insensitive fiber for drops and buildings.", day: 46 }
+- { term: "Gainer", def: "A splice that looks like it adds light on an OTDR trace. It is a measurement effect. Test from both ends and average.", day: 48 }
+- { term: "GPON / XGS-PON", def: "Common PON standards. GPON gives about 2.5 Gbps down. XGS-PON gives 10 Gbps both ways.", day: 53 }
+- { term: "Guy strand", def: "The steel wire used for a guy, usually galvanized Extra High Strength (EHS) strand.", day: 18 }
+- { term: "Handhole (HH)", def: "A small underground box in the footpath where cables are pulled, spliced or stored. A person does not enter it.", day: 1 }
+- { term: "HDD", full: "Horizontal Directional Drilling", def: "A method of drilling under roads or rivers to place duct without open digging.", day: 22 }
+- { term: "HDPE", full: "High-Density Polyethylene", def: "A flexible, strong plastic used for buried ducts. In India, PLB HDPE duct is common.", day: 4 }
+- { term: "HLD / LLD", full: "High-Level Design / Low-Level Design", def: "HLD is the overall network plan. LLD is the detailed design used for construction.", day: 64 }
+- { term: "Homes passed", def: "The number of homes that can be connected because the network runs past them.", day: 69 }
+- { term: "Insertion loss", def: "The total light lost when a link or part is placed in the path. Measured with a light source and power meter.", day: 44 }
+- { term: "ISP", full: "Inside Plant", def: "Network parts inside buildings, like racks, patch panels and indoor cabling.", day: 62 }
+- { term: "Jam ratio", def: "Duct inside diameter divided by cable diameter. Values near 3 can make three cables jam in the duct.", day: 7 }
+- { term: "Joint use", def: "When power and telecom companies share the same poles.", day: 14 }
+- { term: "Lashing", def: "Fixing a fiber cable to a steel strand by wrapping a thin wire around both.", day: 12 }
+- { term: "Lead", def: "The distance on the ground from the pole to the guy anchor.", day: 18 }
+- { term: "Living unit (LU)", def: "One home or apartment that can take a service. Used to count and bill design work.", day: 69 }
+- { term: "Loss budget", def: "The total of all losses in a link, compared with what the equipment can handle.", day: 42 }
+- { term: "Make-ready", def: "Work done on a pole, like moving existing cables, so a new cable can be attached safely.", day: 15 }
+- { term: "Manhole (MH)", def: "A large underground chamber that a person can enter to work on cables.", day: 2 }
+- { term: "Microduct", def: "A very small duct, often bundled, into which fiber is blown with air.", day: 5 }
+- { term: "Multimode fiber", def: "Fiber with a larger core (50 or 62.5 micrometres) used for short links inside buildings.", day: 32 }
+- { term: "NESC", full: "National Electrical Safety Code", def: "The US code for safety on utility poles and lines, including clearances and strength.", day: 83 }
+- { term: "OLT", full: "Optical Line Terminal", def: "The PON equipment at the central office that sends light to many homes.", day: 54 }
+- { term: "ONT", full: "Optical Network Terminal", def: "The small box in the customer's home that turns light into internet service.", day: 54 }
+- { term: "OSP", full: "Outside Plant", def: "All network parts outside buildings: poles, ducts, cables, handholes, closures and cabinets.", day: 61 }
+- { term: "OTDR", full: "Optical Time Domain Reflectometer", def: "A test instrument that sends light pulses and shows splices, connectors and faults along a fiber.", day: 43 }
+- { term: "Pedestal", def: "A small above-ground box where buried cables come up for splicing or drop connections.", day: 6 }
+- { term: "PON", full: "Passive Optical Network", def: "A network where one fiber from the OLT is split with passive splitters to serve many homes.", day: 52 }
+- { term: "Pole loading", def: "A check that a pole is strong enough for all the cables, wind and ice on it.", day: 20 }
+- { term: "Return loss", def: "How little light is reflected back from a joint. Higher is better. APC is 60 dB or better.", day: 40 }
+- { term: "Riser", def: "A guard or pipe that protects a cable where it goes up a pole or into a building.", day: 3 }
+- { term: "Right-of-way (RoW)", def: "The legal permission and land area where a network can be built, often along roads.", day: 72 }
+- { term: "Sag", def: "How much a cable droops in the middle of a span between two poles.", day: 17 }
+- { term: "SC / LC / MPO", def: "Connector types. SC is larger and strong, LC is half the size, MPO holds 12 or 24 fibers.", day: 40 }
+- { term: "SCTE 77", def: "A US standard that rates handhole lids by load tier (for example Tier 8, 15, 22).", day: 1 }
+- { term: "Single-mode fiber", def: "Fiber with a small core (about 9 micrometres) used for long distances and all FTTH.", day: 32 }
+- { term: "Slack loop", def: "Extra cable coiled and stored on a pole or in a pit for future splicing and repairs.", day: 19 }
+- { term: "Span", def: "The length of cable between two poles.", day: 11 }
+- { term: "Splice", def: "A permanent joint between two fibers.", day: 36 }
+- { term: "Splitter", def: "A passive device that divides light from one fiber into many, for example 1:32.", day: 54 }
+- { term: "Strand (messenger)", def: "A steel wire between poles that carries the weight of a lashed fiber cable.", day: 12 }
+- { term: "Take rate", def: "The percentage of homes passed that actually buy the service.", day: 69 }
+- { term: "TIA-598", def: "The standard 12-colour code for fibers and tubes: blue, orange, green, brown, slate, white, red, black, yellow, violet, rose, aqua.", day: 33 }
+- { term: "Tracer wire", def: "A metal wire buried with a non-metal duct so the route can be located from above ground.", day: 9 }
+- { term: "UPC", full: "Ultra Physical Contact", def: "A connector polished flat. Usually blue on single-mode. Return loss 50 dB or better.", day: 40 }
+- { term: "Vault", def: "A large precast underground chamber, often rated for road traffic loads.", day: 2 }
+- { term: "VFL", full: "Visual Fault Locator", def: "A bright red laser that makes a nearby break or tight bend glow so it can be seen.", day: 49 }

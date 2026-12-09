@@ -1,0 +1,102 @@
+# All 100 days, used to show upcoming titles on the Curriculum page and Start Here.
+# Published days link to their post automatically.
+- { day: 1, title: "Fiber Handhole Types, Sizes and SCTE 77 Load Tiers Explained" }
+- { day: 2, title: "Handhole vs Manhole vs Vault in a Fiber Network" }
+- { day: 3, title: "Fiber Risers Explained: Pole Risers, U-Guards and Building Risers" }
+- { day: 4, title: "PVC, HDPE and Innerduct: Choosing Conduit Types for Fiber Routes" }
+- { day: 5, title: "Microduct and Air-Blown Fiber: Faster Ways to Build FTTH Networks" }
+- { day: 6, title: "Pedestals and Cabinets: Above-Ground Fiber Enclosures Explained" }
+- { day: 7, title: "Duct Sizing for Fiber: The 40% Fill Rule and Jam Ratio Explained" }
+- { day: 8, title: "Depth of Cover for Buried Fiber: Why Burial Depth Matters" }
+- { day: 9, title: "Tracer Wire and Warning Tape: How Buried Fiber Gets Found Again" }
+- { day: 10, title: "Cable Pulling Basics: Tension, Lubricant, Pull Points and Swivels" }
+- { day: 11, title: "Utility Pole Basics Every Fiber Designer Should Know" }
+- { day: 12, title: "How Strand and Lashing Support Aerial Fiber Cable" }
+- { day: 13, title: "ADSS or Lashed Fiber Cable? Choosing the Right Aerial Design" }
+- { day: 14, title: "Pole Attachments and Joint Use Explained for Fiber Teams" }
+- { day: 15, title: "Make-Ready Engineering for New Fiber Attachments" }
+- { day: 16, title: "One-Touch Make-Ready (OTMR) and Faster Pole Attachments" }
+- { day: 17, title: "Understanding Clearances on a Utility Pole" }
+- { day: 18, title: "Why Poles Need Down Guys and Anchors" }
+- { day: 19, title: "Why Aerial Fiber Leaves Slack Loops on Poles" }
+- { day: 20, title: "Pole Loading Analysis for New Fiber Attachments" }
+- { day: 21, title: "Open Trenching for Fiber: When Dig-and-Lay Still Makes Sense" }
+- { day: 22, title: "Horizontal Directional Drilling for Fiber Under Roads and Driveways" }
+- { day: 23, title: "Micro-Trenching for Fiber: Narrow Cuts, Faster Urban Builds" }
+- { day: 24, title: "Direct-Buried Cable Plowing for Rural Fiber Routes" }
+- { day: 25, title: "Jack and Bore: Crossing Highways and Railways With a Steel Casing" }
+- { day: 26, title: "Potholing With Vacuum Excavation to Prevent Utility Strikes" }
+- { day: 27, title: "Aerial vs Underground Fiber: Cost, Speed, and Reliability Compared" }
+- { day: 28, title: "Pulling vs Blowing Fiber: Two Ways to Place Cable in Conduit" }
+- { day: 29, title: "Site Restoration After Fiber Construction: Pavement, Lawns, Sidewalks" }
+- { day: 30, title: "As-Built Documentation for Fiber: Record What Was Actually Built" }
+- { day: 31, title: "Fiber Cable Types Explained, Loose Tube to Drop Cable" }
+- { day: 32, title: "Single-Mode vs Multimode Fiber, Core Size and Distance" }
+- { day: 33, title: "Fiber Color Code, the TIA-598 Twelve Color Sequence" }
+- { day: 34, title: "Inside a Fiber Optic Cable, Layer by Layer" }
+- { day: 35, title: "Dark Fiber Explained, Why Unused Strands Get Leased" }
+- { day: 36, title: "What Fiber Splicing Is and Where It Happens in a Network" }
+- { day: 37, title: "Fusion vs Mechanical Splicing, Pros, Cons and When to Use Each" }
+- { day: 38, title: "Mass Fusion Splicing, Joining 12 Fibers at Once" }
+- { day: 39, title: "Splice Closures and Trays, Dome vs Inline Explained" }
+- { day: 40, title: "Fiber Connectors Explained, SC, LC, MPO and APC vs UPC" }
+- { day: 41, title: "How Fiber Loses Light and Why We Measure It in dB" }
+- { day: 42, title: "How to Build an Optical Link Loss Budget for FTTH" }
+- { day: 43, title: "OTDR Testing Explained and How to Read a Trace" }
+- { day: 44, title: "Light Source and Power Meter Test for Fiber Links" }
+- { day: 45, title: "Fiber Splice Loss vs Connector Loss and What Counts as Bad" }
+- { day: 46, title: "Fiber Bend Radius, Macrobends and Bend-Insensitive Fiber" }
+- { day: 47, title: "Fiber Connector Cleaning and Inspect-Before-Connect" }
+- { day: 48, title: "Bidirectional OTDR Testing and the Gainer Problem" }
+- { day: 49, title: "Common Fiber Faults and How Technicians Locate Them" }
+- { day: 50, title: "What a QC Reviewer Checks in an OSP Fiber Design Package" }
+- { day: 51, title: "FTTH vs FTTB vs FTTC vs FTTN: How Far Does the Fiber Go?" }
+- { day: 52, title: "PON Explained: How One Fiber Serves Dozens of Homes" }
+- { day: 53, title: "GPON vs XGS-PON: Speeds, Wavelengths and Why Operators Upgrade" }
+- { day: 54, title: "OLT, ONT and Splitter: The Three Building Blocks of a PON" }
+- { day: 55, title: "Centralized vs Cascaded Splitting in FTTH: Which Is Better?" }
+- { day: 56, title: "Feeder, Distribution and Drop: The Three Layers of FTTH" }
+- { day: 57, title: "Central Office, POP and FDH: Where a Fiber Network Begins" }
+- { day: 58, title: "HFC Explained: How Cable Networks Mix Fiber, Coax and DOCSIS" }
+- { day: 59, title: "Copper Telephone Cable: Twisted Pair, DSL and Why It's Retiring" }
+- { day: 60, title: "Fiber vs Copper: Speed, Distance, Reliability and Cost Compared" }
+- { day: 61, title: "What Is Outside Plant (OSP) in a Fiber Network?" }
+- { day: 62, title: "Inside Plant (ISP) Explained for Fiber Networks" }
+- { day: 63, title: "OSP vs ISP: Where Outside Plant Ends and Inside Plant Begins" }
+- { day: 64, title: "HLD vs LLD in Fiber Network Design" }
+- { day: 65, title: "Field Survey for Fiber Design: What Designers Need" }
+- { day: 66, title: "How to Read an OSP Construction Drawing" }
+- { day: 67, title: "Splice Plans and Splice Diagrams in Fiber Design" }
+- { day: 68, title: "BOM vs BOQ in Fiber Projects, With Examples" }
+- { day: 69, title: "Living Units, Homes Passed and Take Rate Explained" }
+- { day: 70, title: "GIS and Design Software for Fiber Network Planning" }
+- { day: 71, title: "What a Telecom Permit Is and Why Fiber Projects Wait on It" }
+- { day: 72, title: "Right-of-Way and Easements Explained for Fiber Network Designers" }
+- { day: 73, title: "State DOT Permits for Fiber Along and Across Highways" }
+- { day: 74, title: "Why Railroad Crossing Permits Are the Slowest Fiber Approvals" }
+- { day: 75, title: "City Permits and Traffic Control Plans for Fiber Construction" }
+- { day: 76, title: "Environmental Reviews for Fiber Builds, Wetlands and NEPA" }
+- { day: 77, title: "How Telecom Right of Way Approvals Work in India" }
+- { day: 78, title: "Permit Drawings vs Construction Drawings in Fiber Design" }
+- { day: 79, title: "The BEAD Program and How It Funds Fiber in Unserved Areas" }
+- { day: 80, title: "BharatNet and India's Push to Bring Fiber to Every Gram Panchayat" }
+- { day: 81, title: "811 Call Before You Dig: How Utility Locates Prevent Strikes" }
+- { day: 82, title: "Utility Conflicts: Designing Fiber Around Gas, Water and Power" }
+- { day: 83, title: "NESC Basics: The Safety Code Behind Every Utility Pole" }
+- { day: 84, title: "NEC for Telecom: What Articles 770 and 800 Mean for Fiber" }
+- { day: 85, title: "OSHA Rules Every Telecom Field Crew Should Know" }
+- { day: 86, title: "Laser Safety With Fiber: Why You Never Look Into the End" }
+- { day: 87, title: "Work Zone Traffic Control for Fiber Crews: MUTCD Basics" }
+- { day: 88, title: "Grounding and Bonding in Fiber Networks Explained Simply" }
+- { day: 89, title: "TIA Standards for Fiber: 568, 598 and 758 Explained" }
+- { day: 90, title: "Telcordia GR Standards: GR-20, GR-771 and GR-326 Explained" }
+- { day: 91, title: "The Fiber Project Lifecycle From Survey to As-Built" }
+- { day: 92, title: "SLAs in Telecom Design Delivery and How Teams Hit Them" }
+- { day: 93, title: "First-Pass Acceptance in Fiber Design and the Cost of Rework" }
+- { day: 94, title: "Capacity Planning for Fiber Design Teams Explained" }
+- { day: 95, title: "How OSP Design Work Is Billed Per Job, Per LU, Per Foot or Hourly" }
+- { day: 96, title: "How US and Australian Fiber Design Gets Done From India" }
+- { day: 97, title: "Why 4G and 5G Towers and Small Cells Need Fiber Backhaul" }
+- { day: 98, title: "NBN Australia's Technology Mix, From FTTP to Fixed Wireless" }
+- { day: 99, title: "Careers in OSP Fiber Design and How to Grow in Them" }
+- { day: 100, title: "Lessons From Fiber Projects in the US, Australia and India" }

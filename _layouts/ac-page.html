@@ -12,6 +12,10 @@ layout: ac-base
       <span class="mono" style="font-size:0.8rem;color:var(--muted)">10 modules · 100 daily topics</span>
     </div>
 
+    {%- assign latest_post = site.posts | first -%}
+    {%- assign last_live = latest_post.queue_number | default: 0 -%}
+    {%- assign last_date = latest_post.date | date: "%s" | plus: 0 -%}
+    <p class="calc-lead" style="margin:-6px 0 22px">New to fiber? Read the <a href="{{ '/start/' | relative_url }}" style="color:var(--amber)">Start Here guide</a> first. Unknown word? Check the <a href="{{ '/glossary/' | relative_url }}" style="color:var(--amber)">Glossary</a>. Greyed days are coming soon, with their release date.</p>
     <div style="display:grid;gap:36px">
       {% for t in site.data.topics %}
       <section id="{{ t.short | slugify }}" style="--ac:{{ t.accent }};padding-top:16px;border-top:1px solid var(--border)">
@@ -31,10 +35,17 @@ layout: ac-base
 
         {% if tp.size > 0 %}
           <div class="posts-grid">{% for p in tp %}{% include ac-card.html post=p %}{% endfor %}</div>
-        {% else %}
-          <div style="padding:18px 20px;border-radius:12px;background:var(--surface);border:1px dashed var(--border);color:var(--muted);font-size:0.9rem">
-            Scheduled for sequential release in Days {{ t.days }}. Follow via <a href="{{ '/feed.xml' | relative_url }}" style="color:var(--amber)">RSS</a> or <a href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener" style="color:var(--amber)">LinkedIn</a>.
-          </div>
+        {% endif %}
+        {%- assign mod_start = forloop.index | minus: 1 | times: 10 | plus: 1 -%}
+        {%- assign mod_end = mod_start | plus: 9 -%}
+        {%- assign upcoming = site.data.syllabus | where_exp: "d", "d.day >= mod_start" | where_exp: "d", "d.day <= mod_end" | where_exp: "d", "d.day > last_live" -%}
+        {% if upcoming.size > 0 %}
+          <ol class="syllabus-upcoming"{% if tp.size > 0 %} style="margin-top:14px"{% endif %}>
+            {% for d in upcoming %}
+            {%- assign ahead = d.day | minus: last_live | times: 86400 -%}
+            <li><span class="mono syl-day">DAY {{ d.day }}</span><span class="syl-title">{{ d.title }}</span><span class="mono syl-date">{{ last_date | plus: ahead | date: "%-d %b" }}</span></li>
+            {% endfor %}
+          </ol>
         {% endif %}
       </section>
       {% endfor %}
