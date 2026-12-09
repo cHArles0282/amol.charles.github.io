@@ -1,0 +1,78 @@
+---
+title: "Start Here"
+permalink: /start/
+layout: ac-base
+description: "New to fiber and telecom? Start here. What outside plant (OSP) is, how to use this site, and the order to read the 100 Days of Fiber course."
+---
+{%- assign latest = site.posts | first -%}
+<link rel="stylesheet" href="{{ '/assets/css/tools.css' | relative_url }}">
+<section class="section-block">
+  <div class="container start-page">
+    <div class="section-kicker">New to fiber? Begin here</div>
+    <h1 class="section-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem)">Start Here</h1>
+    <p class="calc-lead">This site teaches fiber network engineering step by step, in simple English. You do not need any telecom background. Follow the 3 steps below.</p>
+
+    <div class="start-step">
+      <div class="start-num">1</div>
+      <div>
+        <h2 class="display-font">Understand the big picture</h2>
+        <p>A fiber network carries internet as light through thin glass fibers. Light starts at equipment in the operator's building (the <strong>OLT</strong>), travels through cables on poles or under the ground, is divided by a <strong>splitter</strong> to serve many homes, and ends at a small box in the home (the <strong>ONT</strong>). Everything outside buildings, like poles, ducts, cables and handholes, is called <strong>outside plant (OSP)</strong>. That is what this course is about.</p>
+        <button type="button" class="start-figure vis-item" data-full="{{ '/assets/images/visuals/fiber/gpon-link-olt-to-home.webp' | relative_url }}" data-alt="GPON link from OLT to home">
+          <img src="{{ '/assets/images/visuals/fiber/gpon-link-olt-to-home.webp' | relative_url }}" alt="A fiber network from the OLT in the central office, through a splitter cabinet and pole terminal, to the ONT in a home" loading="lazy">
+        </button>
+        <p class="start-more">Big-picture days:
+          {% include day-link.html day=61 %} What is OSP ·
+          {% include day-link.html day=51 %} FTTH vs FTTB vs FTTC ·
+          {% include day-link.html day=52 %} How PON works ·
+          {% include day-link.html day=56 %} Feeder, distribution and drop
+        </p>
+      </div>
+    </div>
+
+    <div class="start-step">
+      <div class="start-num">2</div>
+      <div>
+        <h2 class="display-font">Follow the course in order</h2>
+        <p>One topic is released every day for 100 days. Each post takes 3 to 5 minutes and ends with a short Summary. Start at Day 1 and read one a day.</p>
+        <div class="start-mods">
+          {% for t in site.data.topics %}
+          <a class="start-mod" href="{{ '/topics/' | relative_url }}#{{ t.short | slugify }}" style="--ac:{{ t.accent }}">
+            <span class="mono">DAYS {{ t.days }}</span><strong>{{ t.short }}</strong>
+          </a>
+          {% endfor %}
+        </div>
+        {%- assign day1 = site.posts | where: "queue_number", 1 | first -%}
+        <div class="hero-ctas" style="margin-top:18px">
+          {% if day1 %}<a class="btn-primary" href="{{ day1.url | relative_url }}">Start with Day 1 →</a>{% endif %}
+          <a class="btn-secondary" href="{{ '/topics/' | relative_url }}">See all 100 days</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-step">
+      <div class="start-num">3</div>
+      <div>
+        <h2 class="display-font">Read, see, try</h2>
+        <p>Every topic has three ways to learn. Use them together.</p>
+        <div class="start-cards">
+          <a class="tool-card" href="{{ '/all-posts/' | relative_url }}"><span class="mono" style="font-size:.72rem;color:var(--amber)">READ</span><h2>Field Notes</h2><p>The daily posts. Simple explanations from 10+ years of field work.</p></a>
+          <a class="tool-card" href="{{ '/visuals/' | relative_url }}"><span class="mono" style="font-size:.72rem;color:var(--amber)">SEE</span><h2>Visual Library</h2><p>Labelled diagrams of guys, anchors, trenches, closures, connectors and more.</p></a>
+          <a class="tool-card" href="{{ '/tools/' | relative_url }}"><span class="mono" style="font-size:.72rem;color:var(--amber)">TRY</span><h2>Calculators</h2><p>Practise with real numbers: loss budget, duct fill, guy tension, sag.</p></a>
+          <a class="tool-card" href="{{ '/glossary/' | relative_url }}"><span class="mono" style="font-size:.72rem;color:var(--amber)">LOOK UP</span><h2>Glossary</h2><p>Don't know a word? {{ site.data.glossary.size }} terms explained in one line each.</p></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="calc-sub" style="margin-top:28px">Want each day as it comes out? Follow on
+      {% for s in site.data.social %}<a href="{{ s.url }}" target="_blank" rel="noopener" style="color:var(--amber)">{{ s.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+      or <a href="{{ '/feed.xml' | relative_url }}" style="color:var(--amber)">RSS</a>.</p>
+  </div>
+</section>
+<div class="vis-lightbox" id="vis-lightbox" hidden>
+  <button type="button" class="vis-lb-btn vis-lb-close" aria-label="Close">✕</button>
+  <button type="button" class="vis-lb-btn vis-lb-prev" aria-label="Previous image" hidden>‹</button>
+  <img id="vis-lb-img" alt="">
+  <button type="button" class="vis-lb-btn vis-lb-next" aria-label="Next image" hidden>›</button>
+</div>
+<link rel="stylesheet" href="{{ '/assets/css/visuals.css' | relative_url }}">
+<script src="{{ '/assets/js/visuals.js' | relative_url }}" defer></script>

@@ -30,12 +30,12 @@ layout: ac-base
       </h1>
 
       <p class="hero-lead">
-        One practical fiber and outside plant topic a day — from handholes and conduit to pole loading, splicing, and PON budgets. Written from 10+ years delivering OSP projects across the US, Australia, and India.
+        One practical fiber and outside plant topic a day, from handholes and conduit to pole loading, splicing and PON budgets. Written from 10+ years delivering OSP projects across the US, Australia, and India.
       </p>
 
       <div class="telemetry-strip" aria-label="Day {{ done }} of 100">
         <div class="telemetry-top">
-          <span style="color:var(--amber);font-weight:600">100 DAYS OF FIBER · PROGRESS TELEMETRY</span>
+          <span style="color:var(--amber);font-weight:600">100 DAYS OF FIBER · PROGRESS</span>
           <span style="color:var(--text-body)">Day {{ done }} of 100 ({{ done }}% live)</span>
         </div>
         <div class="progress-track">
@@ -44,11 +44,14 @@ layout: ac-base
       </div>
 
       <div class="hero-ctas">
-        <a class="btn-primary" href="{{ latest.url | relative_url }}">
-          Read Day {{ latest.queue_number }}: Latest Note →
+        <a class="btn-primary" href="{{ '/start/' | relative_url }}">
+          New to fiber? Start here →
         </a>
-        <a class="btn-secondary" href="#osp-tools">
-          ⚙ OSP Field Calculators
+        <a class="btn-secondary" href="{{ latest.url | relative_url }}">
+          Latest: Day {{ latest.queue_number }}
+        </a>
+        <a class="btn-secondary" href="{{ '/tools/' | relative_url }}">
+          ⚙ Calculators
         </a>
       </div>
 
@@ -85,14 +88,6 @@ layout: ac-base
         <button type="button" role="tab" aria-selected="false" class="region-tab" data-hero-region="IN">IN · India</button>
       </div>
 
-      <div class="region-standards" id="hero-region-standards">
-        <span class="std-pill">ANSI/SCTE 77</span>
-        <span class="std-pill">AASHTO H-20</span>
-        <span class="std-pill">NESC</span>
-        <span class="std-pill">NEC OFNR / OFNP</span>
-        <span class="std-pill">OSHA 1910.146</span>
-      </div>
-
       <p class="region-note" id="hero-region-note">
         Polymer concrete sidewalk handholes rated by SCTE 77 Tiers (5, 8, 15, 22) and precast H-20 vaults in travelled lanes.
       </p>
@@ -120,7 +115,7 @@ layout: ac-base
 </section>
 
 <!-- Recent Days -->
-<section class="section-block-tight" style="padding-top:12px">
+<section class="section-block-tight home-recent" style="padding-top:12px">
   <div class="container">
     <div class="section-head">
       <div>
@@ -136,6 +131,23 @@ layout: ac-base
 </section>
 
 {% include ac-tools.html %}
+
+<!-- Visual Library strip -->
+<section class="section-block-tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">See it · Labelled diagrams</div>
+        <h2 class="section-title">OSP Visual Library</h2>
+      </div>
+      <a class="section-link" href="{{ '/visuals/' | relative_url }}">All diagrams →</a>
+    </div>
+    <div class="home-vis">
+      {%- assign hv = "aerial/four-types-of-pole-guys,underground/fiber-trench-cross-section,fiber/splice-closures-dome-vs-inline,fiber/upc-vs-apc-connectors" | split: "," -%}
+      {% for v in hv %}<a class="home-vis-item" href="{{ '/visuals/' | relative_url }}"><img src="{{ '/assets/images/visuals/' | append: v | append: '.webp' | relative_url }}" alt="Diagram from the OSP Visual Library" loading="lazy"></a>{% endfor %}
+    </div>
+  </div>
+</section>
 {% include ac-regions.html %}
 
 <!-- Interactive 100-Day Curriculum Roadmap -->
@@ -168,31 +180,17 @@ layout: ac-base
             <h3 class="display-font" style="font-size:1.55rem;margin:0 0 10px">{{ t.short }}</h3>
             <p style="color:var(--text-body);font-size:0.95rem;margin:0 0 20px">{{ t.summary }}</p>
 
-            {% if tp.size > 0 %}
-              <div style="display:grid;gap:10px">
-                <div class="mono" style="font-size:0.72rem;color:var(--muted)">PUBLISHED FIELD NOTES IN THIS MODULE</div>
-                {% for p in tp %}
-                <a href="{{ p.url | relative_url }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:10px;background:rgba(6,9,17,0.55);border:1px solid var(--border);color:var(--text)">
-                  <div>
-                    <span class="mono" style="font-size:0.74rem;color:var(--amber);margin-right:8px">DAY {{ p.queue_number }}</span>
-                    <span style="font-size:0.9rem;font-weight:600">{{ p.title }}</span>
-                  </div>
-                  <span style="color:var(--muted)">→</span>
-                </a>
-                {% endfor %}
-              </div>
-            {% else %}
-              <div style="padding:16px;border-radius:12px;background:rgba(6,9,17,0.5);border:1px solid var(--border);display:grid;gap:12px">
-                <div style="color:{{ t.accent }};font-size:0.88rem;font-weight:600">✦ Releasing sequentially in Days {{ t.days }}</div>
-                <p style="margin:0;font-size:0.86rem;color:var(--muted)">
-                  Follow on LinkedIn, Instagram, or subscribe via RSS so each day’s article, 10-slide carousel, and reel lands as it publishes.
-                </p>
-                <div style="display:flex;flex-wrap:wrap;gap:8px">
-                  <a class="btn-secondary btn-sm" href="https://www.linkedin.com/in/amol-charles-0282/" target="_blank" rel="noopener">Follow on LinkedIn</a>
-                  <a class="btn-secondary btn-sm" href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
-                </div>
-              </div>
-            {% endif %}
+            {%- assign ms = forloop.index | minus: 1 | times: 10 | plus: 1 -%}
+            {%- assign me = ms | plus: 9 -%}
+            {%- assign mdays = site.data.syllabus | where_exp: "d", "d.day >= ms" | where_exp: "d", "d.day <= me" -%}
+            <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-bottom:8px">THE 10 DAYS IN THIS MODULE</div>
+            <ol class="roadmap-days">
+              {% for d in mdays %}
+              {%- assign dp = site.posts | where: "queue_number", d.day | first -%}
+              {% if dp %}<li><a href="{{ dp.url | relative_url }}"><span class="mono">DAY {{ d.day }}</span>{{ d.title }}<span aria-hidden="true">→</span></a></li>
+              {% else %}<li class="soon"><span class="mono">DAY {{ d.day }}</span>{{ d.title }}</li>{% endif %}
+              {% endfor %}
+            </ol>
           </div>
         {% endfor %}
       </div>

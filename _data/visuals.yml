@@ -11,7 +11,7 @@
     - id: trench
       name: "Trench & Backfill"
       images:
-        - { src: /assets/images/visuals/underground/fiber-trench-cross-section.webp, alt: "Fiber trench cross-section with reinstatement, backfill, warning tape, sand bedding, HDPE ducts and tracer wire" }
+        - { src: /assets/images/visuals/underground/fiber-trench-cross-section.webp, alt: "Fiber trench cross-section with reinstatement, backfill, warning tape, sand bedding, HDPE ducts and tracer wire", days: [8, 9, 21] }
     - { id: hdd, name: "HDD Boring", images: [] }
     - { id: tracer, name: "Tracer Wire & Warning Tape", images: [] }
     - { id: pedestal, name: "Pedestal & Cabinet", images: [] }
@@ -22,50 +22,50 @@
     - id: guy
       name: "Guy"
       images:
-        - { src: /assets/images/visuals/aerial/four-types-of-pole-guys.webp, alt: "Four types of pole guys: down guy, sidewalk guy, span guy and head guy" }
-        - { src: /assets/images/visuals/aerial/lead-to-height-ratio.webp, alt: "Lead to height ratio: guy tension 2,236, 1,414 and 1,118 lbf for leads of 0.5, 1 and 2 times height" }
+        - { src: /assets/images/visuals/aerial/four-types-of-pole-guys.webp, alt: "Four types of pole guys: down guy, sidewalk guy, span guy and head guy", days: [18] }
+        - { src: /assets/images/visuals/aerial/lead-to-height-ratio.webp, alt: "Lead to height ratio: guy tension 2,236, 1,414 and 1,118 lbf for leads of 0.5, 1 and 2 times height", days: [18, 20] }
     - id: anchor
       name: "Anchor"
       images:
-        - { src: /assets/images/visuals/aerial/ground-anchor-types.webp, alt: "Ground anchor types: expansion anchor, single helix and double helix with extensions" }
+        - { src: /assets/images/visuals/aerial/ground-anchor-types.webp, alt: "Ground anchor types: expansion anchor, single helix and double helix with extensions", days: [18] }
     - id: bolt
       name: "Bolt"
       images:
-        - { src: /assets/images/visuals/aerial/pole-bolt-hole-spacing.webp, alt: "Pole bolt hole spacing: parallel bolts 8 inch minimum, perpendicular bolts 4 inch minimum" }
+        - { src: /assets/images/visuals/aerial/pole-bolt-hole-spacing.webp, alt: "Pole bolt hole spacing: parallel bolts 8 inch minimum, perpendicular bolts 4 inch minimum", days: [11, 14] }
     - { id: guy-strand, name: "Guy Strand", images: [] }
     - id: span-guy
       name: "Span Guy"
       images:
-        - { src: /assets/images/visuals/aerial/span-guy-vs-down-guy.webp, alt: "Strand-on-span guy compared with strand-on-span plus down guy and ground anchor" }
+        - { src: /assets/images/visuals/aerial/span-guy-vs-down-guy.webp, alt: "Strand-on-span guy compared with strand-on-span plus down guy and ground anchor", days: [18] }
     - { id: sidewalk-guy, name: "Sidewalk Guy", images: [] }
     - id: strand-lashing
       name: "Strand & Lashing"
       images:
-        - { src: /assets/images/visuals/aerial/lashed-cable-vs-adss.webp, alt: "Lashed cable on steel strand compared with self-supporting ADSS cable cross-section" }
+        - { src: /assets/images/visuals/aerial/lashed-cable-vs-adss.webp, alt: "Lashed cable on steel strand compared with self-supporting ADSS cable cross-section", days: [12, 13] }
     - id: slack-loop
       name: "Slack Loop"
       images:
-        - { src: /assets/images/visuals/aerial/slack-loop-on-strand.webp, alt: "Slack loop of fiber cable stored on snowshoe brackets on aerial strand" }
+        - { src: /assets/images/visuals/aerial/slack-loop-on-strand.webp, alt: "Slack loop of fiber cable stored on snowshoe brackets on aerial strand", days: [19] }
     - id: clearances
       name: "Clearances"
       images:
-        - { src: /assets/images/visuals/aerial/pole-space-and-clearances.webp, alt: "Joint-use pole space: power space, neutral, 40 inch safety zone, communication space, 15.5 ft road and 9.5 ft pedestrian clearance" }
+        - { src: /assets/images/visuals/aerial/pole-space-and-clearances.webp, alt: "Joint-use pole space: power space, neutral, 40 inch safety zone, communication space, 15.5 ft road and 9.5 ft pedestrian clearance", days: [17, 14] }
 - id: fiber
   name: Fiber & Testing
   subtopics:
     - id: closure
       name: "Splice Closure"
       images:
-        - { src: /assets/images/visuals/fiber/splice-closures-dome-vs-inline.webp, alt: "Dome splice closure and inline splice closure cutaway with trays, seals and express tube" }
+        - { src: /assets/images/visuals/fiber/splice-closures-dome-vs-inline.webp, alt: "Dome splice closure and inline splice closure cutaway with trays, seals and express tube", days: [39, 36] }
     - id: connector
       name: "Connector"
       images:
-        - { src: /assets/images/visuals/fiber/upc-vs-apc-connectors.webp, alt: "UPC blue flat connector versus APC green 8 degree connector, and why they must not be mated" }
+        - { src: /assets/images/visuals/fiber/upc-vs-apc-connectors.webp, alt: "UPC blue flat connector versus APC green 8 degree connector, and why they must not be mated", days: [40, 47] }
     - id: splitter
       name: "Splitter & PON"
       images:
-        - { src: /assets/images/visuals/fiber/gpon-link-olt-to-home.webp, alt: "GPON link from OLT to home with 1:32 splitter and 27.5 dB loss budget" }
+        - { src: /assets/images/visuals/fiber/gpon-link-olt-to-home.webp, alt: "GPON link from OLT to home with 1:32 splitter and 27.5 dB loss budget", days: [42, 52, 54, 56] }
     - id: otdr
       name: "OTDR"
       images:
-        - { src: /assets/images/visuals/fiber/how-to-read-an-otdr-trace.webp, alt: "OTDR trace at 1310 and 1550 nm showing connector, splice, bend and fiber end events" }
+        - { src: /assets/images/visuals/fiber/how-to-read-an-otdr-trace.webp, alt: "OTDR trace at 1310 and 1550 nm showing connector, splice, bend and fiber end events", days: [43, 48, 49] }

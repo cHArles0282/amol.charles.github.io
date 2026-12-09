@@ -1,0 +1,5 @@
+{%- comment -%} Usage: include day-link.html day=N  → link if published, else "coming <date>" {%- endcomment -%}
+{%- assign dl_post = site.posts | where: "queue_number", include.day | first -%}
+{%- if dl_post -%}<a class="day-link live" href="{{ dl_post.url | relative_url }}">Day {{ include.day }} →</a>
+{%- else -%}{%- assign dl_latest = site.posts | first -%}{%- assign dl_ahead = include.day | minus: dl_latest.queue_number | times: 86400 -%}<span class="day-link soon">Day {{ include.day }} · {{ dl_latest.date | date: "%s" | plus: dl_ahead | date: "%-d %b" }}</span>
+{%- endif -%}
