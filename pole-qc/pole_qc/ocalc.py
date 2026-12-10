@@ -259,6 +259,22 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
         if tvals and (len(tvals) > 1 or tvals[0] != common_t):
             add("TDS TENSION (MG&E A5)", f"TDS strand tension {', '.join(f'{t:,.0f}' for t in tvals)} lb at this pole vs {common_t:,.0f} lb on the rest of the cable - tension must be the same along the cable")
 
+        # ---- same MG&E wire, different conductor/tension on each side of a straight-through pole ----
+        by_h = defaultdict(list)
+        for w in wires:
+            if _owner(w["owner"]) == "MG&E" and _f(w["height_in"]) and _f(w.get("lead_angle_deg")) is not None:
+                by_h[_f(w["height_in"])].append(w)
+        for h, ws in sorted(by_h.items()):
+            if len(ws) != 2:
+                continue
+            a, b = ws
+            gap = abs((_f(a["lead_angle_deg"]) - _f(b["lead_angle_deg"])) % 360 - 180)
+            if gap <= 15 and (str(a["conductor"]) != str(b["conductor"]) or _f(a["tension_lb"]) != _f(b["tension_lb"])):
+                add("MG&E CONDUCTOR CHANGES ACROSS POLE",
+                    f"{str(a['role']).title()} at {fmt(h)}: {a['conductor']} {_f(a['tension_lb']):,.0f} lb one side vs "
+                    f"{b['conductor']} {_f(b['tension_lb']):,.0f} lb other side on a straight-through pole - "
+                    f"unbalanced tension drives loading; confirm conductor with MG&E GIS")
+
         # ---- pole loading ---------------------------------------------------------------------
         if pct is not None and pct > T["pole_overload_pct"]:
             add("POLE OVERLOADED (>100%)", f"O-Calc max capacity utilization {pct:.1f}% (>{T['pole_overload_pct']}%)")

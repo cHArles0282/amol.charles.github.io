@@ -24,7 +24,7 @@ def _sheet(wb, name, header, rows, widths=None):
     return ws
 
 
-def write_report(src_xlsx, out_xlsx, poles, findings, rules, vital_sheet="Sheet1", status=None, missing_ocalc=()):
+def write_report(src_xlsx, out_xlsx, poles, findings, rules, vital_sheet="Sheet1", status=None, missing_ocalc=(), fixed=()):
     wb = openpyxl.load_workbook(src_xlsx)
     cats = rules["categories"]
     findings = sorted(findings, key=lambda f: (f.row, list(cats).index(f.category) if f.category in cats else 99))
@@ -43,9 +43,17 @@ def write_report(src_xlsx, out_xlsx, poles, findings, rules, vital_sheet="Sheet1
     ws[f"{col}{hdr_row}"] = "QC FINDINGS"
     ws[f"{col}{hdr_row}"].font = BOLD
     ws.column_dimensions[col].width = 90
+    fixed_by = defaultdict(int)
+    for i, _c, _t in fixed:
+        fixed_by[str(i)] += 1
     for p in poles:
         fs = per.get(p.row)
-        ws[f"{col}{p.row}"] = "\n".join(f"{f.category}: {f.text}" for f in fs) if fs else "QC OK - NO VIOLATIONS FOUND"
+        tag = {"Still open": "[OPEN] ", "Changed (still open)": "[CHANGED] ", "New": "[NEW] "}
+        lines = [(tag.get(status.get((f.item, f.category, f.text)), "") if status else "") + f"{f.category}: {f.text}" for f in (fs or [])]
+        nfix = fixed_by.get(str(p.item), 0)
+        if nfix:
+            lines.append(f"[FIXED since last round: {nfix} finding{'s' if nfix > 1 else ''} - see QC_Findings_Fixed]")
+        ws[f"{col}{p.row}"] = "\n".join(lines) if fs else "\n".join(["QC OK - NO VIOLATIONS FOUND"] + lines)
         ws[f"{col}{p.row}"].alignment = Alignment(wrap_text=True, vertical="top")
 
     # 2 QC_Findings
@@ -55,6 +63,9 @@ def write_report(src_xlsx, out_xlsx, poles, findings, rules, vital_sheet="Sheet1
              cats.get(f.category, {}).get("priority", "Medium"), cats.get(f.category, {}).get("fix_in", "")] +
             ([status.get((f.item, f.category, f.text), "")] if status else []) for f in findings],
            [6, 7, 12, 42, 90, 8, 9, 22])
+    if fixed:
+        _sheet(wb, "QC_Findings_Fixed", ["Item", "Category", "Prior finding (no longer found)"],
+               [[i, c, t] for i, c, t in sorted(fixed, key=lambda x: (len(x[0]), x[0], x[1]))], [7, 42, 100])
 
     # 3 QC_Summary
     cnt = Counter()

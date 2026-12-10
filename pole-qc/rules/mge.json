@@ -250,6 +250,10 @@
       "priority": "Medium",
       "fix_in": "Vital / O-Calc"
     },
+    "MG&E CONDUCTOR CHANGES ACROSS POLE": {
+      "priority": "Medium",
+      "fix_in": "O-Calc"
+    },
     "TDS TENSION (MG&E A5)": {
       "priority": "Medium",
       "fix_in": "O-Calc"

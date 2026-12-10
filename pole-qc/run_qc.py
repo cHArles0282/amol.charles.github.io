@@ -47,7 +47,7 @@ def main():
             prior = [p for p in prior if p[1] in VITAL_CATEGORIES]
         status, fixed = classify(prior, findings)
     out = a.out or os.path.splitext(a.vital)[0] + "_QC.xlsx"
-    write_report(a.vital, out, poles, findings, rules, a.sheet, status, missing)
+    write_report(a.vital, out, poles, findings, rules, a.sheet, status, missing, fixed)
     print(f"{len(poles)} poles, {len(findings)} findings on {len({f.item for f in findings})} poles -> {out}")
     for c, n in Counter(f.category for f in findings).most_common():
         print(f"  {n:4d}  {c}")
