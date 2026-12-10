@@ -134,7 +134,9 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
 
         # ---- pole size -------------------------------------------------------------------
         if p.v["height"] is not None and p.v["cls"] is not None:
-            vh, vc = int(round((parse_ft_in(p.v["height"]) or 0) / 12)), str(p.v["cls"]).strip()
+            hv = p.v["height"]
+            vh = int(hv) if isinstance(hv, (int, float)) else int(round((parse_ft_in(hv) or 0) / 12))
+            vc = str(p.v["cls"]).strip()
             oh, oc = _f(op["pole_height_ft"]), str(op["pole_class"]).strip()
             if oh is not None and (vh != int(oh) or vc != oc):
                 add("POLE SIZE MISMATCH", f"Pole size Vital {vh}'/{vc} vs O-Calc {int(oh)}/{oc}")

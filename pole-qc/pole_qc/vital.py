@@ -236,6 +236,9 @@ def run_vital_checks(poles, rules):
             add(p, "DATA", f"Application # '{v['app']}' differs from rest of sheet {sorted(apps)}")
         gis = f" (col AE: {v['gis_note']})" if v.get("gis_note") else ""
         ph = parse_ft_in(v["height"])
+        if isinstance(v["height"], (int, float)):
+            ph = float(v["height"]) * 12
+            add(p, "DATA", f"Pole height typed as a number ({v['height']}) - write it as {v['height']:g}' like the other rows")
         if v["height"] is None:
             add(p, "DATA", f"Pole height blank{gis} - field-measure")
         elif ph is None or ph / 12 not in rules["valid_pole_heights_ft"]:
