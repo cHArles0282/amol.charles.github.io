@@ -35,11 +35,18 @@ def write_report(src_xlsx, out_xlsx, poles, findings, rules, vital_sheet="Sheet1
     for f in findings:
         per[f.row].append(f)
     hdr_row = next(r for r in range(1, 12) if str(ws[f"B{r}"].value or "").lower().startswith("pole #"))
-    ws[f"AC{hdr_row}"] = "QC FINDINGS"
+    # never overwrite the client's / MG&E's columns: use AC only if that column is completely empty
+    from openpyxl.utils import get_column_letter
+    col = "AC"
+    if any(ws[f"AC{r}"].value not in (None, "") for r in range(1, ws.max_row + 1) if ws[f"AC{r}"].value != "QC FINDINGS"):
+        col = get_column_letter(ws.max_column + 1)
+    ws[f"{col}{hdr_row}"] = "QC FINDINGS"
+    ws[f"{col}{hdr_row}"].font = BOLD
+    ws.column_dimensions[col].width = 90
     for p in poles:
         fs = per.get(p.row)
-        ws[f"AC{p.row}"] = "\n".join(f"{f.category}: {f.text}" for f in fs) if fs else "QC OK - NO VIOLATIONS FOUND"
-        ws[f"AC{p.row}"].alignment = Alignment(wrap_text=True, vertical="top")
+        ws[f"{col}{p.row}"] = "\n".join(f"{f.category}: {f.text}" for f in fs) if fs else "QC OK - NO VIOLATIONS FOUND"
+        ws[f"{col}{p.row}"].alignment = Alignment(wrap_text=True, vertical="top")
 
     # 2 QC_Findings
     _sheet(wb, "QC_Findings", ["Row", "Item", "Pole #", "Category", "Finding", "Source", "Priority", "Fix in"] +

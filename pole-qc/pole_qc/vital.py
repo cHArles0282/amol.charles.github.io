@@ -11,9 +11,10 @@ from .units import parse_ft_in, fmt
 COLS = dict(item="A", pole="B", app="C", height="D", cls="E", latlon="F", address="G", atype="H",
             tds_h="I", grade="K", overlash="L", power="N", att="O", other="P", repeat="V",
             owner="W", mr_flag="X", pre_flag="Y", other_flag="Z", notes="AA", remarks="AB",
-            findings="AC")
+            gis_note="AE")
 
 _LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>\d+\s*'[\s\-]*\d*\s*"?)\s*$""")
+_MR2 = re.compile(r"""(?P<verb>LOWER|RAISE)\s+(?P<who>[A-Z&]+(?:\s\d)?)\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
 _MR = re.compile(r"""(?P<label>[A-Z0-9&/ \-]+?)\s+(?P<verb>LOWER|RAISE|EXTEND)\s+(?P<n>\d+)"\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
 
 
@@ -32,6 +33,9 @@ class Pole:
     v: dict
     atts: list = field(default_factory=list)
     mr: list = field(default_factory=list)       # (label, verb, n_in, to_in, raw)
+    mr2: list = field(default_factory=list)      # new format without amount: (verb, who, to_in, raw)
+    pla: tuple = None                            # (existing %, proposed %, PASS/FAIL) from notes
+    kind: str = "attach"
     stray_mr: list = field(default_factory=list)
 
     @property
@@ -56,13 +60,27 @@ def _kind(label):
     return "pole"
 
 
+_REV = re.compile(r"""^\s*(?:LOWEST\s+)?PWR\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)\s*=\s*(?P<label>[A-Za-z /]+?)\s*$""")
+_ALIASES = {"ST LT": "STREET LIGHT"}
+
+
 def _parse_lines(cell, power):
     out = []
     for ln in str(cell or "").split("\n"):
         m = _LINE.match(ln.strip())
+        if not m and power:
+            r = _REV.match(ln.strip())          # "LOWEST PWR 27'-10\" = Riser"
+            if r:
+                label = "PWR " + r.group("label").strip().upper()
+                if not parse_ft_in(r.group("h")):
+                    continue        # 0'-0" = not measured (inaccessible pole)
+                out.append(Att(label, _kind(label), parse_ft_in(r.group("h")), ln.strip(), power))
+            continue
         if not m:
             continue
-        label = m.group("label").strip()
+        label = re.sub(r"\s+", " ", m.group("label").strip())
+        for a, b in _ALIASES.items():
+            label = label.replace(a, b)
         if power and not label.startswith("PWR"):
             label = "PWR " + label
         out.append(Att(label, _kind(label), parse_ft_in(m.group("h")), ln.strip(), power))
@@ -80,6 +98,17 @@ def load_vital(path, sheet="Sheet1"):
         p = Pole(r, v)
         p.atts = _parse_lines(v["power"], True) + _parse_lines(v["att"], False) + _parse_lines(v["other"], False)
         notes = str(v["notes"] or "")
+        up = notes.upper()
+        if not p.mr and "MAKE READY:" not in up:
+            for m in _MR2.finditer(up):
+                who, h = m.group("who").strip(), parse_ft_in(m.group("h"))
+                p.mr2.append((m.group("verb"), who, h, m.group(0).strip()))
+        m = re.search(r"PLA:\s*EXISTING\s*([\d.]+)%\s*/\s*PROPOSED\s*([\d.]+)%\s*-\s*(PASS|FAIL)", up)
+        if m:
+            p.pla = (float(m.group(1)), float(m.group(2)), m.group(3))
+        p.kind = ("decommissioned" if "DECOMMISSIONED" in up else
+                  "no_tds" if "NO TDS ATTACHMENT" in up else
+                  "incomplete" if v["owner"] is None and v["notes"] is None else "attach")
         for ln in notes.split("\n"):
             body = ln.strip()
             in_mr = body.upper().startswith("MAKE READY:")
@@ -87,8 +116,31 @@ def load_vital(path, sheet="Sheet1"):
                 rec = (m.group("label").strip(), m.group("verb"), int(m.group("n")),
                        parse_ft_in(m.group("h")), m.group(0).strip())
                 (p.mr if in_mr else p.stray_mr).append(rec)
+        _resolve_mr2(p)
         poles.append(p)
     return poles
+
+
+_WHO = {"CATV": ("CATV", "SPECTRUM", "SPECTURM"), "TELCO": ("TELCO", "AT&T", "ATT"),
+        "FIBER": ("FIBER",), "EXTENET": ("EXTENT", "EXTENET")}
+
+
+def _resolve_mr2(p):
+    """Map 'LOWER CATV TO 21' 8"' style lines onto the existing attachment they move."""
+    used = set()
+    for verb, who, to, raw in p.mr2:
+        base, _, idx = who.partition(" ")
+        keys = _WHO.get(base, (base,))
+        cands = sorted([a for a in p.comm("pole") if any(k in a.label for k in keys) and id(a) not in used],
+                       key=lambda a: -a.inches)
+        if idx.isdigit() and len(cands) >= int(idx):
+            cands = [cands[int(idx) - 1]]
+        pick = next((a for a in cands if (a.inches > to if verb == "LOWER" else a.inches < to)), cands[0] if cands else None)
+        if pick is None:
+            p.mr.append((who, verb, None, to, raw))
+            continue
+        used.add(id(pick))
+        p.mr.append((pick.label, verb, None, to, raw))
 
 
 # ---------------------------------------------------------------- helpers
@@ -137,6 +189,8 @@ def _pre_existing_violations(p, T):
     for a in mid_cm:
         if a.inches < T["comm_midspan_min_in"]:
             out.append((f"{a.label.replace(' MIDSPAN', '')} MIDSPAN", fmt(a.inches)))
+    if p.pla and p.pla[0] > T["pole_overload_pct"]:
+        out.append(("EXISTING PLA", f"{p.pla[0]}%"))
     return out
 
 
@@ -152,30 +206,49 @@ def run_vital_checks(poles, rules):
     apps = {str(p.v["app"]).strip() for p in poles if p.v["app"]}
     for p in poles:
         v = p.v
+        if p.kind == "incomplete":
+            add(p, "DATA", "Row incomplete - only columns A-G filled (no owner, existing attachments, flags or notes); "
+                           "complete the row or remove it from the application")
+            continue
+        no_tds = p.kind in ("decommissioned", "no_tds")
+        if p.kind == "no_tds":
+            add(p, "NO TDS ATTACHMENT", "Row says no TDS attachment on this pole - confirm why it is in the application "
+                                        "(span/midspan pole only?) and that no make-ready is needed")
         # ---- DATA -----------------------------------------------------------------------
-        if not re.match(rules["pole_tag_regex"], p.pole):
-            add(p, "DATA", f"Pole # '{p.pole}' format looks wrong (check tag)")
+        tag = p.pole.strip()
+        if tag.upper().endswith("-OLD") and p.kind != "decommissioned":
+            add(p, "DATA", f"Pole # '{tag}' is marked OLD but the row is an active TDS attachment - use the new pole's tag")
+        elif tag.upper() in ("NA", "NT", "", "NONE"):
+            add(p, "DATA", f"Pole # '{v['pole'] or ''}' - no MG&E tag; confirm pole owner and tag (field photo)")
+        elif not re.match(rules["pole_tag_regex"], tag.replace("-OLD", "")):
+            add(p, "DATA", f"Pole # '{tag}' format looks wrong (check tag)")
         if str(v["owner"] or "").strip() != rules["owner_name"]:
             add(p, "DATA", f"Pole owner '{v['owner']}' should read {rules['owner_name']}")
         if v["repeat"] is not None and str(v["repeat"]).strip() != p.item.strip():
             add(p, "DATA", f"Repeat item # '{v['repeat']}' does not match item # '{p.item}'")
         if p.item in seen_item:
             add(p, "DATA", f"Item # {p.item} duplicated (also row {seen_item[p.item]})")
-        if p.pole in seen_pole and p.pole.upper() != "NT":
+        if p.pole in seen_pole and p.pole.upper() not in ("NT", "NA", "NONE", ""):
             add(p, "DATA", f"Pole # {p.pole} duplicated (also row {seen_pole[p.pole]})")
         seen_item[p.item] = p.row
         seen_pole[p.pole] = p.row
         if len(apps) > 1 and str(v["app"]).strip() != sorted(apps)[0]:
             add(p, "DATA", f"Application # '{v['app']}' differs from rest of sheet {sorted(apps)}")
+        gis = f" (col AE: {v['gis_note']})" if v.get("gis_note") else ""
         ph = parse_ft_in(v["height"])
-        if ph is None or ph / 12 not in rules["valid_pole_heights_ft"]:
+        if v["height"] is None:
+            add(p, "DATA", f"Pole height blank{gis} - field-measure")
+        elif ph is None or ph / 12 not in rules["valid_pole_heights_ft"]:
             add(p, "DATA", f"Pole height '{v['height']}' is not a standard height (value belongs in column D)")
-        try:
-            if int(str(v["cls"]).strip()) not in rules["valid_pole_classes"]:
-                raise ValueError
-        except ValueError:
-            add(p, "DATA", f"Pole class '{v['cls']}' is not a valid class")
-        if p.tds is None:
+        if v["cls"] is None:
+            add(p, "DATA", f"Pole class blank{gis} - get class from field/MG&E before O-Calc can be checked")
+        else:
+            try:
+                if int(str(v["cls"]).strip()) not in rules["valid_pole_classes"]:
+                    raise ValueError
+            except ValueError:
+                add(p, "DATA", f"Pole class '{v['cls']}' is not a valid class")
+        if p.tds is None and not no_tds:
             add(p, "DATA", f"TDS proposed attachment height (col I) '{v['tds_h']}' missing or unreadable")
         for col in ("power", "att", "other", "tds_h", "notes"):
             if re.search(r"\d+'-\d", str(v[col] or "")):
@@ -183,12 +256,42 @@ def run_vital_checks(poles, rules):
                 break
         if not re.match(r"^-?\d+\.\d+[,\s]+-?\d+\.\d+$", str(v["latlon"] or "").strip()):
             add(p, "DATA", f"Lat/Long '{v['latlon']}' unreadable")
-        for k in ("atype", "grade", "overlash"):
+        for k in (() if no_tds else ("atype", "grade", "overlash")):
             if v[k] is None:
                 add(p, "DATA", f"Required field {COLS[k]} is blank")
 
+        if re.search(r"PWR\s+0\s*'[\s\-]*0", str(v["power"] or "").upper()):
+            add(p, "MIDSPAN NOT MEASURED", "Lowest power recorded as 0'-0\" (not measured) - 40\" power-comm clearance at the pole (MG&E 4c) cannot be verified from the Vital")
+        if re.search(r"MIDSPAN\s*=\s*NO ACCESS", str(v["power"] or "").upper()):
+            add(p, "MIDSPAN NOT MEASURED", "PWR midspan = NO ACCESS - 30\" power-comm midspan clearance (MG&E 4d) cannot be verified")
+        up = str(v["notes"] or "").upper()
+        if "INACCESSIBLE POLE" in up:
+            add(p, "INACCESSIBLE POLE - ASSUMED DATA",
+                "PLA performed as per adjacent pole - MG&E requires field-measured spans and attachment heights "
+                "(Field 1-2) and real third-party cable data (Analysis 2); confirm heights before approval")
+        if p.pla:
+            ex, pr, res = p.pla
+            guy_fail = "ANCHOR" in up or "GUY" in up
+            if (pr > T["pole_overload_pct"]) != (res == "FAIL") and not (res == "FAIL" and guy_fail):
+                add(p, "PLA RESULT INCONSISTENT", f"PLA marked {res} but proposed loading is {pr}% "
+                    + ("(<100%) - state the actual failure criterion or change to PASS; make-ready (X/Z) depends on it" if res == "FAIL" else "(>100%)"))
+            if pr > T["pole_overload_pct"]:
+                cause = re.search(r"FAIL\s*\((.+?)\)", up)
+                add(p, "POLE OVERLOADED (>100%)",
+                    f"PLA existing {ex}% / proposed {pr}% - FAIL" + (f" ({cause.group(1).strip().lower()})" if cause else "")
+                    + "; make-ready to fix the failure (pole replacement / guying) must be shown")
+                if str(v["mr_flag"]).strip().upper() == "N":
+                    add(p, "FLAG X/Z vs MAKE READY", f"Pole fails at {pr}% but column X (MG&E make-ready) = N")
+        if "ANCHOR/GUY OVER THRESHOLD" in up:
+            add(p, "GUY/ANCHOR OVER THRESHOLD", re.search(r"ANCHOR/GUY OVER THRESHOLD:?\s*(.*)", up).group(1).strip().rstrip(".").capitalize()
+                + " - guying fix must be designed and listed")
+        if p.kind == "decommissioned":
+            if str(v["mr_flag"]).strip().upper() != "Y" or str(v["other_flag"]).strip().upper() != "Y":
+                add(p, "FLAG X/Z vs MAKE READY", "Decommissioned pole / transfer: columns X and Z should both be Y")
+            continue
+
         # ---- TDS note vs column I -------------------------------------------------------
-        m = re.search(r"TO ATTACH AT (\d+\s*'[\s\-]*\d*\s*\"?)", str(v["notes"] or "").upper())
+        m = re.search(r"ATTACH AT (\d+\s*'[\s\-]*\d*\s*\"?)", str(v["notes"] or "").upper())
         if m and p.tds is not None and abs(parse_ft_in(m.group(1)) - p.tds) > 0.5:
             add(p, "TDS HEIGHT NOTE vs COLUMN I",
                 f"Note says TDS attaches at {fmt(parse_ft_in(m.group(1)))} but column I is {fmt(p.tds)}")
@@ -198,9 +301,13 @@ def run_vital_checks(poles, rules):
             ex = _existing(p, label)
             if not ex:
                 if not label.startswith("PWR"):
-                    add(p, "MR ITEM NOT IN EXISTING", f"{raw} - {label.split(' ')[0]} not shown in existing attachments")
+                    add(p, "MR ITEM NOT IN EXISTING", f"{raw} - {label.split(' ')[0]} not shown in existing attachments (cols O/P)")
                 continue
             n_same = sum(1 for m in p.mr if m[0] == label)
+            if n is None:
+                if len(ex) == 1 and ((verb == "LOWER" and to >= ex[0].inches) or (verb == "RAISE" and to <= ex[0].inches)):
+                    add(p, "MR MATH ERROR", f"{raw}: existing {label} is {fmt(ex[0].inches)} - target is not a {verb.lower()}")
+                continue
             if len(ex) == 1 and n_same == 1 and verb in ("LOWER", "RAISE"):
                 calc = ex[0].inches - n if verb == "LOWER" else ex[0].inches + n
                 if abs(calc - to) > 0.5:
@@ -225,9 +332,13 @@ def run_vital_checks(poles, rules):
                     continue
                 fh = final_height(p, a)
                 gap = fh - p.tds
-                if gap < T["pwr_comm_at_pole_in"]:
+                if gap <= 0 and a.label.replace("PWR ", "") not in ("RISER",):
                     add(p, 'PWR-COMM < 40" (MG&E 4c)',
-                        f"TDS {fmt(p.tds)} only {int(round(gap))}\" below {a.label} {fmt(fh)} (MG&E min {T['pwr_comm_at_pole_in']}\")")
+                        f"TDS {fmt(p.tds)} is ABOVE/level with {a.label} {fmt(fh)} - comm must be below power with 40\" (MG&E 4c)")
+                elif gap < T["pwr_comm_at_pole_in"] and gap > -T["pwr_comm_at_pole_in"]:
+                    rel = "below" if gap > 0 else "above top of"
+                    add(p, 'PWR-COMM < 40" (MG&E 4c)',
+                        f"TDS {fmt(p.tds)} only {abs(int(round(gap)))}\" {rel} {a.label} {fmt(fh)} (MG&E min {T['pwr_comm_at_pole_in']}\")")
 
         # ---- Existing midspan ------------------------------------------------------------
         mid_pw, mid_cm = p.power("midspan"), p.comm("midspan")
@@ -253,12 +364,18 @@ def run_vital_checks(poles, rules):
             add(p, "FLAG X/Z vs MAKE READY", "MG&E make-ready listed in notes but column X = N")
         if oth_mr and str(v["other_flag"]).strip().upper() == "N":
             add(p, "FLAG X/Z vs MAKE READY", "Other-attacher make-ready listed in notes but column Z = N")
-    return F
+    seen, out = set(), []
+    for f in F:
+        if (f.row, f.category, f.text) not in seen:
+            seen.add((f.row, f.category, f.text))
+            out.append(f)
+    return out
 
 
 VITAL_CATEGORIES = {
     "DATA", "Y FLAG", "FLAG X/Z vs MAKE READY", "MR MATH ERROR", "MR ITEM NOT IN EXISTING", "MR NOTE DUPLICATED",
     "SINGLE-SPAN RESAG (MG&E A5)", 'COMM-COMM < 12"', 'PWR-COMM < 40" (MG&E 4c)',
     'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)",
-    "TDS HEIGHT NOTE vs COLUMN I",
+    "TDS HEIGHT NOTE vs COLUMN I", "NO TDS ATTACHMENT", "MIDSPAN NOT MEASURED", "INACCESSIBLE POLE - ASSUMED DATA",
+    "POLE OVERLOADED (>100%)", "GUY/ANCHOR OVER THRESHOLD", "PLA RESULT INCONSISTENT",
 }

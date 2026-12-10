@@ -20,11 +20,19 @@ Y flag (19/19 poles). DATA: all 6 of the manager's plus a few extra legitimate h
 columns, unreadable lat/long). New checks the manager's files did not have: TDS note vs column I, X/Z flag vs make-ready
 text, duplicate item/pole #.
 
-## O-Calc checks (NOT yet validated on a real report)
-Run on a normalized workbook (sheets `poles`, `attachments`, `wires`, columns in `pole_qc/ocalc.py: SHEETS`).
-Logic is unit-tested on a synthetic fixture only. The step that fills that workbook from the O-Calc Analysis Report
-PDF (`extract_ocalc.py`) is not written: it needs a sample report.
+## O-Calc checks
+```bash
+python -m pole_qc.extract_ocalc ANALYSIS_REPORT.pdf ocalc.xlsx     # needs pdftotext (poppler-utils)
+python run_qc.py VITAL.xlsx --ocalc ocalc.xlsx
+```
+The extractor reads O-Calc Pro 8.00 *Analysis Reports* (pole header, capacity, power/comm wires with tension,
+bolts with angle, risers/equipment/streetlights, guys and anchors, buckling constant). Built and spot-checked on
+MGE-APP-02 (78 poles); the Summary Report agrees with it pole-for-pole. Unit-tested on a synthetic fixture.
+
+Vital template revision POLE-DATA-003 (App 02) uses AC/AD for MG&E; findings then go to the first free column.
+The parser also reads the App 02 make-ready wording ("LOWER CATV TO 19'5\""), PLA % in notes, decommissioned
+(.A / -OLD) rows, inaccessible poles and 0'-0" power heights.
 
 ## Not automated
-TDS tension (MG&E A5), A4/A6/A7/A10 application-level items (listed on QC_Summary for manual confirmation),
+A4/A6/A7/A10 application-level items (listed on QC_Summary for manual confirmation),
 pole size vs MG&E GIS (needs the GIS export), streetlight grounded/ungrounded.

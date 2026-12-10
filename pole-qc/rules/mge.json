@@ -17,63 +17,251 @@
     "setting_depth_shallower_ft": 1.0,
     "ocalc_default_tension_lb": 300
   },
-  "valid_pole_heights_ft": [25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90],
-  "valid_pole_classes": [1, 2, 3, 4, 5, 6, 7, 10],
+  "valid_pole_heights_ft": [
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90
+  ],
+  "valid_pole_classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10
+  ],
   "owner_name": "MG&E",
   "pole_tag_regex": "^\\d{2}[A-Z]\\d{1,2}-[A-Z]\\d{1,2}$",
   "buckling_constant": {
-    "heavy_angle": 0.8, "light_medium_angle": 0.9, "inline_dead_end": 1.0, "tangent": 2.0
+    "heavy_angle": 0.8,
+    "light_medium_angle": 0.9,
+    "inline_dead_end": 1.0,
+    "tangent": 2.0
   },
   "mge_standard_guys": {
-    "HS1/4": ["span"], "EHS3/8": ["span", "down"], "EHS1/2": ["down"]
+    "HS1/4": [
+      "span"
+    ],
+    "EHS3/8": [
+      "span",
+      "down"
+    ],
+    "EHS1/2": [
+      "down"
+    ]
   },
   "conductor_nesc_heavy_tension_lb": {
     "primary": {
-      "6CU": 700, "4CU": 1135, "2CU": 1400, "1/0CU": 1940, "2/0CU": 2350, "4/0CU": 3000,
-      "2/0AL": 1000, "4/0AL": 1530, "336AL": 2460, "477AL": 3000,
-      "2ACSR": 1425, "1/0ACSR": 1750, "2/0ACSR": 2115, "3/0ACSR": 2400, "4/0ACSR": 2900,
-      "336ACSR18": 3000, "336ACSR26": 4500, "477ACSR": 3000
+      "6CU": 700,
+      "4CU": 1135,
+      "2CU": 1400,
+      "1/0CU": 1940,
+      "2/0CU": 2350,
+      "4/0CU": 3000,
+      "2/0AL": 1000,
+      "4/0AL": 1530,
+      "336AL": 2460,
+      "477AL": 3000,
+      "2ACSR": 1425,
+      "1/0ACSR": 1750,
+      "2/0ACSR": 2115,
+      "3/0ACSR": 2400,
+      "4/0ACSR": 2900,
+      "336ACSR18": 3000,
+      "336ACSR26": 4500,
+      "477ACSR": 3000
     },
     "secondary": {
-      "6TRI": 715, "4TRI": 715, "2TRI": 1015, "2/0TRI": 2150, "4/0TRI": 2500,
-      "4QUAD": 1000, "2QUAD": 1140, "2/0QUAD": 2125, "4/0QUAD": 3000,
-      "4CU": 800, "2CU": 1000, "1/0CU": 1200
+      "6TRI": 715,
+      "4TRI": 715,
+      "2TRI": 1015,
+      "2/0TRI": 2150,
+      "4/0TRI": 2500,
+      "4QUAD": 1000,
+      "2QUAD": 1140,
+      "2/0QUAD": 2125,
+      "4/0QUAD": 3000,
+      "4CU": 800,
+      "2CU": 1000,
+      "1/0CU": 1200
     },
     "service": {
-      "6DUP": 500, "6TRI": 500, "4TRI": 500, "2TRI": 500, "2/0TRI": 1000, "4/0TRI": 1000,
-      "2/0QUAD": 1000, "4/0QUAD": 1000
+      "6DUP": 500,
+      "6TRI": 500,
+      "4TRI": 500,
+      "2TRI": 500,
+      "2/0TRI": 1000,
+      "4/0TRI": 1000,
+      "2/0QUAD": 1000,
+      "4/0QUAD": 1000
     }
   },
   "categories": {
-    "DATA":                                   {"priority": "Low",    "fix_in": "Vital"},
-    "Y FLAG":                                 {"priority": "Medium", "fix_in": "Vital"},
-    "FLAG X/Z vs MAKE READY":                 {"priority": "Medium", "fix_in": "Vital"},
-    "MR MATH ERROR":                          {"priority": "Medium", "fix_in": "Vital"},
-    "MR ITEM NOT IN EXISTING":                {"priority": "Medium", "fix_in": "Vital"},
-    "MR NOTE DUPLICATED":                     {"priority": "Low",    "fix_in": "Vital"},
-    "SINGLE-SPAN RESAG (MG&E A5)":            {"priority": "High",   "fix_in": "Design"},
-    "COMM-COMM < 12\"":                       {"priority": "High",   "fix_in": "Design (Vital + O-Calc)"},
-    "PWR-COMM < 40\" (MG&E 4c)":              {"priority": "High",   "fix_in": "Design (Vital + O-Calc)"},
-    "MIDSPAN PWR-COMM < 30\" (MG&E 4d / NESC 235C)": {"priority": "Medium", "fix_in": "Design"},
-    "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)":    {"priority": "Medium", "fix_in": "Design"},
-    "TDS HEIGHT NOTE vs COLUMN I":            {"priority": "Medium", "fix_in": "Vital"},
-    "POLE SIZE MISMATCH":                     {"priority": "High",   "fix_in": "Vital + O-Calc"},
-    "TDS NOT IN LOADING":                     {"priority": "High",   "fix_in": "O-Calc"},
-    "TDS HOA MISMATCH WITH LOADING":          {"priority": "Medium", "fix_in": "Vital / O-Calc"},
-    "COMM HOA MISMATCH WITH LOADING":         {"priority": "Medium", "fix_in": "Vital / O-Calc"},
-    "PWR HOA MISMATCH WITH LOADING":          {"priority": "Medium", "fix_in": "Vital / O-Calc"},
-    "NEW GUY/ANCHOR NOT IN MR":               {"priority": "Medium", "fix_in": "Vital sheet"},
-    "FOREIGN GUY ON MG&E ANCHOR (MG&E F5)":   {"priority": "High",   "fix_in": "Design"},
-    "MG&E GUY TYPE":                          {"priority": "Medium", "fix_in": "O-Calc"},
-    "VERIFY SETTING DEPTH / AGL HEIGHT":      {"priority": "Low",    "fix_in": "O-Calc / field"},
-    "BUCKLING CONSTANT (MG&E A3)":            {"priority": "Medium", "fix_in": "O-Calc"},
-    "TANGENT <25% RESERVE":                   {"priority": "Low",    "fix_in": "O-Calc / field"},
-    "CONDUCTOR TENSION (MG&E A1 / NESC TABLE)":{"priority": "Medium", "fix_in": "O-Calc"},
-    "CONDUCTOR TENSION (NOT IN MG&E TABLE)":  {"priority": "Medium", "fix_in": "O-Calc"},
-    "CLEARANCE IN LOADING (MG&E 4b/4c)":      {"priority": "High",   "fix_in": "Design (Vital + O-Calc)"},
-    "BOLT HOLE SPACING (MG&E 8\"/4\")":       {"priority": "High",   "fix_in": "Design"},
-    "COMMS NOT SAME SIDE (MG&E A9)":          {"priority": "High",   "fix_in": "O-Calc"},
-    "POLE OVERLOADED (>100%)":                {"priority": "High",   "fix_in": "Design (Vital + O-Calc)"}
+    "DATA": {
+      "priority": "Low",
+      "fix_in": "Vital"
+    },
+    "Y FLAG": {
+      "priority": "Medium",
+      "fix_in": "Vital"
+    },
+    "FLAG X/Z vs MAKE READY": {
+      "priority": "Medium",
+      "fix_in": "Vital"
+    },
+    "MR MATH ERROR": {
+      "priority": "Medium",
+      "fix_in": "Vital"
+    },
+    "MR ITEM NOT IN EXISTING": {
+      "priority": "Medium",
+      "fix_in": "Vital"
+    },
+    "MR NOTE DUPLICATED": {
+      "priority": "Low",
+      "fix_in": "Vital"
+    },
+    "SINGLE-SPAN RESAG (MG&E A5)": {
+      "priority": "High",
+      "fix_in": "Design"
+    },
+    "COMM-COMM < 12\"": {
+      "priority": "High",
+      "fix_in": "Design (Vital + O-Calc)"
+    },
+    "PWR-COMM < 40\" (MG&E 4c)": {
+      "priority": "High",
+      "fix_in": "Design (Vital + O-Calc)"
+    },
+    "MIDSPAN PWR-COMM < 30\" (MG&E 4d / NESC 235C)": {
+      "priority": "Medium",
+      "fix_in": "Design"
+    },
+    "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)": {
+      "priority": "Medium",
+      "fix_in": "Design"
+    },
+    "TDS HEIGHT NOTE vs COLUMN I": {
+      "priority": "Medium",
+      "fix_in": "Vital"
+    },
+    "POLE SIZE MISMATCH": {
+      "priority": "High",
+      "fix_in": "Vital + O-Calc"
+    },
+    "TDS NOT IN LOADING": {
+      "priority": "High",
+      "fix_in": "O-Calc"
+    },
+    "TDS HOA MISMATCH WITH LOADING": {
+      "priority": "Medium",
+      "fix_in": "Vital / O-Calc"
+    },
+    "COMM HOA MISMATCH WITH LOADING": {
+      "priority": "Medium",
+      "fix_in": "Vital / O-Calc"
+    },
+    "PWR HOA MISMATCH WITH LOADING": {
+      "priority": "Medium",
+      "fix_in": "Vital / O-Calc"
+    },
+    "NEW GUY/ANCHOR NOT IN MR": {
+      "priority": "Medium",
+      "fix_in": "Vital sheet"
+    },
+    "FOREIGN GUY ON MG&E ANCHOR (MG&E F5)": {
+      "priority": "High",
+      "fix_in": "Design"
+    },
+    "MG&E GUY TYPE": {
+      "priority": "Medium",
+      "fix_in": "O-Calc"
+    },
+    "VERIFY SETTING DEPTH / AGL HEIGHT": {
+      "priority": "Low",
+      "fix_in": "O-Calc / field"
+    },
+    "BUCKLING CONSTANT (MG&E A3)": {
+      "priority": "Medium",
+      "fix_in": "O-Calc"
+    },
+    "TANGENT <25% RESERVE": {
+      "priority": "Low",
+      "fix_in": "O-Calc / field"
+    },
+    "CONDUCTOR TENSION (MG&E A1 / NESC TABLE)": {
+      "priority": "Medium",
+      "fix_in": "O-Calc"
+    },
+    "CONDUCTOR TENSION (NOT IN MG&E TABLE)": {
+      "priority": "Medium",
+      "fix_in": "O-Calc"
+    },
+    "CLEARANCE IN LOADING (MG&E 4b/4c)": {
+      "priority": "High",
+      "fix_in": "Design (Vital + O-Calc)"
+    },
+    "BOLT HOLE SPACING (MG&E 8\"/4\")": {
+      "priority": "High",
+      "fix_in": "Design"
+    },
+    "COMMS NOT SAME SIDE (MG&E A9)": {
+      "priority": "High",
+      "fix_in": "O-Calc"
+    },
+    "POLE OVERLOADED (>100%)": {
+      "priority": "High",
+      "fix_in": "Design (Vital + O-Calc)"
+    },
+    "NO TDS ATTACHMENT": {
+      "priority": "Low",
+      "fix_in": "Vital"
+    },
+    "MIDSPAN NOT MEASURED": {
+      "priority": "Medium",
+      "fix_in": "Field"
+    },
+    "INACCESSIBLE POLE - ASSUMED DATA": {
+      "priority": "Medium",
+      "fix_in": "Field"
+    },
+    "GUY/ANCHOR OVER THRESHOLD": {
+      "priority": "High",
+      "fix_in": "Design"
+    },
+    "NO O-CALC ANALYSIS": {
+      "priority": "High",
+      "fix_in": "O-Calc"
+    },
+    "PLA % VITAL vs O-CALC": {
+      "priority": "Medium",
+      "fix_in": "Vital / O-Calc"
+    },
+    "TDS TENSION (MG&E A5)": {
+      "priority": "Medium",
+      "fix_in": "O-Calc"
+    },
+    "TDS GUY SIZE": {
+      "priority": "Low",
+      "fix_in": "O-Calc / Vital"
+    },
+    "PLA RESULT INCONSISTENT": {
+      "priority": "Medium",
+      "fix_in": "Vital / O-Calc"
+    }
   },
   "application_level_items": [
     "A4: TDS proposed midspan heights and the mid-span summary report with SpanMaster/CommScope sag-tension charts (NESC Heavy and 120 F) are not in the submittal - required to verify 30\" in-span clearance",

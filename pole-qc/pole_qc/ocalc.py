@@ -82,67 +82,140 @@ def normalize_conductor(name):
     return None
 
 
+_OWNER_ALIASES = {"ATT": "AT&T", "SPECTURM": "SPECTRUM", "FIBERCOMPANY": "FIBER", "EXTENET": "EXTENT"}
+
+
+def _vital_owner(label):
+    name = re.sub(r"\s+(CATV|TELCO|FIBER OPTIC)$", "", label.strip())
+    o = _owner(name)
+    return _OWNER_ALIASES.get(o, o)
+
+
+def _power_type(label):
+    l = label.replace("PWR ", "")
+    if any(k in l for k in ("SECONDARY", "NEUTRAL", "PRIMARY", "SERVICE", "POWER DROP")):
+        return "wire"
+    if "RISER" in l:
+        return "riser"
+    if "STREET LIGHT" in l:
+        return "streetlight"
+    if "GUY" in l:
+        return "guy"
+    return None   # drip loop etc. - not modeled separately in O-Calc
+
+
 def run_ocalc_checks(vital_poles, ocalc_path, rules):
     T = rules["thresholds"]
+    tol = T["hoa_tolerance_in"]
     opoles, oatts, owires = load_ocalc(ocalc_path)
-    byitem = {pid.split("_")[-1]: pid for pid in opoles}
+    _k = lambda x: str(x).strip().lstrip("0") or "0"
+    byitem = {_k(pid.split("_")[-1]): pid for pid in opoles}
+    vital_items = {_k(p.item) for p in vital_poles}
     F, missing = [], []
 
+    # application-wide TDS strand tension (MG&E Analysis 5: same tension along the whole cable)
+    tds_t = [(_f(w["tension_lb"]), pid) for pid, ws in owires.items() for w in ws if str(w["role"]).lower() == "tds" and _f(w["tension_lb"])]
+    common_t = max(set(t for t, _ in tds_t), key=lambda t: sum(1 for x, _ in tds_t if x == t)) if tds_t else None
+
     for p in vital_poles:
-        pid = byitem.get(p.item)
+        pid = byitem.get(_k(p.item))
 
         def add(cat, text):
             F.append(Finding(p.row, p.item, p.pole, cat, text, "ocalc"))
 
         if pid is None:
-            missing.append(p.item)
+            if getattr(p, "kind", "attach") == "attach":
+                missing.append(p.item)
+                add("NO O-CALC ANALYSIS", f"No O-Calc pole {p.item} in the Analysis Report - pole loading not demonstrated (MG&E Analysis 7)")
             continue
         op, atts, wires = opoles[pid], oatts.get(pid, []), owires.get(pid, [])
         tds = [a for a in atts if str(a["category"]).lower() == "tds"]
-        tds_cable = [a for a in tds if str(a["type"]).lower() == "cable"]
+        tds_cable = sorted([a for a in tds if str(a["type"]).lower() == "cable"], key=lambda a: -_f(a["height_in"], 0))
 
         # ---- pole size -------------------------------------------------------------------
-        vh, vc = int(round((parse_ft_in(p.v["height"]) or 0) / 12)), str(p.v["cls"]).strip()
-        oh, oc = _f(op["pole_height_ft"]), str(int(_f(op["pole_class"], 0)))
-        if oh is not None and (vh != int(oh) or vc != oc):
-            add("POLE SIZE MISMATCH", f"Pole size Vital {vh}'/{vc} vs O-Calc {int(oh)}/{oc}")
+        if p.v["height"] is not None and p.v["cls"] is not None:
+            vh, vc = int(round((parse_ft_in(p.v["height"]) or 0) / 12)), str(p.v["cls"]).strip()
+            oh, oc = _f(op["pole_height_ft"]), str(op["pole_class"]).strip()
+            if oh is not None and (vh != int(oh) or vc != oc):
+                add("POLE SIZE MISMATCH", f"Pole size Vital {vh}'/{vc} vs O-Calc {int(oh)}/{oc}")
+        else:
+            add("POLE SIZE MISMATCH", f"Vital height/class blank; O-Calc modeled {op['pole_height_ft']}/{op['pole_class']} - confirm against field/MG&E GIS")
+
+        # ---- PLA in Vital vs O-Calc ---------------------------------------------------------
+        pct = _f(op["loading_pct"])
+        if getattr(p, "pla", None) and pct is not None and abs(p.pla[1] - pct) > 0.5:
+            add("PLA % VITAL vs O-CALC", f"Vital notes proposed PLA {p.pla[1]}% but O-Calc max capacity is {pct}%")
+
+        if getattr(p, "kind", "attach") != "attach":
+            if tds_cable:
+                add("TDS NOT IN LOADING", f"O-Calc {pid} models TDS at {fmt(_f(tds_cable[0]['height_in']))} but the Vital row "
+                    + ("is incomplete (no TDS height, existing attachments or notes)" if p.kind == "incomplete" else "says no TDS attachment"))
+            continue
 
         # ---- TDS / COMM / PWR heights of attachment ---------------------------------------
         if not tds_cable:
             add("TDS NOT IN LOADING", f"TDS cable not modeled in O-Calc {pid}")
-        elif p.tds is not None and all(abs(_f(a["height_in"]) - p.tds) > T["hoa_tolerance_in"] for a in tds_cable):
-            add("TDS HOA MISMATCH WITH LOADING", f"TDS height Vital {fmt(p.tds)} vs O-Calc {fmt(_f(tds_cable[0]['height_in']))}")
+        elif p.tds is not None and all(abs(_f(a["height_in"]) - p.tds) > tol for a in tds_cable):
+            add("TDS HOA MISMATCH WITH LOADING", f"TDS height Vital {fmt(p.tds)} vs O-Calc {', '.join(fmt(_f(a['height_in'])) for a in tds_cable)}")
+        if len({_f(a["height_in"]) for a in tds_cable}) > 1:
+            add("DATA", f"O-Calc has {len(tds_cable)} TDS bolts ({', '.join(fmt(_f(a['height_in'])) for a in tds_cable)}) - Vital lists one TDS height")
 
         v_owner = defaultdict(list)
         for a in p.comm("pole"):
-            v_owner[_owner(a.label.rsplit(" ", 1)[0] if a.label.endswith(("CATV", "TELCO")) else a.label.replace(" FIBER OPTIC", ""))].append(final_height(p, a))
+            v_owner[_vital_owner(a.label)].append(final_height(p, a))
         o_owner = defaultdict(list)
         for a in atts:
             if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable":
-                o_owner[_owner(a["owner"])].append(_f(a["height_in"]))
+                o_owner[_OWNER_ALIASES.get(_owner(a["owner"]), _owner(a["owner"]))].append(_f(a["height_in"]))
+        # same height, different company name (e.g. 'CATV COMPANY' vs 'SPECTRUM') -> naming, not a height problem
+        for vo in list(v_owner):
+            if vo in o_owner:
+                continue
+            for h in list(v_owner[vo]):
+                hit = next(((oo, o) for oo, hs in o_owner.items() if oo not in v_owner for o in hs if abs(o - h) <= tol), None)
+                if hit:
+                    add("DATA", f"Owner name differs at {fmt(h)}: Vital '{vo}' vs O-Calc '{hit[0]}' - use the same attacher name")
+                    v_owner[vo].remove(h)
+                    o_owner[hit[0]].remove(hit[1])
         for own in sorted(set(v_owner) | set(o_owner)):
             vs, os_ = sorted(v_owner.get(own, [])), sorted(o_owner.get(own, []))
-            um_v = [h for h in vs if all(abs(h - o) > T["hoa_tolerance_in"] for o in os_)]
-            um_o = [o for o in os_ if all(abs(h - o) > T["hoa_tolerance_in"] for h in vs)]
+            if not vs and not os_:
+                continue
+            um_v = [h for h in vs if all(abs(h - o) > tol for o in os_)]
+            um_o = [o for o in os_ if all(abs(h - o) > tol for h in vs)]
             if not vs and os_:
                 add("COMM HOA MISMATCH WITH LOADING", f"{own} in O-Calc at {', '.join(fmt(o) for o in os_)} but not in Vital")
             elif vs and not os_:
-                add("COMM HOA MISMATCH WITH LOADING", f"{own} in Vital at {', '.join(fmt(h) for h in vs)} but not in O-Calc")
+                add("COMM HOA MISMATCH WITH LOADING", f"{own} in Vital at {', '.join(fmt(h) for h in vs)} (final) but not in O-Calc")
             elif um_v or um_o:
-                add("COMM HOA MISMATCH WITH LOADING",
-                    f"{own} final {', '.join(fmt(h) for h in vs)} vs O-Calc {', '.join(fmt(o) for o in os_)}")
-        pw_v = [final_height(p, a) for a in p.power() if a.kind != "midspan"]
-        pw_o = [_f(a["height_in"]) for a in atts if str(a["category"]).lower() == "power" and _f(a["height_in"])] + \
-               [_f(w["height_in"]) for w in wires if str(w["owner"]).upper().replace(" ", "") == "MG&E" and _f(w["height_in"])]
-        if pw_v and pw_o and abs(min(pw_v) - min(pw_o)) > T["hoa_tolerance_in"]:
-            add("PWR HOA MISMATCH WITH LOADING", f"Lowest PWR conductor Vital {fmt(min(pw_v))} vs O-Calc {fmt(min(pw_o))}")
+                add("COMM HOA MISMATCH WITH LOADING", f"{own} final {', '.join(fmt(h) for h in vs)} vs O-Calc {', '.join(fmt(o) for o in os_)}")
+
+        o_by_type = {
+            "wire": [_f(w["height_in"]) for w in wires if _owner(w["owner"]) == "MG&E" and _f(w["height_in"])],
+            "riser": [_f(a["height_in"]) for a in atts if str(a["type"]).lower() == "riser" and _owner(a["owner"]) == "MG&E"],
+            "streetlight": [_f(a["height_in"]) for a in atts if str(a["type"]).lower() == "streetlight"],
+            "guy": [_f(a["height_in"]) for a in atts if str(a["type"]).lower() == "guy" and _owner(a["owner"]) == "MG&E"],
+        }
+        for a in p.power():
+            t = _power_type(a.label)
+            if a.kind == "midspan" or t is None:
+                continue
+            vh_ = final_height(p, a)
+            cand = o_by_type[t]
+            if not cand:
+                add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} - no MG&E {t} modeled in O-Calc")
+            elif t == "wire":
+                if abs(min(cand) - vh_) > tol:
+                    add("PWR HOA MISMATCH WITH LOADING", f"Lowest PWR conductor Vital {fmt(vh_)} ({a.label}) vs O-Calc {fmt(min(cand))}")
+            elif all(abs(c - vh_) > tol for c in cand):
+                add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} vs O-Calc {t} {', '.join(fmt(c) for c in sorted(cand))}")
 
         # ---- guys / anchors ----------------------------------------------------------------
         notes = str(p.v["notes"] or "").upper()
         new_tds_guys = [a for a in tds if str(a["type"]).lower() == "guy" and _yes(a["is_new"])]
-        if new_tds_guys and "GUY" not in notes and "ANCHOR" not in notes:
+        if new_tds_guys and not re.search(r"(NEW|INSTALL|PLACE|ADD)\w*\s+(TDS\s+)?(DOWN\s+|SPAN\s+|SIDEWALK\s+)?(GUY|ANCHOR)", notes):
             add("NEW GUY/ANCHOR NOT IN MR", "O-Calc has new TDS " + ", ".join(
-                f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(_f(a['height_in']))}" for a in new_tds_guys) + " - not listed in Vital notes")
+                f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(_f(a['height_in']))}" for a in new_tds_guys) + " - not listed in Vital notes (MG&E A9)")
         std = rules["mge_standard_guys"]
         for a in atts:
             if str(a["type"]).lower() != "guy":
@@ -160,35 +233,42 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 add("FOREIGN GUY ON MG&E ANCHOR (MG&E F5)",
                     f"{tag}{_owner(a['owner'])} {size} guy @ {fmt(_f(a['height_in']))} is on an MG&E anchor "
                     f"(lead {_f(a['lead_ft'], 0):.1f}', {_f(a['anchor_angle_deg'], 0):.1f}°) - foreign guys not allowed on MG&E anchors")
+        for k, label in (("max_guy_pct", "guy"), ("max_anchor_pct", "anchor")):
+            v_ = _f(op.get(k))
+            if v_ is not None and v_ > 100:
+                add("GUY/ANCHOR OVER THRESHOLD", f"O-Calc {label} at {v_:.1f}% of capacity (>100%) - redesign guying (MG&E Analysis 7: flag structures and guying over threshold)")
 
-        # ---- conductor tensions -------------------------------------------------------------
+        # ---- conductor tensions (aggregated per conductor) ------------------------------------
         table = rules["conductor_nesc_heavy_tension_lb"]
+        agg = defaultdict(int)
         for w in wires:
             if _owner(w["owner"]) != "MG&E":
                 continue
             role = str(w["role"]).lower()
             tkey = "primary" if role in ("primary", "neutral") else role
-            if tkey not in table:
-                continue
-            key, used = normalize_conductor(w["conductor"]), _f(w["tension_lb"])
+            if tkey in table:
+                agg[(role, tkey, str(w["conductor"]), _f(w["tension_lb"]))] += 1
+        for (role, tkey, cond, used), n in sorted(agg.items(), key=lambda x: (x[0][0], x[0][2], x[0][3] or 0)):
+            key = normalize_conductor(cond)
+            sp = f"{n} span{'s' if n > 1 else ''}"
             if key is None or key not in table[tkey]:
-                add("CONDUCTOR TENSION (NOT IN MG&E TABLE)", f"{role.title()} {w['conductor']}: {used:.0f} lb used - conductor not in MG&E table")
+                add("CONDUCTOR TENSION (NOT IN MG&E TABLE)", f"{role.title()} {cond}: {used:,.0f} lb used ({sp}) - no {tkey} value for this conductor in MG&E table; confirm conductor with MG&E GIS")
             elif used is not None and abs(used - table[tkey][key]) > 1:
-                add("CONDUCTOR TENSION (MG&E A1 / NESC TABLE)",
-                    f"{role.title()} {w['conductor']}: {used:,.0f} lb used ({w['spans']} spans), MG&E table {table[tkey][key]:,} lb")
+                add("CONDUCTOR TENSION (MG&E A1 / NESC TABLE)", f"{role.title()} {cond}: {used:,.0f} lb used ({sp}), MG&E table {table[tkey][key]:,} lb")
+        tvals = sorted({_f(w["tension_lb"]) for w in wires if str(w["role"]).lower() == "tds" and _f(w["tension_lb"])})
+        if tvals and (len(tvals) > 1 or tvals[0] != common_t):
+            add("TDS TENSION (MG&E A5)", f"TDS strand tension {', '.join(f'{t:,.0f}' for t in tvals)} lb at this pole vs {common_t:,.0f} lb on the rest of the cable - tension must be the same along the cable")
 
         # ---- pole loading ---------------------------------------------------------------------
-        pct = _f(op["loading_pct"])
         if pct is not None and pct > T["pole_overload_pct"]:
-            add("POLE OVERLOADED (>100%)", f"O-Calc loading {pct:.1f}% exceeds {T['pole_overload_pct']}%")
-        stype = str(op["structure_type"] or "").lower()
-        want = {"tangent": "tangent", "inline_dead_end": "inline_dead_end",
-                "light_medium_angle": "light_medium_angle", "heavy_angle": "heavy_angle"}.get(stype)
-        bc, bcw = _f(op["buckling_constant"]), rules["buckling_constant"].get(want)
-        if want and bc is not None and abs(bc - bcw) > 1e-6:
-            add("BUCKLING CONSTANT (MG&E A3)", f"Buckling constant {bc} used for a {stype.replace('_', ' ')} structure; MG&E recommends {bcw}")
-        if stype == "tangent" and pct is not None and 100 - pct < T["tangent_min_reserve_pct"]:
-            add("TANGENT <25% RESERVE", f"Tangent pole at {pct:.1f}% loading ({100 - pct:.1f}% reserve) - actual heights of all attachments required in O-Calc")
+            add("POLE OVERLOADED (>100%)", f"O-Calc max capacity utilization {pct:.1f}% (>{T['pole_overload_pct']}%)")
+        stype, raw = str(op["structure_type"] or "").lower(), str(op.get("structure_type_raw") or "")
+        allowed = {"tangent": {2.0}, "light_medium_angle": {0.8, 0.9}, "inline_dead_end": {0.8, 1.0}}.get(stype)
+        bc = _f(op["buckling_constant"])
+        if allowed and bc is not None and bc not in allowed:
+            add("BUCKLING CONSTANT (MG&E A3)", f"Buckling constant {bc} used for a '{raw}' structure; MG&E: tangent 2.0, light/medium angle 0.9, heavy angle 0.8, in-line dead end 1.0")
+        if stype == "tangent" and pct is not None and 100 - T["tangent_min_reserve_pct"] < pct <= T["pole_overload_pct"]:
+            add("TANGENT <25% RESERVE", f"Tangent pole at {pct:.1f}% ({100 - pct:.1f}% reserve) - actual heights of all attachments must be used in O-Calc")
         depth, ph = _f(op["setting_depth_ft"]), _f(op["pole_height_ft"])
         if depth and ph:
             exp = ph * 0.10 + 2
@@ -198,39 +278,57 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                     f"Setting depth {depth:.2f}' ({int(ph)}' pole) is {abs(depth - exp):.1f}' {word} than the typical {exp:.1f}' (10% + 2') - verify field-measured pole height above ground")
 
         # ---- clearances in the loaded model -----------------------------------------------------
-        if tds_cable:
-            th = _f(tds_cable[0]["height_in"])
-            others = [(f"{a['owner']} {a['description'] or a['type']}", _f(a["height_in"])) for a in atts
-                      if str(a["category"]).lower() == "power" and _f(a["height_in"])]
-            others += [(f"{w['role']} {w['conductor']}", _f(w["height_in"])) for w in wires
-                       if _owner(w["owner"]) == "MG&E" and _f(w["height_in"])]
-            for name, h in others:
-                if 0 < h - th < T["pwr_comm_at_pole_in"]:
+        for t in tds_cable[:1]:
+            th = _f(t["height_in"])
+            items = [(f"MG&E {a['type']} {a['description'] or ''}".strip(), _f(a["height_in"]), str(a["type"]).lower())
+                     for a in atts if str(a["category"]).lower() == "power" and _f(a["height_in"]) and str(a["type"]).lower() != "cable"]
+            items += [(f"{w['role']} {w['conductor']}", _f(w["height_in"]), "wire") for w in wires if _owner(w["owner"]) == "MG&E" and _f(w["height_in"])]
+            seen_ = set()
+            for name, h, typ in sorted(items, key=lambda x: x[1]):
+                gap = abs(h - th) if typ == "riser" else h - th
+                if 0 <= gap < T["pwr_comm_at_pole_in"] - 0.5 and (name, h) not in seen_:
+                    seen_.add((name, h))
                     add("CLEARANCE IN LOADING (MG&E 4b/4c)",
-                        f"O-Calc: TDS {fmt(th)} is {int(round(h - th))}\" below {name} {fmt(h)} (MG&E min {T['pwr_comm_at_pole_in']}\")")
-            # bolts
-            tds_bolt = [a for a in tds_cable if _f(a["bolt_angle_deg"]) is not None]
-            for t in tds_bolt:
-                ta = _f(t["bolt_angle_deg"])
-                for a in atts:
-                    if str(a["category"]).lower() not in ("comm", "power") or str(a["type"]).lower() != "cable" or _f(a["bolt_angle_deg"]) is None:
-                        continue
-                    d = abs(ta - _f(a["bolt_angle_deg"])) % 360
-                    d = min(d, 360 - d)
-                    need = T["bolt_parallel_in"] if (d <= 45 or d >= 135) else T["bolt_perpendicular_in"]
-                    gap = abs(_f(t["height_in"]) - _f(a["height_in"]))
-                    if gap < need:
-                        add("BOLT HOLE SPACING (MG&E 8\"/4\")",
-                            f"TDS bolt {fmt(_f(t['height_in']))} is {int(round(gap))}\" from {_owner(a['owner'])} {'parallel' if need == 8 else 'perpendicular'} bolt {fmt(_f(a['height_in']))} (MG&E min {need}\")")
-                    if str(a["category"]).lower() == "comm" and d > T["same_side_max_angle_deg"]:
-                        add("COMMS NOT SAME SIDE (MG&E A9)",
-                            f"TDS bolt at {ta:.0f}° but existing comms at {_f(a['bolt_angle_deg']):.0f}° - comms must be on the same side of the pole")
-                        break
-    # one finding per unique (item, category, text)
+                        f"O-Calc: TDS {fmt(th)} is {int(round(gap))}\" from {name} {fmt(h)} (MG&E min {T['pwr_comm_at_pole_in']}\")")
+            for a in atts:
+                if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable":
+                    gap = abs(_f(a["height_in"]) - th)
+                    if gap < T["comm_comm_in"] - 0.5:
+                        add("CLEARANCE IN LOADING (MG&E 4b/4c)",
+                            f"O-Calc: TDS {fmt(th)} is {int(round(gap))}\" from {a['owner']} {fmt(_f(a['height_in']))} (min {T['comm_comm_in']}\" comm-to-comm)")
+        # bolts
+        bolt_hits = {}
+        for t in [a for a in tds_cable if _f(a["bolt_angle_deg"]) is not None]:
+            ta = _f(t["bolt_angle_deg"])
+            for a in atts:
+                if a is t or str(a["type"]).lower() != "cable" or _f(a["bolt_angle_deg"]) is None:
+                    continue
+                d = abs(ta - _f(a["bolt_angle_deg"])) % 360
+                d = min(d, 360 - d)
+                need = T["bolt_parallel_in"] if (d <= 45 or d >= 135) else T["bolt_perpendicular_in"]
+                gap = abs(_f(t["height_in"]) - _f(a["height_in"]))
+                if gap < need - 0.5:
+                    key = (_owner(a["owner"]), round(min(_f(t["height_in"]), _f(a["height_in"]))))
+                    bolt_hits.setdefault(key, f"TDS bolt {fmt(_f(t['height_in']))} is {int(round(gap))}\" from {_owner(a['owner'])} "
+                                              f"{'parallel' if need == 8 else 'perpendicular'} bolt {fmt(_f(a['height_in']))} (MG&E min {need}\")"
+                                              + (" - two TDS bolts at one height (junction): offset them" if _owner(a["owner"]) == "TDS" else ""))
+        for txt in bolt_hits.values():
+            add("BOLT HOLE SPACING (MG&E 8\"/4\")", txt)
+        comm_b = [a for a in atts if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable" and _f(a["bolt_angle_deg"]) is not None]
+        def _d(x, y):
+            d = abs(x - y) % 360
+            return min(d, 360 - d)
+        for t in [a for a in tds_cable if _f(a["bolt_angle_deg"]) is not None]:
+            ta = _f(t["bolt_angle_deg"])
+            if comm_b and all(_d(ta, _f(a["bolt_angle_deg"])) > T["same_side_max_angle_deg"] for a in comm_b):
+                angs = ", ".join(sorted({f"{_f(a['bolt_angle_deg']):.0f}°" for a in comm_b}))
+                add("COMMS NOT SAME SIDE (MG&E A9)",
+                    f"TDS bolt at {ta:.0f}° but existing comms at {angs} - comms must be on the same side of the pole")
+    extra = sorted(set(byitem) - vital_items)
     seen, out = set(), []
     for f in F:
         k = (f.item, f.category, f.text)
         if k not in seen:
             seen.add(k)
             out.append(f)
-    return out, missing
+    return out, missing, extra

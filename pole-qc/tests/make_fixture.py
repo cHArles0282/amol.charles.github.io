@@ -14,7 +14,7 @@ def build(path):
             ["01_037", "TDS", "tds", "guy", "down", "TDS guy", 190, "", "Y", "EHS1/4", "", "", ""],     # not std
             ["01_037", "SPECTRUM", "comm", "guy", "down", "guy", 200, "", "N", "EHS1/2", "MG&E", 8, 90],  # foreign guy on MG&E anchor
             ["01_037", "MG&E", "power", "riser", "", "riser", 220, "", "N", "", "", "", ""],          # 30" above TDS
-            ["01_037", "AT&T", "comm", "cable", "", "telco", 250, 0, "N", "", "", "", ""],             # in O-Calc, not in Vital
+            ["01_037", "AT&T", "comm", "cable", "", "telco", 250, 180, "N", "", "", "", ""],             # in O-Calc, not in Vital
         ],
         "wires": [
             ["01_037", "MG&E", "secondary", "TRIPLEX2/0", 300, 6, 290],

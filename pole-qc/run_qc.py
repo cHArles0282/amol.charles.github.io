@@ -36,7 +36,9 @@ def main():
     findings = run_vital_checks(poles, rules)
     missing = []
     if a.ocalc:
-        of, missing = run_ocalc_checks(poles, a.ocalc, rules)
+        of, missing, extra = run_ocalc_checks(poles, a.ocalc, rules)
+        if extra:
+            print('O-Calc poles not in Vital:', ', '.join(extra))
         findings += of
     status, fixed = None, []
     if a.prior:
