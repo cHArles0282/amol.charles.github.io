@@ -1,4 +1,5 @@
 ---
+date: 2026-12-11 02:47:24 +0530
 title: "Utility Pole Basics Every Fiber Designer Should Know"
 excerpt: "Pole classes, heights, materials and ownership explained for new OSP and FTTx designers, with notes on US, Indian and Australian practice."
 categories:
