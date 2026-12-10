@@ -185,7 +185,7 @@ def _pre_existing_violations(p, T):
         top = max(mid_cm, key=lambda a: a.inches)
         gap = mid_pw[0].inches - top.inches
         if gap < T["midspan_pwr_comm_in"]:
-            out.append(("PWR-COMM MIDSPAN", int(round(gap))))
+            out.append(("PWR-COMM MIDSPAN", int(round(gap)) if gap >= 0 else f"comm {fmt(top.inches)} above power {fmt(mid_pw[0].inches)}"))
     for a in mid_cm:
         if a.inches < T["comm_midspan_min_in"]:
             out.append((f"{a.label.replace(' MIDSPAN', '')} MIDSPAN", fmt(a.inches)))
@@ -347,7 +347,10 @@ def run_vital_checks(poles, rules):
             gap = mid_pw[0].inches - top.inches
             if gap < T["midspan_pwr_comm_in"]:
                 add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)',
-                    f"PWR midspan {fmt(mid_pw[0].inches)} only {int(round(gap))}\" above comm midspan {fmt(top.inches)} (MG&E min {T['midspan_pwr_comm_in']}\" anywhere in span)")
+                    f"PWR midspan {fmt(mid_pw[0].inches)} only {int(round(gap))}\" above comm midspan {fmt(top.inches)} (MG&E min {T['midspan_pwr_comm_in']}\" anywhere in span)"
+                    if gap >= 0 else
+                    f"Comm midspan {fmt(top.inches)} ({top.label.replace(' MIDSPAN', '')}) is ABOVE power midspan {fmt(mid_pw[0].inches)} - "
+                    f"re-measure: likely a recording error (if real, comm crosses above power - serious violation)")
         for a in mid_cm:
             if a.inches < T["comm_midspan_min_in"]:
                 add(p, "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)",
