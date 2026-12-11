@@ -1,4 +1,5 @@
 ---
+date: 2026-12-12 00:50:18 +0530
 title: "How Strand and Lashing Support Aerial Fiber Cable"
 excerpt: "Messenger strand, lashing wire and the pole hardware that hold lashed fiber cable in the air, explained step by step for new aerial designers."
 categories:
