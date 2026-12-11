@@ -12,7 +12,7 @@ import openpyxl
 from .ocalc import SHEETS
 
 EXTRA = {
-    "poles": ["structure_type_raw", "grade", "status", "species_raw", "max_guy_pct", "max_anchor_pct", "report_pages"],
+    "poles": ["structure_type_raw", "grade", "status", "species_raw", "max_guy_pct", "max_anchor_pct", "report_pages", "latitude", "longitude"],
     "attachments": ["guy_capacity_pct"],
     "wires": ["lead_angle_deg", "span_ft"],
 }
@@ -71,7 +71,8 @@ def parse_report(pdf_path):
                 p["pole_height_ft"], p["pole_class"] = int(m.group(1)), m.group(2)
             for key, rx in (("structure_type_raw", r"Structure Type:\s+(.+?)\s*$"), ("status", r"Status:\s+(.+?)\s*$"),
                             ("species_raw", r"Species:\s+(.+?)\s+NESC Rule"), ("grade", r"Construction Grade:\s+(\S+)"),
-                            ("setting_depth_ft", r"Setting Depth \(ft\):\s+([\d.]+)")):
+                            ("setting_depth_ft", r"Setting Depth \(ft\):\s+([\d.]+)"),
+                            ("latitude", r"Latitude:\s+(-?[\d.]+)"), ("longitude", r"Longitude:\s+(-?[\d.]+)")):
                 m = re.search(rx, line)
                 if m and key not in p:
                     p[key] = m.group(1)

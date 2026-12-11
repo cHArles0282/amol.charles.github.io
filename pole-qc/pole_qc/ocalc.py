@@ -110,15 +110,45 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
     opoles, oatts, owires = load_ocalc(ocalc_path)
     _k = lambda x: str(x).strip().lstrip("0") or "0"
     byitem = {_k(pid.split("_")[-1]): pid for pid in opoles}
-    vital_items = {_k(p.item) for p in vital_poles}
+    bytag = {str(pid).strip().upper(): pid for pid in opoles}   # newer reports use the pole tag as Pole ID
+    matched = set()
     F, missing = [], []
 
     # application-wide TDS strand tension (MG&E Analysis 5: same tension along the whole cable)
     tds_t = [(_f(w["tension_lb"]), pid) for pid, ws in owires.items() for w in ws if str(w["role"]).lower() == "tds" and _f(w["tension_lb"])]
     common_t = max(set(t for t, _ in tds_t), key=lambda t: sum(1 for x, _ in tds_t if x == t)) if tds_t else None
 
+    tagcount = defaultdict(int)
     for p in vital_poles:
-        pid = byitem.get(_k(p.item))
+        tagcount[str(p.pole or "").strip().upper()] += 1
+
+    def _ll(txt):
+        m = re.findall(r"-?\d+\.\d+", str(txt or ""))
+        return (float(m[0]), float(m[1])) if len(m) >= 2 else None
+
+    def _nearest(p, tag):
+        """Two Vital rows share a tag: pick the O-Calc pole (tag or tag-OLD) nearest the row's lat/long."""
+        vl = _ll(p.v.get("latlon"))
+        cands = [pid for t, pid in bytag.items() if t == tag or t.startswith(tag + "-")]
+        best = []
+        for pid in cands:
+            op = opoles[pid]
+            ol = (_f(op.get("latitude")), _f(op.get("longitude")))
+            if vl and None not in ol:
+                best.append(((vl[0] - ol[0]) ** 2 + (vl[1] - ol[1]) ** 2, pid))
+        return min(best)[1] if best else bytag.get(tag)
+
+    for p in vital_poles:
+        tag = str(p.pole or "").strip().upper()
+        pid = None
+        if tag not in ("", "NT", "NA", "NONE"):
+            pid = _nearest(p, tag) if tagcount[tag] > 1 else bytag.get(tag)
+            if pid and str(pid).strip().upper() != tag:
+                F.append(Finding(p.row, p.item, p.pole, "DATA",
+                                 f"Pole # {p.pole} is used on more than one Vital row; by lat/long this row is O-Calc {pid} - correct the Vital pole #", "ocalc"))
+        pid = pid or byitem.get(_k(p.item))
+        if pid:
+            matched.add(pid)
 
         def add(cat, text):
             F.append(Finding(p.row, p.item, p.pole, cat, text, "ocalc"))
@@ -342,7 +372,7 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 angs = ", ".join(sorted({f"{_f(a['bolt_angle_deg']):.0f}°" for a in comm_b}))
                 add("COMMS NOT SAME SIDE (MG&E A9)",
                     f"TDS bolt at {ta:.0f}° but existing comms at {angs} - comms must be on the same side of the pole")
-    extra = sorted(set(byitem) - vital_items)
+    extra = sorted(str(pid) for pid in opoles if pid not in matched)
     seen, out = set(), []
     for f in F:
         k = (f.item, f.category, f.text)
