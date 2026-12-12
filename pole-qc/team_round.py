@@ -144,7 +144,7 @@ for r in tpl["QC_Findings"].iter_rows(min_row=2, values_only=True):
         prior[(k(r[1]), r[3])].append(S(r[4])); pmeta[k(r[1])] = r[2]
 itemrow = {k(p.item): p for p in poles}
 # reuse the previous wording where the values are the same (so a re-worded but unchanged finding stays STILL OPEN)
-vals = lambda t: tuple(sorted(re.findall(r"\d+' \d+\"|\d+(?:\.\d+)?%|\d+/\d+|\d+ m", t)))
+vals = lambda t: tuple(re.findall(r"\d+' \d+\"|\d+(?:\.\d+)?%|\d+/\d+|\d+ m", t))  # keep order: Vital/O-Calc values swapping sides is a change, not the same finding
 for (it, cat), lines in prior.items():
     p = itemrow.get(it)
     if not p: continue
