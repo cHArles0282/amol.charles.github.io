@@ -245,7 +245,30 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
         # ---- guys / anchors ----------------------------------------------------------------
         notes = str(p.v["notes"] or "").upper()
         new_tds_guys = [a for a in tds if str(a["type"]).lower() == "guy" and _yes(a["is_new"])]
-        if new_tds_guys and not re.search(r"(NEW|INSTALL|PLACE|ADD)\w*\s+(TDS\s+)?(DOWN\s+|SPAN\s+|SIDEWALK\s+)?(GUY|ANCHOR)", notes):
+        # itemised form: "TDS TO INSTALL EHS1/2 DOWN @ 21' 0" WITH 9' 0" LEAD"
+        listed = []
+        for m in re.finditer(r"(?:INSTALL|PLACE|ADD|NEW)\w*\s+(?:TDS\s+)?(E?HS)\s*([\d/]+)\s+(DOWN|SPAN|SIDEWALK|HEAD)(?:/HEAD)?\s*(?:GUY)?\s*@\s*([0-9'\" -]+?)(?:\s+WITH\s+([0-9'\" -]+?)\s*LEAD)?(?:\n|$|\.|,|\s*\()", notes):
+            listed.append({"size": m.group(1) + m.group(2), "sub": m.group(3), "h": parse_ft_in(m.group(4).strip()),
+                           "lead": (parse_ft_in(m.group(5).strip()) or 0) / 12 if m.group(5) else None, "txt": m.group(0).strip()})
+        if listed:
+            left = list(new_tds_guys)
+            for g in listed:
+                hit = next((a for a in left if g["h"] is not None and abs(_f(a["height_in"], 0) - g["h"]) <= tol
+                            and str(a["subtype"]).upper().startswith(g["sub"][:4])), None)
+                if hit is None:
+                    add("NEW GUY/ANCHOR NOT IN MR", f"Vital lists '{g['txt']}' but O-Calc has no new TDS {g['sub'].title()} guy at {fmt(g['h'])}"
+                        + (f" (O-Calc new TDS guys: {', '.join(str(a['guy_size']) + ' ' + str(a['subtype']).title() + ' @ ' + fmt(_f(a['height_in'])) for a in new_tds_guys)})" if new_tds_guys else ""))
+                    continue
+                left.remove(hit)
+                if str(hit["guy_size"]).replace(" ", "").upper() != g["size"].upper():
+                    add("NEW GUY/ANCHOR NOT IN MR", f"TDS guy @ {fmt(g['h'])}: Vital {g['size']} vs O-Calc {hit['guy_size']}")
+                lead = _f(hit.get("lead_ft"))
+                if g["lead"] is not None and lead is not None and abs(lead - g["lead"]) > 0.6:
+                    add("NEW GUY/ANCHOR NOT IN MR", f"TDS guy @ {fmt(g['h'])}: Vital lead {g['lead']:.1f}' vs O-Calc lead {lead:.1f}'")
+            if left:
+                add("NEW GUY/ANCHOR NOT IN MR", "O-Calc has new TDS " + ", ".join(
+                    f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(_f(a['height_in']))}" for a in left) + " - not listed in Vital notes (MG&E A9)")
+        elif new_tds_guys and not re.search(r"(NEW|INSTALL|PLACE|ADD)\w*\s+(TDS\s+)?(DOWN\s+|SPAN\s+|SIDEWALK\s+)?(GUY|ANCHOR)", notes):
             add("NEW GUY/ANCHOR NOT IN MR", "O-Calc has new TDS " + ", ".join(
                 f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(_f(a['height_in']))}" for a in new_tds_guys) + " - not listed in Vital notes (MG&E A9)")
         std = rules["mge_standard_guys"]

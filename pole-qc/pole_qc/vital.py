@@ -67,6 +67,7 @@ _ALIASES = {"ST LT": "STREET LIGHT"}
 def _parse_lines(cell, power):
     out = []
     for ln in str(cell or "").split("\n"):
+        ln = re.sub(r"MID\s+SPAN", "MIDSPAN", ln, flags=re.I)
         m = _LINE.match(ln.strip())
         if not m and power:
             r = _REV.match(ln.strip())          # "LOWEST PWR 27'-10\" = Riser"
