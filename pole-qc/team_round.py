@@ -10,9 +10,10 @@ from pole_qc.vital import load_vital, _pre_existing_violations
 from pole_qc.ocalc import run_ocalc_checks, load_ocalc
 from pole_qc.units import fmt, parse_ft_in
 
-if len(sys.argv) != 5:
-    sys.exit("usage: python team_round.py PREVIOUS_QC_checked.xlsx NEW_VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx")
+if len(sys.argv) not in (5, 6):
+    sys.exit("usage: python team_round.py PREVIOUS_QC_checked.xlsx NEW_VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx [PREVIOUS_VITAL.xlsx]")
 PRIOR, VITAL, OCALC, OUT = sys.argv[1:5]
+PREV_VITAL = sys.argv[5] if len(sys.argv) == 6 else None
 rules = json.load(open(os.path.join(HERE, "rules", "mge.json")))
 T = rules["thresholds"]
 k = lambda x: str(x if x is not None else "").strip().lstrip("0")
@@ -122,6 +123,17 @@ for p in poles:
             add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} only {gap}\" above {ow} midspan {fmt(top.inches)} (MG&E min 30\" anywhere in span)" + ("" if dw else " - span type not labeled; confirm if D/W"))
             mid_rows.append([p.row, p.item, p.pole, fmt(pwm), fmt(top.inches), ow, gap, 30 - gap, "D/W" if dw else "Not labeled - confirm",
                              "D/W span - add D/W midspan note" if dw else f"Confirm whether this span is a D/W. If D/W, add D/W midspan note; otherwise make-ready needed to obtain 30\" ({30 - gap}\" short)", "orange" if dw else "yellow"])
+# MG&E equipment deleted from the Vital since the previous round (a "fix" that removes field data instead of modeling it)
+if PREV_VITAL:
+    prevp = {k(p.item): p for p in load_vital(PREV_VITAL)}
+    for p in poles:
+        q = prevp.get(k(p.item))
+        if not q: continue
+        now_ = {(a.label, int(a.inches)) for a in p.power("pole")}
+        for a in q.power("pole"):
+            if any(x in a.label for x in ("STREET LIGHT", "RISER")) and not any(l == a.label for l, _ in now_):
+                kind_ = "streetlight" if "STREET" in a.label else "riser"
+                add(p, "DATA", f"MG&E {kind_} ({a.label} {fmt(a.inches)}) removed from the Vital this round while O-Calc has no MG&E {kind_} - confirm from the field photo that it does not exist; if it does, keep it in the Vital and model it in O-Calc")
 for r in cur: cur[r] = list(dict.fromkeys(cur[r]))
 
 # ---------------------------------------------------------------- previous comments
