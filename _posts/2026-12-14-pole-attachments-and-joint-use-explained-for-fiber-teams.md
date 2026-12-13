@@ -1,4 +1,5 @@
 ---
+date: 2026-12-14 01:47:51 +0530
 title: "Pole Attachments and Joint Use Explained for Fiber Teams"
 excerpt: "How telecom operators share utility poles with power companies, from agreements and rental to the application process, explained in plain English."
 categories:
