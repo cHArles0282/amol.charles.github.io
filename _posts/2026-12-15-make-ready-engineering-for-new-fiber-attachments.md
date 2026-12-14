@@ -1,4 +1,5 @@
 ---
+date: 2026-12-15 00:27:09 +0530
 title: "Make-Ready Engineering for New Fiber Attachments"
 excerpt: "What make-ready engineering is, why existing cables get moved, and how designers plan the work so a new fiber cable fits safely on an existing pole."
 categories:
