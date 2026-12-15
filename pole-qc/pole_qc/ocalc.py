@@ -11,7 +11,7 @@ import openpyxl
 
 from .findings import Finding
 from .units import fmt, parse_ft_in
-from .vital import final_height
+from .vital import final_height, comm_owner
 
 SHEETS = {
     "poles": ["pole_id", "pole_height_ft", "pole_class", "species", "setting_depth_ft", "structure_type",
@@ -195,6 +195,11 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
         v_owner = defaultdict(list)
         for a in p.comm("pole"):
             v_owner[_vital_owner(a.label)].append(final_height(p, a))
+        # AB make-ready for an attacher not listed in P/Q: AB gives its final height
+        known = {a.label for a in p.atts}
+        for (lb, verb, n, to, raw) in p.mr:
+            if not lb.startswith("PWR") and lb not in known and to is not None:
+                v_owner[_OWNER_ALIASES.get(comm_owner(lb), comm_owner(lb))].append(to)
         o_owner = defaultdict(list)
         for a in atts:
             if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable":

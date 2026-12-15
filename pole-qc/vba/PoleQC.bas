@@ -496,12 +496,19 @@ Private Function LoadVital(ByVal ws As Object) As Long
             End If
             ' make-ready lines "MAKE READY: SPECTRUM CATV LOWER 16"" TO 19' 4"""
             PMr0(i) = NM + 1
+            ' the list starts at its header ("MAKE READY:" / "MAKE READY :") and runs on over the
+            ' next lines (one attacher per line) until another section starts
             lines = Split(notes, vbLf)
+            inMr = False
             For j = LBound(lines) To UBound(lines)
-                body = PyStrip(lines(j))
-                inMr = Left(UCase(body), 11) = "MAKE READY:"
+                body = UCase(PyStrip(lines(j)))
+                If RxTest(body, "^MAKE\s*READY\s*:") Then
+                    inMr = True
+                ElseIf Left(body, 3) = "TDS" Or Left(body, 3) = "PLA" Or RxTest(body, "^[A-Z][A-Z &/]*:") Then
+                    inMr = False
+                End If
                 If inMr Then
-                    Set c = RxAll(Replace(UCase(body), "MAKE READY:", ""), "([A-Z0-9&/ \-]+?)\s+(LOWER|RAISE|EXTEND)\s+(\d+)""\s+TO\s+(\d+\s*'[\s\-]*\d*\s*""?)")
+                    Set c = RxAll(RxReplace(body, "^MAKE\s*READY\s*:", ""), "([A-Z0-9&/ \-]+?)\s+(LOWER|RAISE|EXTEND)\s+(\d+)""\s+TO\s+(\d+\s*'[\s\-]*\d*\s*""?)")
                     Dim mm
                     For Each mm In c
                         AddMr PyStrip(mm(1)), mm(2), Val(mm(3)), ParseFtIn(mm(4)), PyStrip(mm(0))
@@ -509,12 +516,13 @@ Private Function LoadVital(ByVal ws As Object) As Long
                 End If
             Next
             ' "LOWER CATV TO 21' 8"" (no amount) when there is no MAKE READY: list
-            If InStr(up, "MAKE READY:") = 0 Then
+            If Not RxTest(up, "MAKE\s*READY\s*:") Then
                 Set c = RxAll(up, "(LOWER|RAISE)\s+([A-Z&]+(?:\s\d)?)\s+TO\s+(\d+\s*'[\s\-]*\d*\s*""?)")
                 If c.Count > 0 Then PHasMr2(i) = True
                 ResolveMr2 i, c
             End If
             PMr1(i) = NM
+            ResolveMrOwner i
         End If
     Next
     LoadVital = first
@@ -588,6 +596,73 @@ Private Sub ResolveMr2(ByVal i As Long, ByVal c As Collection)
         Else
             used.Add CStr(pick), 1
             AddMr AtLabel(pick), verb, -1, toH, PyStrip(mm(0))
+        End If
+    Next
+End Sub
+
+Private Function CommOwner(ByVal label As String) As String
+    ' attacher company of a comm label ("ATT TELCO" -> AT&T, "FIBER COMPANY FIBER OPTIC" -> FIBER)
+    Dim w As String, t As String
+    t = PyStrip(UCase(label))
+    If t = "" Then
+        CommOwner = ""
+        Exit Function
+    End If
+    w = Split(RxReplace(t, "\s+", " "), " ")(0)
+    If Left(w, 4) = "AT&T" Or Left(w, 3) = "ATT" Or Left(w, 5) = "TELCO" Then
+        CommOwner = "AT&T"
+    ElseIf Left(w, 8) = "SPECTRUM" Or Left(w, 8) = "SPECTURM" Or Left(w, 4) = "CATV" Then
+        CommOwner = "SPECTRUM"
+    ElseIf Left(w, 6) = "EXTENT" Or Left(w, 7) = "EXTENET" Then
+        CommOwner = "EXTENET"
+    ElseIf Left(w, 5) = "FIBER" Then
+        CommOwner = "FIBER"
+    Else
+        CommOwner = w
+    End If
+End Function
+
+Private Function LabelKnown(ByVal i As Long, ByVal label As String) As Boolean
+    Dim a As Long
+    For a = PAt0(i) To PAt1(i)
+        If AtLabel(a) = label Then
+            LabelKnown = True
+            Exit Function
+        End If
+    Next
+End Function
+
+Private Sub ResolveMrOwner(ByVal i As Long)
+    ' AB make-ready lines that name a comm attacher differently from P/Q ("ATT TELCO" vs "AT&T TELCO")
+    ' are mapped onto that attacher's existing attachment, so AB gives its final height
+    Dim m As Long, a As Long, taken As Object, pick As Long, d As Double, bestD As Double, nn As Double
+    Set taken = NewDict()
+    For m = PMr0(i) To PMr1(i)
+        If LabelKnown(i, MrLabel(m)) Then DSet taken, MrLabel(m), 1
+    Next
+    For m = PMr0(i) To PMr1(i)
+        If Not LabelKnown(i, MrLabel(m)) And Left(MrLabel(m), 3) <> "PWR" Then
+            nn = MrN(m)
+            If nn < 0 Then nn = 0
+            pick = 0
+            For a = PAt0(i) To PAt1(i)
+                If Not AtPwr(a) And AtKind(a) = "pole" Then
+                    If CommOwner(AtLabel(a)) = CommOwner(MrLabel(m)) And Not taken.Exists(AtLabel(a)) Then
+                        If MrVerb(m) = "LOWER" Then d = Abs(AtInch(a) - nn - MrTo(m)) Else d = Abs(AtInch(a) + nn - MrTo(m))
+                        If pick = 0 Then
+                            pick = a
+                            bestD = d
+                        ElseIf d < bestD Then
+                            pick = a
+                            bestD = d
+                        End If
+                    End If
+                End If
+            Next
+            If pick > 0 Then
+                DSet taken, AtLabel(pick), 1
+                MrLabel(m) = AtLabel(pick)
+            End If
         End If
     Next
 End Sub
@@ -1372,12 +1447,20 @@ Private Sub CommHoa(ByVal i As Long, ByVal o As Long)
     Dim vO() As String, vH() As Double, nv As Long, oO() As String, oH2() As Double, nO2 As Long
     Dim a As Long, q As Long, r As Long, owners() As String, nOwn As Long, own As String, found As Boolean
     Dim vs() As Double, os() As Double, nvs As Long, nos As Long, umV As Boolean, umO As Boolean, txt As String, mre As Boolean
-    ReDim vO(1 To PAt1(i) - PAt0(i) + 2): ReDim vH(1 To PAt1(i) - PAt0(i) + 2)
+    ReDim vO(1 To PAt1(i) - PAt0(i) + PMr1(i) - PMr0(i) + 3): ReDim vH(1 To PAt1(i) - PAt0(i) + PMr1(i) - PMr0(i) + 3)
     For a = PAt0(i) To PAt1(i)
         If Not AtPwr(a) And AtKind(a) = "pole" Then
             nv = nv + 1
             vO(nv) = VitalOwner(AtLabel(a))
             vH(nv) = FinalH(i, a)
+        End If
+    Next
+    ' AB make-ready for an attacher not listed in P/Q: AB gives its final height
+    For q = PMr0(i) To PMr1(i)
+        If Left(MrLabel(q), 3) <> "PWR" And Not LabelKnown(i, MrLabel(q)) Then
+            nv = nv + 1
+            vO(nv) = OwnAlias(CommOwner(MrLabel(q)))
+            vH(nv) = MrTo(q)
         End If
     Next
     ReDim oO(1 To NOA + 1): ReDim oH2(1 To NOA + 1)
@@ -1434,7 +1517,6 @@ Private Sub CommHoa(ByVal i As Long, ByVal o As Long)
     Next
     ' owners whose heights were all removed still exist in Python's dicts but are skipped as empty
     SortS owners, nOwn
-    mre = HasMr(i) Or PHasMr2(i) Or InStr(UNotes(i), "MAKE READY") > 0
     For r = 1 To nOwn
         own = owners(r)
         nvs = 0
@@ -1476,6 +1558,11 @@ Private Sub CommHoa(ByVal i As Long, ByVal o As Long)
             AddF i, "COMM HOA MISMATCH WITH LOADING", own & " in Vital at " & JoinFmt(vs, nvs) & " (final) but not in O-Calc"
         ElseIf umV Or umO Then
             txt = own & " final " & JoinFmt(vs, nvs)
+            ' final = AB make-ready height when AB has an MRE for this attacher, else P/Q as listed
+            mre = False
+            For q = PMr0(i) To PMr1(i)
+                If Left(MrLabel(q), 3) <> "PWR" And CommOwner(MrLabel(q)) = CommOwner(own) Then mre = True
+            Next
             If NewLayout Then
                 If mre Then txt = txt & " (final per AB MRE)" Else txt = txt & " (final per " & ColL(K_ATT) & "/" & ColL(K_OTHER) & " - no MRE in AB)"
             End If

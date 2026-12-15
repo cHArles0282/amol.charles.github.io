@@ -6,7 +6,8 @@ from openpyxl.styles import Font, PatternFill, Alignment
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from pole_qc.vital import load_vital, _pre_existing_violations, COLS
+from pole_qc.vital import load_vital, _pre_existing_violations, COLS, comm_mr_owners, comm_owner
+_OWN_EQ = lambda own, mr_owner: comm_owner(own) == mr_owner
 from pole_qc.ocalc import run_ocalc_checks, load_ocalc
 from pole_qc.units import fmt, parse_ft_in
 
@@ -83,9 +84,11 @@ for f in mine:
         else:
             text = text.replace(" - not listed in Vital notes (MG&E A9)", " not listed in Vital notes")
     if f.category == "COMM HOA MISMATCH WITH LOADING" and NEWLAYOUT and " final " in text:
-        mre = bool(p.mr or p.mr2) or "MAKE READY" in S(p.v["notes"]).upper()
+        # final = AB make-ready height when AB has an MRE for this attacher, else P/Q as listed
+        own_ = text.split(" final ")[0].strip()
+        mre = any(_OWN_EQ(own_, o) for o in comm_mr_owners(p))
         text = text.replace(" (O-Calc shows pre-make-ready height)", "")
-        text = re.sub(r" final (.*?) vs O-Calc", lambda m: f" final {m.group(1)} " + ("(final per AB MRE)" if mre else f"(final per {COLS['att']}/{COLS['other']} - no MRE in AB)") + " vs O-Calc", text, 1)
+        text = re.sub(r" final (.*?) vs O-Calc", lambda m: f" final {m.group(1)} " + ("(final per AB MRE)" if mre else f"(final per {COLS['att']}/{COLS['other']} - no MRE in AB)") + " vs O-Calc", text, count=1)
     add(p, cat, text)
 OWN = [("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")), ("FIBER", ("FIBER", "EXTENT", "EXTENET")), ("EXTENET", ())]
 def owner(label):

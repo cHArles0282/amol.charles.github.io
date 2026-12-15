@@ -21,6 +21,7 @@ _COLS_NEW = dict(item="A", pole="B", app="D", height="E", cls="F", latlon="G", a
 
 _LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>\d+\s*'[\s\-]*\d*\s*"?)\s*$""")
 _MR2 = re.compile(r"""(?P<verb>LOWER|RAISE)\s+(?P<who>[A-Z&]+(?:\s\d)?)\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
+_MR_HDR = re.compile(r"^\s*MAKE\s*READY\s*:")
 _MR = re.compile(r"""(?P<label>[A-Z0-9&/ \-]+?)\s+(?P<verb>LOWER|RAISE|EXTEND)\s+(?P<n>\d+)"\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
 
 
@@ -109,7 +110,7 @@ def load_vital(path, sheet="Sheet1"):
         p.atts = _parse_lines(v["power"], True) + _parse_lines(v["att"], False) + _parse_lines(v["other"], False)
         notes = str(v["notes"] or "")
         up = notes.upper()
-        if not p.mr and "MAKE READY:" not in up:
+        if not p.mr and not re.search(r"MAKE\s*READY\s*:", up):
             for m in _MR2.finditer(up):
                 who, h = m.group("who").strip(), parse_ft_in(m.group("h"))
                 p.mr2.append((m.group("verb"), who, h, m.group(0).strip()))
@@ -119,14 +120,21 @@ def load_vital(path, sheet="Sheet1"):
         p.kind = ("decommissioned" if "DECOMMISSIONED" in up else
                   "no_tds" if "NO TDS ATTACHMENT" in up else
                   "incomplete" if v["owner"] is None and v["notes"] is None else "attach")
+        in_mr = False
         for ln in notes.split("\n"):
-            body = ln.strip()
-            in_mr = body.upper().startswith("MAKE READY:")
-            for m in _MR.finditer(body.upper().replace("MAKE READY:", "")):
+            body = ln.strip().upper()
+            # the MAKE READY list starts at its header ("MAKE READY:" / "MAKE READY :") and runs on
+            # over the next lines (one attacher per line) until another section starts
+            if _MR_HDR.match(body):
+                in_mr = True
+            elif body.startswith(("TDS", "PLA")) or re.match(r"^[A-Z][A-Z &/]*:", body):
+                in_mr = False
+            for m in _MR.finditer(_MR_HDR.sub("", body)):
                 rec = (m.group("label").strip(), m.group("verb"), int(m.group("n")),
                        parse_ft_in(m.group("h")), m.group(0).strip())
                 (p.mr if in_mr else p.stray_mr).append(rec)
         _resolve_mr2(p)
+        _resolve_mr_owner(p)
         poles.append(p)
     return poles
 
@@ -151,6 +159,40 @@ def _resolve_mr2(p):
             continue
         used.add(id(pick))
         p.mr.append((pick.label, verb, None, to, raw))
+
+
+_OWNER_KEYS = (("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")),
+               ("EXTENET", ("EXTENT", "EXTENET")), ("FIBER", ("FIBER",)))
+
+
+def comm_owner(label):
+    """Attacher company of a comm label ('ATT TELCO' -> AT&T, 'FIBER COMPANY FIBER OPTIC' -> FIBER)."""
+    words = str(label or "").upper().split()
+    for o, keys in _OWNER_KEYS:
+        if words and any(words[0] == k or words[0].startswith(k) for k in keys):
+            return o
+    return words[0] if words else ""
+
+
+def _resolve_mr_owner(p):
+    """Make-ready lines in AB that name a comm attacher differently from P/Q ('ATT TELCO' vs
+    'AT&T TELCO') are mapped onto that attacher's existing attachment, so AB gives its final height."""
+    labels = {a.label for a in p.atts}
+    taken = {lb for (lb, *_r) in p.mr if lb in labels}
+    for i, (lb, verb, n, to, raw) in enumerate(p.mr):
+        if lb in labels or lb.startswith("PWR"):
+            continue
+        cands = [a for a in p.comm("pole") if comm_owner(a.label) == comm_owner(lb) and a.label not in taken]
+        if not cands:
+            continue
+        pick = min(cands, key=lambda a: abs(a.inches - (n or 0) - to) if verb == "LOWER" else abs(a.inches + (n or 0) - to))
+        taken.add(pick.label)
+        p.mr[i] = (pick.label, verb, n, to, raw)
+
+
+def comm_mr_owners(p):
+    """Comm attachers that have a make-ready (MRE) line in the notes column (AB)."""
+    return {comm_owner(lb) for (lb, *_r) in p.mr if not lb.startswith("PWR")}
 
 
 # ---------------------------------------------------------------- helpers
