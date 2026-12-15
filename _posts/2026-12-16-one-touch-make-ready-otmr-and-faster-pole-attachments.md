@@ -1,4 +1,5 @@
 ---
+date: 2026-12-16 04:24:16 +0530
 title: "One-Touch Make-Ready (OTMR) and Faster Pole Attachments"
 excerpt: "How one-touch make-ready lets a single approved crew do all simple make-ready work in one visit, cutting months from aerial fiber deployment schedules."
 categories:
