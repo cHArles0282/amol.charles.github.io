@@ -6,14 +6,17 @@ from openpyxl.styles import Font, PatternFill, Alignment
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from pole_qc.vital import load_vital, _pre_existing_violations
+from pole_qc.vital import load_vital, _pre_existing_violations, COLS
 from pole_qc.ocalc import run_ocalc_checks, load_ocalc
 from pole_qc.units import fmt, parse_ft_in
 
-if len(sys.argv) not in (5, 6):
-    sys.exit("usage: python team_round.py PREVIOUS_QC_checked.xlsx NEW_VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx [PREVIOUS_VITAL.xlsx]")
-PRIOR, VITAL, OCALC, OUT = sys.argv[1:5]
-PREV_VITAL = sys.argv[5] if len(sys.argv) == 6 else None
+FIRST = "--first" in sys.argv          # first round of an application: the QC file given is only a style template
+args = [a for a in sys.argv[1:] if a != "--first"]
+if len(args) not in (4, 5):
+    sys.exit("usage: python team_round.py PREVIOUS_QC_checked.xlsx NEW_VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx [PREVIOUS_VITAL.xlsx]\n"
+             "       python team_round.py TEMPLATE_QC_checked.xlsx VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx --first")
+PRIOR, VITAL, OCALC, OUT = args[:4]
+PREV_VITAL = args[4] if len(args) == 5 else None
 rules = json.load(open(os.path.join(HERE, "rules", "mge.json")))
 T = rules["thresholds"]
 k = lambda x: str(x if x is not None else "").strip().lstrip("0")
@@ -48,12 +51,17 @@ unmatched = [pid for pid in opoles if pid not in set(match.values())]
 # ---------------------------------------------------------------- current findings in the team's vocabulary
 cur = collections.defaultdict(list)   # (row) -> [(cat, text)]
 def add(p, cat, text): cur[p.row].append((cat, text))
-DROP_DATA = ("Owner name differs", "TDS bolts", "Height format uses '-'")
-MAPCAT = {"NEW GUY/ANCHOR NOT IN MR": "TDS GUY VITAL vs O-CALC", "POLE OVERLOADED (>100%)": "POLE FAILS LOADING"}
+NEWLAYOUT = COLS["power"] == "O"      # 2026 template (App 03+): columns shifted one to the right
+numeric_h = sum(isinstance(p.v["height"], (int, float)) for p in poles)
+DROP_DATA = ("Owner name differs", "TDS bolts", "Height format uses '-'", "Application # ") + \
+            (("Pole height typed as a number",) if numeric_h > len(poles) / 2 else ()) + ((" duplicated (also row",) if NEWLAYOUT else ())
+MAPCAT = {"TDS HEIGHT NOTE vs COLUMN I": "DATA", "TDS NOT IN LOADING": "TDS HOA MISMATCH WITH LOADING", "NEW GUY/ANCHOR NOT IN MR": "TDS GUY VITAL vs O-CALC", "POLE OVERLOADED (>100%)": "POLE FAILS LOADING"}
+if NEWLAYOUT:      # App 03 team rounds keep 'O-Calc has new TDS guy not listed' as its own category
+    MAPCAT.pop("NEW GUY/ANCHOR NOT IN MR")
 KEEP = {"POLE SIZE MISMATCH", "TDS HOA MISMATCH WITH LOADING", "COMM HOA MISMATCH WITH LOADING", "PWR HOA MISMATCH WITH LOADING",
         "CLEARANCE IN LOADING (MG&E 4b/4c)", 'PWR-COMM < 40" (MG&E 4c)', 'COMM-COMM < 12"', "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)",
         "MR ITEM NOT IN EXISTING", "MR MATH ERROR", "SINGLE-SPAN RESAG (MG&E A5)", "MG&E GUY TYPE", "Y FLAG", "DATA",
-        "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT"}
+        "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)"}
 excluded = collections.Counter()
 byrow = {p.row: p for p in poles}
 for f in mine:
@@ -64,10 +72,20 @@ for f in mine:
     if f.category == "FLAG X/Z vs MAKE READY":
         if "column Z" in text: cat, text = "Z FLAG", "Other-attacher make-ready listed but Z = N"
         else: cat = "X FLAG"
+    if f.category == "TDS HEIGHT NOTE vs COLUMN I":
+        text = text.replace("Note says TDS attaches at", f"Notes (col {COLS['notes']}) say TDS FIBER TO ATTACH AT").replace(" but column", " but TDS height in column")
     if f.category == "POLE OVERLOADED (>100%)":
         m = re.search(r"([\d.]+)%", text); text = f"O-Calc max utilization {m.group(1)}% > 100% (pole fails)"
     if f.category == "NEW GUY/ANCHOR NOT IN MR":
-        text = text.replace(" - not listed in Vital notes (MG&E A9)", " not listed in Vital notes")
+        if NEWLAYOUT:
+            text = text.replace(" - not listed in Vital notes (MG&E A9)", " - not listed in Vital notes")
+            if not text.startswith("O-Calc has new TDS"): cat = "TDS GUY VITAL vs O-CALC"
+        else:
+            text = text.replace(" - not listed in Vital notes (MG&E A9)", " not listed in Vital notes")
+    if f.category == "COMM HOA MISMATCH WITH LOADING" and NEWLAYOUT and " final " in text:
+        mre = bool(p.mr or p.mr2) or "MAKE READY" in S(p.v["notes"]).upper()
+        text = text.replace(" (O-Calc shows pre-make-ready height)", "")
+        text = re.sub(r" final (.*?) vs O-Calc", lambda m: f" final {m.group(1)} " + ("(final per AB MRE)" if mre else f"(final per {COLS['att']}/{COLS['other']} - no MRE in AB)") + " vs O-Calc", text, 1)
     add(p, cat, text)
 OWN = [("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")), ("FIBER", ("FIBER", "EXTENT", "EXTENET")), ("EXTENET", ())]
 def owner(label):
@@ -81,7 +99,7 @@ for p in poles:
     attach = p.kind == "attach"
     # DATA checks in the team's wording
     if re.search(r"LOWEST PWR\s*0'\s*-?\s*0\"", pw):
-        add(p, "DATA", "Power column (N) line 'LOWEST PWR 0'-0\" = PRIMARY' - use 'LOWEST PWR <TYPE> = <height>' with a real height")
+        add(p, "DATA", f"Power column ({COLS['power']}) line 'LOWEST PWR 0'-0\" = PRIMARY' - use 'LOWEST PWR <TYPE> = <height>' with a real height")
     if re.search(r"MIDSPAN\s*=\s*NO ACCESS", pw):
         add(p, "DATA", "PWR MIDSPAN = NO ACCESS - midspan not measured; power-comm midspan clearance cannot be checked")
     if attach:
@@ -89,10 +107,22 @@ for p in poles:
         at_mid = {owner(a.label) for a in p.comm("midspan")}
         for o in sorted(at_pole - at_mid):
             add(p, "DATA", f"{o} midspan height not shown")
-        m = re.search(r"TDS TO ATTACH AT\s*([0-9'\" -]+)", notes)
+        m = re.search(r"TDS (?:FIBER )?TO ATTACH AT\s*([0-9'\" -]+)", notes)
         ci, nt = parse_ft_in(S(v["tds_h"]).strip()), parse_ft_in(m.group(1).strip()) if m else None
         if ci and nt and abs(ci - nt) > 0.5:
-            add(p, "DATA", f"Column I proposed {fmt(ci)} differs from notes attach {fmt(nt)}")
+            add(p, "DATA", f"Column {COLS['tds_h']} proposed {fmt(ci)} differs from notes attach {fmt(nt)}")
+        if NEWLAYOUT:
+            if not ci and not nt:
+                add(p, "DATA", f"No TDS attach height: column {COLS['tds_h']} is blank and the notes have no 'TDS FIBER TO ATTACH AT ...' line")
+            elif ci and not m:
+                add(p, "DATA", f"Notes (col {COLS['notes']}) missing 'TDS FIBER TO ATTACH AT {fmt(ci)}'")
+            if not re.search(r"LOWEST\s+PWR[^=\n]*=\s*\d", pw):
+                add(p, "DATA", f"Power column ({COLS['power']}) has no 'LOWEST PWR <TYPE> = <height>' line - power-to-comm clearance at the pole cannot be checked")
+    if attach and NEWLAYOUT:
+        for c_ in ("power", "att", "other"):
+            for mm in re.finditer(r"(\d+)\s*'\s*-?\s*(\d+)\s*\"", S(v[c_])):
+                if int(mm.group(2)) > 11:
+                    add(p, "DATA", f"Invalid height {mm.group(1)}' {mm.group(2)}\" in col {COLS[c_]} (inches must be 0-11)")
     if attach and any(S(v[c]).strip() in ("", "None", "\xa0") for c in ("mr_flag", "pre_flag", "other_flag")):
         add(p, "DATA", "X/Y/Z flag column(s) blank - enter Y or N")
     nr = near.get(p.row)
@@ -107,6 +137,9 @@ for p in poles:
     # Y = Y without a violation
     if S(v["pre_flag"]).strip().upper() == "Y" and not _pre_existing_violations(p, T):
         add(p, "Y FLAG", "Y (pre-existing violation) = Y but no existing violation found in data")
+    # Z = Y without other-attacher make-ready (App 03 team wording)
+    if NEWLAYOUT and S(v["other_flag"]).strip().upper() == "Y" and not (p.mr or p.mr2 or re.search(r"LOWER|RAISE|TRANSFER|MAKE READY", notes)):
+        add(p, "Z FLAG", "Z (other attacher work) = Y but no other-attacher make-ready in notes")
     # X = Y without power make-ready
     if S(v["mr_flag"]).strip().upper() == "Y" and not re.search(r"PWR|POWER|SECONDARY|PRIMARY|NEUTRAL|DRIP|RISER|STREET|ST LT|MG&E|REPLACE|TRANSFER|RAISE", notes):
         add(p, "X FLAG", "X (MG&E MR required) = Y but no power make-ready in notes")
@@ -116,13 +149,14 @@ for p in poles:
         pwm = min(a.inches for a in mp); top = max(mc, key=lambda a: a.inches)
         gap = int(round(pwm - top.inches)); ow = owner(top.label)
         dw = "D/W" in S(v["power"]).upper() or "D/W" in top.raw.upper()
+        pre_rmk = bool(re.search(r"PRE-?EXISTING[^\n]*MID\s*SPAN", notes))   # team accepts a pre-existing midspan remark (Y flag must then be Y)
         if gap < 0:
             add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} is {-gap}\" BELOW comm midspan {fmt(top.inches)} - check the midspan heights entered (likely data error)")
-            mid_rows.append([p.row, p.item, p.pole, fmt(pwm), fmt(top.inches), ow, gap, 30 - gap, "Not labeled", "PWR midspan entered below comm midspan - re-measure / correct column N or O/P", "grey"])
+            mid_rows.append([p.row, p.item, p.pole, fmt(pwm), fmt(top.inches), ow, gap, 30 - gap, "Not labeled", f"PWR midspan entered below comm midspan - re-measure / correct column {COLS['power']} or {COLS['att']}/{COLS['other']}", "grey"])
         elif gap < T.get("pwr_comm_midspan_in", 30):
-            add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} only {gap}\" above {ow} midspan {fmt(top.inches)} (MG&E min 30\" anywhere in span)" + ("" if dw else " - span type not labeled; confirm if D/W"))
+            if not pre_rmk: add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} only {gap}\" above {ow} midspan {fmt(top.inches)} (MG&E min 30\" anywhere in span)" + ("" if dw else " - span type not labeled; confirm if D/W"))
             mid_rows.append([p.row, p.item, p.pole, fmt(pwm), fmt(top.inches), ow, gap, 30 - gap, "D/W" if dw else "Not labeled - confirm",
-                             "D/W span - add D/W midspan note" if dw else f"Confirm whether this span is a D/W. If D/W, add D/W midspan note; otherwise make-ready needed to obtain 30\" ({30 - gap}\" short)", "orange" if dw else "yellow"])
+                             "Pre-existing remark in notes - Y flag must be Y" if pre_rmk else "D/W span - add D/W midspan note" if dw else f"Confirm whether this span is a D/W. If D/W, add D/W midspan note; otherwise make-ready needed to obtain 30\" ({30 - gap}\" short)", "orange" if dw else "yellow"])
 # MG&E equipment deleted from the Vital since the previous round (a "fix" that removes field data instead of modeling it)
 if PREV_VITAL:
     prevp = {k(p.item): p for p in load_vital(PREV_VITAL)}
@@ -136,10 +170,41 @@ if PREV_VITAL:
                 add(p, "DATA", f"MG&E {kind_} ({a.label} {fmt(a.inches)}) removed from the Vital this round while O-Calc has no MG&E {kind_} - confirm from the field photo that it does not exist; if it does, keep it in the Vital and model it in O-Calc")
 for r in cur: cur[r] = list(dict.fromkeys(cur[r]))
 
+# ---------------------------------------------------------------- application-level items read from the sheet itself
+APP_EXTRA = []
+_vw = openpyxl.load_workbook(VITAL, data_only=True); _vs = _vw["Sheet1"] if "Sheet1" in _vw.sheetnames else _vw.worksheets[0]
+if NEWLAYOUT:
+    hdr_app = S(_vs["I2"].value).strip()
+    other_app = collections.defaultdict(list)
+    for p in poles:
+        a_ = S(p.v["app"]).split("\n")[0].strip()
+        if hdr_app and a_ and a_.upper() != hdr_app.upper(): other_app[a_].append(k(p.item) or p.pole)
+    for a_, its in sorted(other_app.items()):
+        APP_EXTRA.append(f"Vital: column {COLS['app']} (Pole Map #) reads {a_} on {len(its)} rows (items {', '.join(its[:12])}{' ...' if len(its) > 12 else ''}) but this sheet is {hdr_app} - update column {COLS['app']} to {hdr_app}.")
+    # duplicate item #s (SCIDs) are expected in App 04+ - not reported (user, 2026-12)
+    nomod = [f"{S(p.item).strip() or '?'} ({p.pole.strip()})" for p in poles if p.row not in match]
+    if nomod:
+        APP_EXTRA.append(f"O-Calc: no analysis found for {len(nomod)} Vital poles - {', '.join(nomod)} - add the O-Calc model or confirm the pole name / location.")
+    if unmatched:
+        APP_EXTRA.append(f"O-Calc: {len(unmatched)} models do not match any Vital pole by name or location - {', '.join(sorted(unmatched))} - remove from this application or add the pole to the Vital.")
+    hdr3 = {c.column_letter: S(c.value).replace("\n", " ").strip() for c in _vs[3]}
+    filled = collections.Counter(); samples = collections.defaultdict(set)
+    first_row = min(p.row for p in poles)
+    for col in ("AD", "AE", "AF", "AG"):
+        for r_ in range(first_row, _vs.max_row + 1):
+            val = S(_vs[f"{col}{r_}"].value).strip()
+            if val and val != "\xa0": filled[col] += 1; samples[col].add(val[:25])
+    if filled:
+        APP_EXTRA.append("Vital: MG&E-only columns (to be completed by MG&E) contain applicant entries - " +
+                         "; ".join(f"{c} {hdr3.get(c) or ''}: {n} rows ({', '.join(sorted(samples[c])[:4])})".replace("  ", " ") for c, n in sorted(filled.items())) + " - clear before submittal.")
+    inacc = [k(p.item) or p.pole for p in poles if "INACCESS" in " ".join(S(_vs[f"{c}{p.row}"].value) for c in ("AB", "AC", "AD", "AE", "AF")).upper()]
+    if inacc:
+        APP_EXTRA.append(f"Vital: {len(inacc)} poles marked INACCESSIBLE (items {', '.join(inacc)}) - heights on these rows are not field-measured; state the source (MG&E GIS / photos) in the notes.")
+
 # ---------------------------------------------------------------- previous comments
 prior = collections.defaultdict(list)
 pmeta = {}
-for r in tpl["QC_Findings"].iter_rows(min_row=2, values_only=True):
+for r in ([] if FIRST else tpl["QC_Findings"].iter_rows(min_row=2, values_only=True)):
     if r[3] and r[1] not in (None, ""):
         prior[(k(r[1]), r[3])].append(S(r[4])); pmeta[k(r[1])] = r[2]
 itemrow = {k(p.item): p for p in poles}
@@ -176,19 +241,38 @@ order = ["POLE SIZE MISMATCH", "LOADING LOCATION", "TDS HOA MISMATCH WITH LOADIN
          "POLE FAILS LOADING", "TDS GUY VITAL vs O-CALC", "MG&E GUY TYPE", 'PWR-COMM < 40" (MG&E 4c)', "CLEARANCE IN LOADING (MG&E 4b/4c)",
          'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', 'COMM-COMM < 12"', "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)", "SINGLE-SPAN RESAG (MG&E A5)",
          "MR MATH ERROR", "MR ITEM NOT IN EXISTING", "NO TDS ATTACHMENT", "X FLAG", "Y FLAG", "Z FLAG", "DATA"]
-FIXIN = {r[0]: r[1] for r in tpl["Pivot_By_Error"].iter_rows(min_row=2, max_row=17, values_only=True) if r[0]}
-FIXIN.update({'COMM-COMM < 12"': "Design (MR)", "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)": "Design (MR)", "SINGLE-SPAN RESAG (MG&E A5)": "Design (MR)",
+order.insert(order.index("TDS GUY VITAL vs O-CALC"), "NEW GUY/ANCHOR NOT IN MR"); order.insert(0, "TDS TENSION (MG&E A5)")
+pe_t = tpl["Pivot_By_Error"]
+PE_DETAIL = next(r for r in range(1, pe_t.max_row + 1) if S(pe_t.cell(r, 1).value) == "DETAIL BY ERROR")
+FIXIN = {"TDS TENSION (MG&E A5)": "O-Calc", "POLE SIZE MISMATCH": "O-Calc / Vital", "TDS HOA MISMATCH WITH LOADING": "O-Calc / Vital",
+         "COMM HOA MISMATCH WITH LOADING": "O-Calc / Vital", "PWR HOA MISMATCH WITH LOADING": "O-Calc / Vital", "TDS GUY VITAL vs O-CALC": "O-Calc / Vital",
+         "LOADING LOCATION": "O-Calc / Vital", "MG&E GUY TYPE": "O-Calc", "CLEARANCE IN LOADING (MG&E 4b/4c)": "Design (MR) / O-Calc",
+         'PWR-COMM < 40" (MG&E 4c)': "Design (MR)", 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)': "Design (MR)", "POLE FAILS LOADING": "Design",
+         "NEW GUY/ANCHOR NOT IN MR": "Vital", "MR ITEM NOT IN EXISTING": "Vital", "X FLAG": "Vital", "Y FLAG": "Vital", "Z FLAG": "Vital", "DATA": "Vital",
+         "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)": "Vital (pre-existing)"}
+FIXIN.update({r[0]: r[1] for r in pe_t.iter_rows(min_row=2, max_row=PE_DETAIL - 2, values_only=True) if r[0]})
+FIXIN.update({'COMM-COMM < 12"': "Design (MR)", "SINGLE-SPAN RESAG (MG&E A5)": "Design (MR)",
               "MR MATH ERROR": "Vital", "NO TDS ATTACHMENT": "Vital"})
 cats_used = [c for c in order if any(c == cc for r in cur.values() for cc, _ in r)]
 allf = [(p, c, t) for p in sorted(poles, key=lambda p: p.row) for c, t in sorted(cur[p.row], key=lambda x: order.index(x[0]) if x[0] in order else 99)]
 
-# Sheet1 findings column AC
-ws = wb["Sheet1"]; t1 = tpl["Sheet1"]
-ws["AC3"] = "QC FINDINGS"; style(ws["AC3"], t1["AC3"]); ws.column_dimensions["AC"].width = t1.column_dimensions["AC"].width
+# Sheet1 findings column (old template: AC; 2026 template: first free column after the MG&E section)
+ws = wb["Sheet1"] if "Sheet1" in wb.sheetnames else wb.worksheets[0]; t1 = tpl["Sheet1"]
+tq = next((c.column_letter for c in t1[3] if S(c.value).strip() == "QC FINDINGS"), "AC")
+if NEWLAYOUT:
+    QCOL = next((c.column_letter for c in ws[3] if S(c.value).strip() == "QC FINDINGS"), None)
+    if not QCOL:   # first column with nothing in it on any row - never overwrite applicant / MG&E entries
+        lastc = max(c.column for row_ in ws.iter_rows() for c in row_ if S(c.value).strip() not in ("", "\xa0"))
+        QCOL = openpyxl.utils.get_column_letter(lastc + 1)
+else:
+    QCOL = "AC"
+RESP_COL = QCOL
+resp_map = {p.row: ws[f"{QCOL}{p.row}"].value for p in poles}
+ws[f"{QCOL}3"] = "QC FINDINGS"; style(ws[f"{QCOL}3"], t1[f"{tq}3"]); ws.column_dimensions[QCOL].width = t1.column_dimensions[tq].width or 60
 for p in poles:
     lines = [f"{c}: {t}" for pp, c, t in allf if pp is p]
-    if lines:
-        ws[f"AC{p.row}"] = "\n".join(lines); style(ws[f"AC{p.row}"], t1["AC4"])
+    if lines or NEWLAYOUT:
+        ws[f"{QCOL}{p.row}"] = "\n".join(lines) or "QC OK - NO VIOLATIONS FOUND"; style(ws[f"{QCOL}{p.row}"], t1[f"{tq}4"])
 
 # QC_Summary
 sm, t = sheet("QC_Summary", 0)
@@ -202,6 +286,8 @@ sm.append([])
 app = [r for r in t.iter_rows(min_row=1, values_only=False) if r[0].value and str(r[0].value).startswith(("Application-level", "A4", "A7", "A6", "A9", "Field", "A10", "A8"))]
 for r in app:
     sm.append([r[0].value]); style(sm.cell(sm.max_row, 1), r[0])
+for txt in APP_EXTRA:
+    sm.append([txt]); style(sm.cell(sm.max_row, 1), app[-1][0] if app else t["A1"])
 
 # Fix_Tracking
 ft, t = sheet("Fix_Tracking", 1)
@@ -236,20 +322,20 @@ pe, t = sheet("Pivot_By_Error", 2)
 pe.append([c.value for c in t[1]])
 for i, c in enumerate(pe[1], 1): style(c, t.cell(1, i))
 fixrow = {}
-for r in range(2, 18):
+for r in range(2, PE_DETAIL - 1):
     if t.cell(r, 2).value and t.cell(r, 2).value not in fixrow: fixrow[t.cell(r, 2).value] = r
 for c in cats_used:
     rows_ = [(p, tt) for p, cc, tt in allf if cc == c]
     pe.append([c, FIXIN.get(c, "Vital"), len({p.row for p, _ in rows_}), len(rows_), uk([k(p.item) for p, _ in rows_])])
     src = fixrow.get(FIXIN.get(c), 2)
     for i in range(1, 6): style(pe.cell(pe.max_row, i), t.cell(src, i))
-pe.append([]); pe.append(["DETAIL BY ERROR"]); style(pe.cell(pe.max_row, 1), t["A19"])
+pe.append([]); pe.append(["DETAIL BY ERROR"]); style(pe.cell(pe.max_row, 1), t.cell(PE_DETAIL, 1))
 for c in cats_used:
-    pe.append([c, FIXIN.get(c, "Vital")]); style(pe.cell(pe.max_row, 1), t["A20"]); style(pe.cell(pe.max_row, 2), t["B20"])
+    pe.append([c, FIXIN.get(c, "Vital")]); style(pe.cell(pe.max_row, 1), t.cell(PE_DETAIL + 1, 1)); style(pe.cell(pe.max_row, 2), t.cell(PE_DETAIL + 1, 2))
     for p, cc, tt in allf:
         if cc == c:
             pe.append([None, f"Item {k(p.item)}", match.get(p.row) or "", p.pole, tt])
-            for i in range(2, 6): style(pe.cell(pe.max_row, i), t.cell(21, i))
+            for i in range(2, 6): style(pe.cell(pe.max_row, i), t.cell(PE_DETAIL + 2, i))
 
 # Pivot_By_Pole
 pp, t = sheet("Pivot_By_Pole", 3)
@@ -303,8 +389,29 @@ for p, c, tt in allf:
     qf.append([p.row, int(p.item) if p.item.isdigit() else p.item, p.pole, c, tt])
     for i in range(1, 6): style(qf.cell(qf.max_row, i), t.cell(2, i))
 qf.append([]); qf.append([None, None, None, "O-Calc poles not matched to Vital", ", ".join(unmatched) or "None"])
+# Response_Check (App 03 team format): one row per pole - designer response vs previous / current findings
+if "Response_Check" in tpl.sheetnames:
+    rc, t = sheet("Response_Check", 2)
+    rc.append([c.value for c in t[1]]); rc.cell(1, 4).value = f"Response (col {RESP_COL})"
+    for i, c in enumerate(rc[1], 1): style(c, t.cell(1, i))
+    prevcats = collections.defaultdict(set); curcats = collections.defaultdict(set)
+    for (it, c) in prior: prevcats[it].add(c)
+    for (it, c) in curk: curcats[it].add(c)
+    verdicts = collections.Counter()
+    for p in sorted(poles, key=lambda p: p.row):
+        it = k(p.item); a, b = prevcats.get(it, set()), curcats.get(it, set())
+        resp = S(resp_map.get(p.row)).strip() if not FIRST else ""
+        verdict = "EXPLANATION - REVIEW" if resp else ("NO RESPONSE - FIRST ROUND" if FIRST else "NO RESPONSE")
+        verdicts[verdict] += 1
+        vit = sorted(c for c in a & b if FIXIN.get(c, "Vital").startswith("Vital"))
+        oc_ = sorted(c for c in a & b if not FIXIN.get(c, "Vital").startswith("Vital"))
+        J = lambda l: "\n".join(sorted(l)) or None
+        rc.append([p.row, p.item, p.pole, resp or None, verdict, J(a), J(a - b), J(vit), J(oc_), J(b - a)])
+        for i in range(1, 11): style(rc.cell(rc.max_row, i), t.cell(2, i))
+    rc.append([]); rc.append([None, "Totals:", "   ".join(f"{k_}: {v_}" for k_, v_ in verdicts.items())])
 # sheet order as in the team's file
-want = ["QC_Summary", "Fix_Tracking", "Pivot_By_Error", "Pivot_By_Pole", "OCalc_Fix_List", "Midspan_PWR_COMM", "Sheet1", "QC_Findings"]
+want = ["QC_Summary", "Fix_Tracking", "Response_Check", "Pivot_By_Error", "Pivot_By_Pole", "OCalc_Fix_List", "Midspan_PWR_COMM", ws.title, "QC_Findings"]
+want = [n for n in want if n in wb.sheetnames]
 wb._sheets = [wb[n] for n in want] + [s for s in wb._sheets if s.title not in want]
 wb.save(OUT)
 print("saved", OUT)

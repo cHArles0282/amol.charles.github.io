@@ -12,6 +12,12 @@ COLS = dict(item="A", pole="B", app="C", height="D", cls="E", latlon="F", addres
             tds_h="I", grade="K", overlash="L", power="N", att="O", other="P", repeat="V",
             owner="W", mr_flag="X", pre_flag="Y", other_flag="Z", notes="AA", remarks="AB",
             gis_note="AE")
+_COLS_OLD = dict(COLS)
+# 2026 template (App 03 onwards): 'Pole lead Code' in C and 'Pole Map #' in D push every column one to the right
+_COLS_NEW = dict(item="A", pole="B", app="D", height="E", cls="F", latlon="G", address="H", atype="I",
+                 tds_h="J", grade="L", overlash="M", power="O", att="P", other="Q", repeat="W",
+                 owner="X", mr_flag="Y", pre_flag="Z", other_flag="AA", notes="AB", remarks="AC",
+                 gis_note="AF")
 
 _LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>\d+\s*'[\s\-]*\d*\s*"?)\s*$""")
 _MR2 = re.compile(r"""(?P<verb>LOWER|RAISE)\s+(?P<who>[A-Z&]+(?:\s\d)?)\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
@@ -89,8 +95,11 @@ def _parse_lines(cell, power):
 
 
 def load_vital(path, sheet="Sheet1"):
-    ws = openpyxl.load_workbook(path)[sheet]
+    wb = openpyxl.load_workbook(path)
+    ws = wb[sheet] if sheet in wb.sheetnames else wb.worksheets[0]
     first = next(r for r in range(1, 12) if str(ws[f"B{r}"].value or "").strip().lower().startswith("pole #"))
+    COLS.clear()
+    COLS.update(_COLS_NEW if str(ws[f"D{first}"].value or "").strip().lower().startswith("pole map") else _COLS_OLD)
     poles = []
     for r in range(first + 1, ws.max_row + 1):
         v = {k: ws[f"{c}{r}"].value for k, c in COLS.items()}
@@ -243,7 +252,7 @@ def run_vital_checks(poles, rules):
         if v["height"] is None:
             add(p, "DATA", f"Pole height blank{gis} - field-measure")
         elif ph is None or ph / 12 not in rules["valid_pole_heights_ft"]:
-            add(p, "DATA", f"Pole height '{v['height']}' is not a standard height (value belongs in column D)")
+            add(p, "DATA", f"Pole height '{v['height']}' is not a standard height (value belongs in column {COLS['height']})")
         if v["cls"] is None:
             add(p, "DATA", f"Pole class blank{gis} - get class from field/MG&E before O-Calc can be checked")
         else:
@@ -253,7 +262,7 @@ def run_vital_checks(poles, rules):
             except ValueError:
                 add(p, "DATA", f"Pole class '{v['cls']}' is not a valid class")
         if p.tds is None and not no_tds:
-            add(p, "DATA", f"TDS proposed attachment height (col I) '{v['tds_h']}' missing or unreadable")
+            add(p, "DATA", f"TDS proposed attachment height (col {COLS['tds_h']}) '{v['tds_h']}' missing or unreadable")
         for col in ("power", "att", "other", "tds_h", "notes"):
             if re.search(r"\d+'-\d", str(v[col] or "")):
                 add(p, "DATA", f"Height format uses '-' in column {COLS[col]} (use 16' 2\")")
@@ -298,14 +307,14 @@ def run_vital_checks(poles, rules):
         m = re.search(r"ATTACH AT (\d+\s*'[\s\-]*\d*\s*\"?)", str(v["notes"] or "").upper())
         if m and p.tds is not None and abs(parse_ft_in(m.group(1)) - p.tds) > 0.5:
             add(p, "TDS HEIGHT NOTE vs COLUMN I",
-                f"Note says TDS attaches at {fmt(parse_ft_in(m.group(1)))} but column I is {fmt(p.tds)}")
+                f"Note says TDS attaches at {fmt(parse_ft_in(m.group(1)))} but column {COLS['tds_h']} is {fmt(p.tds)}")
 
         # ---- Make-ready arithmetic / membership -------------------------------------------
         for (label, verb, n, to, raw) in p.mr:
             ex = _existing(p, label)
             if not ex:
                 if not label.startswith("PWR"):
-                    add(p, "MR ITEM NOT IN EXISTING", f"{raw} - {label.split(' ')[0]} not shown in existing attachments (cols O/P)")
+                    add(p, "MR ITEM NOT IN EXISTING", f"{raw} - {label.split(' ')[0]} not shown in existing attachments (cols {COLS['att']}/{COLS['other']})")
                 continue
             n_same = sum(1 for m in p.mr if m[0] == label)
             if n is None:
@@ -363,7 +372,7 @@ def run_vital_checks(poles, rules):
         # ---- Y / X / Z flags --------------------------------------------------------------
         viol = _pre_existing_violations(p, T)
         if viol and str(v["pre_flag"]).strip().upper() == "N":
-            desc = "; ".join(f"{n} {d}\"" if isinstance(d, int) else f"{n} {d}" for n, d in viol)
+            desc = "; ".join(dict.fromkeys(f"{n} {d}\"" if isinstance(d, int) else f"{n} {d}" for n, d in viol))
             add(p, "Y FLAG", f"Pre-existing violation(s) ({desc}) but Y = N")
         pwr_mr = any(lb.startswith("PWR") for (lb, *_rest) in p.mr)
         oth_mr = any(not lb.startswith("PWR") for (lb, *_rest) in p.mr)

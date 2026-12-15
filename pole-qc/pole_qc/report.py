@@ -30,7 +30,7 @@ def write_report(src_xlsx, out_xlsx, poles, findings, rules, vital_sheet="Sheet1
     findings = sorted(findings, key=lambda f: (f.row, list(cats).index(f.category) if f.category in cats else 99))
 
     # 1 findings column AC on the Vital sheet
-    ws = wb[vital_sheet]
+    ws = wb[vital_sheet] if vital_sheet in wb.sheetnames else wb.worksheets[0]
     per = defaultdict(list)
     for f in findings:
         per[f.row].append(f)
