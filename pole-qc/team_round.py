@@ -6,7 +6,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from pole_qc.vital import load_vital, _pre_existing_violations, COLS, comm_mr_owners, comm_owner
+from pole_qc.vital import load_vital, _pre_existing_violations, COLS, comm_mr_owners, comm_owner, vital_sheet
 _OWN_EQ = lambda own, mr_owner: comm_owner(own) == mr_owner
 from pole_qc.ocalc import run_ocalc_checks, load_ocalc
 from pole_qc.units import fmt, parse_ft_in
@@ -175,7 +175,7 @@ for r in cur: cur[r] = list(dict.fromkeys(cur[r]))
 
 # ---------------------------------------------------------------- application-level items read from the sheet itself
 APP_EXTRA = []
-_vw = openpyxl.load_workbook(VITAL, data_only=True); _vs = _vw["Sheet1"] if "Sheet1" in _vw.sheetnames else _vw.worksheets[0]
+_vw = openpyxl.load_workbook(VITAL, data_only=True); _vs = vital_sheet(_vw)
 if NEWLAYOUT:
     hdr_app = S(_vs["I2"].value).strip()
     other_app = collections.defaultdict(list)
@@ -194,6 +194,7 @@ if NEWLAYOUT:
     filled = collections.Counter(); samples = collections.defaultdict(set)
     first_row = min(p.row for p in poles)
     for col in ("AD", "AE", "AF", "AG"):
+        if hdr3.get(col, "").upper() == "QC FINDINGS": continue   # QC column the designer moved into this range
         for r_ in range(first_row, _vs.max_row + 1):
             val = S(_vs[f"{col}{r_}"].value).strip()
             if val and val != "\xa0": filled[col] += 1; samples[col].add(val[:25])
@@ -233,6 +234,9 @@ for key in sorted(set(prior) | set(curk), key=lambda x: (len(x[0].split(".")[0])
 
 # ---------------------------------------------------------------- write
 wb = openpyxl.load_workbook(VITAL)
+# QC sheets the designer left in the returned Vital are stale copies: the new ones replace them
+for _n in ["QC_Summary", "Fix_Tracking", "Response_Check", "Pivot_By_Error", "Pivot_By_Pole", "OCalc_Fix_List", "Midspan_PWR_COMM", "QC_Findings"]:
+    if _n in wb.sheetnames and wb[_n] is not vital_sheet(wb): del wb[_n]
 def style(dst, src):
     dst.font, dst.fill, dst.border, dst.alignment, dst.number_format = copy.copy(src.font), copy.copy(src.fill), copy.copy(src.border), copy.copy(src.alignment), src.number_format
 def sheet(name, idx=None):
@@ -260,7 +264,7 @@ cats_used = [c for c in order if any(c == cc for r in cur.values() for cc, _ in 
 allf = [(p, c, t) for p in sorted(poles, key=lambda p: p.row) for c, t in sorted(cur[p.row], key=lambda x: order.index(x[0]) if x[0] in order else 99)]
 
 # Sheet1 findings column (old template: AC; 2026 template: first free column after the MG&E section)
-ws = wb["Sheet1"] if "Sheet1" in wb.sheetnames else wb.worksheets[0]
+ws = vital_sheet(wb)
 t1 = tpl["Sheet1"] if "Sheet1" in tpl.sheetnames else next(s_ for s_ in tpl.worksheets if any(S(c.value).strip() == "QC FINDINGS" for r_ in s_.iter_rows(max_row=5) for c in r_))
 tq = next((c.column_letter for c in t1[3] if S(c.value).strip() == "QC FINDINGS"), "AC")
 if NEWLAYOUT:
@@ -272,6 +276,16 @@ else:
     QCOL = "AC"
 RESP_COL = QCOL
 resp_map = {p.row: ws[f"{QCOL}{p.row}"].value for p in poles}
+if NEWLAYOUT:
+    # designer replies written outside the QC column (e.g. in MG&E columns AE/AF or after the QC column)
+    _qi = openpyxl.utils.column_index_from_string(QCOL)
+    _rc = [c for c in range(openpyxl.utils.column_index_from_string("AD"), ws.max_column + 1) if c != _qi]
+    _resp = {p.row: [(openpyxl.utils.get_column_letter(c), S(ws.cell(p.row, c).value).strip()) for c in _rc] for p in poles}
+    _resp = {r_: [(c, v) for c, v in l if v and v != "\xa0" and not re.fullmatch(r"[YN]|\d+\s*'.*", v)] for r_, l in _resp.items()}
+    _used = sorted({c for l in _resp.values() for c, _ in l}, key=lambda c: (len(c), c))
+    if _used:
+        RESP_COL = "/".join(_used)
+        resp_map = {r_: "\n".join((f"{c}: {v}" if len(_used) > 1 else v) for c, v in l) for r_, l in _resp.items()}
 ws[f"{QCOL}3"] = "QC FINDINGS"; style(ws[f"{QCOL}3"], t1[f"{tq}3"]); ws.column_dimensions[QCOL].width = t1.column_dimensions[tq].width or 60
 for p in poles:
     lines = [f"{c}: {t}" for pp, c, t in allf if pp is p]

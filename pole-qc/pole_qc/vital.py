@@ -19,7 +19,9 @@ _COLS_NEW = dict(item="A", pole="B", app="D", height="E", cls="F", latlon="G", a
                  owner="X", mr_flag="Y", pre_flag="Z", other_flag="AA", notes="AB", remarks="AC",
                  gis_note="AF")
 
-_LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>\d+\s*'[\s\-]*\d*\s*"?)\s*$""")
+_H1 = r"""\d+\s*'[\s\-]*\d*\s*"?"""
+# one bolt per height: "AT&T TELCO = 22' 4", 19' 4"" / "SPECTRUM CATV = 19'4" & 19'4"" list several bolts
+_LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>""" + _H1 + r"""(?:\s*[,&]\s*""" + _H1 + r""")*)\s*[,&]?\s*$""")
 _MR2 = re.compile(r"""(?P<verb>LOWER|RAISE)\s+(?P<who>[A-Z&]+(?:\s\d)?)\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
 _MR_HDR = re.compile(r"^\s*MAKE\s*READY\s*:")
 _MR = re.compile(r"""(?P<label>[A-Z0-9&/ \-]+?)\s+(?P<verb>LOWER|RAISE|EXTEND)\s+(?P<n>\d+)"\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
@@ -44,6 +46,7 @@ class Pole:
     pla: tuple = None                            # (existing %, proposed %, PASS/FAIL) from notes
     kind: str = "attach"
     stray_mr: list = field(default_factory=list)
+    mr_att: dict = field(default_factory=dict)    # index in mr -> the comm Atts (one bolt) that make-ready line moves
 
     @property
     def item(self): return str(self.v["item"] or "")
@@ -91,14 +94,28 @@ def _parse_lines(cell, power):
             label = label.replace(a, b)
         if power and not label.startswith("PWR"):
             label = "PWR " + label
-        out.append(Att(label, _kind(label), parse_ft_in(m.group("h")), ln.strip(), power))
+        for h in re.findall(_H1, m.group("h")):
+            out.append(Att(label, _kind(label), parse_ft_in(h), ln.strip(), power))
     return out
+
+
+def _hdr_row(w):
+    return next((r for r in range(1, 12) if str(w[f"B{r}"].value or "").strip().lower().startswith("pole #")), None)
+
+
+def vital_sheet(wb, sheet="Sheet1"):
+    """The Vital sheet: the one with the 'Pole #' header (designers sometimes keep QC sheets in front of it)."""
+    if sheet in wb.sheetnames and _hdr_row(wb[sheet]):
+        return wb[sheet]
+    return next((w for w in wb.worksheets if _hdr_row(w)), wb.worksheets[0])
 
 
 def load_vital(path, sheet="Sheet1"):
     wb = openpyxl.load_workbook(path)
-    ws = wb[sheet] if sheet in wb.sheetnames else wb.worksheets[0]
-    first = next(r for r in range(1, 12) if str(ws[f"B{r}"].value or "").strip().lower().startswith("pole #"))
+    ws = vital_sheet(wb, sheet)
+    first = _hdr_row(ws)
+    if first is None:
+        raise ValueError(f"No sheet with a 'Pole #' header in column B (rows 1-11) in {path}")
     COLS.clear()
     COLS.update(_COLS_NEW if str(ws[f"D{first}"].value or "").strip().lower().startswith("pole map") else _COLS_OLD)
     poles = []
@@ -184,10 +201,37 @@ def _resolve_mr_owner(p):
             continue
         cands = [a for a in p.comm("pole") if comm_owner(a.label) == comm_owner(lb) and a.label not in taken]
         if not cands:
-            continue
-        pick = min(cands, key=lambda a: abs(a.inches - (n or 0) - to) if verb == "LOWER" else abs(a.inches + (n or 0) - to))
+            # a second line for the same attacher ('AT&T TELECO' twice for two AT&T bolts)
+            cands = [a for a in p.comm("pole") if comm_owner(a.label) == comm_owner(lb)]
+            if len({a.label for a in cands}) != 1 or len(cands) < 2:
+                continue
+        pick = min(cands, key=lambda a: _mr_dist(a, verb, n, to))
         taken.add(pick.label)
         p.mr[i] = (pick.label, verb, n, to, raw)
+    _assign_mr(p)
+
+
+def _mr_dist(a, verb, n, to):
+    return abs(a.inches - (n or 0) - to) if verb == "LOWER" else abs(a.inches + (n or 0) - to)
+
+
+def _assign_mr(p):
+    """Pair each comm make-ready line with the bolt it moves when one label has several bolts
+    (e.g. two AT&T TELCO bolts, each lowered): closest bolt by existing height -/+ the amount."""
+    for lb in {m[0] for m in p.mr if not m[0].startswith("PWR")}:
+        atts = [a for a in p.comm("pole") if a.label == lb]
+        if len(atts) < 2:
+            continue
+        free = list(atts)
+        for i in sorted((i for i, m in enumerate(p.mr) if m[0] == lb), key=lambda i: -p.mr[i][3]):
+            if not free:
+                break
+            _, verb, n, to, _r = p.mr[i]
+            pick = min(free, key=lambda a: _mr_dist(a, verb, n, to))
+            bolt = [a for a in free if a.inches == pick.inches]   # 'X = 22' 4", 22' 4"': two cables on one bolt
+            for a in bolt:
+                free.remove(a)
+            p.mr_att[i] = bolt
 
 
 def comm_mr_owners(p):
@@ -203,6 +247,11 @@ def _existing(p, label):
 def final_heights(p, a):
     """Heights this item ends up at after make-ready (one entry unless the sheet lists several
     make-ready lines for the same label, e.g. two street lights)."""
+    mine = [p.mr[i][3] for i, bolt in p.mr_att.items() if any(b is a for b in bolt)]
+    if mine:
+        return mine
+    if any(b.label == a.label for bolt in p.mr_att.values() for b in bolt):
+        return [a.inches]    # this label's make-ready lines are paired with the other bolts
     tos = [to for (lb, verb, n, to, raw) in p.mr if lb == a.label]
     return tos or [a.inches]
 

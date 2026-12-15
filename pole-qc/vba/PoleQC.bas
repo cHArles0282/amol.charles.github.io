@@ -50,6 +50,7 @@ Private AtLabel() As String, AtKind() As String, AtInch() As Double, AtRaw() As 
 ' ---- make-ready (from notes) ----
 Private NM As Long
 Private MrLabel() As String, MrVerb() As String, MrN() As Double, MrTo() As Double, MrRaw() As String   ' MrN = -1: no amount
+Private MrBoltH() As Double   ' height of the bolt a comm make-ready line moves when its label has several bolts (-1: not paired)
 
 ' ---- O-Calc (Analysis Report) ----
 Private NO As Long
@@ -388,7 +389,8 @@ Private Sub ParseLines(ByVal cell As Variant, ByVal pwr As Boolean)
     For j = LBound(lines) To UBound(lines)
         ln = RxReplace(lines(j), "MID\s+SPAN", "MIDSPAN", True)
         ln = PyStrip(ln)
-        m = RxFind(ln, "^\s*(?:LOWEST\s+)?([A-Z0-9&/ \.\-]+?)\s*=\s*(\d+\s*'[\s\-]*\d*\s*""?)\s*$")
+        ' one bolt per height: "AT&T TELCO = 22' 4"", 19' 4""" / "SPECTRUM CATV = 19'4"" & 19'4"""
+        m = RxFind(ln, "^\s*(?:LOWEST\s+)?([A-Z0-9&/ \.\-]+?)\s*=\s*(\d+\s*'[\s\-]*\d*\s*""?(?:\s*[,&]\s*\d+\s*'[\s\-]*\d*\s*""?)*)\s*[,&]?\s*$")
         If IsEmpty(m) Then
             If pwr Then
                 m = RxFind(ln, "^\s*(?:LOWEST\s+)?PWR\s+(\d+\s*'[\s\-]*\d*\s*""?)\s*=\s*([A-Za-z /]+?)\s*$")
@@ -401,7 +403,10 @@ Private Sub ParseLines(ByVal cell As Variant, ByVal pwr As Boolean)
             label = RxReplace(PyStrip(m(1)), "\s+", " ")
             label = Replace(label, "ST LT", "STREET LIGHT")
             If pwr And Left(label, 3) <> "PWR" Then label = "PWR " & label
-            AddAtt label, ParseFtIn(m(2)), ln, pwr
+            Dim hh
+            For Each hh In RxAll(m(2), "\d+\s*'[\s\-]*\d*\s*""?")
+                AddAtt label, ParseFtIn(hh(0)), ln, pwr
+            Next
         End If
     Next
 End Sub
@@ -414,7 +419,9 @@ Private Sub AddMr(ByVal label As String, ByVal verb As String, ByVal n As Double
         ReDim Preserve MrN(1 To NM * 2)
         ReDim Preserve MrTo(1 To NM * 2)
         ReDim Preserve MrRaw(1 To NM * 2)
+        ReDim Preserve MrBoltH(1 To NM * 2)
     End If
+    MrBoltH(NM) = -1
     MrLabel(NM) = label
     MrVerb(NM) = verb
     MrN(NM) = n
@@ -458,7 +465,7 @@ Private Function LoadVital(ByVal ws As Object) As Long
     ReDim PPla(1 To last): ReDim PHasMr2(1 To last)
     ReDim PAt0(1 To last): ReDim PAt1(1 To last): ReDim PMr0(1 To last): ReDim PMr1(1 To last)
     ReDim AtLabel(1 To 64): ReDim AtKind(1 To 64): ReDim AtInch(1 To 64): ReDim AtRaw(1 To 64): ReDim AtPwr(1 To 64)
-    ReDim MrLabel(1 To 64): ReDim MrVerb(1 To 64): ReDim MrN(1 To 64): ReDim MrTo(1 To 64): ReDim MrRaw(1 To 64)
+    ReDim MrLabel(1 To 64): ReDim MrVerb(1 To 64): ReDim MrN(1 To 64): ReDim MrTo(1 To 64): ReDim MrRaw(1 To 64): ReDim MrBoltH(1 To 64)
     NP = 0
     NA = 0
     NM = 0
@@ -645,9 +652,27 @@ Private Sub ResolveMrOwner(ByVal i As Long)
             nn = MrN(m)
             If nn < 0 Then nn = 0
             pick = 0
+            ' a second line for the same attacher ("AT&T TELECO" twice for two AT&T bolts) may reuse its label
+            Dim nOwn As Long, lab1 As String, oneLab As Boolean, anyFree As Boolean
+            nOwn = 0
+            lab1 = ""
+            oneLab = True
+            anyFree = False
             For a = PAt0(i) To PAt1(i)
                 If Not AtPwr(a) And AtKind(a) = "pole" Then
-                    If CommOwner(AtLabel(a)) = CommOwner(MrLabel(m)) And Not taken.Exists(AtLabel(a)) Then
+                    If CommOwner(AtLabel(a)) = CommOwner(MrLabel(m)) Then
+                        nOwn = nOwn + 1
+                        If lab1 = "" Then lab1 = AtLabel(a)
+                        If AtLabel(a) <> lab1 Then oneLab = False
+                        If Not taken.Exists(AtLabel(a)) Then anyFree = True
+                    End If
+                End If
+            Next
+            Dim reuse As Boolean
+            reuse = (Not anyFree) And oneLab And nOwn >= 2
+            For a = PAt0(i) To PAt1(i)
+                If Not AtPwr(a) And AtKind(a) = "pole" Then
+                    If CommOwner(AtLabel(a)) = CommOwner(MrLabel(m)) And (reuse Or Not taken.Exists(AtLabel(a))) Then
                         If MrVerb(m) = "LOWER" Then d = Abs(AtInch(a) - nn - MrTo(m)) Else d = Abs(AtInch(a) + nn - MrTo(m))
                         If pick = 0 Then
                             pick = a
@@ -665,11 +690,92 @@ Private Sub ResolveMrOwner(ByVal i As Long)
             End If
         End If
     Next
+    AssignMr i
+End Sub
+
+Private Function MrDist(ByVal a As Long, ByVal m As Long) As Double
+    Dim nn As Double
+    nn = MrN(m)
+    If nn < 0 Then nn = 0
+    If MrVerb(m) = "LOWER" Then MrDist = Abs(AtInch(a) - nn - MrTo(m)) Else MrDist = Abs(AtInch(a) + nn - MrTo(m))
+End Function
+
+Private Sub AssignMr(ByVal i As Long)
+    ' pair each comm make-ready line with the bolt it moves when one label has several bolts:
+    ' closest bolt by existing height -/+ the amount; equal heights on one label are one bolt (two cables)
+    Dim m As Long, m2 As Long, a As Long, nAt As Long, pick As Long, d As Double, bestD As Double
+    Dim usedA As Object, order() As Long, no As Long, q As Long, done As Object
+    Set done = NewDict()
+    For m = PMr0(i) To PMr1(i)
+        If Left(MrLabel(m), 3) <> "PWR" And Not done.Exists(MrLabel(m)) Then
+            DSet done, MrLabel(m), 1
+            nAt = 0
+            For a = PAt0(i) To PAt1(i)
+                If Not AtPwr(a) And AtKind(a) = "pole" And AtLabel(a) = MrLabel(m) Then nAt = nAt + 1
+            Next
+            If nAt >= 2 Then
+                ' this label's lines, highest target first (stable)
+                ReDim order(1 To PMr1(i) - PMr0(i) + 1)
+                no = 0
+                For m2 = PMr0(i) To PMr1(i)
+                    If MrLabel(m2) = MrLabel(m) Then
+                        no = no + 1
+                        q = no
+                        Do While q > 1
+                            If MrTo(order(q - 1)) >= MrTo(m2) Then Exit Do
+                            order(q) = order(q - 1)
+                            q = q - 1
+                        Loop
+                        order(q) = m2
+                    End If
+                Next
+                Set usedA = NewDict()
+                For q = 1 To no
+                    pick = 0
+                    For a = PAt0(i) To PAt1(i)
+                        If Not AtPwr(a) And AtKind(a) = "pole" And AtLabel(a) = MrLabel(m) Then
+                            If Not usedA.Exists(CStr(a)) Then
+                                d = MrDist(a, order(q))
+                                If pick = 0 Then
+                                    pick = a
+                                    bestD = d
+                                ElseIf d < bestD Then
+                                    pick = a
+                                    bestD = d
+                                End If
+                            End If
+                        End If
+                    Next
+                    If pick = 0 Then Exit For
+                    MrBoltH(order(q)) = AtInch(pick)
+                    For a = PAt0(i) To PAt1(i)
+                        If Not AtPwr(a) And AtKind(a) = "pole" And AtLabel(a) = MrLabel(m) Then
+                            If AtInch(a) = AtInch(pick) Then DSet usedA, CStr(a), 1
+                        End If
+                    Next
+                Next
+            End If
+        End If
+    Next
 End Sub
 
 Private Function FinalH(ByVal i As Long, ByVal a As Long) As Double
     ' height after make-ready: lowest target for power, first target for comm
-    Dim m As Long, found As Boolean, h As Double
+    Dim m As Long, found As Boolean, h As Double, paired As Boolean
+    ' a comm line paired with one bolt of a multi-bolt label moves only that bolt
+    For m = PMr0(i) To PMr1(i)
+        If MrBoltH(m) >= 0 And MrLabel(m) = AtLabel(a) Then
+            paired = True
+            If MrBoltH(m) = AtInch(a) Then
+                FinalH = MrTo(m)
+                Exit Function
+            End If
+        End If
+    Next
+    If paired Then
+        FinalH = AtInch(a)
+        Exit Function
+    End If
     For m = PMr0(i) To PMr1(i)
         If MrLabel(m) = AtLabel(a) Then
             If Not found Then
@@ -2231,6 +2337,16 @@ Private Sub StyleHeader(ByVal rng As Object)
     rng.VerticalAlignment = -4160          ' xlTop
 End Sub
 
+Private Function HasPoleHeader(ByVal ws As Object) As Boolean
+    Dim r As Long
+    For r = 1 To 11
+        If LCase(Left(PyStrip(S(ws.Cells(r, 2).Value)), 6)) = "pole #" Then
+            HasPoleHeader = True
+            Exit Function
+        End If
+    Next
+End Function
+
 Private Function NewSheet(ByVal wb As Object, ByVal name As String, ByVal after As Object) As Object
     Dim ws As Object
     On Error Resume Next
@@ -2605,6 +2721,19 @@ Public Function RunQCCore(ByVal vitalPath As String, ByVal analysisPdf As String
     On Error Resume Next
     Set vws = wb.Worksheets("Sheet1")
     On Error GoTo 0
+    If Not vws Is Nothing Then
+        If Not HasPoleHeader(vws) Then Set vws = Nothing
+    End If
+    ' the Vital sheet is the one with the "Pole #" header (designers sometimes keep QC sheets in front of it)
+    If vws Is Nothing Then
+        Dim sh As Object
+        For Each sh In wb.Worksheets
+            If HasPoleHeader(sh) Then
+                Set vws = sh
+                Exit For
+            End If
+        Next
+    End If
     If vws Is Nothing Then Set vws = wb.Worksheets(1)
     hdr = LoadVital(vws)
     If NP = 0 Then Err.Raise vbObjectError + 4, , "No pole rows found under the header row on sheet " & vws.Name
