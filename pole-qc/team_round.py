@@ -257,7 +257,8 @@ cats_used = [c for c in order if any(c == cc for r in cur.values() for cc, _ in 
 allf = [(p, c, t) for p in sorted(poles, key=lambda p: p.row) for c, t in sorted(cur[p.row], key=lambda x: order.index(x[0]) if x[0] in order else 99)]
 
 # Sheet1 findings column (old template: AC; 2026 template: first free column after the MG&E section)
-ws = wb["Sheet1"] if "Sheet1" in wb.sheetnames else wb.worksheets[0]; t1 = tpl["Sheet1"]
+ws = wb["Sheet1"] if "Sheet1" in wb.sheetnames else wb.worksheets[0]
+t1 = tpl["Sheet1"] if "Sheet1" in tpl.sheetnames else next(s_ for s_ in tpl.worksheets if any(S(c.value).strip() == "QC FINDINGS" for r_ in s_.iter_rows(max_row=5) for c in r_))
 tq = next((c.column_letter for c in t1[3] if S(c.value).strip() == "QC FINDINGS"), "AC")
 if NEWLAYOUT:
     QCOL = next((c.column_letter for c in ws[3] if S(c.value).strip() == "QC FINDINGS"), None)
