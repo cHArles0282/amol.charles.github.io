@@ -1,4 +1,5 @@
 ---
+date: 2026-12-17 01:20:43 +0530
 title: "Understanding Clearances on a Utility Pole"
 excerpt: "The supply space, communication worker safety zone and ground clearances on a joint-use pole, and why fiber designers measure every inch of them."
 categories:
