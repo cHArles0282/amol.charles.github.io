@@ -21,6 +21,7 @@ When the user asks to edit or make a video, do not start blank. Bring in existin
 | `elvarofficial/teardown` | Skill that builds an offline 3D machine simulator in one HTML page and records a 60 fps mp4 with procedural sound. Read `SKILL.md`; `sims/build.mjs` bundles, `sims/capture.mjs` renders. Needs Node 20+, Playwright chromium, ffmpeg, Python 3. |
 | `annnguyentt/anatomy-reveal-skill` | Builds any physical object (from a photo or just a name) as an isometric exploded-view "anatomy" figure, then outputs an interactive dissection page and a reveal MP4 (9:16, 4:5, 1:1 or 16:9, 30 fps, 3 to 60 s). Read `SKILL.md`, start from `template/`. Needs Node 20+, Chrome/Chromium, ffmpeg, ImageMagick 7. |
 | `motion-canvas/motion-canvas` | TypeScript library that programs vector animations with generators, plus a real-time editor, voice-over sync and an ffmpeg render package. Good for explainers and informative 2D animation. Monorepo: `packages/2d`, `core`, `template`, `examples`, `ffmpeg`. Scaffold with `npm init @motion-canvas@latest`. |
+| `ManimCommunity/manim` | Python animation engine for explanatory math videos (the 3Blue1Brown style). Write a `Scene` class, render with the `manim` CLI. See `example_scenes/` and `docs/`. Install with `pip install manim`; needs ffmpeg. |
 | `whaleyxbt/claude-motion` | Runtime, frame capture, sound engine and review rules that teardown builds on (MIT). |
 | `Barty-Bart/motion-graphics` | CC0 sound samples and motion-graphics prep. |
 
