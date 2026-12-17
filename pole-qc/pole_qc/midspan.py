@@ -1,0 +1,258 @@
+"""Power-comm midspan (< 30") fix list - the method used for Applications 01-04.
+
+For every pole whose power midspan is less than 30" above a comm midspan (Vital sheet), sort the pole into:
+  A - met after make-ready   (every short comm is lowered enough, and TDS's own midspan is OK)
+  B - pre-existing           (TDS's own midspan is OK; existing attachers stay short -> Y = Y + remark)
+  C - TDS midspan short      (move TDS 12" below the lowest comm, or MG&E raises power, X = Y)
+  D - data error             (power midspan below a comm midspan, or a comm midspan above its own attachment)
+The estimated TDS midspan is the midspan of the comm whose old position TDS takes, otherwise the nearest comm
+midspan + (TDS height - that comm's height) (TDS sags parallel to its neighbour). Lowering one end of a span moves
+its midspan by 1/2 to all of the lowering. This is a draft for the reviewer: confirm every line in O-Calc.
+"""
+from collections import defaultdict
+
+from .units import fmt
+from .vital import comm_owner, final_heights
+
+MIN = 30
+GROUPS = {
+    "A": "A - Met after make-ready (confirm in O-Calc)",
+    "B": "B - Pre-existing (Y = Y + remark)",
+    "C": "C - TDS midspan short (change TDS)",
+    "D": "D - Data error",
+}
+GROUP_TODO = {
+    "A": "Confirm post-MR midspan >= 30\" in O-Calc; update remark to 'corrected by make-ready'",
+    "B": "No new make-ready; Y = Y; paste proposed remark (after confirming TDS midspan >= 30\")",
+    "C": "TDS attaches at or above the existing comms, so its own midspan is short - move TDS below the lowest comm "
+         "(12\" spacing) or request MG&E to raise power (X = Y); existing attachers stay pre-existing",
+    "D": "Correct power / comm midspan values, then re-check",
+}
+HEADER = ["Item", "Pole #", "Group", "PWR midspan", "Highest comm midspan", "Separation (Vital)",
+          "Est. separation after MR", "TDS midspan check (O-Calc)", "Action", "Y (Pre-existing)", "Current remark",
+          "Proposed remark", "Note / condition", "Done"]
+PRE = "Not caused or worsened by TDS attachment."
+
+
+def _owner(label):
+    return comm_owner(label.replace("MIDSPAN", "").strip())
+
+
+def _lowering(p, owner):
+    return sum(n for (lb, verb, n, to, raw) in p.mr if comm_owner(lb) == owner and verb == "LOWER")
+
+
+def analyse(p):
+    """Return a dict for a pole with a power-comm midspan problem, else None."""
+    mp = p.power("midspan")
+    mids = [a for a in p.comm("midspan") if _owner(a.label) != "TDS"]
+    if not mp or not mids:
+        return None
+    pwm = min(a.inches for a in mp)
+    mid = {}
+    for a in mids:
+        o = _owner(a.label)
+        mid[o] = max(mid.get(o, 0), a.inches)
+    gaps = {o: round(pwm - h) for o, h in mid.items()}
+    if min(gaps.values()) >= MIN:
+        return None
+    pole_h, final_h = {}, {}
+    for a in p.comm("pole"):
+        o = comm_owner(a.label)
+        if o == "TDS":
+            continue
+        pole_h.setdefault(o, a.inches)
+        final_h.setdefault(o, min(final_heights(p, a)))
+    top = max(mid, key=mid.get)
+    r = dict(item=p.item, pole=p.pole, pwm=pwm, top=top, top_mid=mid[top], gap=gaps[top], gaps=gaps,
+             mid=mid, pole_h=pole_h, final_h=final_h, tds=p.tds, notes=[], remark=str(p.v.get("remarks") or ""),
+             pre_flag=str(p.v.get("pre_flag") or ""))
+    # ---- D: data that cannot be right
+    bad = []
+    if r["gap"] < 0:
+        bad.append(f"power midspan {fmt(pwm)} is BELOW the {top} midspan {fmt(mid[top])}")
+    pw_pole = [a.inches for a in p.power("pole")]
+    pw_drops = not pw_pole or pwm < min(pw_pole)
+    for o, h in mid.items():
+        # a comm midspan can sit above its attachment when the far pole is higher, but 3 ft+ while the power in the
+        # same span drops is not consistent (App 04 items 250 / 254)
+        if o in pole_h and h >= pole_h[o] + 36 and pw_drops:
+            bad.append(f"{o} midspan {fmt(h)} is {round(h - pole_h[o])}\" ABOVE its {fmt(pole_h[o])} attachment while the power drops")
+        elif o in pole_h and h > pole_h[o] + 2:
+            r["notes"].append(f"{o} midspan {fmt(h)} is {round(h - pole_h[o])}\" above its {fmt(pole_h[o])} attachment - confirm the measurement.")
+        elif o not in pole_h:
+            r["notes"].append(f"{o} midspan {fmt(h)} is listed but {o} has no attachment height in P/Q - add it.")
+    # ---- after make-ready
+    after = {}
+    for o, g in gaps.items():
+        n = _lowering(p, o)
+        after[o] = (g + n / 2, g + n) if n else (g, g)
+    r["after"] = after
+    # ---- estimated TDS midspan
+    t = p.tds
+    est, how = None, ""
+    if t:
+        lowered = [o for o in pole_h if final_h[o] < pole_h[o] - 1 and abs(pole_h[o] - t) <= 3 and o in mid]
+        if lowered:
+            o = lowered[0]
+            est, how = mid[o], f"TDS {fmt(t)} takes {o}'s old position"
+        else:
+            cand = [o for o in pole_h if o in mid]
+            if cand:
+                o = min(cand, key=lambda o: abs(pole_h[o] - t))
+                est = mid[o] + (t - pole_h[o])
+                rel = "above" if t > pole_h[o] else "below"
+                how = f"TDS {fmt(t)} is {abs(round(t - pole_h[o]))}\" {rel} {o} {fmt(pole_h[o])}"
+    r["est"] = est
+    r["est_sep"] = round(pwm - est) if est is not None else None
+    r["how"] = how
+    lowest = min(final_h.values()) if final_h else None
+    r["lowest"] = lowest
+    if bad:
+        r["group"] = "D"
+        r["bad"] = bad
+    elif r["est_sep"] is not None and r["est_sep"] >= MIN:
+        short = [o for o, (lo, hi) in after.items() if lo < MIN]
+        r["group"] = "A" if not short and any(_lowering(p, o) for o in gaps if gaps[o] < MIN) else "B"
+    else:
+        r["group"] = "C"
+    return r
+
+
+def _pre_remark(r, extra_owners=()):
+    o = r["top"]
+    s = (f"Pre-existing: {o} midspan {fmt(r['top_mid'])} is {r['gap']}\" below MG&E power midspan {fmt(r['pwm'])} "
+         f"(MG&E min 30\")")
+    for e in extra_owners:
+        s += f"; {e} midspan {fmt(r['mid'][e])} is {r['gaps'][e]}\" below power"
+    return s + f". {PRE} TDS midspan meets 30\" to power."
+
+
+def row(r, ocalc_lines=None, shared=None):
+    g = r["group"]
+    sep_after = "; ".join(
+        f"{o} {r['gaps'][o]}\"" + (f" -> {lo:.0f}\"-{hi:.0f}\" after lowering {_n:.0f}\"" if (_n := hi - r['gaps'][o]) else " (no make-ready)")
+        for o, (lo, hi) in sorted(r["after"].items(), key=lambda kv: kv[1][0]))
+    if g == "D":
+        sep_after = "-"
+    est = (f"est. TDS midspan ~{fmt(r['est'])} = ~{r['est_sep']}\" below power ({r['how']})" if r["est"] is not None
+           else "TDS height or comm heights missing - cannot estimate")
+    others = [o for o in r["gaps"] if o != r["top"] and r["gaps"][o] < MIN]
+    notes = list(r["notes"])
+    if g == "D":
+        check = "DATA - " + est
+        action = ("Re-measure: " + "; ".join(r["bad"]) + ". If the corrected values give >= 30\", no TDS change and "
+                  "column Z (pre-existing) back to N; otherwise re-check with this list.")
+        y, prop = "Y (re-check after re-measure)", "(decide after the midspans are re-measured)"
+    elif g == "A":
+        check = "OK - " + est
+        action = "Make-ready corrects the existing midspan. Confirm in O-Calc (power modeled at the field midspan) and use the 'corrected by make-ready' remark."
+        y = "Y"
+        prop = (f"Existing: {r['top']} midspan {fmt(r['top_mid'])} was {r['gap']}\" below MG&E power midspan {fmt(r['pwm'])} "
+                f"(MG&E min 30\"); corrected by {r['top']} lowering in make-ready. TDS midspan meets 30\" to power.")
+    elif g == "B":
+        check = ("OK - " if r["est_sep"] >= MIN + 6 else "CHECK - ") + est
+        action = (f"No TDS change. {', '.join(o for o in r['gaps'] if r['gaps'][o] < MIN)} short midspan is pre-existing "
+                  f"(not caused by TDS). Keep / set Y = Y and paste the remark once O-Calc shows TDS midspan >= 30\" below power.")
+        y = "Y" if r["pre_flag"].strip().upper() == "Y" else f"Y (Vital has {r['pre_flag'] or 'blank'} - set Y with the remark)"
+        prop = _pre_remark(r, others)
+    else:
+        check = "SHORT - " + est
+        if r["lowest"]:
+            new = r["lowest"] - 12
+            low_o = min(r["final_h"], key=r["final_h"].get)
+            new_est = (r["mid"].get(low_o, r["est"] or 0) + (new - r["pole_h"].get(low_o, r["lowest"])))
+            action = (f"Change TDS only: attach TDS 12\" below the lowest comm ({low_o} {fmt(r['lowest'])}) at {fmt(new)} - "
+                      f"est. TDS midspan ~{fmt(new_est)} (~{round(r['pwm'] - new_est)}\" below power). Existing comms stay "
+                      f"pre-existing (Y = Y). Or keep TDS only if MG&E raises power (X = Y).")
+            if any(_lowering_flag for _lowering_flag in (r["final_h"][o] < r["pole_h"][o] for o in r["final_h"])):
+                notes.append("If TDS goes below the comms, the comm make-ready may no longer be needed: drop it, column AA -> N.")
+            notes.append(f"Update J, AB 'TDS FIBER TO ATTACH AT' and O-Calc to {fmt(new)}; move the TDS guy too.")
+        else:
+            action = "Move TDS 12\" below the lowest comm, or request MG&E power raise (X = Y)."
+        y = "Y"
+        prop = _pre_remark(r, others)
+        notes.append("Use the remark ONLY after TDS is moved and O-Calc shows TDS midspan >= 30\" below power.")
+    if shared:
+        notes.append(f"Same midspans as item(s) {', '.join(shared)} - probably one shared span: fix both poles together.")
+    if ocalc_lines is not None:
+        check += "\nO-Calc REPORT: " + (" | ".join(ocalc_lines) if ocalc_lines else f"no model named {r['pole']} in the report - add it")
+    return [r["item"], r["pole"], GROUPS[g], fmt(r["pwm"]), f"{r['top']} {fmt(r['top_mid'])}",
+            f"{r['gap']}\"" + (" (power below comm)" if r["gap"] < 0 else ""), sep_after, check, action, y,
+            r["remark"] or None, prop, " ".join(notes) or None, None]
+
+
+def build(poles, ocalc_poles=None, items=None):
+    """poles: load_vital(); ocalc_poles: {pole_id: spans.parse_pole()} or None; items: restrict to these item #s."""
+    res = [r for p in poles if (r := analyse(p))]
+    if items:
+        want = {str(i).lstrip("0") for i in items}
+        res = [r for r in res if r["item"].lstrip("0") in want]
+    sig = defaultdict(list)
+    for r in res:
+        sig[(round(r["pwm"]), tuple(sorted((o, round(h)) for o, h in r["mid"].items())))].append(r["item"])
+    sig2 = defaultdict(list)
+    for r in res:
+        sig2[tuple(sorted((o, round(h)) for o, h in r["mid"].items()))].append(r["item"])
+    rows = []
+    for r in res:
+        k = tuple(sorted((o, round(h)) for o, h in r["mid"].items()))
+        shared = [i for i in sig2[k] if i != r["item"]] if len(k) > 1 else []
+        oc = None
+        if ocalc_poles is not None:
+            from .spans import span_lines
+            op = ocalc_poles.get(r["pole"])
+            oc = span_lines(op) if op else []
+        rows.append(row(r, oc, shared))
+    return res, rows
+
+
+SUMMARY_NOTES = [
+    "Approach (same as App 01-04): no single-span resag (MG&E A5) and no small attachment moves (new bolt holes < 8\" from existing).",
+    "Power-comm midspan < 30\" caused by EXISTING attachers is reported as pre-existing (Y = Y + remark), not fixed by TDS make-ready.",
+    "Condition for every 'pre-existing' remark: TDS's own midspan must be >= 30\" below the power midspan in O-Calc.",
+    "Est. TDS midspan = midspan of the comm whose position TDS takes, or the nearest comm midspan + (TDS height - that comm's height). "
+    "Lowering at one pole only moves the midspan by 1/2 to all of the lowering.",
+    "Poles with identical comm midspans are probably the two ends of one span - fix both together.",
+    "O-Calc sags power only by level-end sag; field midspans can be many feet lower. Model the power at the measured midspan before signing off.",
+    "This list is a draft from the rules above - the reviewer confirms each line (field photos / O-Calc).",
+]
+
+
+def write(path, res, rows):
+    import openpyxl
+    from openpyxl.styles import Alignment, Font, PatternFill
+    wb = openpyxl.Workbook()
+    s = wb.active
+    s.title = "Summary"
+    s.append(["Group", "Items", "Count", "What to do"])
+    for k, g in GROUPS.items():
+        its = [r["item"] for r in res if r["group"] == k]
+        s.append([g, ", ".join(its) or "-", len(its), GROUP_TODO[k]])
+    s.append(["Total", None, len(res), None])
+    s.append([])
+    for t in SUMMARY_NOTES:
+        s.append([t])
+    f = wb.create_sheet("Fix_List")
+    f.append(HEADER)
+    for r in rows:
+        f.append(r)
+    head = PatternFill("solid", fgColor="1F4E78")
+    fills = {"A": "E2EFDA", "B": "FFF2CC", "C": "FCE4D6", "D": "D9D9D9"}
+    for ws in (s, f):
+        for c in ws[1]:
+            c.font = Font(bold=True, color="FFFFFF")
+            c.fill = head
+            c.alignment = Alignment(wrap_text=True, vertical="center")
+    for row_ in f.iter_rows(min_row=2):
+        g = str(row_[2].value)[:1]
+        for c in row_:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+        row_[2].fill = PatternFill("solid", fgColor=fills.get(g, "FFFFFF"))
+    for col, w in zip("ABCDEFGHIJKLMN", [7, 12, 22, 11, 20, 12, 30, 45, 60, 16, 30, 50, 45, 8]):
+        f.column_dimensions[col].width = w
+    for col, w in zip("ABCD", [42, 30, 8, 90]):
+        s.column_dimensions[col].width = w
+    f.freeze_panes = "C2"
+    f.auto_filter.ref = f.dimensions
+    wb.save(path)

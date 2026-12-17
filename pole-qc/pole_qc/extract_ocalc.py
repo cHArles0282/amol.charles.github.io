@@ -56,8 +56,29 @@ def _structure(raw):
     return ""      # Junction etc.: no single MG&E constant -> not auto-checked
 
 
+def pdftotext_exe():
+    """pdftotext from $PDFTOTEXT, the kit's bin/ folder, or the PATH (poppler or Xpdf both work)."""
+    import os, shutil
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    exe = "pdftotext.exe" if os.name == "nt" else "pdftotext"     # bin/ ships the Windows build
+    for c in (os.environ.get("PDFTOTEXT"), os.path.join(here, "bin", exe), shutil.which("pdftotext")):
+        if c and os.path.isfile(c):
+            return c
+    raise SystemExit("pdftotext not found - install poppler / Xpdf tools, put pdftotext(.exe) in the bin folder, "
+                     "or set the PDFTOTEXT environment variable to its full path")
+
+
+def pdf_text(pdf_path):
+    """Text of an O-Calc PDF report in layout mode (UTF-8, form feeds kept between pages).
+    A .txt path is taken as text already made by `pdftotext -layout`."""
+    if pdf_path.lower().endswith(".txt"):
+        return open(pdf_path, encoding="utf-8", errors="replace").read()
+    out = subprocess.run([pdftotext_exe(), "-layout", "-enc", "UTF-8", pdf_path, "-"], capture_output=True, check=True).stdout
+    return out.decode("utf-8", errors="replace")
+
+
 def parse_report(pdf_path):
-    text = subprocess.run(["pdftotext", "-layout", pdf_path, "-"], capture_output=True, text=True, check=True).stdout
+    text = pdf_text(pdf_path)
     out = {k: [] for k in SHEETS}
     for pid, lines in _blocks(text).items():
         p = dict(pole_id=pid)

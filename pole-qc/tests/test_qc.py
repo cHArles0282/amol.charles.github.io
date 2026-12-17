@@ -19,7 +19,9 @@ def test_conductors():
 
 def test_ocalc_checks_fire(tmp_path):
     vital = os.environ.get("VITAL_SAMPLE")
-    assert vital, "set VITAL_SAMPLE to a Vital xlsx (needs item 037 = 18G2-J3)"
+    if not vital:
+        import pytest
+        pytest.skip("set VITAL_SAMPLE to a Vital xlsx (needs item 037 = 18G2-J3)")
     poles = [p for p in load_vital(vital) if p.item == "037"]
     fx = str(tmp_path / "oc.xlsx"); build(fx)
     f, _, _ = run_ocalc_checks(poles, fx, RULES)

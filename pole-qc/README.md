@@ -1,5 +1,17 @@
 # Pole attachment QC (MG&E / TDS template)
 
+## One command: `qc.py` (Windows: `setup_windows.bat` once, then `QC.bat ...`)
+```bash
+python qc.py first   VITAL.xlsx ANALYSIS.pdf                       # first round, team format (templates/team_template.xlsx)
+python qc.py round   PREV_QC_checked.xlsx VITAL.xlsx ANALYSIS.pdf  # FIXED / STILL OPEN / CHANGED / NEW
+python qc.py midspan VITAL.xlsx ANALYSIS.pdf                       # power-comm midspan < 30" fix list (groups A-D)
+python qc.py guys    ANALYSIS.pdf [POLE_ID ...]                    # why a pole / guy / anchor / strut fails + fixes
+python qc.py feedback "..."                                        # log a correction (feedback/FEEDBACK_LOG.md)
+python tools/make_template.py TEAM_QC_checked.xlsx templates/team_template.xlsx   # client-free style template
+```
+pdftotext is looked up in $PDFTOTEXT, `bin/`, then the PATH. `templates/`, `knowledge/`, `feedback/` and `bin/`
+are kept out of this public repo (they ship in the private kit).
+
 ```bash
 pip install openpyxl pytest
 python run_qc.py VITAL.xlsx                          # Vital-sheet checks
