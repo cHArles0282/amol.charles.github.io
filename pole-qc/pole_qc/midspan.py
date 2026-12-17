@@ -12,7 +12,7 @@ its midspan by 1/2 to all of the lowering. This is a draft for the reviewer: con
 from collections import defaultdict
 
 from .units import fmt
-from .vital import comm_owner, final_heights
+from .vital import COLS, comm_owner, final_heights
 
 MIN = 30
 GROUPS = {
@@ -52,8 +52,12 @@ def analyse(p):
         return None
     pwm = min(a.inches for a in mp)
     mid = {}
+    pole_owners = {comm_owner(a.label) for a in p.comm("pole")}
     for a in mids:
         o = _owner(a.label)
+        if o not in pole_owners and o in ("FIBER", "EXTENET"):
+            other = {"FIBER": "EXTENET", "EXTENET": "FIBER"}[o]
+            o = other if other in pole_owners else o     # 'FIBER MIDSPAN' on a pole whose fiber attacher is Extenet
         mid[o] = max(mid.get(o, 0), a.inches)
     gaps = {o: round(pwm - h) for o, h in mid.items()}
     if min(gaps.values()) >= MIN:
@@ -63,8 +67,8 @@ def analyse(p):
         o = comm_owner(a.label)
         if o == "TDS":
             continue
-        pole_h.setdefault(o, a.inches)
-        final_h.setdefault(o, min(final_heights(p, a)))
+        pole_h[o] = max(pole_h.get(o, 0), a.inches)                      # several bolts: the top one
+        final_h[o] = min(final_h.get(o, 1e9), min(final_heights(p, a)))   # ... and the lowest after make-ready
     top = max(mid, key=mid.get)
     r = dict(item=p.item, pole=p.pole, pwm=pwm, top=top, top_mid=mid[top], gap=gaps[top], gaps=gaps,
              mid=mid, pole_h=pole_h, final_h=final_h, tds=p.tds, notes=[], remark=str(p.v.get("remarks") or ""),
@@ -99,6 +103,14 @@ def analyse(p):
         nt = parse_ft_in(m_.group(1))
         if nt and abs(nt - p.tds) > 0.5:
             r["notes"].append(f"TDS height: column J {fmt(p.tds)} vs notes {fmt(nt)} - the estimate uses J; correct whichever is wrong.")
+    r["has_mr"] = bool(p.mr)
+    if p.stray_mr:
+        r["notes"].append("Make-ready lines in the notes have no 'MAKE READY:' header (" + "; ".join(x[4] for x in p.stray_mr)
+                          + ") - add the header so the lowering is part of the design.")
+    if p.tds:
+        for o, h in final_h.items():
+            if abs(h - p.tds) < 12:
+                r["notes"].append(f"TDS {fmt(p.tds)} is only {abs(round(h - p.tds))}\" from {o} {fmt(h)} at the pole (min 12\" comm-to-comm).")
     # ---- after make-ready
     after = {}
     for o, g in gaps.items():
@@ -159,7 +171,7 @@ def row(r, ocalc_lines=None, shared=None):
     if g == "D":
         check = "DATA - " + est
         action = ("Re-measure: " + "; ".join(r["bad"]) + ". If the corrected values give >= 30\", no TDS change and "
-                  "column Z (pre-existing) back to N; otherwise re-check with this list.")
+                  f"column {COLS['pre_flag']} (pre-existing) back to N; otherwise re-check with this list.")
         y, prop = "Y (re-check after re-measure)", "(decide after the midspans are re-measured)"
     elif g == "A":
         check = "OK - " + est
@@ -170,7 +182,7 @@ def row(r, ocalc_lines=None, shared=None):
     elif g == "B":
         check = ("OK - " if r["est_sep"] >= MIN + 6 else "CHECK - ") + est
         action = (f"No TDS change. {', '.join(o for o in r['gaps'] if r['gaps'][o] < MIN)} short midspan is pre-existing "
-                  f"(not caused by TDS). Keep / set Y = Y and paste the remark once O-Calc shows TDS midspan >= 30\" below power.")
+                  f"(not caused by TDS). Keep / set {COLS['pre_flag']} = Y and paste the remark once O-Calc shows TDS midspan >= 30\" below power.")
         y = "Y" if r["pre_flag"].strip().upper() == "Y" else f"Y (Vital has {r['pre_flag'] or 'blank'} - set Y with the remark)"
         prop = _pre_remark(r, others)
     else:
@@ -182,14 +194,14 @@ def row(r, ocalc_lines=None, shared=None):
             sep_new = round(r["pwm"] - new_est)
             action = (f"Change TDS only: attach TDS 12\" below the lowest comm ({low_o} {fmt(r['lowest'])}) at {fmt(new)} - "
                       f"est. TDS midspan ~{fmt(new_est)} (~{sep_new}\" below power). Existing comms stay "
-                      f"pre-existing (Y = Y). Or keep TDS only if MG&E raises power (X = Y).")
+                      f"pre-existing ({COLS['pre_flag']} = Y). Or keep TDS only if MG&E raises power ({COLS['mr_flag']} = Y).")
             if sep_new < MIN:
-                action += f" Moving TDS down still leaves ~{sep_new}\" - MG&E power raise (X = Y) is needed."
-            if any(_lowering_flag for _lowering_flag in (r["final_h"][o] < r["pole_h"][o] for o in r["final_h"])):
-                notes.append("If TDS goes below the comms, the comm make-ready may no longer be needed: drop it, column AA -> N.")
-            notes.append(f"Update J, AB 'TDS FIBER TO ATTACH AT' and O-Calc to {fmt(new)}; move the TDS guy too.")
+                action += f" Moving TDS down still leaves ~{sep_new}\" - MG&E power raise ({COLS['mr_flag']} = Y) is needed."
+            if r.get("has_mr"):
+                notes.append(f"If TDS goes below the comms, the comm make-ready may no longer be needed: drop it, column {COLS['other_flag']} -> N.")
+            notes.append(f"Update {COLS['tds_h']}, {COLS['notes']} 'TDS FIBER TO ATTACH AT' and O-Calc to {fmt(new)}; move the TDS guy too.")
         else:
-            action = "Move TDS 12\" below the lowest comm, or request MG&E power raise (X = Y)."
+            action = f"Move TDS 12\" below the lowest comm, or request MG&E power raise ({COLS['mr_flag']} = Y)."
         y = "Y"
         prop = _pre_remark(r, others)
         notes.append("Use the remark ONLY after TDS is moved and O-Calc shows TDS midspan >= 30\" below power.")
@@ -215,9 +227,22 @@ def build(poles, ocalc_poles=None, items=None):
     for r in res:
         sig2[tuple(sorted((o, round(h)) for o, h in r["mid"].items()))].append(r["item"])
     rows = []
+    byitem = {r["item"]: r for r in res}
     for r in res:
         k = tuple(sorted((o, round(h)) for o, h in r["mid"].items()))
-        shared = [i for i in sig2[k] if i != r["item"]] if len(k) > 1 else []
+        k1 = (round(r["pwm"]), k)
+        shared = [i for i in sig2[k] if i != r["item"]] if len(k) > 1 else [i for i in sig[k1] if i != r["item"]]
+        # identical power + comm midspans on two poles = the two ends of one span: a comm that sags cannot be
+        # higher at midspan than at both ends (App 05 items 161 / 162)
+        for other in [byitem[i] for i in sig[k1] if i != r["item"]]:
+            for o, h in r["mid"].items():
+                ends = [x["pole_h"].get(o) for x in (r, other)]
+                if all(ends) and h > max(ends) + 2:
+                    msg = (f"{o} midspan {fmt(h)} is above its attachment at both ends of the span "
+                           f"({fmt(ends[0])} item {r['item']}, {fmt(ends[1])} item {other['item']})")
+                    if msg not in r.setdefault("bad", []):
+                        r["bad"].append(msg)
+                    r["group"] = "D"
         oc = None
         if ocalc_poles is not None:
             from .spans import span_lines

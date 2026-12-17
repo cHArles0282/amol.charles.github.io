@@ -19,7 +19,7 @@ _COLS_NEW = dict(item="A", pole="B", app="D", height="E", cls="F", latlon="G", a
                  owner="X", mr_flag="Y", pre_flag="Z", other_flag="AA", notes="AB", remarks="AC",
                  gis_note="AF")
 
-_H1 = r"""\d+\s*'[\s\-]*\d*\s*"?"""
+_H1 = r"""\d+\s*'{1,2}[\s\-]*\d*\s*"?"""     # 17''0" (doubled foot mark) is read as 17' 0"
 # one bolt per height: "AT&T TELCO = 22' 4", 19' 4"" / "SPECTRUM CATV = 19'4" & 19'4"" list several bolts
 _LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>""" + _H1 + r"""(?:\s*[,&]\s*""" + _H1 + r""")*)\s*[,&]?\s*$""")
 _MR2 = re.compile(r"""(?P<verb>LOWER|RAISE)\s+(?P<who>[A-Z&]+(?:\s\d)?)\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
@@ -110,6 +110,34 @@ def vital_sheet(wb, sheet="Sheet1"):
     return next((w for w in wb.worksheets if _hdr_row(w)), wb.worksheets[0])
 
 
+# header text -> field; the first matching column wins (later "Updated after Refielding" copies are ignored)
+_HDR_KEYS = [("pole_map", "app"), ("pole height", "height"), ("pole class", "cls"), ("lat/long", "latlon"),
+             ("loc address", "address"), ("proposed attachment type", "atype"), ("proposed attachment height", "tds_h"),
+             ("max grade", "grade"), ("overlash", "overlash"), ("power / electric", "power"), ("at&t;", "att"),
+             ("other existing attachment", "other"), ("repeat item", "repeat"), ("pole owner", "owner"),
+             ("mg&e make ready", "mr_flag"), ("pre-existing violation", "pre_flag"), ("other attacher work", "other_flag"),
+             ("field review notes", "notes"), ("remarks", "remarks")]
+
+
+def _cols_from_header(ws, row):
+    """Column letters read from the header row, so a template with a column added or removed still maps
+    (App 05 V2: no 'Pole lead Code' column and notes in Z)."""
+    found = {}
+    for c in ws[row]:
+        h = re.sub(r"\s+", " ", str(c.value or "")).strip().lower().replace("pole map", "pole_map")
+        for key, field_ in _HDR_KEYS:
+            if field_ not in found and h.startswith(key):
+                found[field_] = c.column_letter
+    if "notes" in found and "remarks" not in found:
+        # no Remarks column: use the first column after the notes with no header (never one MG&E fills in)
+        from openpyxl.utils import column_index_from_string, get_column_letter
+        i = column_index_from_string(found["notes"]) + 1
+        while ws.cell(row, i).value not in (None, ""):
+            i += 1
+        found["remarks"] = get_column_letter(i)
+    return found if {"power", "att", "other", "notes"} <= set(found) else {}
+
+
 def load_vital(path, sheet="Sheet1"):
     wb = openpyxl.load_workbook(path)
     ws = vital_sheet(wb, sheet)
@@ -118,6 +146,7 @@ def load_vital(path, sheet="Sheet1"):
         raise ValueError(f"No sheet with a 'Pole #' header in column B (rows 1-11) in {path}")
     COLS.clear()
     COLS.update(_COLS_NEW if str(ws[f"D{first}"].value or "").strip().lower().startswith("pole map") else _COLS_OLD)
+    COLS.update(_cols_from_header(ws, first))
     poles = []
     for r in range(first + 1, ws.max_row + 1):
         v = {k: ws[f"{c}{r}"].value for k, c in COLS.items()}
