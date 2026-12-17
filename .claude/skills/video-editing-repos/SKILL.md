@@ -40,3 +40,9 @@ Add new repos here as the user shares them.
 3. Read each repo's `CLAUDE.md` / `AGENTS.md` / `SKILL.md` / README before using it.
 4. Build the video following the chosen repo's rules and review loop. Keep outputs in the user's repo or scratchpad, not inside the clones.
 5. Tell the user which repos were used and any limits (clones are read-only; LFS files arrive as pointer stubs).
+
+## Tooling notes (learned in a cloud container)
+
+- **anatomy-reveal-skill**: `encode.mjs` calls `magick` (ImageMagick 7). If only `convert` exists, put a symlink named `magick` to it on `PATH`. The film renders about 1 s of wall time per sub-frame (a 10 s 16:9 film took about 30 min); run `render.mjs blur` in the background and wait for the process to exit before encoding. Build the object from world-axis boxes (`prismZ` polygons are x,y; extrude along z); screen-right at yaw 0 is world -x.
+- **manim**: `pip install manim` needs `libpango1.0-dev libcairo2-dev pkg-config` first (`apt-get update` then install). Use `Text`, not `Tex` (no LaTeX here). Render with `manim -r 1920,1080 --fps 30 file.py Scene`.
+- Past outputs and sources live in `videos/` (AT&T handhole anatomy film, pole riser conduit explainer).
