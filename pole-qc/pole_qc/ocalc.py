@@ -82,7 +82,8 @@ def normalize_conductor(name):
     return None
 
 
-_OWNER_ALIASES = {"ATT": "AT&T", "SPECTURM": "SPECTRUM", "FIBERCOMPANY": "FIBER", "EXTENET": "EXTENT"}
+_OWNER_ALIASES = {"ATT": "AT&T", "SPECTURM": "SPECTRUM", "FIBERCOMPANY": "FIBER", "EXTENET": "EXTENT",
+                  "TELEPHONECOMPANY": "TELEPHONE", "TELEPONE": "TELEPHONE", "CATVCOMPANY": "CATV"}
 
 
 def _vital_owner(label):
@@ -194,6 +195,8 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
 
         v_owner = defaultdict(list)
         for a in p.comm("pole"):
+            if "RISER" in a.label:
+                continue          # comm riser (e.g. CATV COMPANY RISER) is not a cable attachment
             v_owner[_vital_owner(a.label)].append(final_height(p, a))
         # AB make-ready for an attacher not listed in P/Q: AB gives its final height
         known = {a.label for a in p.atts}

@@ -178,13 +178,16 @@ def _resolve_mr2(p):
         p.mr.append((pick.label, verb, None, to, raw))
 
 
-_OWNER_KEYS = (("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")),
+_OWNER_KEYS = (("TELEPHONE", ("TELEPHONE", "TELEPONE")),    # "TELEPHONE COMPANY TELCO" (App 06) is not AT&T
+               ("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")),
                ("EXTENET", ("EXTENT", "EXTENET")), ("FIBER", ("FIBER",)))
 
 
 def comm_owner(label):
     """Attacher company of a comm label ('ATT TELCO' -> AT&T, 'FIBER COMPANY FIBER OPTIC' -> FIBER)."""
     words = str(label or "").upper().split()
+    if words[:2] == ["CATV", "COMPANY"]:
+        return "CATV"          # an unnamed CATV attacher (App 06), not Spectrum
     for o, keys in _OWNER_KEYS:
         if words and any(words[0] == k or words[0].startswith(k) for k in keys):
             return o

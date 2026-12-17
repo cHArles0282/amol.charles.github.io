@@ -78,7 +78,11 @@ def diagnose(pid, p):
     for g in p["guys"]:
         opp = _adiff(g["angle"], (tot_dir + 180) % 360)
         same = _adiff(g["angle"], tot_dir)
-        if g["type"].lower().startswith("span"):
+        span = g["type"].lower().startswith("span")
+        if span and same <= 60:
+            role = "span/head guy on the same side as the pull - slack"
+            slack.append(g)
+        elif span:
             role = "span/head guy (to next pole)"
         elif opp <= 60:
             role = "resists the net pull"
@@ -139,6 +143,15 @@ def diagnose(pid, p):
                   "side the pole leans to; sidewalk guy with a strut sized for the load; stub pole + span guy; reduce the "
                   f"unbalanced tension ({pwr_owner} slack span / dead-end on the next pole); self-supporting steel pole.",
                   "Upgrading only the failing guy/anchor does not fix pole bending if the guy attaches below the unbalanced load."]
+    working = [g for g in p["guys"] if g.get("applied")]
+    if p["max_util"] and p["max_util"][0] > 100 and tot_mag > 1000 and not resisting and not any(
+            _adiff(g["angle"], (tot_dir + 180) % 360) <= 60 for g in working):
+        causes.append(f"No working guy opposes the net wire pull ({tot_mag:,.0f} lb toward {tot_dir:.0f} deg)"
+                      + (f"; the guy(s) at {', '.join(str(g['angle']) for g in slack)} deg lead to the same side and carry no load" if slack else "")
+                      + (" - the pole is modeled unguyed" if not p["guys"] else "") + ".")
+        fixes.insert(0, f"Model check first: a missing span (conductor on the far side), a down guy missing from the model, or a guy "
+                        f"lead angle on the wrong side. If the field matches the model, add a down guy leading ~{(tot_dir + 180) % 360:.0f} deg "
+                        f"(or a span guy to the next pole that way) - owner of the unbalanced wires pays.")
     if p["max_util"] and p["max_util"][0] > 100:
         h = p["max_util"][1]
         guys_below = [g for g in p["guys"] if g["attach"] <= h + 1 and g.get("applied")]

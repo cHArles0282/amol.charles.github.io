@@ -62,7 +62,8 @@ if NEWLAYOUT:      # App 03 team rounds keep 'O-Calc has new TDS guy not listed'
 KEEP = {"POLE SIZE MISMATCH", "TDS HOA MISMATCH WITH LOADING", "COMM HOA MISMATCH WITH LOADING", "PWR HOA MISMATCH WITH LOADING",
         "CLEARANCE IN LOADING (MG&E 4b/4c)", 'PWR-COMM < 40" (MG&E 4c)', 'COMM-COMM < 12"', "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)",
         "MR ITEM NOT IN EXISTING", "MR MATH ERROR", "SINGLE-SPAN RESAG (MG&E A5)", "MG&E GUY TYPE", "Y FLAG", "DATA",
-        "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)"}
+        "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)",
+        "GUY/ANCHOR OVER THRESHOLD"}
 excluded = collections.Counter()
 byrow = {p.row: p for p in poles}
 for f in mine:
@@ -77,6 +78,9 @@ for f in mine:
         text = text.replace("Note says TDS attaches at", f"Notes (col {COLS['notes']}) say TDS FIBER TO ATTACH AT").replace(" but column", " but TDS height in column")
     if f.category == "POLE OVERLOADED (>100%)":
         m = re.search(r"([\d.]+)%", text); text = f"O-Calc max utilization {m.group(1)}% > 100% (pole fails)"
+    if f.category == "GUY/ANCHOR OVER THRESHOLD":     # App 06: guy / anchor / strut over 100% is a loading failure too
+        cat = "POLE FAILS LOADING"
+        text = text.replace(" - redesign guying (MG&E Analysis 7: flag structures and guying over threshold)", " - guy system fails (redesign guying)")
     if f.category == "NEW GUY/ANCHOR NOT IN MR":
         if NEWLAYOUT:
             text = text.replace(" - not listed in Vital notes (MG&E A9)", " - not listed in Vital notes")
@@ -90,7 +94,7 @@ for f in mine:
         text = text.replace(" (O-Calc shows pre-make-ready height)", "")
         text = re.sub(r" final (.*?) vs O-Calc", lambda m: f" final {m.group(1)} " + ("(final per AB MRE)" if mre else f"(final per {COLS['att']}/{COLS['other']} - no MRE in AB)") + " vs O-Calc", text, count=1)
     add(p, cat, text)
-OWN = [("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")), ("FIBER", ("FIBER", "EXTENT", "EXTENET")), ("EXTENET", ())]
+OWN = [("TELEPHONE", ("TELEPHONE", "TELEPONE")), ("CATV", ("CATV COMPANY",)), ("AT&T", ("AT&T", "ATT", "TELCO")), ("SPECTRUM", ("SPECTRUM", "SPECTURM", "CATV")), ("FIBER", ("FIBER", "EXTENT", "EXTENET")), ("EXTENET", ())]
 def owner(label):
     L = label.upper()
     for o, keys in OWN:
@@ -105,15 +109,21 @@ for p in poles:
         add(p, "DATA", f"Power column ({COLS['power']}) line 'LOWEST PWR 0'-0\" = PRIMARY' - use 'LOWEST PWR <TYPE> = <height>' with a real height")
     if re.search(r"MIDSPAN\s*=\s*NO ACCESS", pw):
         add(p, "DATA", "PWR MIDSPAN = NO ACCESS - midspan not measured; power-comm midspan clearance cannot be checked")
+    # height lines the parser cannot read are silently lost - report them (App 06: 'SPECTRUM CATV = 17 3"')
+    for col_k in ("power", "att", "other"):
+        for ln in S(v[col_k]).split("\n"):
+            if "=" in ln and "NO ACCESS" not in ln.upper() and not re.search(r"\d+\s*'", ln.split("=", 1)[1]):
+                add(p, "DATA", f"Column {COLS[col_k]} line '{ln.strip()}' - height not readable (use ft' in\" e.g. 17' 3\")")
+    if isinstance(v["pole"], str) and v["pole"] != v["pole"].strip():
+        add(p, "DATA", f"Pole # '{v['pole'].strip()}' has a line break / extra space in column {COLS['pole']} - remove it")
     if attach:
-        at_pole = {owner(a.label) for a in p.comm("pole")}
+        at_pole = {owner(a.label) for a in p.comm("pole") if "RISER" not in a.label}
         at_mid = {owner(a.label) for a in p.comm("midspan")}
         for o in sorted(at_pole - at_mid):
             add(p, "DATA", f"{o} midspan height not shown")
         m = re.search(r"TDS (?:FIBER )?TO ATTACH AT\s*([0-9'\" -]+)", notes)
         ci, nt = parse_ft_in(S(v["tds_h"]).strip()), parse_ft_in(m.group(1).strip()) if m else None
-        if ci and nt and abs(ci - nt) > 0.5:
-            add(p, "DATA", f"Column {COLS['tds_h']} proposed {fmt(ci)} differs from notes attach {fmt(nt)}")
+        # J vs notes: already reported as "Notes (col AB) say TDS FIBER TO ATTACH AT ... but TDS height in column J ..."
         if NEWLAYOUT:
             if not ci and not nt:
                 add(p, "DATA", f"No TDS attach height: column {COLS['tds_h']} is blank and the notes have no 'TDS FIBER TO ATTACH AT ...' line")

@@ -39,7 +39,9 @@ def _owner(label):
 
 
 def _lowering(p, owner):
-    return sum(n for (lb, verb, n, to, raw) in p.mr if comm_owner(lb) == owner and verb == "LOWER")
+    # the cable's own lowering (several bolts of one owner move together: take the largest), not its down guy
+    return max([n for (lb, verb, n, to, raw) in p.mr
+                if comm_owner(lb) == owner and verb == "LOWER" and "GUY" not in lb.upper()] or [0])
 
 
 def analyse(p):
@@ -82,6 +84,21 @@ def analyse(p):
             r["notes"].append(f"{o} midspan {fmt(h)} is {round(h - pole_h[o])}\" above its {fmt(pole_h[o])} attachment - confirm the measurement.")
         elif o not in pole_h:
             r["notes"].append(f"{o} midspan {fmt(h)} is listed but {o} has no attachment height in P/Q - add it.")
+    # make-ready lines that do not match the existing heights (App 06 item 021: Vital heights ~10 ft off) make
+    # every estimate meaningless - re-check the data first
+    for (lb, verb, n, to, raw) in p.mr:
+        o = comm_owner(lb)
+        hs = [a.inches for a in p.comm("pole") if comm_owner(a.label) == o]     # an owner can have several bolts
+        if hs and verb == "LOWER" and min(abs(h - n - to) for h in hs) > 12:
+            h0 = min(hs, key=lambda h: abs(h - n - to))
+            bad.append(f"make-ready '{raw}' does not match {o}'s existing {fmt(h0)} ({fmt(h0 - n)} expected)")
+    import re as _re
+    m_ = _re.search(r"ATTACH AT\s*(\d+\s*'[\s\-]*\d*\s*\"?)", str(p.v.get("notes") or "").upper())
+    if m_ and p.tds:
+        from .units import parse_ft_in
+        nt = parse_ft_in(m_.group(1))
+        if nt and abs(nt - p.tds) > 0.5:
+            r["notes"].append(f"TDS height: column J {fmt(p.tds)} vs notes {fmt(nt)} - the estimate uses J; correct whichever is wrong.")
     # ---- after make-ready
     after = {}
     for o, g in gaps.items():
@@ -162,9 +179,12 @@ def row(r, ocalc_lines=None, shared=None):
             new = r["lowest"] - 12
             low_o = min(r["final_h"], key=r["final_h"].get)
             new_est = (r["mid"].get(low_o, r["est"] or 0) + (new - r["pole_h"].get(low_o, r["lowest"])))
+            sep_new = round(r["pwm"] - new_est)
             action = (f"Change TDS only: attach TDS 12\" below the lowest comm ({low_o} {fmt(r['lowest'])}) at {fmt(new)} - "
-                      f"est. TDS midspan ~{fmt(new_est)} (~{round(r['pwm'] - new_est)}\" below power). Existing comms stay "
+                      f"est. TDS midspan ~{fmt(new_est)} (~{sep_new}\" below power). Existing comms stay "
                       f"pre-existing (Y = Y). Or keep TDS only if MG&E raises power (X = Y).")
+            if sep_new < MIN:
+                action += f" Moving TDS down still leaves ~{sep_new}\" - MG&E power raise (X = Y) is needed."
             if any(_lowering_flag for _lowering_flag in (r["final_h"][o] < r["pole_h"][o] for o in r["final_h"])):
                 notes.append("If TDS goes below the comms, the comm make-ready may no longer be needed: drop it, column AA -> N.")
             notes.append(f"Update J, AB 'TDS FIBER TO ATTACH AT' and O-Calc to {fmt(new)}; move the TDS guy too.")

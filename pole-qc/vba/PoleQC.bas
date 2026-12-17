@@ -55,6 +55,7 @@ Private MrBoltH() As Double   ' height of the bolt a comm make-ready line moves 
 ' ---- O-Calc (Analysis Report) ----
 Private NO As Long
 Private OPid() As String, OH() As Double, OCls() As String, OLat() As Double, OLon() As Double, OLoad() As Double
+Private OGuyPct() As Double, OAncPct() As Double
 Private OHasLL() As Boolean, OHasLoad() As Boolean, OHasH() As Boolean
 Private NOA As Long
 Private OAPole() As Long, OAOwner() As String, OACat() As String, OAType() As String, OASub() As String
@@ -616,7 +617,11 @@ Private Function CommOwner(ByVal label As String) As String
         Exit Function
     End If
     w = Split(RxReplace(t, "\s+", " "), " ")(0)
-    If Left(w, 4) = "AT&T" Or Left(w, 3) = "ATT" Or Left(w, 5) = "TELCO" Then
+    If Left(RxReplace(t, "\s+", " ") & " ", 13) = "CATV COMPANY " Then
+        CommOwner = "CATV"
+    ElseIf Left(w, 9) = "TELEPHONE" Or Left(w, 8) = "TELEPONE" Then
+        CommOwner = "TELEPHONE"
+    ElseIf Left(w, 4) = "AT&T" Or Left(w, 3) = "ATT" Or Left(w, 5) = "TELCO" Then
         CommOwner = "AT&T"
     ElseIf Left(w, 8) = "SPECTRUM" Or Left(w, 8) = "SPECTURM" Or Left(w, 4) = "CATV" Then
         CommOwner = "SPECTRUM"
@@ -1110,7 +1115,8 @@ End Sub
 Private Sub ParseAnalysis(ByVal txt As String)
     Dim lines, j As Long, ln As String, st As String, f, nf As Long, m, o As Long, sec As String, capNext As Boolean
     Dim ok As Boolean, h As Double, t As Double, hasT As Boolean, role As String, ok2 As Boolean, lead As Double
-    Dim gotLat() As Boolean
+    Dim gotLat() As Boolean, inGscs As Boolean, gdesc As String, gmx As Double, gok As Boolean
+    ReDim OGuyPct(1 To 512): ReDim OAncPct(1 To 512)
     ReDim OPid(1 To 512): ReDim OH(1 To 512): ReDim OCls(1 To 512): ReDim OLat(1 To 512): ReDim OLon(1 To 512)
     ReDim OLoad(1 To 512): ReDim OHasLL(1 To 512): ReDim OHasLoad(1 To 512): ReDim OHasH(1 To 512): ReDim gotLat(1 To 512)
     ReDim OAPole(1 To 256): ReDim OAOwner(1 To 256): ReDim OACat(1 To 256): ReDim OAType(1 To 256): ReDim OASub(1 To 256)
@@ -1133,6 +1139,7 @@ Private Sub ParseAnalysis(ByVal txt As String)
                     ReDim Preserve OPid(1 To NO * 2): ReDim Preserve OH(1 To NO * 2): ReDim Preserve OCls(1 To NO * 2)
                     ReDim Preserve OLat(1 To NO * 2): ReDim Preserve OLon(1 To NO * 2): ReDim Preserve OLoad(1 To NO * 2)
                     ReDim Preserve OHasLL(1 To NO * 2): ReDim Preserve OHasLoad(1 To NO * 2): ReDim Preserve OHasH(1 To NO * 2): ReDim Preserve gotLat(1 To NO * 2)
+                    ReDim Preserve OGuyPct(1 To NO * 2): ReDim Preserve OAncPct(1 To NO * 2)
                 End If
                 o = NO
                 OPid(o) = m(1)
@@ -1140,6 +1147,7 @@ Private Sub ParseAnalysis(ByVal txt As String)
             If o <> prevO Then          ' a pole's tables continue across its pages: reset only on a new pole
                 sec = ""
                 capNext = False
+                inGscs = False
             End If
         End If
         If o = 0 Then GoTo nextLine
@@ -1174,6 +1182,20 @@ Private Sub ParseAnalysis(ByVal txt As String)
         If Left(st, 23) = "Groundline Load Summary" Or Left(st, 21) = "Load Summary by Owner" Or Left(st, 13) = "Pole Buckling" _
            Or Left(st, 28) = "Guy System Component Summary" Or Left(st, 26) = "Detailed Load Components" Then
             sec = ""
+            inGscs = (Left(st, 28) = "Guy System Component Summary")
+            GoTo nextLine
+        End If
+        If inGscs And Left(st, 1) = "?" Then
+            ' guy system component capacity (%): anchors vs guys (struts are not counted)
+            gdesc = Split(PyStrip(Mid(st, 2)) & "  ", "  ")(0)
+            gmx = 0
+            If nf >= 3 Then gmx = ToNum(f(nf - 2), gok)
+            If Not gok Then gmx = 0
+            If Left(gdesc, 6) = "Single" Or InStr(gdesc, "Anchor") > 0 Or InStr(gdesc, "Helix") > 0 Then
+                If gmx > OAncPct(o) Then OAncPct(o) = gmx
+            ElseIf InStr(gdesc, "Strut") = 0 Then
+                If gmx > OGuyPct(o) Then OGuyPct(o) = gmx
+            End If
             GoTo nextLine
         End If
         If nf > 2 Then
@@ -1307,6 +1329,8 @@ Private Function OwnAlias(ByVal o As String) As String
         Case "SPECTURM": OwnAlias = "SPECTRUM"
         Case "FIBERCOMPANY": OwnAlias = "FIBER"
         Case "EXTENET": OwnAlias = "EXTENT"
+        Case "TELEPHONECOMPANY", "TELEPONE": OwnAlias = "TELEPHONE"
+        Case "CATVCOMPANY": OwnAlias = "CATV"
         Case Else: OwnAlias = o
     End Select
 End Function
@@ -1555,7 +1579,7 @@ Private Sub CommHoa(ByVal i As Long, ByVal o As Long)
     Dim vs() As Double, os() As Double, nvs As Long, nos As Long, umV As Boolean, umO As Boolean, txt As String, mre As Boolean
     ReDim vO(1 To PAt1(i) - PAt0(i) + PMr1(i) - PMr0(i) + 3): ReDim vH(1 To PAt1(i) - PAt0(i) + PMr1(i) - PMr0(i) + 3)
     For a = PAt0(i) To PAt1(i)
-        If Not AtPwr(a) And AtKind(a) = "pole" Then
+        If Not AtPwr(a) And AtKind(a) = "pole" And InStr(AtLabel(a), "RISER") = 0 Then
             nv = nv + 1
             vO(nv) = VitalOwner(AtLabel(a))
             vH(nv) = FinalH(i, a)
@@ -1810,6 +1834,8 @@ Private Sub Guys(ByVal i As Long, ByVal o As Long)
             If size <> "" And Not okStd And OwnKey(OAOwner(a)) = "MG&E" Then AddF i, "MG&E GUY TYPE", "MG&E guy " & size & " " & TitleCase(role) & " is not an MG&E standard guy"
         End If
     Next
+    If OGuyPct(o) > 100 Then AddF i, "GUY/ANCHOR OVER THRESHOLD", "O-Calc guy at " & F1(OGuyPct(o)) & "% of capacity (>100%) - redesign guying (MG&E Analysis 7: flag structures and guying over threshold)"
+    If OAncPct(o) > 100 Then AddF i, "GUY/ANCHOR OVER THRESHOLD", "O-Calc anchor at " & F1(OAncPct(o)) & "% of capacity (>100%) - redesign guying (MG&E Analysis 7: flag structures and guying over threshold)"
 End Sub
 
 Private Sub ModelClearance(ByVal i As Long, ByVal o As Long, ByVal th As Double)
@@ -1872,6 +1898,16 @@ End Sub
 Private Function TeamOwner(ByVal label As String) As String
     Dim L As String, x
     L = UCase(label)
+    For Each x In Array("TELEPHONE", "TELEPONE")
+        If Left(L, Len(x)) = x Or InStr(L, " " & x) > 0 Then
+            TeamOwner = "TELEPHONE"
+            Exit Function
+        End If
+    Next
+    If Left(L, 12) = "CATV COMPANY" Or InStr(L, " CATV COMPANY") > 0 Then
+        TeamOwner = "CATV"
+        Exit Function
+    End If
     For Each x In Array("AT&T", "ATT", "TELCO")
         If Left(L, Len(x)) = x Or InStr(L, " " & x) > 0 Then
             TeamOwner = "AT&T"
@@ -1899,7 +1935,7 @@ Private Function Kept(ByVal cat As String) As Boolean
              "CLEARANCE IN LOADING (MG&E 4b/4c)", "PWR-COMM < 40"" (MG&E 4c)", "COMM-COMM < 12""", "COMM MIDSPAN < 9'6"" (NESC 232 / MG&E 4a)", _
              "MR ITEM NOT IN EXISTING", "MR MATH ERROR", "SINGLE-SPAN RESAG (MG&E A5)", "MG&E GUY TYPE", "Y FLAG", "DATA", _
              "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", _
-             "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)", "GUY/ANCHOR OVER 100%", "SUMMARY vs ANALYSIS"
+             "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)", "GUY/ANCHOR OVER 100%", "SUMMARY vs ANALYSIS", "GUY/ANCHOR OVER THRESHOLD"
             Kept = True
     End Select
 End Function
@@ -1929,6 +1965,9 @@ Private Sub TeamMap()
                     t = Replace(t, " but column", " but TDS height in column")
                 Case "TDS NOT IN LOADING"
                     cat = "TDS HOA MISMATCH WITH LOADING"
+                Case "GUY/ANCHOR OVER THRESHOLD"
+                    cat = "POLE FAILS LOADING"
+                    t = Replace(t, " - redesign guying (MG&E Analysis 7: flag structures and guying over threshold)", " - guy system fails (redesign guying)")
                 Case "POLE OVERLOADED (>100%)"
                     m = RxFind(t, "([\d.]+)%")
                     cat = "POLE FAILS LOADING"
@@ -1960,13 +1999,24 @@ Private Sub TeamChecks()
         attach = (PKind(i) = "attach")
         If RxTest(pw, "LOWEST PWR\s*0'\s*-?\s*0""") Then AddF i, "DATA", "Power column (" & ColL(K_POWER) & ") line 'LOWEST PWR 0'-0"" = PRIMARY' - use 'LOWEST PWR <TYPE> = <height>' with a real height"
         If RxTest(pw, "MIDSPAN\s*=\s*NO ACCESS") Then AddF i, "DATA", "PWR MIDSPAN = NO ACCESS - midspan not measured; power-comm midspan clearance cannot be checked"
+        Dim hk As Variant, hl As Variant
+        For Each hk In Array(K_POWER, K_ATT, K_OTHER)
+            For Each hl In Split(Replace(S(PV(i, hk)), vbCr, ""), vbLf)
+                If InStr(hl, "=") > 0 And InStr(UCase(hl), "NO ACCESS") = 0 Then
+                    If Not RxTest(Mid(hl, InStr(hl, "=") + 1), "\d+\s*'") Then AddF i, "DATA", "Column " & ColL(hk) & " line '" & PyStrip(CStr(hl)) & "' - height not readable (use ft' in"" e.g. 17' 3"")"
+                End If
+            Next
+        Next
+        If VarType(PV(i, K_POLE)) = vbString Then
+            If PV(i, K_POLE) <> PyStrip(PV(i, K_POLE)) Then AddF i, "DATA", "Pole # '" & PyStrip(PV(i, K_POLE)) & "' has a line break / extra space in column " & ColL(K_POLE) & " - remove it"
+        End If
         If attach Then
             Set atPole = NewDict()
             Set atMid = NewDict()
             For a = PAt0(i) To PAt1(i)
                 If Not AtPwr(a) Then
                     t = TeamOwner(AtLabel(a))
-                    If AtKind(a) = "pole" And Not atPole.Exists(t) Then atPole.Add t, 1
+                    If AtKind(a) = "pole" And InStr(AtLabel(a), "RISER") = 0 And Not atPole.Exists(t) Then atPole.Add t, 1
                     If AtKind(a) = "midspan" And Not atMid.Exists(t) Then atMid.Add t, 1
                 End If
             Next
@@ -1986,7 +2036,7 @@ Private Sub TeamChecks()
             ci = ParseFtIn(PyStrip(S(PV(i, K_TDSH))))
             If Not IsEmpty(m) Then nt = ParseFtIn(PyStrip(m(1))) Else nt = -1
             If ci > 0 And nt > 0 Then
-                If Abs(ci - nt) > 0.5 Then AddF i, "DATA", "Column " & ColL(K_TDSH) & " proposed " & Fmt(ci) & " differs from notes attach " & Fmt(nt)
+                ' J vs notes: already reported by the TDS-height-note check
             End If
             If NewLayout Then
                 If ci <= 0 And nt <= 0 Then
