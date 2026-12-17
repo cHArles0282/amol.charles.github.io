@@ -1,0 +1,37 @@
+---
+name: video-editing-repos
+description: Use whenever the user asks to edit, make, animate or record a video or film (motion graphics, explainers, simulators, styled shorts). Pull in 1 to 30 public GitHub repos of video/film skills as references and build on them instead of starting from scratch.
+---
+
+# Video editing with reference repos
+
+When the user asks to edit or make a video, do not start blank. Bring in existing open-source video-skill repos, study them, and reuse their runtimes, styles and capture pipelines.
+
+## How many repos
+
+- **1 repo** for a clear, narrow request (one style, one machine, one short film). Pick the best fit from the list below.
+- **20 to 30 repos** when the user asks for a broad survey, wants many options, or the request is open-ended. Clone them shallow and compare before choosing.
+- If unsure, start with 1 to 3 and say how many you used and why.
+
+## Known repos
+
+| Repo | What it gives you |
+|---|---|
+| `lemomo-ai/lemo-opuscar` | 99 film styles, each with a `STYLE.md` the agent follows. Films are made entirely in code (HTML/Blender/Python). Read `CLAUDE.md`, `AGENTS.md`, `styles/README.md`. Works best at `/effort high`. |
+| `elvarofficial/teardown` | Skill that builds an offline 3D machine simulator in one HTML page and records a 60 fps mp4 with procedural sound. Read `SKILL.md`; `sims/build.mjs` bundles, `sims/capture.mjs` renders. Needs Node 20+, Playwright chromium, ffmpeg, Python 3. |
+| `whaleyxbt/claude-motion` | Runtime, frame capture, sound engine and review rules that teardown builds on (MIT). |
+| `Barty-Bart/motion-graphics` | CC0 sound samples and motion-graphics prep. |
+
+Add new repos here as the user shares them.
+
+## Procedure
+
+1. Pick the repo(s) by what the picture should look like and what the user is making.
+2. Attach and clone each (public repos are readable without credentials):
+   - Call `add_repo` with owner and repo.
+   - Run `find . -maxdepth 1 -name '*:*'` in the target folder first, then
+     `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/<owner>/<repo> /home/user/<owner>/<repo>`.
+   - Clone one at a time; on HTTP 429 wait 5 s and retry once.
+3. Read each repo's `CLAUDE.md` / `AGENTS.md` / `SKILL.md` / README before using it.
+4. Build the video following the chosen repo's rules and review loop. Keep outputs in the user's repo or scratchpad, not inside the clones.
+5. Tell the user which repos were used and any limits (clones are read-only; LFS files arrive as pointer stubs).
