@@ -1,4 +1,5 @@
 ---
+date: 2026-12-18 14:55:05 +0530
 title: "Why Poles Need Down Guys and Anchors"
 excerpt: "Down guys, sidewalk guys and anchors explained: how they balance cable tension at corners and dead-ends so utility poles do not lean, crack or fall."
 categories:
