@@ -1,4 +1,5 @@
 ---
+date: 2026-12-19 14:32:09 +0530
 title: "Why Aerial Fiber Leaves Slack Loops on Poles"
 excerpt: "Snowshoes, coils and slack storage on aerial fiber: why designers leave spare cable at splice points and how it is stored without harming the fiber."
 categories:
