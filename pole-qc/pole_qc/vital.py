@@ -428,6 +428,7 @@ def run_vital_checks(poles, rules):
 
         # ---- TDS note vs column I -------------------------------------------------------
         m = re.search(r"ATTACH AT (\d+\s*'[\s\-]*\d*\s*\"?)", str(v["notes"] or "").upper())
+        tds_alt = parse_ft_in(m.group(1)) if m else None    # notes height when J differs (J typo)
         if m and p.tds is not None and abs(parse_ft_in(m.group(1)) - p.tds) > 0.5:
             add(p, "TDS HEIGHT NOTE vs COLUMN I",
                 f"Note says TDS attaches at {fmt(parse_ft_in(m.group(1)))} but column {COLS['tds_h']} is {fmt(p.tds)}")
@@ -457,24 +458,33 @@ def run_vital_checks(poles, rules):
 
         # ---- Clearances (TDS vs final heights of everything else) -------------------------
         if p.tds is not None:
+            alt = tds_alt if tds_alt is not None and abs(tds_alt - p.tds) > 0.5 else None
             for a in p.comm("pole"):
                 fh = final_height(p, a)
                 d = abs(p.tds - fh)
-                if d < T["comm_comm_in"]:
+                # J and notes disagree and the notes height keeps 12" -> the J/notes finding covers it (team: "MRE maintains 12\" min")
+                if d < T["comm_comm_in"] and not (alt is not None and abs(alt - fh) >= T["comm_comm_in"]):
                     add(p, 'COMM-COMM < 12"',
                         f"TDS {fmt(p.tds)} only {int(round(d))}\" from {a.label.split(' ')[0] if a.label.split(' ')[0] != 'FIBER' else 'FIBER COMPANY'} {fmt(fh)} (min {T['comm_comm_in']}\" comm-to-comm)")
+            above = []
             for a in p.power():
                 if a.kind == "midspan":
                     continue
                 fh = final_height(p, a)
                 gap = fh - p.tds
+                if alt is not None and fh - alt >= T["pwr_comm_at_pole_in"]:
+                    continue
                 if gap <= 0 and a.label.replace("PWR ", "") not in ("RISER",):
-                    add(p, 'PWR-COMM < 40" (MG&E 4c)',
-                        f"TDS {fmt(p.tds)} is ABOVE/level with {a.label} {fmt(fh)} - comm must be below power with 40\" (MG&E 4c)")
+                    above.append((fh, a))
                 elif gap < T["pwr_comm_at_pole_in"] and gap > -T["pwr_comm_at_pole_in"]:
                     rel = "below" if gap > 0 else "above top of"
                     add(p, 'PWR-COMM < 40" (MG&E 4c)',
                         f"TDS {fmt(p.tds)} only {abs(int(round(gap)))}\" {rel} {a.label} {fmt(fh)} (MG&E min {T['pwr_comm_at_pole_in']}\")")
+            if above:     # one finding per pole: the lowest power line TDS is above / level with
+                fh, a = min(above, key=lambda x: x[0])
+                more = f" (and {len(above) - 1} more PWR line(s) below TDS)" if len(above) > 1 else ""
+                add(p, 'PWR-COMM < 40" (MG&E 4c)',
+                    f"TDS {fmt(p.tds)} is ABOVE/level with {a.label} {fmt(fh)}{more} - comm must be below power with 40\" (MG&E 4c)")
 
         # ---- Existing midspan ------------------------------------------------------------
         mid_pw, mid_cm = p.power("midspan"), p.comm("midspan")

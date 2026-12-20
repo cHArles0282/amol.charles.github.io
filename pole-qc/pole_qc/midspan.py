@@ -101,8 +101,10 @@ def analyse(p):
     if m_ and p.tds:
         from .units import parse_ft_in
         nt = parse_ft_in(m_.group(1))
-        if nt and abs(nt - p.tds) > 0.5:
-            r["notes"].append(f"TDS height: column J {fmt(p.tds)} vs notes {fmt(nt)} - the estimate uses J; correct whichever is wrong.")
+        if getattr(p, "tds_j", None) is not None:
+            r["notes"].append(f"TDS height: column {COLS['tds_h']} {fmt(p.tds_j)} vs notes {fmt(nt)} - O-Calc has TDS at {fmt(nt)}, so the estimate uses the notes; correct column {COLS['tds_h']}.")
+        elif nt and abs(nt - p.tds) > 0.5:
+            r["notes"].append(f"TDS height: column {COLS['tds_h']} {fmt(p.tds)} vs notes {fmt(nt)} - the estimate uses {COLS['tds_h']}; correct whichever is wrong.")
     r["has_mr"] = bool(p.mr)
     if p.stray_mr:
         r["notes"].append("Make-ready lines in the notes have no 'MAKE READY:' header (" + "; ".join(x[4] for x in p.stray_mr)
@@ -197,25 +199,56 @@ def row(r, ocalc_lines=None, shared=None):
                       f"pre-existing ({COLS['pre_flag']} = Y). Or keep TDS only if MG&E raises power ({COLS['mr_flag']} = Y).")
             if sep_new < MIN:
                 action += f" Moving TDS down still leaves ~{sep_new}\" - MG&E power raise ({COLS['mr_flag']} = Y) is needed."
+            if new_est < 114:        # NESC 232: 9' 6" is the minimum for comm even over pedestrian-only areas
+                action = (f"Do NOT lower TDS: attaching 12\" below the lowest comm ({fmt(new)}) gives a TDS midspan of ~{fmt(new_est)}, "
+                          f"below the NESC 232 minimum of 9' 6\". The power midspan ({fmt(r['pwm'])}) is too low for any comm: "
+                          f"MG&E power raise ({COLS['mr_flag']} = Y) is the fix; existing comms stay pre-existing ({COLS['pre_flag']} = Y).")
+            elif new_est < 186:
+                notes.append(f"GROUND CLEARANCE: new TDS midspan ~{fmt(new_est)} - if the span crosses a street, alley or driveway it must "
+                             f"be >= 15' 6\" (NESC 232); then MG&E power raise ({COLS['mr_flag']} = Y) is the fix instead.")
             if r.get("has_mr"):
                 notes.append(f"If TDS goes below the comms, the comm make-ready may no longer be needed: drop it, column {COLS['other_flag']} -> N.")
-            notes.append(f"Update {COLS['tds_h']}, {COLS['notes']} 'TDS FIBER TO ATTACH AT' and O-Calc to {fmt(new)}; move the TDS guy too.")
+            if new_est >= 114:
+                notes.append(f"Update {COLS['tds_h']}, {COLS['notes']} 'TDS FIBER TO ATTACH AT' and O-Calc to {fmt(new)}; move the TDS guy too.")
         else:
             action = f"Move TDS 12\" below the lowest comm, or request MG&E power raise ({COLS['mr_flag']} = Y)."
         y = "Y"
         prop = _pre_remark(r, others)
-        notes.append("Use the remark ONLY after TDS is moved and O-Calc shows TDS midspan >= 30\" below power.")
+        notes.append("Use the remark ONLY after TDS is moved and O-Calc shows TDS midspan >= 30\" below power."
+                     if "Do NOT lower" not in action else
+                     "Use the remark ONLY after MG&E raises power and O-Calc shows TDS midspan >= 30\" below power.")
     if shared:
         notes.append(f"Same midspans as item(s) {', '.join(shared)} - probably one shared span: fix both poles together.")
     if ocalc_lines is not None:
-        check += "\nO-Calc REPORT: " + (" | ".join(ocalc_lines) if ocalc_lines else f"no model named {r['pole']} in the report - add it")
+        check += "\nO-Calc REPORT: " + (f"no model named {r['pole']} in the report - add it" if ocalc_lines == "MISSING" else
+                   " | ".join(ocalc_lines) if ocalc_lines else
+                   "the model has no span where power and comm run in the same direction - check the span angles in O-Calc")
     return [r["item"], r["pole"], GROUPS[g], fmt(r["pwm"]), f"{r['top']} {fmt(r['top_mid'])}",
             f"{r['gap']}\"" + (" (power below comm)" if r["gap"] < 0 else ""), sep_after, check, action, y,
             r["remark"] or None, prop, " ".join(notes) or None, None]
 
 
+def _tds_from_ocalc(poles, ocalc_poles):
+    """Column J and the notes disagree and O-Calc models TDS at the notes height: J is the typo, so the
+    midspan estimate uses the notes height (App 07 item 053: J 24' 7", notes and O-Calc 16' 1")."""
+    import re as _re
+    from .units import parse_ft_in
+    for p in poles:
+        m_ = _re.search(r"ATTACH AT\s*(\d+\s*'[\s\-]*\d*\s*\"?)", str(p.v.get("notes") or "").upper())
+        op = ocalc_poles.get(p.pole)
+        if not (m_ and p.tds and op):
+            continue
+        nt = parse_ft_in(m_.group(1))
+        oh = [w["h"] * 12 for w in op["wires"] if str(w["owner"]).upper() == "TDS"]
+        if nt and abs(nt - p.tds) > 0.5 and oh and any(abs(h - nt) <= 2 for h in oh) and not any(abs(h - p.tds) <= 2 for h in oh):
+            p.tds_j = p.tds
+            p.v["tds_h"] = fmt(nt)        # loaded copy only - the Vital file is not changed
+
+
 def build(poles, ocalc_poles=None, items=None):
     """poles: load_vital(); ocalc_poles: {pole_id: spans.parse_pole()} or None; items: restrict to these item #s."""
+    if ocalc_poles:
+        _tds_from_ocalc(poles, ocalc_poles)
     res = [r for p in poles if (r := analyse(p))]
     if items:
         want = {str(i).lstrip("0") for i in items}
@@ -247,7 +280,7 @@ def build(poles, ocalc_poles=None, items=None):
         if ocalc_poles is not None:
             from .spans import span_lines
             op = ocalc_poles.get(r["pole"])
-            oc = span_lines(op) if op else []
+            oc = span_lines(op) if op else "MISSING"
         rows.append(row(r, oc, shared))
     return res, rows
 

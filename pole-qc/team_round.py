@@ -112,6 +112,8 @@ for p in poles:
     # height lines the parser cannot read are silently lost - report them (App 06: 'SPECTRUM CATV = 17 3"')
     for col_k in ("power", "att", "other"):
         for ln in S(v[col_k]).split("\n"):
+            if "=" not in ln and re.search(r"[A-Z]\s+\d+\s*'", ln.upper()):
+                add(p, "DATA", f"Column {COLS[col_k]} line '{ln.strip()}' has no '=' - write it as '<ATTACHER> <TYPE> = <height>' so it is read")
             if "=" in ln and "NO ACCESS" not in ln.upper() and not re.search(r"\d+\s*'", ln.split("=", 1)[1]):
                 add(p, "DATA", f"Column {COLS[col_k]} line '{ln.strip()}' - height not readable (use ft' in\" e.g. 17' 3\")")
     if isinstance(v["pole"], str) and v["pole"] != v["pole"].strip():
@@ -119,6 +121,8 @@ for p in poles:
     if attach:
         at_pole = {owner(a.label) for a in p.comm("pole") if "RISER" not in a.label}
         at_mid = {owner(a.label) for a in p.comm("midspan")}
+        if "CATV" in at_pole and "CATV" not in at_mid and "SPECTRUM" in at_mid and "SPECTRUM" not in at_pole:
+            at_mid.add("CATV")          # 'CATV COMPANY CATV' at the pole, its midspan written as 'SPECTRUM MIDSPAN' (App 07)
         for o in sorted(at_pole - at_mid):
             add(p, "DATA", f"{o} midspan height not shown")
         m = re.search(r"TDS (?:FIBER )?TO ATTACH AT\s*([0-9'\" -]+)", notes)

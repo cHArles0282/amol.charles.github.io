@@ -11,7 +11,7 @@ import openpyxl
 
 from .findings import Finding
 from .units import fmt, parse_ft_in
-from .vital import final_height, comm_owner
+from .vital import final_height, comm_owner, COLS
 
 SHEETS = {
     "poles": ["pole_id", "pole_height_ft", "pole_class", "species", "setting_depth_ft", "structure_type",
@@ -87,7 +87,8 @@ _OWNER_ALIASES = {"ATT": "AT&T", "SPECTURM": "SPECTRUM", "FIBERCOMPANY": "FIBER"
 
 
 def _vital_owner(label):
-    name = re.sub(r"\s+(CATV|TELCO|FIBER OPTIC)$", "", label.strip())
+    name = re.sub(r"\s+(CATV|TELCO|FIBER OPTIC)(\s*\d+)?$", "", label.strip())     # 'TELEPHONE COMPANY TELCO 1'
+    name = re.sub(r"\s+\d+$", "", name)
     o = _owner(name)
     return _OWNER_ALIASES.get(o, o)
 
@@ -217,6 +218,11 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                     add("DATA", f"Owner name differs at {fmt(h)}: Vital '{vo}' vs O-Calc '{hit[0]}' - use the same attacher name")
                     v_owner[vo].remove(h)
                     o_owner[hit[0]].remove(hit[1])
+        # an unnamed 'CATV COMPANY' in the Vital modelled as SPECTRUM in O-Calc (or the reverse): same attacher
+        for a_, b_ in (("CATV", "SPECTRUM"), ("SPECTRUM", "CATV")):
+            if v_owner.get(a_) and not o_owner.get(a_) and o_owner.get(b_) and not v_owner.get(b_):
+                add("DATA", f"Attacher name differs: Vital '{a_}' vs O-Calc '{b_}' - use the same attacher name")
+                o_owner[a_] = o_owner.pop(b_)
         for own in sorted(set(v_owner) | set(o_owner)):
             vs, os_ = sorted(v_owner.get(own, [])), sorted(o_owner.get(own, []))
             if not vs and not os_:
@@ -236,17 +242,31 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
             "streetlight": [_f(a["height_in"]) for a in atts if str(a["type"]).lower() == "streetlight"],
             "guy": [_f(a["height_in"]) for a in atts if str(a["type"]).lower() == "guy" and _owner(a["owner"]) == "MG&E"],
         }
+        # all conductor lines are compared once: lowest Vital wire vs lowest O-Calc MG&E wire
+        # (App 07 Vitals list every PRIMARY/SECONDARY height, not only the LOWEST PWR line)
+        vwires = [(final_height(p, a), a) for a in p.power() if a.kind != "midspan" and _power_type(a.label) == "wire"]
+        if vwires:
+            vh_, a = min(vwires, key=lambda x: x[0])
+            cand = o_by_type["wire"]
+            if not cand:
+                add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} - no MG&E wire modeled in O-Calc")
+            elif abs(min(cand) - vh_) > tol:
+                msg = f"Lowest PWR conductor Vital {fmt(vh_)} ({a.label}) vs O-Calc {fmt(min(cand))}"
+                lw = [x for x in p.power() if x.kind != "midspan" and str(x.raw).strip().upper().startswith("LOWEST")]
+                if lw and lw[0].inches > vh_ + tol:
+                    low_lines = sorted({fmt(h) for h, x in vwires if h < lw[0].inches - tol})
+                    msg += (f" - column {COLS['power']} also lists PWR line(s) {', '.join(low_lines)} below 'LOWEST {lw[0].label} = {fmt(lw[0].inches)}'"
+                            + (" (which matches O-Calc)" if abs(lw[0].inches - min(cand)) <= tol else "")
+                            + "; if these are midspan / other-span heights label them so, otherwise correct LOWEST PWR and O-Calc")
+                add("PWR HOA MISMATCH WITH LOADING", msg)
         for a in p.power():
             t = _power_type(a.label)
-            if a.kind == "midspan" or t is None:
+            if a.kind == "midspan" or t is None or t == "wire":
                 continue
             vh_ = final_height(p, a)
             cand = o_by_type[t]
             if not cand:
                 add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} - no MG&E {t} modeled in O-Calc")
-            elif t == "wire":
-                if abs(min(cand) - vh_) > tol:
-                    add("PWR HOA MISMATCH WITH LOADING", f"Lowest PWR conductor Vital {fmt(vh_)} ({a.label}) vs O-Calc {fmt(min(cand))}")
             elif all(abs(c - vh_) > tol for c in cand):
                 add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} vs O-Calc {t} {', '.join(fmt(c) for c in sorted(cand))}")
 
