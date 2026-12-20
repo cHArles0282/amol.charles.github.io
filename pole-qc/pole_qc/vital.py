@@ -392,7 +392,7 @@ def run_vital_checks(poles, rules):
                 break
         if not re.match(r"^-?\d+\.\d+[,\s]+-?\d+\.\d+$", str(v["latlon"] or "").strip()):
             add(p, "DATA", f"Lat/Long '{v['latlon']}' unreadable")
-        for k in (() if no_tds else ("atype", "grade", "overlash")):
+        for k in (() if no_tds else ("atype", "overlash")):     # Max Grade (L) may be blank - team, App 07
             if v[k] is None:
                 add(p, "DATA", f"Required field {COLS[k]} is blank")
 

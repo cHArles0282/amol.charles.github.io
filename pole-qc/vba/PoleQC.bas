@@ -947,7 +947,7 @@ Private Sub VitalChecks(ByVal numericHeights As Boolean)
         If PTds(i) < 0 And Not noTds Then AddF i, "DATA", "TDS proposed attachment height (col " & ColL(K_TDSH) & ") '" & PyS(PV(i, K_TDSH)) & "' missing or unreadable"
         If Not RxTest(PyStrip(S(PV(i, K_LATLON))), "^-?\d+\.\d+[,\s]+-?\d+\.\d+$") Then AddF i, "DATA", "Lat/Long '" & PyS(PV(i, K_LATLON)) & "' unreadable"
         If Not noTds Then
-            For Each k In Array(K_ATYPE, K_GRADE, K_OVERLASH)
+            For Each k In Array(K_ATYPE, K_OVERLASH)   ' Max Grade (L) may be blank - team, App 07
                 If IsBlank(PV(i, k)) Then AddF i, "DATA", "Required field " & ColL(k) & " is blank"
             Next
         End If
