@@ -1,4 +1,5 @@
 ---
+date: 2026-12-20 14:43:06 +0530
 title: "Pole Loading Analysis for New Fiber Attachments"
 excerpt: "How engineers check that a utility pole can carry a new fiber cable: NESC loading districts, grades of construction, inputs and what happens if it fails."
 categories:
