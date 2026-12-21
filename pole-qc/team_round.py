@@ -118,6 +118,10 @@ for p in poles:
                 add(p, "DATA", f"Column {COLS[col_k]} line '{ln.strip()}' - height not readable (use ft' in\" e.g. 17' 3\")")
     if isinstance(v["pole"], str) and v["pole"] != v["pole"].strip():
         add(p, "DATA", f"Pole # '{v['pole'].strip()}' has a line break / extra space in column {COLS['pole']} - remove it")
+    # a comm move smaller than MG&E's 8" bolt spacing cannot be built (new hole next to the old one) - App 07 V4 item 132
+    for (lb, verb, n, to, raw) in (p.mr or []):
+        if not lb.startswith("PWR") and verb in ("LOWER", "RAISE") and n is not None and 0 < n < 8:
+            add(p, "DATA", f"Make-ready '{raw.strip()}' moves the attachment only {n:g}\" - less than MG&E's 8\" bolt spacing, so it cannot be built; if it only matches the O-Calc model (e.g. cable on an arm), correct O-Calc / the Vital height instead and drop the make-ready")
     if attach:
         at_pole = {owner(a.label) for a in p.comm("pole") if "RISER" not in a.label}
         at_mid = {owner(a.label) for a in p.comm("midspan")}

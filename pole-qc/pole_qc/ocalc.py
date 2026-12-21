@@ -208,6 +208,15 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
         for a in atts:
             if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable":
                 o_owner[_OWNER_ALIASES.get(_owner(a["owner"]), _owner(a["owner"]))].append(_f(a["height_in"]))
+        # a comm cable carried on an arm (e.g. AT&T on a 7 ft offset steel arm, App 07 V4 item 132) has no
+        # 'bolt' attachment row - take its height from the wire table instead
+        for w in wires:
+            if str(w.get("role") or "").lower() == "comm" and _f(w["height_in"]):
+                oo = _OWNER_ALIASES.get(_owner(w["owner"]), _owner(w["owner"]))
+                if not any(_owner(a["owner"]) == _owner(w["owner"]) and str(a["category"]).lower() == "comm"
+                           and str(a["type"]).lower() == "cable" for a in atts):
+                    if all(abs(_f(w["height_in"]) - h) > 0.5 for h in o_owner[oo]):
+                        o_owner[oo].append(_f(w["height_in"]))
         # generic vs company name for the same attacher, on one side each: O-Calc models name them
         # CATV / TELEPHONE / FIBER, the App 07 V3 Vital SPECTRUM / AT&T / EXTENET (vendor's own mapping).
         # Only a generic name in the Vital ('CATV COMPANY') is worth a naming note.
