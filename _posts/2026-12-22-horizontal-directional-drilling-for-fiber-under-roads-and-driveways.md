@@ -1,4 +1,5 @@
 ---
+date: 2026-12-22 01:14:29 +0530
 title: "Horizontal Directional Drilling for Fiber Under Roads and Driveways"
 excerpt: "How horizontal directional drilling places fiber conduit under roads and driveways without an open cut, and the risks a good bore plan controls."
 categories:
