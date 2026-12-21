@@ -87,7 +87,7 @@ _OWNER_ALIASES = {"ATT": "AT&T", "SPECTURM": "SPECTRUM", "FIBERCOMPANY": "FIBER"
 
 
 def _vital_owner(label):
-    name = re.sub(r"\s+(CATV|TELCO|FIBER OPTIC)(\s*\d+)?$", "", label.strip())     # 'TELEPHONE COMPANY TELCO 1'
+    name = re.sub(r"\s+(CATV|TELCO|FIBER OPTIC|FIBER)(\s*\d+)?$", "", label.strip())     # 'TELEPHONE COMPANY TELCO 1'
     name = re.sub(r"\s+\d+$", "", name)
     o = _owner(name)
     return _OWNER_ALIASES.get(o, o)
@@ -208,6 +208,15 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
         for a in atts:
             if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable":
                 o_owner[_OWNER_ALIASES.get(_owner(a["owner"]), _owner(a["owner"]))].append(_f(a["height_in"]))
+        # generic vs company name for the same attacher, on one side each: O-Calc models name them
+        # CATV / TELEPHONE / FIBER, the App 07 V3 Vital SPECTRUM / AT&T / EXTENET (vendor's own mapping).
+        # Only a generic name in the Vital ('CATV COMPANY') is worth a naming note.
+        for gen, co in (("CATV", "SPECTRUM"), ("TELEPHONE", "AT&T"), ("FIBER", "EXTENT")):
+            for a_, b_ in ((gen, co), (co, gen)):
+                if v_owner.get(a_) and not o_owner.get(a_) and o_owner.get(b_) and not v_owner.get(b_):
+                    if a_ == gen:
+                        add("DATA", f"Attacher name differs: Vital '{a_}' vs O-Calc '{b_}' - use the same attacher name")
+                    o_owner[a_] = o_owner.pop(b_)
         # same height, different company name (e.g. 'CATV COMPANY' vs 'SPECTRUM') -> naming, not a height problem
         for vo in list(v_owner):
             if vo in o_owner:
@@ -218,11 +227,6 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                     add("DATA", f"Owner name differs at {fmt(h)}: Vital '{vo}' vs O-Calc '{hit[0]}' - use the same attacher name")
                     v_owner[vo].remove(h)
                     o_owner[hit[0]].remove(hit[1])
-        # an unnamed 'CATV COMPANY' in the Vital modelled as SPECTRUM in O-Calc (or the reverse): same attacher
-        for a_, b_ in (("CATV", "SPECTRUM"), ("SPECTRUM", "CATV")):
-            if v_owner.get(a_) and not o_owner.get(a_) and o_owner.get(b_) and not v_owner.get(b_):
-                add("DATA", f"Attacher name differs: Vital '{a_}' vs O-Calc '{b_}' - use the same attacher name")
-                o_owner[a_] = o_owner.pop(b_)
         for own in sorted(set(v_owner) | set(o_owner)):
             vs, os_ = sorted(v_owner.get(own, [])), sorted(o_owner.get(own, []))
             if not vs and not os_:

@@ -125,6 +125,12 @@ for p in poles:
             at_mid.add("CATV")          # 'CATV COMPANY CATV' at the pole, its midspan written as 'SPECTRUM MIDSPAN' (App 07)
         for o in sorted(at_pole - at_mid):
             add(p, "DATA", f"{o} midspan height not shown")
+        # the reverse (App 07 V3): a midspan line for an attacher that has no height at the pole
+        _grp = lambda o: {"CATV": "SPECTRUM", "EXTENT": "EXTENET", "FIBER": "EXTENET", "TELEPHONE": "AT&T"}.get(o, o)
+        pole_g = {_grp(o) for o in at_pole}
+        for o in sorted({owner(a.label) for a in p.comm("midspan")}):
+            if _grp(o) not in pole_g:
+                add(p, "DATA", f"{o} midspan listed but {o} has no attachment height at the pole in P/Q - add the attachment or remove the midspan line")
         m = re.search(r"TDS (?:FIBER )?TO ATTACH AT\s*([0-9'\" -]+)", notes)
         ci, nt = parse_ft_in(S(v["tds_h"]).strip()), parse_ft_in(m.group(1).strip()) if m else None
         # J vs notes: already reported as "Notes (col AB) say TDS FIBER TO ATTACH AT ... but TDS height in column J ..."
@@ -227,6 +233,7 @@ for r in ([] if FIRST else tpl["QC_Findings"].iter_rows(min_row=2, values_only=T
         prior[(k(r[1]), r[3])].append(S(r[4])); pmeta[k(r[1])] = r[2]
 itemrow = {k(p.item): p for p in poles}
 # reuse the previous wording where the values are the same (so a re-worded but unchanged finding stays STILL OPEN)
+same_as = {}
 vals = lambda t: tuple(re.findall(r"\d+' \d+\"|\d+(?:\.\d+)?%|\d+/\d+|\d+ m", t))  # keep order: Vital/O-Calc values swapping sides is a change, not the same finding
 for (it, cat), lines in prior.items():
     p = itemrow.get(it)
@@ -234,17 +241,21 @@ for (it, cat), lines in prior.items():
     for i, (c, t) in enumerate(cur[p.row]):
         if c != cat or t in lines: continue
         same = [l for l in lines if vals(l) and vals(l) == vals(t)]
-        if same: cur[p.row][i] = (c, same[0])
+        # same values, new wording (e.g. the attacher renamed TELEPHONE COMPANY -> AT&T in the Vital):
+        # still the same finding for tracking, but the QC file shows the current wording
+        if same: same_as[(p.row, t)] = same[0]
 
 curk = collections.defaultdict(list)
+curshow = collections.defaultdict(list)
 for p in poles:
-    for c, t in cur[p.row]: curk[(k(p.item), c)].append(t)
+    for c, t in cur[p.row]:
+        curk[(k(p.item), c)].append(same_as.get((p.row, t), t)); curshow[(k(p.item), c)].append(t)
 track = []
 for key in sorted(set(prior) | set(curk), key=lambda x: (len(x[0].split(".")[0]), x[0], x[1])):
     a, b = prior.get(key, []), curk.get(key, [])
     st = "NEW" if not a else "FIXED" if not b else "STILL OPEN" if set(a) == set(b) else "CHANGED"
     p = itemrow.get(key[0])
-    track.append([key[0], p.pole if p else pmeta.get(key[0]), key[1], st, "\n".join(a) or None, "\n".join(b) or None])
+    track.append([key[0], p.pole if p else pmeta.get(key[0]), key[1], st, "\n".join(a) or None, "\n".join(curshow.get(key, [])) or None])
 
 # ---------------------------------------------------------------- write
 wb = openpyxl.load_workbook(VITAL)
