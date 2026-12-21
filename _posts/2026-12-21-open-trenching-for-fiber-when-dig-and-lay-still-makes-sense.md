@@ -1,4 +1,5 @@
 ---
+date: 2026-12-21 15:52:48 +0530
 title: "Open Trenching for Fiber: When Dig-and-Lay Still Makes Sense"
 excerpt: "Open trenching is the oldest way to bury fiber. Here is how a trench job runs, where it still beats drilling, and where it does not."
 categories:
