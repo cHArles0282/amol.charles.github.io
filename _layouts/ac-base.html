@@ -69,7 +69,7 @@
           <p style="margin:0 0 16px;color:var(--muted);font-size:0.88rem">
             100 Days of Fiber: one practical fiber topic a day across US, Australian, and Indian OSP standards.
           </p>
-          <div class="mono" style="font-size:0.76rem;color:var(--muted)">© {{ site.time | date: '%Y' }} Amol Charles</div>
+          <div class="mono" style="font-size:0.76rem;color:var(--muted)">© {{ site.time | date: '%Y' }} Amol Charles · <a href="{{ '/privacy/' | relative_url }}" style="color:inherit">Privacy</a> · <a href="{{ '/contact/' | relative_url }}" style="color:inherit">Contact</a></div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
@@ -80,6 +80,7 @@
             <a class="nav-btn{% if page.url contains '/visuals/' %} active{% endif %}" href="{{ '/visuals/' | relative_url }}">Visuals</a>
             <a class="nav-btn" href="{{ '/topics/' | relative_url }}">Topics</a>
             <a class="nav-btn" href="{{ '/about/' | relative_url }}">About</a>
+            <a class="nav-btn{% if page.url == '/contact/' %} active{% endif %}" href="{{ '/contact/' | relative_url }}">Contact</a>
             <a class="nav-btn{% if page.url == '/start/' %} active{% endif %}" href="{{ '/start/' | relative_url }}">Start Here</a>
             <a class="nav-btn{% if page.url == '/glossary/' %} active{% endif %}" href="{{ '/glossary/' | relative_url }}">Glossary</a>
             <button type="button" class="nav-btn" data-open-connect>Connect</button>
