@@ -40,13 +40,12 @@ def card(d, lines, a, rise):
     widths = [d.textlength(t, font=f) for t, f in zip(texts, fonts)]
     lh = 66
     w = max(widths) + 2 * pad + 14
-    h = lh * len(lines) + 2 * pad - gap + 40
+    h = lh * len(lines) + 2 * pad - gap
     x0, y0 = (W - w) / 2, 210 + rise
     d.rounded_rectangle([x0 + 6, y0 + 8, x0 + w + 6, y0 + h + 8], 30, fill=(0, 0, 0, int(45 * a)))
     d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 30, fill=CARD + (int(242 * a),))
     d.rounded_rectangle([x0 + 22, y0 + 28, x0 + 30, y0 + h - 28], 4, fill=ACC + (int(255 * a),))
-    d.text((x0 + pad + 14, y0 + pad - 4), "LEADERSHIP NOTE", font=F_TAG, fill=MUTED + (int(255 * a),))
-    y = y0 + pad + 40
+    y = y0 + pad - 4
     for t, f in zip(texts, fonts):
         d.text((x0 + pad + 14, y), t, font=f, fill=(ACC if f is F_ACC else INK) + (int(255 * a),))
         y += lh
