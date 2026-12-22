@@ -11,6 +11,7 @@ I'm **Amol Charles**, a telecom project manager with more than ten years in fibe
 
 ## Ways to reach me
 
+- **Email:** [amol.charles@gmail.com](mailto:amol.charles@gmail.com)
 - **LinkedIn (best for work and project discussions):** [linkedin.com/in/amol-charles-0282](https://www.linkedin.com/in/amol-charles-0282/)
 - **Instagram (daily carousels and reels):** [@amolcharles_official](https://www.instagram.com/amolcharles_official/)
 - **YouTube:** [@MuyarchiEdu](https://www.youtube.com/@MuyarchiEdu)
