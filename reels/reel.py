@@ -75,7 +75,7 @@ class Reel(Scene):
         self.add(tag, big, topic)          # on screen from the very first frame
         self.wait(hold)
         head = fit(T(wrap(self.TITLE, 24), 58, weight=BOLD), 7.8).move_to(UP * 5.35)
-        sub = T(self.TOPIC, 34, MUTED).next_to(head, DOWN, buff=0.18)
+        sub = fit(T(self.TOPIC, 34, MUTED), 7.8).next_to(head, DOWN, buff=0.18)
         small_tag = self.tag(0.75).next_to(head, UP, buff=0.22)
         self.play(FadeOut(big, shift=UP * 0.4), ReplacementTransform(topic, head),
                   ReplacementTransform(tag, small_tag), run_time=0.8)
@@ -103,6 +103,8 @@ class Reel(Scene):
         bar.align_to(box, LEFT).shift(RIGHT * 0.18)
         g.add(bar)
         g.move_to(DOWN * 3.2)
+        if g.get_top()[1] > -1.75:          # tall caption: grow downward, never into the diagram
+            g.shift(DOWN * (g.get_top()[1] + 1.75))
         if self.cap is None:
             self.play(FadeIn(g, shift=UP * 0.15), run_time=run_time)
         else:
@@ -173,3 +175,129 @@ def truck(scale=1.0, color=BLUE):
                     Circle(radius=0.22, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(cab.get_bottom()))
     g = VGroup(body, cab, win, wheels)
     return g.scale(scale)
+
+
+# ---------- helpers used by most scenes ----------
+LINE = "#E2DACB"
+
+
+def table(rows, cols=None, y0=3.0, dy=0.95, size=36, head=True, colors=None, widths=7.8, gap=0.45):
+    """rows: list of lists of strings; the first row is the header if head.
+    Columns are sized to their widest cell, so they never overlap. `cols` is ignored (kept for old calls)."""
+    cells = []
+    for j, row in enumerate(rows):
+        line = []
+        for k, cell in enumerate(row):
+            is_head = head and j == 0
+            col = MUTED if is_head else (colors[j][k] if colors and colors[j] and colors[j][k] else INK)
+            line.append(T(cell, size, col, weight=BOLD if is_head or k == 0 else NORMAL) if cell.strip() else None)
+        cells.append(line)
+    ncol = max(len(r) for r in rows)
+    colw = [max((c[k].width for c in cells if k < len(c) and c[k] is not None), default=0.3) for k in range(ncol)]
+    total = sum(colw) + gap * (ncol - 1)
+    xs, x = [], -total / 2
+    for w in colw:
+        xs.append(x); x += w + gap
+    g = VGroup()
+    for j, line in enumerate(cells):
+        r = VGroup()
+        y = y0 - j * dy
+        for k, c in enumerate(line):
+            r.add(c.move_to([0, y, 0]).align_to([xs[k], 0, 0], LEFT) if c is not None else VectorizedPoint([xs[k], y, 0]))
+        r.add(Line([-total / 2 - 0.1, y - dy / 2, 0], [total / 2 + 0.1, y - dy / 2, 0], stroke_color=LINE, stroke_width=2))
+        g.add(r)
+    fit(g, widths)
+    return g.set_x(0)
+
+
+def pole(x, gy, top, w=0.34, below=1.0, color=POLE):
+    p = Rectangle(width=w, height=top - gy + below, fill_color=color, fill_opacity=1, stroke_width=0)
+    return p.move_to([x, (top + gy - below) / 2, 0])
+
+
+def person(h=1.6, color=INK):
+    """Simple standing figure, feet at the origin, height h."""
+    head = Circle(radius=h * 0.09, fill_color=color, fill_opacity=1, stroke_width=0).move_to([0, h * 0.91, 0])
+    body = Line([0, h * 0.82, 0], [0, h * 0.42, 0], stroke_color=color, stroke_width=6)
+    legs = VGroup(Line([0, h * 0.42, 0], [-h * 0.12, 0, 0], stroke_color=color, stroke_width=6),
+                  Line([0, h * 0.42, 0], [h * 0.12, 0, 0], stroke_color=color, stroke_width=6))
+    arms = VGroup(Line([0, h * 0.74, 0], [-h * 0.15, h * 0.5, 0], stroke_color=color, stroke_width=6),
+                  Line([0, h * 0.74, 0], [h * 0.15, h * 0.5, 0], stroke_color=color, stroke_width=6))
+    return VGroup(head, body, legs, arms)
+
+
+def chip(s, color=ACC, size=30, fg="#FFFFFF"):
+    t = T(s, size, fg, weight=BOLD)
+    b = RoundedRectangle(corner_radius=0.14, width=t.width + 0.4, height=t.height + 0.26, fill_color=color,
+                         fill_opacity=1, stroke_width=0)
+    return VGroup(b, t.move_to(b))
+
+
+def boxed(s, w=None, size=34, color=INK, stroke=LINE, fill="#FFFFFF", sub=None):
+    t = T(s, size, color, weight=BOLD)
+    if sub:
+        t = VGroup(t, T(sub, size - 6, MUTED)).arrange(DOWN, buff=0.08)
+    b = RoundedRectangle(corner_radius=0.15, width=w or t.width + 0.5, height=t.height + 0.35, fill_color=fill,
+                         fill_opacity=1, stroke_color=stroke, stroke_width=3)
+    return VGroup(b, t.move_to(b))
+
+
+def dim_v(x, y1, y2, s, side=RIGHT, color=INK, size=30):
+    a = DoubleArrow([x, y1, 0], [x, y2, 0], buff=0, stroke_width=3, color=color, tip_length=0.16)
+    t = T(s, size, color, weight=BOLD).next_to(a, side, buff=0.1)
+    return VGroup(a, t)
+
+
+def dim_h(y, x1, x2, s, side=DOWN, color=INK, size=30):
+    a = DoubleArrow([x1, y, 0], [x2, y, 0], buff=0, stroke_width=3, color=color, tip_length=0.16)
+    t = T(s, size, color, weight=BOLD).next_to(a, side, buff=0.08)
+    return VGroup(a, t)
+
+
+def _clear(self, keep=()):
+    gone = [m for m in self.mobjects if m not in self.header and m is not self.cap and m not in keep]
+    if gone:
+        self.play(*[FadeOut(m) for m in gone], run_time=0.45)
+
+
+def _rows(self, g, rt=0.35, hold=1.2):
+    for r in g:
+        self.play(FadeIn(r, shift=RIGHT * 0.2), run_time=rt)
+    self.wait(hold)
+
+
+def _flow(self, items, y0=None, dy=None, size=38, color=ACC, rt=0.35, chars=24):
+    """Vertical numbered steps joined by a line. Long items wrap instead of shrinking the list."""
+    g = VGroup()
+    for i, s in enumerate(items):
+        n = Circle(radius=0.3, fill_color=color, fill_opacity=1, stroke_width=0)
+        nt = T(str(i + 1), 30, "#FFFFFF", weight=BOLD).move_to(n)
+        t = T(wrap(s, chars), size, INK, weight=MEDIUM)
+        g.add(VGroup(VGroup(n, nt), t).arrange(RIGHT, buff=0.35, aligned_edge=UP))
+    gap = 0.5 if len(items) <= 4 else 0.35
+    g.arrange(DOWN, buff=gap, aligned_edge=LEFT)
+    if g.height > 5.4:
+        g.scale_to_fit_height(5.4)
+    fit(g, 7.6)
+    g.move_to([0, 1.0, 0])
+    for i, row in enumerate(g):
+        anims = [FadeIn(row, shift=RIGHT * 0.2)]
+        if i:
+            anims.append(Create(Line(g[i - 1][0].get_bottom(), row[0].get_top(), stroke_color=MUTED, stroke_width=3)))
+        self.play(*anims, run_time=rt)
+    return g
+
+
+Reel.wipe = _clear
+Reel.rows = _rows
+Reel.flow = _flow
+
+
+def xlist(items, size=38, chars=22):
+    """Red-cross list, wrapped, centred in the content area."""
+    rows = VGroup()
+    for s in items:
+        x = VGroup(Line([-0.22, -0.22, 0], [0.22, 0.22, 0]), Line([-0.22, 0.22, 0], [0.22, -0.22, 0])).set_stroke(RED, 8)
+        rows.add(VGroup(x, T(wrap(s, chars), size, INK, weight=MEDIUM)).arrange(RIGHT, buff=0.4, aligned_edge=UP))
+    rows.arrange(DOWN, buff=0.6, aligned_edge=LEFT)
+    return fit(rows, 7.6).move_to([0, 1.0, 0])
