@@ -14,11 +14,11 @@ layout: ac-base
 
 <div class="container" style="padding-top:28px">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-    <a class="btn-secondary btn-sm" href="{{ '/all-posts/' | relative_url }}">← All Field Notes</a>
+    <a class="btn-secondary btn-sm" href="{{ '/all-posts/' | relative_url }}">← All Blogs</a>
     <button type="button" class="btn-secondary btn-sm" id="share-article-btn">Share article</button>
   </div>
 
-  <div class="article-layout" style="--ac:{{ t.accent | default: '#ffb454' }}">
+  <div class="article-layout" style="--ac:{{ t.accent | default: '#d4a359' }}">
     <article id="article-content">
       <header style="margin-bottom:28px">
         <div class="meta-row" style="margin-bottom:14px">
@@ -38,7 +38,7 @@ layout: ac-base
         </p>
         {% endif %}
 
-        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#080d18;padding:{% if use_svg %}14px{% else %}0{% endif %}">
+        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#0d1119;padding:{% if use_svg %}14px{% else %}0{% endif %}">
           {% if use_svg %}
             {% if page.queue_number == 4 %}{% include ac-schematic.html type="conduit" height="240" %}
             {% elsif page.queue_number == 3 %}{% include ac-schematic.html type="riser" height="240" %}
@@ -74,7 +74,7 @@ layout: ac-base
           <div style="font-weight:600;font-size:0.94rem">{{ page.next.title }}</div>
         </a>
         {% else %}
-        <div style="text-align:right;padding:16px 18px;border-radius:12px;background:rgba(15,22,38,0.55);border:1px dashed var(--border);color:var(--muted)">
+        <div style="text-align:right;padding:16px 18px;border-radius:12px;background:rgba(20,25,35,0.55);border:1px dashed var(--border);color:var(--muted)">
           <div class="mono" style="font-size:0.74rem;color:var(--cyan);margin-bottom:5px">UP NEXT</div>
           <div style="font-weight:600;font-size:0.92rem">Day {{ page.queue_number | plus: 1 }} → Out tomorrow at 08:37 IST</div>
         </div>
