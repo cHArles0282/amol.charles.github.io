@@ -13,9 +13,14 @@
     "pole_overload_pct": 100,
     "same_side_max_angle_deg": 90,
     "hoa_tolerance_in": 1,
-    "setting_depth_deeper_ft": 2.0,
+    "setting_depth_deeper_ft": 3.0,
     "setting_depth_shallower_ft": 1.0,
-    "ocalc_default_tension_lb": 300
+    "ocalc_default_tension_lb": 300,
+    "fiber_stress_max_psi": 8000,
+    "allowable_stress_max_psi": 6800,
+    "anchor_soil_class": 4,
+    "span_angle_tol_deg": 2.0,
+    "rack_spool_spacing_in": 12
   },
   "valid_pole_heights_ft": [
     25,

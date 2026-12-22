@@ -63,7 +63,8 @@ KEEP = {"POLE SIZE MISMATCH", "TDS HOA MISMATCH WITH LOADING", "COMM HOA MISMATC
         "CLEARANCE IN LOADING (MG&E 4b/4c)", 'PWR-COMM < 40" (MG&E 4c)', 'COMM-COMM < 12"', "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)",
         "MR ITEM NOT IN EXISTING", "MR MATH ERROR", "SINGLE-SPAN RESAG (MG&E A5)", "MG&E GUY TYPE", "Y FLAG", "DATA",
         "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)",
-        "GUY/ANCHOR OVER THRESHOLD"}
+        "GUY/ANCHOR OVER THRESHOLD", "O-CALC STRESS INPUT", "CHECK OVERTURN", "VERTICAL / BUCKLING FAILS", "ANCHOR SOIL CLASS",
+        "SPAN ANGLE vs COORDINATES", "RACK BOTTOM SPOOL < 40\" (MG&E 4c)", "VERIFY SETTING DEPTH / AGL HEIGHT"}
 excluded = collections.Counter()
 byrow = {p.row: p for p in poles}
 for f in mine:
@@ -178,12 +179,42 @@ for p in poles:
         dw = "D/W" in S(v["power"]).upper() or "D/W" in top.raw.upper()
         pre_rmk = bool(re.search(r"PRE-?EXISTING[^\n]*MID\s*SPAN", notes))   # team accepts a pre-existing midspan remark (Y flag must then be Y)
         if gap < 0:
-            add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} is {-gap}\" BELOW comm midspan {fmt(top.inches)} - check the midspan heights entered (likely data error)")
+            add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} is {-gap}\" BELOW comm midspan {fmt(top.inches)} - check the midspan heights entered (likely data error)"
+                + ("" if S(v.get("remarks")).strip() else f" - no comment in column {COLS['remarks']}"))
             mid_rows.append([p.row, p.item, p.pole, fmt(pwm), fmt(top.inches), ow, gap, 30 - gap, "Not labeled", f"PWR midspan entered below comm midspan - re-measure / correct column {COLS['power']} or {COLS['att']}/{COLS['other']}", "grey"])
         elif gap < T.get("pwr_comm_midspan_in", 30):
-            if not pre_rmk: add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} only {gap}\" above {ow} midspan {fmt(top.inches)} (MG&E min 30\" anywhere in span)" + ("" if dw else " - span type not labeled; confirm if D/W"))
+            no_ac = not S(v.get("remarks")).strip()
+            if not pre_rmk: add(p, 'MIDSPAN PWR-COMM < 30" (MG&E 4d / NESC 235C)', f"PWR midspan {fmt(pwm)} only {gap}\" above {ow} midspan {fmt(top.inches)} (MG&E min 30\" anywhere in span)" + ("" if dw else " - span type not labeled; confirm if D/W")
+                                + (f" - no comment in column {COLS['remarks']}" if no_ac else ""))
             mid_rows.append([p.row, p.item, p.pole, fmt(pwm), fmt(top.inches), ow, gap, 30 - gap, "D/W" if dw else "Not labeled - confirm",
                              "Pre-existing remark in notes - Y flag must be Y" if pre_rmk else "D/W span - add D/W midspan note" if dw else f"Confirm whether this span is a D/W. If D/W, add D/W midspan note; otherwise make-ready needed to obtain 30\" ({30 - gap}\" short)", "orange" if dw else "yellow"])
+# comm midspans after make-ready: lowering one end drops the midspan by about half the lowering;
+# a span shared with the next/previous pole (same owner, same midspan) lowered at both ends drops by the average of the two
+from pole_qc.midspan import _lowering
+_seq = list(poles)
+for i, p in enumerate(_seq):
+    for a in p.comm("midspan"):
+        own_ = comm_owner(a.label.replace("MIDSPAN", "").strip())
+        if own_ == "TDS":
+            continue
+        low = _lowering(p, own_)
+        if not low:
+            continue
+        drop, note = low / 2, f"{own_} lowered {low}\" at this pole"
+        for q in (_seq[i - 1] if i else None, _seq[i + 1] if i + 1 < len(_seq) else None):
+            if q is None:
+                continue
+            same = [b for b in q.comm("midspan") if comm_owner(b.label.replace("MIDSPAN", "").strip()) == own_ and abs(b.inches - a.inches) < 0.5]
+            ql = _lowering(q, own_)
+            if same and ql:
+                drop, note = (low + ql) / 2, f"shared span with item {q.item}: {own_} lowered {low}\" here and {ql}\" at {q.item}"
+                break
+        after = a.inches - drop
+        if after < T["comm_midspan_min_in"]:
+            ac = S(p.v.get("remarks")).strip()
+            add(p, "COMM MIDSPAN < 9'6\" (NESC 232 / MG&E 4a)",
+                f"After make-ready {own_} midspan about {fmt(round(after))} (existing {fmt(a.inches)}; {note}) < 9' 6\" - the make-ready creates the violation; "
+                f"change the lowering / resag the span" + (f" (column {COLS['remarks']} remark is not enough - the design must keep 9' 6\")" if ac else ""))
 # MG&E equipment deleted from the Vital since the previous round (a "fix" that removes field data instead of modeling it)
 if PREV_VITAL:
     prevp = {k(p.item): p for p in load_vital(PREV_VITAL)}

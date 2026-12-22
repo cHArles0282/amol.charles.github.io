@@ -106,6 +106,82 @@ def _power_type(label):
     return None   # drip loop etc. - not modeled separately in O-Calc
 
 
+def span_angle_checks(opoles, owires, tol_deg=2.0):
+    """O-Calc span angles vs the bearings between pole coordinates.
+
+    O-Calc's angle convention is found from the data (the offset most spans agree on). A span is matched to the
+    pole whose distance agrees with the span length. Returns {pole_id: [(angle_ocalc, angle_coords, diff, to_pole)],
+    "_moment": {pole_id: est. extra moment ft-lb (unfactored)}}."""
+    import math
+    ll = {pid: (_f(o.get("latitude")), _f(o.get("longitude"))) for pid, o in opoles.items()}
+    ll = {k: v for k, v in ll.items() if None not in v and -180 < v[1] < 180 and v[1] != 0}
+
+    def geo(a, b):
+        dy = (b[0] - a[0]) * 111_000
+        dx = (b[1] - a[1]) * 111_000 * math.cos(math.radians(a[0]))
+        return math.degrees(math.atan2(dx, dy)) % 360, math.hypot(dx, dy) / 0.3048
+
+    def wrap(x):
+        return (x + 180) % 360 - 180
+    spans = {}
+    for pid, ws in owires.items():
+        if pid not in ll:
+            continue
+        for w in ws:
+            a, sp = _f(w.get("lead_angle_deg")), _f(w.get("span_ft"))
+            if a is not None and sp and str(w.get("role")).lower() not in ("service", "drop"):
+                spans.setdefault(pid, {}).setdefault((round(a, 1), round(sp, 1)), []).append(w)
+    cand = []
+    for pid, ss in spans.items():
+        for (a, sp) in ss:
+            for q, lq in ll.items():
+                if q == pid:
+                    continue
+                b, d = geo(ll[pid], lq)
+                if abs(d - sp) <= max(0.12 * sp, 12):
+                    cand.append((pid, a, sp, q, b))
+    if not cand:
+        return {}, {}
+    best = None
+    for sign in (1, -1):                      # angle = off + sign * bearing
+        offs = [(a - sign * b) % 360 for _, a, _, _, b in cand]
+        for o in range(0, 360):
+            n = sum(1 for x in offs if abs(wrap(x - o)) <= 6)
+            if not best or n > best[0]:
+                best = (n, sign, o)
+    _, sign, off = best
+    offs = [wrap((a - sign * b) % 360 - off) for _, a, _, _, b in cand]
+    near = [x for x in offs if abs(x) <= 6]
+    off = (off + (sorted(near)[len(near) // 2] if near else 0)) % 360
+    out, mom = {}, {}
+    used = {}
+    for pid, a, sp, q, b in cand:
+        pred = (off + sign * b) % 360
+        d = wrap(a - pred)
+        if abs(d) > 15:
+            continue
+        k = (pid, a, sp)
+        if k not in used or abs(d) < abs(used[k][2]):
+            used[k] = (a, pred, d, q)
+    for (pid, a, sp), (a_, pred, d, q) in used.items():
+        if abs(d) >= tol_deg:
+            out.setdefault(pid, []).append((a_, pred, d, q, sp))
+        mx = my = 0.0
+    for pid in out:
+        mx = my = 0.0
+        for (p2, a, sp), (a_, pred, d, q) in used.items():
+            if p2 != pid:
+                continue
+            for w in spans[pid][(a, sp)]:
+                t, h = _f(w.get("tension_lb")) or 0, (_f(w.get("height_in")) or 0) / 12
+                u0 = (math.cos(math.radians(a)), math.sin(math.radians(a)))
+                u1 = (math.cos(math.radians(pred)), math.sin(math.radians(pred)))
+                mx += t * h * (u1[0] - u0[0])
+                my += t * h * (u1[1] - u0[1])
+        mom[pid] = math.hypot(mx, my)
+    return out, mom
+
+
 def run_ocalc_checks(vital_poles, ocalc_path, rules):
     T = rules["thresholds"]
     tol = T["hoa_tolerance_in"]
@@ -119,6 +195,8 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
     # application-wide TDS strand tension (MG&E Analysis 5: same tension along the whole cable)
     tds_t = [(_f(w["tension_lb"]), pid) for pid, ws in owires.items() for w in ws if str(w["role"]).lower() == "tds" and _f(w["tension_lb"])]
     common_t = max(set(t for t, _ in tds_t), key=lambda t: sum(1 for x, _ in tds_t if x == t)) if tds_t else None
+
+    span_off, span_mom = span_angle_checks(opoles, owires, T.get("span_angle_tol_deg", 2.0))
 
     tagcount = defaultdict(int)
     for p in vital_poles:
@@ -381,6 +459,48 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
             add("BUCKLING CONSTANT (MG&E A3)", f"Buckling constant {bc} used for a '{raw}' structure; MG&E: tangent 2.0, light/medium angle 0.9, heavy angle 0.8, in-line dead end 1.0")
         if stype == "tangent" and pct is not None and 100 - T["tangent_min_reserve_pct"] < pct <= T["pole_overload_pct"]:
             add("TANGENT <25% RESERVE", f"Tangent pole at {pct:.1f}% ({100 - pct:.1f}% reserve) - actual heights of all attachments must be used in O-Calc")
+        # ---- O-Calc inputs that change the capacity (manager feedback App 08) ------------------------
+        fs, al, sf = _f(op.get("fiber_stress_psi")), _f(op.get("allowable_stress_psi")), _f(op.get("strength_factor"))
+        fs_max, al_max = T.get("fiber_stress_max_psi", 8000), T.get("allowable_stress_max_psi", 6800)
+        if fs and fs > fs_max and pct is not None:
+            redo = pct * fs / fs_max
+            add("O-CALC STRESS INPUT", f"G/L fiber stress {fs:,.0f} psi (Southern Pine = {fs_max:,.0f}) - at {fs_max:,.0f} psi the pole is about "
+                f"{redo:.0f}% instead of {pct:.1f}%" + (" (FAILS)" if redo > T["pole_overload_pct"] else "") + " - correct the species / fiber stress and re-run")
+        elif al and al > al_max and pct is not None:
+            redo = pct * al / al_max
+            add("O-CALC STRESS INPUT", f"Allowable stress {al:,.0f} psi > {al_max:,.0f} (8,000 x 0.85) - at {al_max:,.0f} psi the pole is about {redo:.1f}%"
+                + (" (FAILS)" if redo > T["pole_overload_pct"] else " (still passes)") + " - correct and re-run")
+        if op.get("check_overturn") == "Y" or (_f(op.get("gl_moment_ftlb")) and _f(op.get("overturn_ftlb"))
+                                                and _f(op["gl_moment_ftlb"]) > _f(op["overturn_ftlb"])):
+            add("CHECK OVERTURN", f"O-Calc 'Check Overturn': groundline moment {_f(op.get('gl_moment_ftlb'), 0):,.0f} ft-lb > overturn capacity "
+                f"{_f(op.get('overturn_ftlb'), 0):,.0f} ft-lb - pole fails on embedment; guy the load / verify setting depth and re-run")
+        vp, bf = _f(op.get("vertical_pct")), _f(op.get("buckling_fos"))
+        if (vp is not None and vp > T["pole_overload_pct"]) or (bf is not None and bf < 1):
+            add("VERTICAL / BUCKLING FAILS", f"O-Calc vertical utilization {vp}%" + (f", buckling factor of safety {bf} (< 1.0)" if bf is not None and bf < 1 else "")
+                + " - guy down-loads exceed the pole's column capacity; re-lead / lengthen guys or upgrade the pole class")
+        soil = op.get("anchor_soil")
+        if soil and int(soil) != T.get("anchor_soil_class", 4):
+            add("ANCHOR SOIL CLASS", f"Anchor modeled in soil class {soil} - MG&E requires soil class {T.get('anchor_soil_class', 4)}")
+        for a_, pred, d, q, sp in sorted(span_off.get(pid, []), key=lambda x: -abs(x[2])):
+            add("SPAN ANGLE vs COORDINATES", f"Span {sp:.0f}' to {q}: O-Calc angle {a_:.1f}° vs {pred:.1f}° from coordinates ({d:+.1f}°)"
+                + (f" - adds about {span_mom[pid]:,.0f} ft-lb of tension moment (unfactored)" if span_mom.get(pid, 0) > 1000 else ""))
+        # MG&E secondary rack: 40" is measured from the bottom spool (rack height is the rack centre)
+        if op.get("lashed_mismatch"):
+            add("COMM HOA MISMATCH WITH LOADING", op["lashed_mismatch"])
+        tds_top = _f(tds_cable[0]["height_in"]) if tds_cable else None
+        if tds_top:
+            for a in atts:
+                if "rack" in str(a.get("description") or "").lower() and _owner(a["owner"]) == "MG&E" and _f(a["height_in"]):
+                    m = re.search(r"(\d)\s*Spool", str(a["description"]))
+                    n = int(m.group(1)) if m else 3
+                    bottom = _f(a["height_in"]) - (n - 1) / 2 * T.get("rack_spool_spacing_in", 12)
+                    gap = bottom - tds_top
+                    if 0 < gap < T["pwr_comm_at_pole_in"] - 0.5:
+                        wired = any(_owner(w["owner"]) == "MG&E" and _f(w["height_in"]) is not None and abs(_f(w["height_in"]) - bottom) <= 2 for w in wires)
+                        add("RACK BOTTOM SPOOL < 40\" (MG&E 4c)", f"TDS {fmt(tds_top)} is {gap:.0f}\" below the bottom spool ({fmt(bottom)}) of the MG&E "
+                            f"{n}-spool rack at {fmt(_f(a['height_in']))} - " + ("O-Calc has a wire on it: fails 40\"" if wired else
+                            "O-Calc shows no wire on it: verify from the field photo (if a wire is on the bottom spool, TDS fails 40\")"))
+                        break
         depth, ph = _f(op["setting_depth_ft"]), _f(op["pole_height_ft"])
         if depth and ph:
             exp = ph * 0.10 + 2
@@ -402,6 +522,8 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                     seen_.add((name, h))
                     add("CLEARANCE IN LOADING (MG&E 4b/4c)",
                         f"O-Calc: TDS {fmt(th)} is {int(round(gap))}\" from {name} {fmt(h)} (MG&E min {T['pwr_comm_at_pole_in']}\")")
+        for t in tds_cable:
+            th = _f(t["height_in"])
             for a in atts:
                 if str(a["category"]).lower() == "comm" and str(a["type"]).lower() == "cable":
                     gap = abs(_f(a["height_in"]) - th)

@@ -45,6 +45,23 @@ Vital template revision POLE-DATA-003 (App 02) uses AC/AD for MG&E; findings the
 The parser also reads the App 02 make-ready wording ("LOWER CATV TO 19'5\""), PLA % in notes, decommissioned
 (.A / -OLD) rows, inaccessible poles and 0'-0" power heights.
 
+Checks added from manager feedback (App 08):
+- **O-CALC STRESS INPUT**: G/L fiber stress above 8,000 psi (Southern Pine) or allowable stress above 6,800 psi. Reports the
+  utilization re-scaled to the correct value (e.g. 74.5% at 12,000 psi is about 112% at 8,000).
+- **CHECK OVERTURN**: groundline moment greater than the overturn capacity.
+- **VERTICAL / BUCKLING FAILS**: vertical utilization over 100% or buckling factor of safety under 1.0.
+- **ANCHOR SOIL CLASS**: the anchor is not soil class 4.
+- **SPAN ANGLE vs COORDINATES**: span angles compared with the bearings between pole coordinates. O-Calc's angle
+  convention is found from the data. Flags a difference of 2° or more, with the extra tension moment it adds.
+- **RACK BOTTOM SPOOL < 40"**: the 40" is measured from the bottom spool of an MG&E secondary rack (rack height is
+  its centre; 12" spool spacing). Says whether O-Calc shows a wire on that spool, else asks for a photo check.
+- **COMM MIDSPAN < 9'6" after make-ready**: lowering one end drops the midspan by about half the lowering. A span
+  shared with the next or previous pole and lowered at both ends drops by the average of the two lowerings.
+- Midspan PWR-COMM under 30" now also says when column AC has no comment.
+- Comm-to-comm 12" is checked for every TDS bolt, not only the top one.
+- A cable lashed on another owner's strand (for example FIBER on the TDS strand) is reported.
+- Setting depth is flagged when it is more than 3' deeper than 10% + 2' (was 2').
+
 ## Not automated
 A4/A6/A7/A10 application-level items (listed on QC_Summary for manual confirmation),
 pole size vs MG&E GIS (needs the GIS export), streetlight grounded/ungrounded.

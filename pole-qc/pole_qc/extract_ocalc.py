@@ -12,7 +12,9 @@ import openpyxl
 from .ocalc import SHEETS
 
 EXTRA = {
-    "poles": ["structure_type_raw", "grade", "status", "species_raw", "max_guy_pct", "max_anchor_pct", "report_pages", "latitude", "longitude"],
+    "poles": ["structure_type_raw", "grade", "status", "species_raw", "max_guy_pct", "max_anchor_pct", "report_pages", "latitude", "longitude",
+              "fiber_stress_psi", "allowable_stress_psi", "strength_factor", "groundline_pct", "vertical_pct",
+              "gl_moment_ftlb", "gl_allowable_ftlb", "overturn_ftlb", "check_overturn", "buckling_fos", "anchor_soil", "lashed_mismatch"],
     "attachments": ["guy_capacity_pct"],
     "wires": ["lead_angle_deg", "span_ft"],
 }
@@ -84,6 +86,7 @@ def parse_report(pdf_path):
         p = dict(pole_id=pid)
         sec, guys, anchors, in_gscs, buck_next = None, [], [], False, False
         cap_next = False
+        strand_owner = ""
         for line in lines:
             s = line.strip()
             f = _split(line)
@@ -93,14 +96,30 @@ def parse_report(pdf_path):
             for key, rx in (("structure_type_raw", r"Structure Type:\s+(.+?)\s*$"), ("status", r"Status:\s+(.+?)\s*$"),
                             ("species_raw", r"Species:\s+(.+?)\s+NESC Rule"), ("grade", r"Construction Grade:\s+(\S+)"),
                             ("setting_depth_ft", r"Setting Depth \(ft\):\s+([\d.]+)"),
-                            ("latitude", r"Latitude:\s+(-?[\d.]+)"), ("longitude", r"Longitude:\s+(-?[\d.]+)")):
+                            ("latitude", r"Latitude:\s+(-?[\d.]+)"), ("longitude", r"Longitude:\s+(-?[\d.]+)"),
+                            ("fiber_stress_psi", r"G/L Fiber Stress \(psi\):\s+([\d,]+)"),
+                            ("allowable_stress_psi", r"Allowable Stress \(psi\):\s+([\d,]+)"),
+                            ("strength_factor", r"Pole Strength Factor:\s+([\d.]+)")):
                 m = re.search(rx, line)
                 if m and key not in p:
                     p[key] = m.group(1)
             if s.startswith("Pole Capacity Utilization"):
-                cap_next = True
-            if cap_next and f[0] == "Maximum" and len(f) >= 2:
-                p["loading_pct"], cap_next = _num(f[1]), False
+                cap_next = "cap"
+            elif s.startswith("Pole Moments"):
+                cap_next = "mom"
+            if cap_next == "cap" and len(f) >= 2 and f[0] in ("Maximum", "Groundline", "Vertical"):
+                key = {"Maximum": "loading_pct", "Groundline": "groundline_pct", "Vertical": "vertical_pct"}[f[0]]
+                p.setdefault(key, _num(f[1]))
+                if f[0] == "Vertical":
+                    cap_next = False
+            if cap_next == "mom" and len(f) >= 2 and f[0] in ("Groundline", "GL Allowable", "Overturn"):
+                key = {"Groundline": "gl_moment_ftlb", "GL Allowable": "gl_allowable_ftlb", "Overturn": "overturn_ftlb"}[f[0]]
+                p.setdefault(key, _num(f[1]))
+            if "Check Overturn" in s:
+                p["check_overturn"] = "Y"
+            m = re.search(r"Soil Class (\d)", s)
+            if m:
+                p["anchor_soil"] = min(p.get("anchor_soil") or 9, int(m.group(1)))
             if any(s.startswith(r) for r in _RESET):
                 sec = None
                 in_gscs = s.startswith("Guy System Component Summary")
@@ -108,6 +127,7 @@ def parse_report(pdf_path):
                 continue
             if buck_next and f and _num(f[0]) is not None and len(f) > 8:
                 p["buckling_constant"], buck_next = _num(f[0]), False
+                p["buckling_fos"] = _num(f[-1])
                 continue
             if in_gscs and s.startswith("?"):
                 desc = s.lstrip("? ").split("  ")[0]
@@ -135,6 +155,12 @@ def parse_report(pdf_path):
                 role = typ.lower()
                 if sec == "Comm":
                     role = "tds" if owner.upper() == "TDS" else "comm"
+                if sec == "Comm":
+                    if tension is not None:
+                        strand_owner = owner
+                    elif strand_owner and owner.upper() != strand_owner.upper():
+                        p["lashed_mismatch"] = (f"O-Calc has a {typ} {cond} owned by {owner} at {round(h * 12) // 12}' {round(h * 12) % 12}\" lashed on the "
+                                                f"{strand_owner} strand - not in the Vital; correct the owner (TDS?) or add it to the Vital")
                 if tension is not None or sec == "Power":
                     out["wires"].append(dict(pole_id=pid, owner=owner, role=role, conductor=cond, tension_lb=tension,
                                              spans=1, height_in=round(h * 12, 1), lead_angle_deg=lead, span_ft=span))
@@ -172,6 +198,9 @@ def parse_report(pdf_path):
                      and abs(a["lead"] - g["lead_ft"]) < 0.06 and abs((a["ang"] or 0) - (g["anchor_angle_deg"] or 0)) < 0.6]
                 g["anchor_owner"] = m[0]["owner"] if m else ""
             out["attachments"].append(g)
+        for k in ("fiber_stress_psi", "allowable_stress_psi"):
+            if p.get(k) is not None:
+                p[k] = _num(p[k])
         p["structure_type"] = _structure(p.get("structure_type_raw", ""))
         p["species"] = p.get("species_raw")
         out["poles"].append(p)
