@@ -1,0 +1,16 @@
+Most development plans tell a new leader what to start doing. Very few tell them what to stop.
+
+For engineers, the hardest habit to drop is solving every problem ourselves. That habit got us promoted. It earned trust. So when a deadline comes, we jump back into the work.
+
+But as a leader, our value shows in the decisions the team can make without us.
+
+Three things that help:
+1. Write down one habit to stop, next to the skill you want to build.
+2. Ask what the old habit gives you. Control? Recognition?
+3. Watch yourself on a bad day. That is when the old habit comes back first.
+
+Start list. Stop list. We need both.
+
+Idea from a LinkedIn post by Jithesh Anand. Worth a read.
+
+#leadership #engineeringmanager #careergrowth
