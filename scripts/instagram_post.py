@@ -2,8 +2,13 @@
 """Publish the day's carousel to Instagram (Instagram Login IGAA… or Facebook Login EAA… tokens, see ig_api.py).
 
 Steps, run by .github/workflows/instagram-carousel.yml:
-  pick   -> print the post number whose carousel should go out today (latest blog post not yet on Instagram)
+  pick   -> print the post number whose carousel should go out: the latest blog post if it is not on Instagram yet,
+            otherwise the oldest earlier blog post that never made it to Instagram (one catch-up per run)
   post   -> create the carousel from slide URLs and publish it (or stop before publishing with --dry-run)
+
+"On Instagram" is checked against the account itself (captions say "Day N of 100 Days of Fiber"), not only
+posted.txt. Instagram sometimes answers a publish with an error although the post went live; the account check
+stops the backup run from posting that day a second time.
 
 Environment:
   IG_ACCESS_TOKEN  long-lived Instagram user access token (GitHub secret)
@@ -17,12 +22,68 @@ import ig_api
 ROOT = Path(__file__).resolve().parent.parent
 
 
+DAY_RE = re.compile(r"Day (\d+) of 100 Days of Fiber")
+
+
+def published_posts():
+    """Queue numbers of the blog posts that are live, in publishing order."""
+    out = []
+    for f in sorted((ROOT / "_posts").glob("*.md")):
+        m = re.search(r"(?m)^queue_number: (\d+)$", f.read_text(encoding="utf-8"))
+        if m:
+            out.append(int(m.group(1)))
+    return out
+
+
 def latest_published_post():
-    posts = sorted((ROOT / "_posts").glob("*.md"))
-    if not posts:
+    posts = published_posts()
+    return posts[-1] if posts else None
+
+
+def days_on_account(uid=None, pages=4):
+    """Day numbers found in the captions of the account's posts. Returns None if Instagram can't be read."""
+    try:
+        uid = uid or ig_api.account()["id"]
+    except SystemExit:
         return None
-    m = re.search(r"(?m)^queue_number: (\d+)$", posts[-1].read_text(encoding="utf-8"))
-    return int(m.group(1)) if m else None
+    days, page, err = set(), None, None
+    page, err = ig_api.request("GET", f"{uid}/media", fields="caption", limit=100)
+    for _ in range(pages):
+        if err or not page:
+            return days or None
+        for m in page.get("data", []):
+            d = DAY_RE.search(m.get("caption") or "")
+            if d:
+                days.add(int(d.group(1)))
+        nxt = page.get("paging", {}).get("next")
+        if not nxt:
+            break
+        page, err = ig_api.request("GET", nxt)
+    return days
+
+
+def read_posted(path):
+    if path and os.path.exists(path):
+        return {int(x) for x in open(path).read().split()}
+    return set()
+
+
+def record(path, n):
+    if path and n not in read_posted(path):
+        with open(path, "a") as f:
+            f.write(f"{n}\n")
+
+
+def create(uid, label, **params):
+    """POST /media with up to 3 tries: Instagram returns HTTP 500 'unknown error' now and then."""
+    for attempt in range(1, 4):
+        data, err = ig_api.request("POST", f"{uid}/media", **params)
+        if data:
+            return data["id"]
+        if "HTTP 5" not in err or attempt == 3:
+            sys.exit(f"{label}: Instagram API error on POST media: {err}")
+        print(f"{label}: temporary Instagram error, trying again in {20 * attempt} s", file=sys.stderr)
+        time.sleep(20 * attempt)
 
 
 def call(method, path, **params):
@@ -53,17 +114,33 @@ def wait_reachable(url):
 
 
 def cmd_pick(args):
-    n = args.day or latest_published_post()
-    posted = set()
-    if args.posted_file and os.path.exists(args.posted_file):
-        posted = {int(x) for x in open(args.posted_file).read().split()}
-    if not n:
-        print("none"); return
-    if n in posted:
-        print(f"Day {n} is already on Instagram.", file=sys.stderr); print("none"); return
-    if not (ROOT / "_carousels" / f"{n:03d}.json").exists():
-        print(f"No carousel copy for day {n} yet.", file=sys.stderr); print("none"); return
-    print(n)
+    posted = read_posted(args.posted_file)
+    live = days_on_account()
+    if live is None:
+        print("Could not read the account's posts; using posted.txt only.", file=sys.stderr)
+    else:
+        for d in sorted(live - posted):   # keep posted.txt in step with the account
+            record(args.posted_file, d)
+        posted |= live
+    has_copy = lambda d: (ROOT / "_carousels" / f"{d:03d}.json").exists()
+    if args.day:
+        candidates = [args.day]
+    else:
+        latest = latest_published_post()
+        older = [d for d in published_posts() if d != latest]
+        candidates = ([latest] if latest else []) + older   # today's first, then the oldest missed day
+    for n in candidates:
+        if n in posted:
+            if n == candidates[0]:
+                print(f"Day {n} is already on Instagram.", file=sys.stderr)
+            continue
+        if not has_copy(n):
+            print(f"No carousel copy for day {n} yet.", file=sys.stderr)
+            continue
+        if n != candidates[0]:
+            print(f"Catching up: day {n} never made it to Instagram.", file=sys.stderr)
+        print(n); return
+    print("none")
 
 
 def cmd_post(args):
@@ -76,27 +153,41 @@ def cmd_post(args):
 
     me = ig_api.account()
     uid = me["id"]
+    live = days_on_account(uid)
+    if live and n in live:
+        print(f"Day {n} is already on the account; not posting it again.")
+        record(args.posted_file, n)
+        return
     print(f"Posting day {n} as @{me['username']} ({len(urls)} slides)")
     for u in urls:
         wait_reachable(u)
 
     children = []
     for i, u in enumerate(urls, 1):
-        cid = call("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"]
+        cid = create(uid, f"slide {i}", image_url=u, is_carousel_item="true")
         wait_finished(cid, f"slide {i}")
         children.append(cid)
-    parent = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children), caption=data["caption"])["id"]
+    parent = create(uid, "carousel", media_type="CAROUSEL", children=",".join(children), caption=data["caption"])
     wait_finished(parent, "carousel")
 
     if args.dry_run:
         print(f"Dry run: carousel container {parent} is ready but was NOT published.")
         return
-    media = call("POST", f"{uid}/media_publish", creation_id=parent)["id"]
-    link = call("GET", media, fields="permalink").get("permalink", "")
+    res, err = ig_api.request("POST", f"{uid}/media_publish", creation_id=parent)
+    if err:
+        # Instagram has answered "action is blocked" here although the post went live. Look before failing.
+        print(f"Publish answered with an error, checking the account: {err}", file=sys.stderr)
+        for wait in (20, 40, 60):
+            time.sleep(wait)
+            live = days_on_account(uid)
+            if live and n in live:
+                print(f"Day {n} is live on the account despite the error.")
+                record(args.posted_file, n)
+                return
+        sys.exit(f"Day {n} was not published: {err}")
+    link = call("GET", res["id"], fields="permalink").get("permalink", "")
     print(f"Published day {n}: {link}")
-    if args.posted_file:
-        with open(args.posted_file, "a") as f:
-            f.write(f"{n}\n")
+    record(args.posted_file, n)
 
 
 def cmd_refresh(args):
