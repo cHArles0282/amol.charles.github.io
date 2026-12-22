@@ -15,7 +15,7 @@ This page explains what information is collected when you visit **amolcharles.co
 
 The site has no user accounts, no sign-up and no comment system. You do not need to give any personal information to read the articles or use the calculators.
 
-If you contact me through LinkedIn, Instagram or YouTube, that message is handled by those platforms under their own privacy policies. I only use what you send to reply to you.
+If you email me, I use your email address and message only to reply to you. If you contact me through LinkedIn, Instagram or YouTube, that message is handled by those platforms under their own privacy policies, and I only use what you send to reply to you.
 
 ## 2. Information collected automatically
 
@@ -58,4 +58,4 @@ I may update this policy when the site changes, for example when analytics or ad
 
 ## 9. Contact
 
-For any question about this policy, see the [Contact page](/contact/).
+For any question about this policy, email [amol.charles@gmail.com](mailto:amol.charles@gmail.com) or see the [Contact page](/contact/).
