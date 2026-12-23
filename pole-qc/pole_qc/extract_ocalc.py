@@ -12,7 +12,7 @@ import openpyxl
 from .ocalc import SHEETS
 
 EXTRA = {
-    "poles": ["structure_type_raw", "grade", "status", "species_raw", "max_guy_pct", "max_anchor_pct", "report_pages", "latitude", "longitude",
+    "poles": ["structure_type_raw", "grade", "status", "species_raw", "max_guy_pct", "max_anchor_pct", "max_strut_pct", "report_pages", "latitude", "longitude",
               "fiber_stress_psi", "allowable_stress_psi", "strength_factor", "groundline_pct", "vertical_pct",
               "gl_moment_ftlb", "gl_allowable_ftlb", "overturn_ftlb", "check_overturn", "buckling_fos", "anchor_soil", "lashed_mismatch"],
     "attachments": ["guy_capacity_pct"],
@@ -132,9 +132,11 @@ def parse_report(pdf_path):
             if in_gscs and s.startswith("?"):
                 desc = s.lstrip("? ").split("  ")[0]
                 mx = _num(f[-2]) if len(f) >= 3 else None
-                if desc.startswith("Single") or "Anchor" in desc or "Helix" in desc:
+                if desc.startswith(("Single", "Expanding", "Double", "Triple", "Twin", "Rock", "Plate", "Screw")) or "Anchor" in desc or "Helix" in desc:
                     p["max_anchor_pct"] = max(p.get("max_anchor_pct") or 0, mx or 0)
-                elif "Strut" not in desc:
+                elif "Strut" in desc or "Brace" in desc:
+                    p["max_strut_pct"] = max(p.get("max_strut_pct") or 0, mx or 0)
+                else:
                     p["max_guy_pct"] = max(p.get("max_guy_pct") or 0, mx or 0)
                 continue
             if len(f) > 2 and f[1] == "Owner":

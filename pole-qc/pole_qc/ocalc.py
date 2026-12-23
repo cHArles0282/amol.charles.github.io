@@ -407,7 +407,7 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 add("FOREIGN GUY ON MG&E ANCHOR (MG&E F5)",
                     f"{tag}{_owner(a['owner'])} {size} guy @ {fmt(_f(a['height_in']))} is on an MG&E anchor "
                     f"(lead {_f(a['lead_ft'], 0):.1f}', {_f(a['anchor_angle_deg'], 0):.1f}°) - foreign guys not allowed on MG&E anchors")
-        for k, label in (("max_guy_pct", "guy"), ("max_anchor_pct", "anchor")):
+        for k, label in (("max_guy_pct", "guy"), ("max_anchor_pct", "anchor"), ("max_strut_pct", "strut / brace")):
             v_ = _f(op.get(k))
             if v_ is not None and v_ > 100:
                 add("GUY/ANCHOR OVER THRESHOLD", f"O-Calc {label} at {v_:.1f}% of capacity (>100%) - redesign guying (MG&E Analysis 7: flag structures and guying over threshold)")
