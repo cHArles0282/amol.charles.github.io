@@ -1,4 +1,5 @@
 ---
+date: 2026-12-23 15:19:00 +0530
 title: "Micro-Trenching for Fiber: Narrow Cuts, Faster Urban Builds"
 excerpt: "Micro-trenching places fiber in a narrow, shallow slot cut into pavement. What it is, where it works, and why road authorities worry about it."
 categories:
