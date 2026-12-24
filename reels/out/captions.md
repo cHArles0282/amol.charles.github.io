@@ -311,3 +311,21 @@ Save this for your next bore plan.
 #fiberoptics #outsideplant #ftth
 
 Alt text: Animated cross-section of a directional drill boring under a road and past a gas main, followed by the reamer and orange HDPE conduit pulled back along the bore path.
+
+## Day 5 (new version): Pulling fiber is hard work. Air can do it for you.
+
+Air-blown fiber explained in simple words.
+
+The old way: a winch and rope pull the cable through a big duct. All the force is at the front, and every bend adds more.
+
+The new way: lay small tubes called microducts, then blow the cable in with air. One blow can go 1 km or more, with fewer pits to dig. Dig the street once, and add cables only when customers sign up.
+
+One catch: keep every tube sealed and clean.
+
+Day 5 of 100 Days of Fiber. Full article: link in bio.
+
+Save this for your next FTTH plan.
+
+#fiberoptics #outsideplant #ftth
+
+Alt text: Animated diagram comparing a rope pull through a big duct with a cable blown through a small microduct, then a street where cables are blown in as homes sign up.
