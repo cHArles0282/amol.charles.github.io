@@ -1,4 +1,5 @@
 ---
+date: 2026-12-24 15:37:16 +0530
 title: "Direct-Buried Cable Plowing for Rural Fiber Routes"
 excerpt: "Cable plowing lays fiber straight into the ground in one pass. How vibratory plows work, what direct-buried cable needs, and when plowing fits."
 categories:
