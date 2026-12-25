@@ -1,4 +1,5 @@
 ---
+date: 2026-12-25 15:46:57 +0530
 title: "Jack and Bore: Crossing Highways and Railways With a Steel Casing"
 excerpt: "How jack and bore pushes a steel casing under highways and railways, why road and rail owners require it, and how it differs from directional drilling."
 categories:
