@@ -1,4 +1,5 @@
 ---
+date: 2026-12-26 15:14:22 +0530
 title: "Potholing With Vacuum Excavation to Prevent Utility Strikes"
 excerpt: "Locate marks tell you roughly where a utility runs. Potholing with vacuum excavation shows you exactly, before the drill head gets there."
 categories:
