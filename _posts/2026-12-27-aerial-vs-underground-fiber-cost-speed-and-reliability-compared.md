@@ -1,4 +1,5 @@
 ---
+date: 2026-12-27 15:34:12 +0530
 title: "Aerial vs Underground Fiber: Cost, Speed, and Reliability Compared"
 excerpt: "Should fiber go on poles or in the ground? A practical comparison of aerial and underground construction on cost, speed, reliability, and permitting."
 categories:
