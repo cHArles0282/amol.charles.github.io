@@ -23,7 +23,7 @@ _H1 = r"""\d+\s*'{1,2}[\s\-]*\d*\s*"?"""     # 17''0" (doubled foot mark) is rea
 # one bolt per height: "AT&T TELCO = 22' 4", 19' 4"" / "SPECTRUM CATV = 19'4" & 19'4"" list several bolts
 _LINE = re.compile(r"""^\s*(?:LOWEST\s+)?(?P<label>[A-Z0-9&/ \.\-]+?)\s*=\s*(?P<h>""" + _H1 + r"""(?:\s*[,&]\s*""" + _H1 + r""")*)\s*[,&]?\s*$""")
 _MR2 = re.compile(r"""(?P<verb>LOWER|RAISE)\s+(?P<who>[A-Z&]+(?:\s\d)?)\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
-_MR_HDR = re.compile(r"^\s*MAKE\s*READY\s*:")
+_MR_HDR = re.compile(r"^\s*MAKE\s*-?\s*READY\s*[:;]")
 _MR = re.compile(r"""(?P<label>[A-Z0-9&/ \-]+?)\s+(?P<verb>LOWER|RAISE|EXTEND)\s+(?P<n>\d+)"\s+TO\s+(?P<h>\d+\s*'[\s\-]*\d*\s*"?)""")
 
 

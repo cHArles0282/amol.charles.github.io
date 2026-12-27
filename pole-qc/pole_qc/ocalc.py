@@ -372,8 +372,11 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
         if listed:
             left = list(new_tds_guys)
             for g in listed:
-                hit = next((a for a in left if g["h"] is not None and abs(_f(a["height_in"], 0) - g["h"]) <= tol
-                            and str(a["subtype"]).upper().startswith(g["sub"][:4])), None)
+                cands = [a for a in left if g["h"] is not None and abs(_f(a["height_in"], 0) - g["h"]) <= tol
+                         and str(a["subtype"]).upper().startswith(g["sub"][:4])]
+                # several new guys at one height: pair each Vital guy with the O-Calc guy of the nearest lead
+                cands.sort(key=lambda a: abs((_f(a.get("lead_ft")) or 0) - g["lead"]) if g["lead"] is not None and _f(a.get("lead_ft")) is not None else 0)
+                hit = cands[0] if cands else None
                 if hit is None:
                     add("NEW GUY/ANCHOR NOT IN MR", f"Vital lists '{g['txt']}' but O-Calc has no new TDS {g['sub'].title()} guy at {fmt(g['h'])}"
                         + (f" (O-Calc new TDS guys: {', '.join(str(a['guy_size']) + ' ' + str(a['subtype']).title() + ' @ ' + fmt(_f(a['height_in'])) for a in new_tds_guys)})" if new_tds_guys else ""))
