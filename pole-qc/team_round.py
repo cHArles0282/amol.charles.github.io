@@ -320,6 +320,11 @@ FIXIN = {"TDS TENSION (MG&E A5)": "O-Calc", "POLE SIZE MISMATCH": "O-Calc / Vita
 FIXIN.update({r[0]: r[1] for r in pe_t.iter_rows(min_row=2, max_row=PE_DETAIL - 2, values_only=True) if r[0]})
 FIXIN.update({'COMM-COMM < 12"': "Design (MR)", "SINGLE-SPAN RESAG (MG&E A5)": "Design (MR)",
               "MR MATH ERROR": "Vital", "NO TDS ATTACHMENT": "Vital"})
+# checks added later (setting depth, rack spool, span angle, stress input, overturn ...) go before DATA, never dropped
+_extra = sorted({cc for r in cur.values() for cc, _ in r} - set(order))
+order[order.index("DATA"):order.index("DATA")] = _extra
+FIXIN.update({c: ("O-Calc" if c in ("O-CALC STRESS INPUT", "ANCHOR SOIL CLASS", "SPAN ANGLE vs COORDINATES") else
+                  "Vital (field check)" if c.startswith(("VERIFY", "RACK")) else "Design") for c in _extra if c not in FIXIN})
 cats_used = [c for c in order if any(c == cc for r in cur.values() for cc, _ in r)]
 allf = [(p, c, t) for p in sorted(poles, key=lambda p: p.row) for c, t in sorted(cur[p.row], key=lambda x: order.index(x[0]) if x[0] in order else 99)]
 

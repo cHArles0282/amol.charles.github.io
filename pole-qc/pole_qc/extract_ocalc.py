@@ -119,7 +119,10 @@ def parse_report(pdf_path):
                 p["check_overturn"] = "Y"
             m = re.search(r"Soil Class (\d)", s)
             if m:
-                p["anchor_soil"] = min(p.get("anchor_soil") or 9, int(m.group(1)))
+                # keep the class furthest from MG&E's class 4 (one class-5 anchor among class-4 ones must still show)
+                _c, _o = int(m.group(1)), p.get("anchor_soil")
+                if _o is None or abs(_c - 4) > abs(int(_o) - 4):
+                    p["anchor_soil"] = _c
             if any(s.startswith(r) for r in _RESET):
                 sec = None
                 in_gscs = s.startswith("Guy System Component Summary")
