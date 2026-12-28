@@ -1,4 +1,5 @@
 ---
+date: 2026-12-28 16:41:55 +0530
 title: "Pulling vs Blowing Fiber: Two Ways to Place Cable in Conduit"
 excerpt: "Fiber goes into conduit either by pulling it on a rope or blowing it with compressed air. How each works, where each wins, and what damages cable."
 categories:
