@@ -65,3 +65,10 @@ Checks added from manager feedback (App 08):
 ## Not automated
 A4/A6/A7/A10 application-level items (listed on QC_Summary for manual confirmation),
 pole size vs MG&E GIS (needs the GIS export), streetlight grounded/ungrounded.
+
+### Reading rules for column O (App 10 round 3)
+- `OHG` (overhead guy), `DOWNGUY` / `DOWN GUY` / `SPAN GUY` are MG&E guys, not power conductors: they are left out of the
+  40" power-to-comm check, the pre-existing (Y flag) check and the lowest-power-conductor comparison. They are still compared
+  with the MG&E guy heights in O-Calc.
+- Drip loops (`DRIP LOOP`, `DRIPLOOP`, `DRILOOP`) are not compared with O-Calc (O-Calc does not model them), but they still
+  count for the power-to-comm clearance at the pole.

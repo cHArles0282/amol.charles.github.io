@@ -95,6 +95,10 @@ def _vital_owner(label):
 
 def _power_type(label):
     l = label.replace("PWR ", "")
+    if re.search(r"\bOHG\b|GUY", l):
+        return "guy"           # 'OHG' = MG&E overhead (span) guy, not a conductor
+    if "DRIP" in l or "DRILOOP" in l:
+        return None            # drip loops are not modeled in O-Calc (vendor note accepted) - not compared
     if any(k in l for k in ("SECONDARY", "NEUTRAL", "PRIMARY", "SERVICE", "POWER DROP")):
         return "wire"
     if "RISER" in l:
@@ -343,7 +347,7 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} - no MG&E wire modeled in O-Calc")
             elif abs(min(cand) - vh_) > tol:
                 msg = f"Lowest PWR conductor Vital {fmt(vh_)} ({a.label}) vs O-Calc {fmt(min(cand))}"
-                lw = [x for x in p.power() if x.kind != "midspan" and str(x.raw).strip().upper().startswith("LOWEST")]
+                lw = [x for x in p.power() if x.kind not in ("midspan", "guy") and str(x.raw).strip().upper().startswith("LOWEST")]
                 if lw and lw[0].inches > vh_ + tol:
                     low_lines = sorted({fmt(h) for h, x in vwires if h < lw[0].inches - tol})
                     msg += (f" - column {COLS['power']} also lists PWR line(s) {', '.join(low_lines)} below 'LOWEST {lw[0].label} = {fmt(lw[0].inches)}'"

@@ -65,7 +65,9 @@ class Pole:
 def _kind(label):
     if label.endswith("MIDSPAN"):
         return "midspan"
-    if label.endswith("DOWN GUY"):
+    # MG&E guys are not power conductors: "DOWN GUY", "DOWNGUY", "SPAN GUY" and "OHG" (overhead guy - matches the
+    # MG&E span-guy heights in O-Calc) are kept out of the power-to-comm 40" check
+    if re.search(r"\bOHG\b|GUY\b", label):
         return "guy"
     return "pole"
 
@@ -301,7 +303,7 @@ def _pre_existing_violations(p, T):
     if comm_pole:
         top = max(comm_pole, key=lambda a: a.inches)
         for pw in p.power():
-            if pw.kind in ("midspan",):
+            if pw.kind in ("midspan", "guy"):
                 continue
             gap = pw.inches - top.inches
             if gap < T["pwr_comm_at_pole_in"]:
@@ -468,7 +470,7 @@ def run_vital_checks(poles, rules):
                         f"TDS {fmt(p.tds)} only {int(round(d))}\" from {a.label.split(' ')[0] if a.label.split(' ')[0] != 'FIBER' else 'FIBER COMPANY'} {fmt(fh)} (min {T['comm_comm_in']}\" comm-to-comm)")
             above = []
             for a in p.power():
-                if a.kind == "midspan":
+                if a.kind in ("midspan", "guy"):
                     continue
                 fh = final_height(p, a)
                 gap = fh - p.tds
