@@ -34,7 +34,7 @@ R = [
 ("3 Vital: clearances", "Streetlight grounded or ungrounded stated in the submittal", "Needed to choose 12\" vs 40\"", JCR, M, "Application-level 4b", "Applicant"),
 
 ("4 Vital vs O-Calc: pole", "Pole height and class equal in Vital and O-Calc and match MG&E GIS (check GIS, not just Vital vs O-Calc)", "V4 pole 061: Vital was changed to O-Calc's 45/3 but GIS says 40/3", "V3 vs V4 closure", O, "POLE SIZE MISMATCH", "Vital + O-Calc"),
-("4 Vital vs O-Calc: pole", "O-Calc species, height and class correct; setting depth = 10% + 2' for new/replacement poles; existing poles only flagged if >2' deeper or >1' shallower", "Analysis 8", JCR, O, "VERIFY SETTING DEPTH / AGL HEIGHT", "O-Calc / field"),
+("4 Vital vs O-Calc: pole", "O-Calc species, height and class correct; setting depth = 10% + 2' for new/replacement poles; existing poles only flagged if >3' deeper or >1' shallower", "Analysis 8", JCR, O, "VERIFY SETTING DEPTH / AGL HEIGHT", "O-Calc / field"),
 ("4 Vital vs O-Calc: pole", "Soil class 4 used", "General notes", JCR, M, "", "O-Calc"),
 ("4 Vital vs O-Calc: pole", "Grade B only for railroad, rail-trail, state/US highway, navigable water; otherwise Grade C", "A10", JCR, M, "Application-level A10", "O-Calc"),
 ("4 Vital vs O-Calc: pole", "Pole loading <= 100%; overloaded poles listed with cause and who caused it", "A6", JCR, O, "POLE OVERLOADED (>100%)", "Design"),
