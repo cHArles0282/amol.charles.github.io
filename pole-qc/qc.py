@@ -2,6 +2,7 @@
 
   python qc.py first    VITAL.xlsx ANALYSIS.pdf [OUT.xlsx]           first QC round of an application
   python qc.py round    PREV_QC_checked.xlsx VITAL.xlsx ANALYSIS.pdf [OUT.xlsx]   next round (FIXED / STILL OPEN / NEW)
+  ... add --katapult KATAPULT.xlsx to first/round to compare comm attachment counts/heights with a Katapult export or check sheet
   python qc.py midspan  VITAL.xlsx [ANALYSIS.pdf] [--items 019,169] [OUT.xlsx]   power-comm midspan fix list
   python qc.py guys     ANALYSIS.pdf [POLE_ID ...] [--out OUT.md]     why poles / guys / anchors fail + fixes
   python qc.py extract  ANALYSIS.pdf OUT.xlsx                          O-Calc report -> normalized workbook
@@ -43,10 +44,11 @@ def _out_name(vital, suffix):
     return base + suffix
 
 
-def _team_round(prior, vital, analysis, out, first):
+def _team_round(prior, vital, analysis, out, first, katapult=None):
     with tempfile.TemporaryDirectory() as work:
         oc = _extract(analysis, work)
-        cmd = [sys.executable, os.path.join(HERE, "team_round.py"), prior, vital, oc, out] + (["--first"] if first else [])
+        cmd = [sys.executable, os.path.join(HERE, "team_round.py"), prior, vital, oc, out] + (["--first"] if first else []) \
+            + (["--katapult", katapult] if katapult else [])
         r = subprocess.run(cmd)
         if r.returncode:
             sys.exit(r.returncode)
@@ -58,6 +60,7 @@ def main(argv):
         print(__doc__)
         return
     cmd, args = argv[0], argv[1:]
+    kat = _opt(args, "--katapult")
     if cmd == "extract":
         with tempfile.TemporaryDirectory() as work:
             x = _extract(args[0], work)
@@ -70,11 +73,11 @@ def main(argv):
             sys.exit(f"Template not found: {tpl} - pass --template <any earlier team QC file>")
         vital, analysis = args[0], args[1]
         out = args[2] if len(args) > 2 else _out_name(vital, "_QC_checked.xlsx")
-        _team_round(tpl, vital, analysis, out, True)
+        _team_round(tpl, vital, analysis, out, True, kat)
     elif cmd == "round":
         prev, vital, analysis = args[:3]
         out = args[3] if len(args) > 3 else _out_name(vital, "_QC_checked.xlsx")
-        _team_round(prev, vital, analysis, out, False)
+        _team_round(prev, vital, analysis, out, False, kat)
     elif cmd == "midspan":
         from pole_qc.vital import load_vital
         from pole_qc import midspan

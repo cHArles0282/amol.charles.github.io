@@ -78,7 +78,12 @@ _ALIASES = {"ST LT": "STREET LIGHT"}
 
 def _parse_lines(cell, power):
     out = []
-    for ln in str(cell or "").split("\n"):
+    txt = str(cell or "")
+    # two entries typed on one line ('AT&T TELCO = 16' 0"        AT&T MIDSPAN = 12' 5"') and a stray period in a
+    # height ('18' 0."') - read both entries / the height instead of dropping them
+    txt = re.sub(r"(\d\s*\"?)\s{3,}(?=[A-Z][A-Z&/ ]+?\s*=)", r"\1\n", txt)
+    txt = re.sub(r"(\d)\.\"", r'\1"', txt)
+    for ln in txt.split("\n"):
         ln = re.sub(r"MID\s+SPAN", "MIDSPAN", ln, flags=re.I)
         m = _LINE.match(ln.strip())
         if not m and power:

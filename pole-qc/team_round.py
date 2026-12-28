@@ -13,6 +13,9 @@ from pole_qc.units import fmt, parse_ft_in
 
 FIRST = "--first" in sys.argv          # first round of an application: the QC file given is only a style template
 args = [a for a in sys.argv[1:] if a != "--first"]
+KATAPULT = None                         # optional Katapult export / check sheet (comm attachment count + height)
+if "--katapult" in args:
+    _i = args.index("--katapult"); KATAPULT = args[_i + 1]; del args[_i:_i + 2]
 if len(args) not in (4, 5):
     sys.exit("usage: python team_round.py PREVIOUS_QC_checked.xlsx NEW_VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx [PREVIOUS_VITAL.xlsx]\n"
              "       python team_round.py TEMPLATE_QC_checked.xlsx VITAL.xlsx OCALC_EXTRACT.xlsx OUT.xlsx --first")
@@ -31,6 +34,10 @@ ofind, _, _ = run_ocalc_checks(poles, OCALC, rules)
 from pole_qc.vital import run_vital_checks
 vfind = run_vital_checks(poles, rules)
 mine = vfind + ofind
+if KATAPULT:
+    from pole_qc.katapult import load_katapult, katapult_checks
+    from pole_qc.findings import Finding
+    mine += [Finding(p.row, p.item, p.pole, c, t, "katapult") for p, c, t in katapult_checks(poles, load_katapult(KATAPULT))]
 
 def ll(txt):
     m = re.findall(r"-?\d+\.\d+", S(txt)); return (float(m[0]), float(m[1])) if len(m) >= 2 else None
@@ -64,7 +71,8 @@ KEEP = {"POLE SIZE MISMATCH", "TDS HOA MISMATCH WITH LOADING", "COMM HOA MISMATC
         "MR ITEM NOT IN EXISTING", "MR MATH ERROR", "SINGLE-SPAN RESAG (MG&E A5)", "MG&E GUY TYPE", "Y FLAG", "DATA",
         "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)",
         "GUY/ANCHOR OVER THRESHOLD", "O-CALC STRESS INPUT", "CHECK OVERTURN", "VERTICAL / BUCKLING FAILS", "ANCHOR SOIL CLASS",
-        "SPAN ANGLE vs COORDINATES", "RACK BOTTOM SPOOL < 40\" (MG&E 4c)", "VERIFY SETTING DEPTH / AGL HEIGHT"}
+        "SPAN ANGLE vs COORDINATES", "RACK BOTTOM SPOOL < 40\" (MG&E 4c)", "VERIFY SETTING DEPTH / AGL HEIGHT",
+        "ATTACHMENT COUNT vs KATAPULT", "COMM HEIGHT vs KATAPULT", "OWNER vs KATAPULT"}
 excluded = collections.Counter()
 byrow = {p.row: p for p in poles}
 for f in mine:
@@ -324,7 +332,8 @@ FIXIN.update({'COMM-COMM < 12"': "Design (MR)", "SINGLE-SPAN RESAG (MG&E A5)": "
 _extra = sorted({cc for r in cur.values() for cc, _ in r} - set(order))
 order[order.index("DATA"):order.index("DATA")] = _extra
 FIXIN.update({c: ("O-Calc" if c in ("O-CALC STRESS INPUT", "ANCHOR SOIL CLASS", "SPAN ANGLE vs COORDINATES") else
-                  "Vital (field check)" if c.startswith(("VERIFY", "RACK")) else "Design") for c in _extra if c not in FIXIN})
+                  "Vital (field check)" if c.startswith(("VERIFY", "RACK")) else
+                  "Vital / O-Calc (Katapult)" if "KATAPULT" in c else "Design") for c in _extra if c not in FIXIN})
 cats_used = [c for c in order if any(c == cc for r in cur.values() for cc, _ in r)]
 allf = [(p, c, t) for p in sorted(poles, key=lambda p: p.row) for c, t in sorted(cur[p.row], key=lambda x: order.index(x[0]) if x[0] in order else 99)]
 

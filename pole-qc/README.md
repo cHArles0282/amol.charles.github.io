@@ -72,3 +72,24 @@ pole size vs MG&E GIS (needs the GIS export), streetlight grounded/ungrounded.
   with the MG&E guy heights in O-Calc.
 - Drip loops (`DRIP LOOP`, `DRIPLOOP`, `DRILOOP`) are not compared with O-Calc (O-Calc does not model them), but they still
   count for the power-to-comm clearance at the pole.
+
+### Katapult check (App 10) - `--katapult FILE`
+`python qc.py round PREV_QC.xlsx VITAL.xlsx ANALYSIS.pdf --katapult KATAPULT.xlsx` (also works with `first`) compares the
+Vital's existing comm attachments (P/Q) with Katapult, per attacher (AT&T, Spectrum, Extenet):
+
+- `ATTACHMENT COUNT vs KATAPULT` - the Vital lists a different number of cables than Katapult shows. A second cable about
+  1" from the first is reported as "(minor)" (two bolts, one listed).
+- `COMM HEIGHT vs KATAPULT` - same count, height off by more than 6". When every comm on the pole is off by about the same
+  amount (24"+), the note says to check the Katapult photo calibration or where the Vital heights came from.
+- `OWNER vs KATAPULT` - same cable, different owner name (e.g. Vital EXTENET 19' 9" vs Katapult AT&T 19' 9").
+- Katapult's generic names are mapped: Telephone Company = AT&T, Fiber Company = Extenet, CATV = Spectrum.
+- Rows marked CANNOT VERIFY / "No Katapult data" (inaccessible, nothing measured) are skipped - field check, not a finding.
+  A count seen only in span photos ('?' heights) is checked for count, not height.
+- O-Calc lists each cable once per span, so O-Calc counts are unique bolt heights; O-Calc heights are after make-ready.
+
+Input: a Katapult attachment export (one row per attachment: item / pole # / SCID, company, height) or the team's
+"Attachment Count Check vs Katapult" / "Multiple AT&T and Extenet Katapult Check" workbook (one row per pole).
+
+**Katapult login (to do):** the kit cannot sign in to Katapult yet. When it does, it must use a Katapult API key stored as
+a secret in the environment (never typed into a chat, a file or this repository), read-only, to pull the attachment
+export for the application's poles; until then, export from Katapult and pass the file with `--katapult`.
