@@ -1,4 +1,5 @@
 ---
+date: 2026-12-29 02:12:27 +0530
 title: "Site Restoration After Fiber Construction: Pavement, Lawns, Sidewalks"
 excerpt: "Restoration is where fiber projects are judged. How to repair pavement, lawns, and sidewalks properly, and how to close out the permit without callbacks."
 categories:
