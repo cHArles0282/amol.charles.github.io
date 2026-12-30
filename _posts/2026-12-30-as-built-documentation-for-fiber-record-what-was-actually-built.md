@@ -11,9 +11,10 @@ tags:
   - "GIS fiber records"
   - "OTDR test records"
 header:
-  image: /assets/images/posts/030-as-built-documentation-for-fiber-record--card.png
-  teaser: /assets/images/posts/030-as-built-documentation-for-fiber-record--card.png
-  og_image: /assets/images/posts/030-as-built-documentation-for-fiber-record--card.png
+  overlay_image: /assets/images/posts/030-as-built-documentation-for-fiber-record--photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/030-as-built-documentation-for-fiber-record--photo.jpg
+  og_image: /assets/images/posts/030-as-built-documentation-for-fiber-record--photo.jpg
 queue_number: 30
 ---
 

@@ -11,9 +11,10 @@ tags:
   - "microduct installation"
   - "conduit fiber placement"
 header:
-  image: /assets/images/posts/028-pulling-vs-blowing-fiber-two-ways-to-pla-card.png
-  teaser: /assets/images/posts/028-pulling-vs-blowing-fiber-two-ways-to-pla-card.png
-  og_image: /assets/images/posts/028-pulling-vs-blowing-fiber-two-ways-to-pla-card.png
+  overlay_image: /assets/images/posts/028-pulling-vs-blowing-fiber-two-ways-to-pla-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/028-pulling-vs-blowing-fiber-two-ways-to-pla-photo.jpg
+  og_image: /assets/images/posts/028-pulling-vs-blowing-fiber-two-ways-to-pla-photo.jpg
 queue_number: 28
 ---
 
