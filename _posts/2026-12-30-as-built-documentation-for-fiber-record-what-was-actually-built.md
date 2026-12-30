@@ -1,4 +1,5 @@
 ---
+date: 2026-12-30 16:03:56 +0530
 title: "As-Built Documentation for Fiber: Record What Was Actually Built"
 excerpt: "As-builts record where fiber really went, not where the design said. What to capture, why it matters for locates and repairs, and how to make it happen."
 categories:
