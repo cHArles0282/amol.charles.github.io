@@ -11,9 +11,10 @@ tags:
   - "FTTH deployment"
   - "microcable"
 header:
-  image: /assets/images/posts/005-microduct-and-air-blown-fiber-faster-way-card.png
-  teaser: /assets/images/posts/005-microduct-and-air-blown-fiber-faster-way-card.png
-  og_image: /assets/images/posts/005-microduct-and-air-blown-fiber-faster-way-card.png
+  overlay_image: /assets/images/posts/005-microduct-and-air-blown-fiber-faster-way-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/005-microduct-and-air-blown-fiber-faster-way-photo.jpg
+  og_image: /assets/images/posts/005-microduct-and-air-blown-fiber-faster-way-photo.jpg
 queue_number: 5
 ---
 
