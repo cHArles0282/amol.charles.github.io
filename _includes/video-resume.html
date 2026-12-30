@@ -1,0 +1,26 @@
+{%- comment -%}
+  Amol's one-minute video resume (About page). Files are in /assets/video/.
+  Nothing downloads until the visitor presses play. Phones get the smaller 720p file.
+{%- endcomment -%}
+<figure class="video-resume" id="video-resume">
+  <video controls playsinline preload="none" width="1920" height="1080"
+         poster="{{ '/assets/video/amol-charles-video-resume.webp' | relative_url }}"
+         aria-label="Video resume of Amol Charles, 65 seconds, music only">
+    <source src="{{ '/assets/video/amol-charles-video-resume-720p.mp4' | relative_url }}" type="video/mp4" media="(max-width: 760px)">
+    <source src="{{ '/assets/video/amol-charles-video-resume-1080p.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/assets/video/amol-charles-video-resume-720p.mp4' | relative_url }}">Download the video</a>
+  </video>
+  <figcaption>My work in one minute. Music only, no speech.</figcaption>
+  <details>
+    <summary>Read the video as text</summary>
+    <p>I am a project manager for telecom and fiber networks. I have worked in fiber since 2017.</p>
+    <ul>
+      <li><strong>India, 2017 to 2019:</strong> planned fiber-to-the-home networks in Mumbai with Reliance Jio.</li>
+      <li><strong>Australia, 2019 to 2020:</strong> designed fiber networks for New South Wales, for NBN (National Broadband Network), with Tata Communications.</li>
+      <li><strong>United States, 2020 to today:</strong> quality, drafting and project teams on AT&amp;T programs in California, the South West and Texas.</li>
+    </ul>
+    <p>My teams grew step by step: 5+ people as QC (quality control) Engineer II at Congruex, 20+ as Drafting Team Lead at Telamon Technologies, and 40 as Project Manager at Startech Networks.</p>
+    <p>Two results: rework went down from 30% to 5% in four months, and the time to deliver work to the client went down from 48 hours to under 24 hours.</p>
+    <p>Education: Diploma (2012) and engineering degree (2016) in Electronics and Telecommunication, and a postgraduate program in Business Analytics and Business Intelligence (2019).</p>
+  </details>
+</figure>

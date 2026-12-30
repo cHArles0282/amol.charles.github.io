@@ -8,6 +8,8 @@ layout: ac-page
 
 I'm **Amol Charles**, a telecom project manager with more than ten years in fiber and outside plant (OSP): the cables, ducts, poles, splices and permits that carry the internet down every street.
 
+{% include video-resume.html %}
+
 **100 Days of Fiber** is my attempt to explain that world in plain English, one topic a day. It starts underground with handholes and conduit, climbs the poles, works through construction, cable, splicing and testing, and ends with network architecture, design, permitting, safety and what it takes to deliver fiber projects in the US, Australia and India.
 
 Each day comes in three forms:
