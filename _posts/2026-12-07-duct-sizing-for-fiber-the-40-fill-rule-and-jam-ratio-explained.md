@@ -11,9 +11,10 @@ tags:
   - "fiber conduit design"
   - "40 percent fill"
 header:
-  image: /assets/images/posts/007-duct-sizing-for-fiber-the-40-fill-rule-a-card.png
-  teaser: /assets/images/posts/007-duct-sizing-for-fiber-the-40-fill-rule-a-card.png
-  og_image: /assets/images/posts/007-duct-sizing-for-fiber-the-40-fill-rule-a-card.png
+  overlay_image: /assets/images/posts/007-duct-sizing-for-fiber-the-40-fill-rule-a-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/007-duct-sizing-for-fiber-the-40-fill-rule-a-photo.jpg
+  og_image: /assets/images/posts/007-duct-sizing-for-fiber-the-40-fill-rule-a-photo.jpg
 queue_number: 7
 ---
 

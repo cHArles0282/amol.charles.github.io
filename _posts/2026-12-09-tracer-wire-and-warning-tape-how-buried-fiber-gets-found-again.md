@@ -11,9 +11,10 @@ tags:
   - "buried fiber locate"
   - "call before you dig"
 header:
-  image: /assets/images/posts/009-tracer-wire-and-warning-tape-how-buried--card.png
-  teaser: /assets/images/posts/009-tracer-wire-and-warning-tape-how-buried--card.png
-  og_image: /assets/images/posts/009-tracer-wire-and-warning-tape-how-buried--card.png
+  overlay_image: /assets/images/posts/009-tracer-wire-and-warning-tape-how-buried--photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/009-tracer-wire-and-warning-tape-how-buried--photo.jpg
+  og_image: /assets/images/posts/009-tracer-wire-and-warning-tape-how-buried--photo.jpg
 queue_number: 9
 ---
 

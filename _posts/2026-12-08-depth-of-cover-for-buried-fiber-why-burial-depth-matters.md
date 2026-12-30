@@ -11,9 +11,10 @@ tags:
   - "underground fiber design"
   - "trench depth"
 header:
-  image: /assets/images/posts/008-depth-of-cover-for-buried-fiber-why-buri-card.png
-  teaser: /assets/images/posts/008-depth-of-cover-for-buried-fiber-why-buri-card.png
-  og_image: /assets/images/posts/008-depth-of-cover-for-buried-fiber-why-buri-card.png
+  overlay_image: /assets/images/posts/008-depth-of-cover-for-buried-fiber-why-buri-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/008-depth-of-cover-for-buried-fiber-why-buri-photo.jpg
+  og_image: /assets/images/posts/008-depth-of-cover-for-buried-fiber-why-buri-photo.jpg
 queue_number: 8
 ---
 
