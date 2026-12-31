@@ -20,6 +20,17 @@ queue_number: 27
 
 On some streets, fiber runs on poles. On other streets, there are no poles, only a small box on the footpath and a cover in the grass. Both have fiber, but it was built in very different ways. Choosing between aerial and underground is one of the first decisions on any fiber project. It affects the budget, the schedule, the permits, and how the network behaves in a storm ten years later. In this post I will compare both.
 
+{% capture steps %}
+1. The same street can get fiber in two ways.
+2. Aerial: cheaper and faster, if the poles are already there.
+3. Underground: costs more, but it is hidden and protected.
+4. In a storm, a falling tree can break the aerial cable.
+5. But a digger can break the underground cable.
+6. Aerial costs less, is faster to build and has faults that are quick to find. Underground costs more and is slower to build, but the storm risk is low.
+7. Most networks use both. With good poles that have space, go aerial. With no poles or many storms, go underground.
+{% endcapture %}
+{% include explainer.html name="aerial-vs-underground-fiber" title="Aerial vs underground fiber" caption="The same street, two ways to build, and the risk of each. 37 seconds, no sound." text=steps %}
+
 ## Cost and speed
 
 Aerial construction is usually cheaper and faster where poles are already there.

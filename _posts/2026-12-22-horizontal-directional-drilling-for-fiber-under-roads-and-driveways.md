@@ -20,6 +20,18 @@ queue_number: 22
 
 Horizontal directional drilling (HDD) lets us lay duct under roads and driveways without cutting them. The machine drills from one side and comes out on the other side. The road stays untouched. This is why modern fiber projects in cities do not leave a cut across every driveway. In this post I will explain how HDD works and what can go wrong.
 
+{% capture steps %}
+1. The machine drills below the road. The road stays open.
+2. A small pilot hole. The drill head can be steered.
+3. A transmitter in the head tells its depth and angle.
+4. A bigger tool comes back and makes the hole wider.
+5. The duct is pulled back into the hole.
+6. Drilling fluid cools the head and keeps the hole open.
+7. Three things go wrong. In a utility strike, a pipe was not marked or its depth was guessed. In a frac-out, drilling fluid comes up through the ground. In a cross bore, the drill goes through a sewer pipe.
+8. The bore plan matters more than the machine. Expose every pipe on the path first, because paint does not show the depth.
+{% endcapture %}
+{% include explainer.html name="horizontal-directional-drilling" title="Horizontal directional drilling (HDD)" caption="How a duct goes under a road while the traffic keeps moving. 42 seconds, no sound." text=steps %}
+
 ## How a bore works
 
 HDD is a boring method that can be steered. The drilling rig stays on the surface and pushes drill rods into the ground at a small angle. There are three stages:

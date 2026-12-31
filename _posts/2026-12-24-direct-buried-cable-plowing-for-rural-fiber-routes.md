@@ -20,6 +20,17 @@ queue_number: 24
 
 Cable ploughing is a method where a tractor pulls a steel blade through the ground and the cable is laid at the bottom of the slot at the same time. There is no open trench and no pile of soil. On long rural routes, it is often the fastest and cheapest way to put fiber in the ground. In this post I will explain how ploughing works and when to use it.
 
+{% capture steps %}
+1. A tractor pulls a steel blade through the soil.
+2. The cable goes down behind the blade, to the bottom.
+3. No open trench. The soil closes again by itself.
+4. A team goes ahead and finds every pipe before the blade comes.
+5. There is no duct, so the cable must protect itself. Steel armour stops rats and crushing. Add spare fibers from day one, and a tracer wire to find the cable later.
+6. Ploughing works well on long rural routes and in soft soil. It does not work in rocky or very wet ground, in streets full of other pipes, or on roads and footpaths.
+7. It is the fastest way on long, soft routes. Locate every pipe before you start. After a wrong cut, there is no undo.
+{% endcapture %}
+{% include explainer.html name="cable-ploughing-for-rural-routes" title="Cable ploughing" caption="How a tractor puts cable in the ground without an open trench. 38 seconds, no sound." text=steps %}
+
 ## How ploughing works
 
 A vibratory plough has a narrow blade. The blade vibrates fast while the tractor pulls it forward. The vibration loosens the soil just enough for the blade to move through.

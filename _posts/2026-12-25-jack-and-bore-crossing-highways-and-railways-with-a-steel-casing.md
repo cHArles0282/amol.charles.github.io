@@ -20,6 +20,18 @@ queue_number: 25
 
 When fiber must cross a highway or a railway line, the owner often asks for a method called jack and bore (also called auger boring). A steel casing pipe is pushed under the road or track from a deep pit on one side. Nothing happens on the road or track above. In this post I will explain how jack and bore works and why highway and railway owners prefer it.
 
+{% capture steps %}
+1. The railway cannot stop, so we go below it.
+2. Dig one pit on each side.
+3. Push a steel pipe. A screw inside brings the soil out.
+4. Weld the next section and push again.
+5. Put the fiber ducts inside and seal both ends.
+6. The track does not sink, and more ducts can be added later.
+7. Compared with directional drilling, it stays straight and always has a steel pipe around the ducts. But it cannot be steered around a pipe, and it costs more.
+8. It is slow and costly, but it is the safest crossing. It is used under main railways and highways. Plan months for the approval.
+{% endcapture %}
+{% include explainer.html name="jack-and-bore-under-a-railway" title="Jack and bore" caption="How a steel pipe goes under a railway without stopping the trains. 42 seconds, no sound." text=steps %}
+
 ## How the method works
 
 Jack and bore cannot be steered like directional drilling. It depends on a straight, accurate setup and a strong steel casing to keep the line and level.

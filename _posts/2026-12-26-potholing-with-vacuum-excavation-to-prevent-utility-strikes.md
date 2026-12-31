@@ -20,6 +20,18 @@ queue_number: 26
 
 Potholing means digging a small hole to see an existing utility with your own eyes before drilling or ploughing near it. Today it is mostly done with vacuum excavation, which uses water or air to loosen the soil and a vacuum to suck it out. Potholing is the cheapest protection a construction team can have. In this post I will explain why paint marks are not enough and how to record a pothole properly.
 
+{% capture steps %}
+1. Paint on the ground shows where a gas pipe should be.
+2. But the pipe can be to the side, and the depth is not known.
+3. So make a small hole and look with your own eyes.
+4. Water or air loosens the soil, and a vacuum sucks it out.
+5. No sharp tool is used, so the pipe is not cut.
+6. Measure the depth and take a photo with the tape.
+7. Write it down, because the record is the real result: type and material, size, depth to the top, distance from the kerb, and a photo with the tape.
+8. Paint says maybe, a pothole says yes. Do it before drilling or ploughing, and put the record in the bore plan.
+{% endcapture %}
+{% include explainer.html name="potholing-with-vacuum-excavation" title="Potholing with vacuum excavation" caption="Why you must see a pipe with your own eyes before you drill. 45 seconds, no sound." text=steps %}
+
 ## Why paint marks are not enough
 
 Utility locating services mark the ground with paint and flags. In the US, the colour code comes from the APWA (American Public Works Association):
