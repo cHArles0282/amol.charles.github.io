@@ -21,6 +21,18 @@ When you open a splice closure, the first thing you see is colour. Twelve tubes 
 
 In my experience, this is the most useful thing a new designer can memorise. Splice diagrams, test reports and as-built records all expect you to know it. In this post I will explain the colour code and how to find any fiber by its number.
 
+{% capture steps %}
+1. Each fiber has a colour, in a fixed order called TIA-598: blue, orange, green, brown, slate, white, red, black, yellow, violet, rose, aqua.
+2. The tubes in the cable have the same 12 colours. 12 tubes with 12 fibers each make 144 fibers.
+3. Example: find fiber number 87.
+4. Take away 1, then divide by 12. 87 − 1 = 86, and 86 ÷ 12 = 7, remainder 2.
+5. The tube is 7 + 1 = 8. Tube 8 is black.
+6. The fiber is 2 + 1 = 3. Fiber 3 is green.
+7. But not every country uses this order. It is the North American standard, and also common in Australia and much of Asia. Some Indian and European cables differ.
+8. Learn the 12 colours in order. Tube colour first, then fiber colour. If you are not sure, check the cable data sheet.
+{% endcapture %}
+{% include explainer.html name="fiber-colour-code" title="The 12 colours of fiber" caption="The colour order, and how to find fiber number 87 in a cable. 40 seconds, with calm music." text=steps %}
+
 ## The twelve colours
 
 This order comes from TIA-598, the North American standard for fiber colour coding. The same order is used for fibers and for tubes.

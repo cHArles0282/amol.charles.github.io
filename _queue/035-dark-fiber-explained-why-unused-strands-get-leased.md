@@ -21,6 +21,18 @@ Dark fiber means fiber that is installed but not being used. No equipment is con
 
 In my experience, new designers are surprised by how much of a network is dark on the first day, and how often that spare fiber is leased out as a product. In this post I will explain what dark fiber is and how it is sold.
 
+{% capture steps %}
+1. A cable has many fibers, but only some of them are in use.
+2. Lit fiber: equipment at both ends sends light.
+3. Dark fiber: the same glass, but no equipment is connected.
+4. Why so many spare fibers? Digging costs much more than glass.
+5. So the owner can lease the spare fibers to other networks: mobile operators, data centre companies, universities or big companies, and small internet providers.
+6. The customer connects its own equipment and has full control. It can go from 10 to 400 Gb/s with new equipment on the same glass.
+7. Two ways to lease. A short lease is for months to a few years. An IRU (indefeasible right of use) is often for 10 to 20 years, and it cannot be taken back if the buyer pays.
+8. Spare fiber can pay for the route. Plan splice points and slack for it. Keep good records, so you can hand it over.
+{% endcapture %}
+{% include explainer.html name="dark-fiber" title="What is dark fiber?" caption="Why cables have unused fibers, and how the owner can lease them. 46 seconds, with calm music." text=steps %}
+
 ## What dark fiber is
 
 - Fiber is **lit** when equipment at both ends is sending light through it.

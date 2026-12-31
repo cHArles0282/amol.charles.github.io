@@ -20,6 +20,18 @@ In this post I will explain splice closures and splice trays. Every outdoor fusi
 
 The splice itself is very small. The closure around it is what protects it for 20 or 25 years. In my experience, a good splice can be spoiled in one rainy season if the closure is not closed properly.
 
+{% capture steps %}
+1. A closure is a strong box that protects the splices. It keeps water and dust out, holds the cable tightly, connects metal parts to earth and keeps the fibers in order.
+2. Dome closure: all cables enter from one base. It is easy to add one more branch.
+3. Inline closure: cables enter from both ends. It is good for a straight joint between poles.
+4. Splice tray: one tube goes on one tray.
+5. Leave a small loop, so you can splice again later.
+6. Express tube: there is no branch here, so we do not cut it. This saves 12 splices.
+7. Water enters at the cable ports when the seal is bad. There are three types of seal: heat-shrink sleeve, rubber parts and gel.
+8. Use a dome closure for pits and branches, and an inline closure for straight joints. Put one tube on one tray, in colour order. Check the seal before you close the pit.
+{% endcapture %}
+{% include explainer.html name="splice-closures-and-trays" title="Splice closures and trays" caption="Dome and inline closures, the tray inside, and the seal that keeps water out. 43 seconds, with calm music." text=steps %}
+
 ## What a closure must do
 
 A splice closure has four main jobs:

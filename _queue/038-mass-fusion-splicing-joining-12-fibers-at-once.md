@@ -20,6 +20,20 @@ Think of a cable with 864 fibers coming into a central office, and a team with o
 
 On high-count routes I have worked on, the splicing method is decided at the design stage, because the cable, closures and test plan all depend on it. In this post I will explain how mass fusion splicing works and its pros and cons.
 
+{% capture steps %}
+1. A ribbon is 12 fibers, side by side in one flat strip.
+2. Example: a cable with 864 fibers needs 864 splices one by one, but only 72 with ribbon.
+3. Strip: a heated tool slides the coating off.
+4. Clean with alcohol, and keep the fibers in a row.
+5. Cleave: cut all 12 fibers in one action.
+6. Fuse: one wide arc joins all 12 pairs together. They are aligned by the outer glass, not one by one.
+7. Protect: one wide sleeve covers the joint.
+8. But one bad fiber spoils the set. You must do all 12 again.
+9. It is best for high fiber counts with few branches: central office entry, city backbone rings, big feeder routes and data centre links. It is not for small areas with many branches.
+10. 12 fibers in one splice saves a lot of time. Do not twist the ribbon, because the coating can crack. Plan cable, closure and tester together.
+{% endcapture %}
+{% include explainer.html name="mass-fusion-splicing" title="Mass fusion splicing" caption="How 12 fibers of a ribbon are joined in one go. 53 seconds, with calm music." text=steps %}
+
 ## What a ribbon is
 
 A ribbon is a group of 12 fibers joined side by side into a flat strip with a thin coating.
