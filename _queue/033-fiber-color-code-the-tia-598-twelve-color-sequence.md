@@ -10,9 +10,10 @@ tags:
   - "fiber optic color sequence"
   - "fiber identification"
 header:
-  image: /assets/images/posts/033-fiber-color-code-the-tia-598-twelve-colo-card.png
-  teaser: /assets/images/posts/033-fiber-color-code-the-tia-598-twelve-colo-card.png
-  og_image: /assets/images/posts/033-fiber-color-code-the-tia-598-twelve-colo-card.png
+  overlay_image: /assets/images/posts/033-fiber-color-code-the-tia-598-twelve-colo-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/033-fiber-color-code-the-tia-598-twelve-colo-photo.jpg
+  og_image: /assets/images/posts/033-fiber-color-code-the-tia-598-twelve-colo-photo.jpg
 queue_number: 33
 ---
 

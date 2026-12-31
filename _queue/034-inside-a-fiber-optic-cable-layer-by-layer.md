@@ -10,9 +10,10 @@ tags:
   - "water blocking fiber cable"
   - "fiber count"
 header:
-  image: /assets/images/posts/034-inside-a-fiber-optic-cable-layer-by-laye-card.png
-  teaser: /assets/images/posts/034-inside-a-fiber-optic-cable-layer-by-laye-card.png
-  og_image: /assets/images/posts/034-inside-a-fiber-optic-cable-layer-by-laye-card.png
+  overlay_image: /assets/images/posts/034-inside-a-fiber-optic-cable-layer-by-laye-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/034-inside-a-fiber-optic-cable-layer-by-laye-photo.jpg
+  og_image: /assets/images/posts/034-inside-a-fiber-optic-cable-layer-by-laye-photo.jpg
 queue_number: 34
 ---
 
