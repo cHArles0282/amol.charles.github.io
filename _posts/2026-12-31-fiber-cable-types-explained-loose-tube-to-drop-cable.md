@@ -1,4 +1,5 @@
 ---
+date: 2026-12-31 16:06:34 +0530
 title: "Fiber Cable Types Explained, Loose Tube to Drop Cable"
 excerpt: "A field guide to loose tube, ribbon, tight-buffered, armored and drop fiber cables, where each is used and why the construction matters."
 categories:
