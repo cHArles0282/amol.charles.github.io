@@ -231,6 +231,20 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 F.append(Finding(p.row, p.item, p.pole, "DATA",
                                  f"Pole # {p.pole} is used on more than one Vital row; by lat/long this row is O-Calc {pid} - correct the Vital pole #", "ocalc"))
         pid = pid or byitem.get(_k(p.item))
+        if pid is None and tag.endswith("-OLD"):          # Vital 'X-OLD' vs O-Calc 'X' (or the reverse below)
+            pid = bytag.get(tag[:-4])
+        if pid is None and tag:
+            pid = bytag.get(tag + "-OLD")
+        if pid is None:                                    # last resort: an O-Calc pole at this row's lat/long (<15 m)
+            vl = _ll(p.v.get("latlon"))
+            near = []
+            for opid, op in opoles.items():
+                ol = (_f(op.get("latitude")), _f(op.get("longitude")))
+                if vl and None not in ol:
+                    dm = ((vl[0] - ol[0]) * 111000) ** 2 + ((vl[1] - ol[1]) * 111000 * 0.73) ** 2
+                    if dm < 15 ** 2 and opid not in matched:
+                        near.append((dm, opid))
+            pid = min(near)[1] if near else None
         if pid:
             matched.add(pid)
 
