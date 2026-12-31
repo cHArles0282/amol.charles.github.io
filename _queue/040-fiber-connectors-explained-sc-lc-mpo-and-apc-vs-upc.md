@@ -20,6 +20,19 @@ In this post I will explain the common fiber connectors (SC, LC and MPO) and the
 
 In my experience, more problems come from connectors than from bad splices. Connectors look similar to each other, and dirt or the wrong polish type cannot be seen with the eye. You find out only when you test.
 
+{% capture steps %}
+1. A connector holds the fiber in a small ceramic tube, called a ferrule.
+2. Two ferrules are pressed face to face, and light can pass.
+3. Three common types. SC has a 2.5 mm ferrule and is used in homes and outdoor panels. LC has a 1.25 mm ferrule and is used in equipment racks. MPO has 12 or 24 fibers and is used in data centres.
+4. Blue UPC: flat end. Reflected light goes straight back.
+5. Green APC: 8 degree angle. The light does not go back.
+6. Return loss: a higher number means less light comes back. UPC has 50 dB or more, and APC has 60 dB or more.
+7. Never connect APC to UPC. A gap stays between them.
+8. Dirt is a very common problem. Follow three steps: inspect, clean, inspect again.
+9. FTTH uses green APC connectors. Never connect green to blue. Inspect, clean and inspect again every time.
+{% endcapture %}
+{% include explainer.html name="fiber-connectors-explained" title="Fiber connectors: SC, LC, MPO, UPC and APC" caption="How connectors work, and why blue and green must never meet. 46 seconds, with calm music." text=steps %}
+
 ## How a connector works
 
 A connector holds the fiber end inside a small ceramic tube called a **ferrule**. Inside an adapter, two ferrules are pressed face to face, so the two fiber cores line up and light can pass.

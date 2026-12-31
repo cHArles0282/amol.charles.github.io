@@ -21,6 +21,18 @@ In a data centre, you will see patch cords of different colours: yellow, orange 
 
 On projects I have worked on, confusion between the two usually happens at the building entry. An outdoor single-mode cable meets an indoor multimode system, and then someone finds out the transceivers do not match.
 
+{% capture steps %}
+1. Both fibers have the same outside size: 125 microns.
+2. The difference is the core. Light travels inside it.
+3. Single-mode: light has only one path, straight in the middle.
+4. Multimode: light takes many paths at the same time.
+5. They arrive at different times, so the signal spreads.
+6. So single-mode goes far, for tens of kilometres, at 1310 and 1550 nm. It has a yellow jacket and is used outdoors and for FTTH. Multimode is for short links up to about 400 m, at 850 nm. It has an aqua or orange jacket and is used in data centres.
+7. Never join the two types. Most of the light is lost.
+8. Going outside? Use single-mode. For a short link in one room, multimode is possible. Check the equipment and label both ends.
+{% endcapture %}
+{% include explainer.html name="single-mode-vs-multimode-fiber" title="Single-mode and multimode fiber" caption="Two cores, two ways for the light to travel, and where each fiber is used. 41 seconds, with calm music." text=steps %}
+
 ## The core is the difference
 
 Every optical fiber has a glass core with glass cladding around it. Almost all telecom fiber has a cladding of 125 microns. What changes is the core.

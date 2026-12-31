@@ -21,6 +21,20 @@ On any street where a fiber network is being built, you will see a van parked ne
 
 In my experience, splicing gets less attention in design reviews than the route or cable choice. But where you place the splice points decides a lot of the network cost and most of the repair work. In this post I will explain what a splice is and where splicing happens in a network.
 
+{% capture steps %}
+1. A splice joins two fibers permanently.
+2. Why do we need it? Because the drum ends, the route branches, or a cable breaks.
+3. Follow one fiber from the exchange to a house.
+4. Exchange: outdoor cable joins the indoor fibers.
+5. Feeder route: joined drum to drum, every few kilometres.
+6. Cabinet: feeder fibers join the splitter.
+7. Distribution: small closures near the houses.
+8. House: the drop cable joins a small wall box.
+9. Every splice takes time and adds a small loss. Fewer splice points mean less loss but longer pulls. More splice points mean easier access and branches.
+10. Splice points decide the cost and the repair work. Show every fiber on the splice diagram. Spend one day with a splicing team.
+{% endcapture %}
+{% include explainer.html name="what-is-fiber-splicing" title="What is fiber splicing?" caption="What a splice is, why we need it, and the five places where it happens. 46 seconds, with calm music." text=steps %}
+
 ## What a splice is
 
 A splice is a permanent joint between two optical fibers. The two glass ends are prepared, aligned so their cores match, and joined so light passes from one to the other with very little loss.

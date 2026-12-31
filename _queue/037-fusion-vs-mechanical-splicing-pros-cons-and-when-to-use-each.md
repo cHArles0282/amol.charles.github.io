@@ -19,6 +19,20 @@ queue_number: 37
 
 There are two ways to join fibers: fusion splicing and mechanical splicing. Think of a cable cut at 2 AM after a storm. One technician sets up a fusion splicer and looks for a dry place to work. The other takes out a small plastic sleeve that needs no power. Both will make a splice. In my experience, the choice is less about which is better and more about what the situation allows. In this post I will compare both.
 
+{% capture steps %}
+1. Fusion splice: first strip the coating and clean the glass.
+2. Cleave: cut each end flat.
+3. The machine lines up the two cores.
+4. An electric arc melts the glass, and it becomes one fiber.
+5. A sleeve with a stiff rod protects the joint.
+6. Mechanical splice: no melting. The ends are only held together.
+7. A drop of gel fills the small gap, and a clamp locks it.
+8. Fusion is better, but it needs a machine and power. The loss is under 0.1 dB, and it is permanent. A mechanical splice has a loss of a few tenths of a dB, and it is often temporary.
+9. Mechanical splices are useful in three cases: an emergency repair, a small indoor job, and a field connector at the customer end.
+10. Fusion is the standard, mechanical is the exception. After an emergency, replace it with a fusion splice. Write in the records which type is where.
+{% endcapture %}
+{% include explainer.html name="fusion-vs-mechanical-splicing" title="Fusion and mechanical splice" caption="How both splices are made, and when to use each one. 51 seconds, with calm music." text=steps %}
+
 ## How a fusion splice works
 
 A fusion splice melts two fiber ends together.

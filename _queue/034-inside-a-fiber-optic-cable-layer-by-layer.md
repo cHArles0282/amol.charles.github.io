@@ -19,6 +19,20 @@ queue_number: 34
 
 When you strip a fiber cable for the first time, you find many layers: the black jacket, yarn, tape, a hard rod in the middle and a bundle of coloured tubes. Each layer has a purpose. On projects I have worked on, most cable damage happens because someone did not respect one of these layers, usually the strength member or the bend radius. In this post I will explain each layer, from outside to inside.
 
+{% capture steps %}
+1. A fiber cable is mostly protection. Let us open it.
+2. Outer jacket: stops sunlight and moisture.
+3. Ripcord: pull this thread, and the jacket opens.
+4. Steel armour, in some cables: stops rats and crushing.
+5. Water-blocking tape: it swells and stops the water.
+6. Strength yarn: takes the pulling force, not the glass.
+7. Buffer tubes: up to 12 fibers in each tube.
+8. Central rod: stops the cable from bending too much.
+9. One fiber: the glass is 125 microns, about as thin as a thick human hair. The core is 9 microns, and the coloured coating makes it 250 microns.
+10. Pull on the strength member, not on the tubes. Do not bend the cable more than the limit. Seal cut ends, and earth the armour.
+{% endcapture %}
+{% include explainer.html name="inside-a-fiber-optic-cable" title="Inside a fiber optic cable" caption="Every layer of the cable, from the jacket to the glass, and what it does. 49 seconds, with calm music." text=steps %}
+
 ## From outside to inside
 
 This is the order in a normal loose tube outdoor cable:
