@@ -10,9 +10,10 @@ tags:
   - "fiber backhaul"
   - "lit fiber vs dark fiber"
 header:
-  image: /assets/images/posts/035-dark-fiber-explained-why-unused-strands--card.png
-  teaser: /assets/images/posts/035-dark-fiber-explained-why-unused-strands--card.png
-  og_image: /assets/images/posts/035-dark-fiber-explained-why-unused-strands--card.png
+  overlay_image: /assets/images/posts/035-dark-fiber-explained-why-unused-strands--photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/035-dark-fiber-explained-why-unused-strands--photo.jpg
+  og_image: /assets/images/posts/035-dark-fiber-explained-why-unused-strands--photo.jpg
 queue_number: 35
 ---
 

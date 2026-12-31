@@ -10,9 +10,10 @@ tags:
   - "splice closure"
   - "FTTH network splicing"
 header:
-  image: /assets/images/posts/036-what-fiber-splicing-is-and-where-it-happ-card.png
-  teaser: /assets/images/posts/036-what-fiber-splicing-is-and-where-it-happ-card.png
-  og_image: /assets/images/posts/036-what-fiber-splicing-is-and-where-it-happ-card.png
+  overlay_image: /assets/images/posts/036-what-fiber-splicing-is-and-where-it-happ-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/036-what-fiber-splicing-is-and-where-it-happ-photo.jpg
+  og_image: /assets/images/posts/036-what-fiber-splicing-is-and-where-it-happ-photo.jpg
 queue_number: 36
 ---
 

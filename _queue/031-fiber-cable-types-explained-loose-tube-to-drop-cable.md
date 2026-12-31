@@ -10,9 +10,10 @@ tags:
   - "armored fiber cable"
   - "fiber drop cable"
 header:
-  image: /assets/images/posts/031-fiber-cable-types-explained-loose-tube-t-card.png
-  teaser: /assets/images/posts/031-fiber-cable-types-explained-loose-tube-t-card.png
-  og_image: /assets/images/posts/031-fiber-cable-types-explained-loose-tube-t-card.png
+  overlay_image: /assets/images/posts/031-fiber-cable-types-explained-loose-tube-t-photo.jpg
+  overlay_filter: 0.55
+  teaser: /assets/images/posts/031-fiber-cable-types-explained-loose-tube-t-photo.jpg
+  og_image: /assets/images/posts/031-fiber-cable-types-explained-loose-tube-t-photo.jpg
 queue_number: 31
 ---
 
