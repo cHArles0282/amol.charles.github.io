@@ -28,6 +28,18 @@ Clearances are the minimum distances needed on and around a pole:
 
 If clearances are wrong, either the permit is rejected or there is a safety hazard. In this post I will explain the main clearances.
 
+{% capture steps %}
+1. A shared pole has three zones. Power space is at the top, the safety zone in the middle is kept empty, and telecom space is below it.
+2. From power to telecom: 40 inches (1 m) at the pole.
+3. In the middle of the span: 30 inches.
+4. Between two telecom cables: 12 inches at the pole.
+5. Above a road: at least 15.5 feet (4.7 m).
+6. Above a footpath only: at least 9.5 feet (2.9 m).
+7. Measure at the lowest point: hot day or heavy ice.
+8. These are minimums from the US code, the NESC. The pole owner or the road authority may ask for more. Get the heights correct first, then design.
+{% endcapture %}
+{% include explainer.html name="clearances-on-a-utility-pole" title="Clearances on a utility pole" caption="The three zones on a pole, and the minimum heights in the US. 42 seconds, no sound." text=steps %}
+
 ## Three zones on a pole
 
 Look at a shared pole from top to bottom. There are three zones:

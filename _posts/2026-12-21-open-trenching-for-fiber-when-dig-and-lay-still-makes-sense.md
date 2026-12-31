@@ -20,6 +20,18 @@ queue_number: 21
 
 Open trenching is the method most people think of when they hear "laying cable underground". You dig a long narrow trench, put the duct in, and fill it back. Newer methods like directional drilling and micro-trenching were made to replace it. So does open trenching still have a place? In my experience, yes. In this post I will explain how it is done and when it is still the right choice.
 
+{% capture steps %}
+1. Find and mark the pipes that are already there.
+2. Cut the surface with a saw, so the edges are clean.
+3. Dig to the design depth.
+4. A bed of sand if it is rocky, then the duct.
+5. Fill in layers, press each layer, add warning tape.
+6. Repair the surface and record the route and depth.
+7. It is the right choice for many ducts together, a new area and soft soil. It is not the right choice for a busy road, a hard surface or the roots of big trees.
+8. You can see and check everything. Choose by the surface, not by the distance. For a busy or hard surface, think about drilling.
+{% endcapture %}
+{% include explainer.html name="open-trenching-for-fiber" title="Open trenching" caption="The six steps of an open trench, from marking to repair. 44 seconds, no sound." text=steps %}
+
 ## What open trenching involves
 
 Open trenching means digging a continuous trench to the required depth, placing the duct or cable at the bottom, and filling it back. The digging can be done with a JCB (backhoe), a chain trencher, or by hand near other utilities.

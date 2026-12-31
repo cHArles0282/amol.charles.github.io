@@ -20,6 +20,16 @@ queue_number: 19
 
 On an aerial fiber route, you will sometimes see a long oval of cable wound on two curved brackets, normally near a splice closure. This is done on purpose. The oval is a slack loop, and the brackets are called snowshoes because of their shape. In this post I will explain why we leave slack loops and how they are stored.
 
+{% capture steps %}
+1. You may see a long loop of cable near a pole.
+2. It is extra cable, called slack. Two brackets hold it.
+3. With slack, the closure can come down to the ground.
+4. If a cable is cut, slack nearby makes the repair quick. It takes a few hours. With no slack, a full span of cable may need to be replaced.
+5. The bracket is curved, so the cable never bends too sharply. The smallest radius is 20 × the cable diameter while working, and 10 × at rest.
+6. Slack today saves a full span tomorrow. Leave enough cable to bring the closure down, and write the loop length on the drawing.
+{% endcapture %}
+{% include explainer.html name="slack-loops-on-poles" title="Slack loops on poles" caption="Why there is extra cable near a pole, and how it helps. 34 seconds, no sound." text=steps %}
+
 ## Why extra cable is important
 
 Fiber is spliced inside a closure. It is much easier to work on the closure on the ground or in a bucket truck than at the top of a pole with the cable pulled tight. Slack lets the technician bring the closure down, open it on a work table, add or repair splices, and put it back.

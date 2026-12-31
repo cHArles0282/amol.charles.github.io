@@ -22,6 +22,17 @@ In normal make-ready, every existing attacher moves its own cable, one after ano
 
 One-touch make-ready (OTMR) was made to stop this. One team touches the pole one time and does all the simple moving work together. In this post I will explain how OTMR works.
 
+{% capture steps %}
+1. Normal way: each company moves its own cable, on its own day.
+2. The new company waits for the slowest one.
+3. One-touch: one approved team moves all cables in one visit.
+4. The other companies must be told before and after.
+5. OTMR is only for simple work in the telecom space. It is not for work near power wires, for replacing a pole, or for a cable that needs splicing.
+6. It is a US rule. Some states and pole owners differ.
+7. One team and one visit can save months. The new company is responsible for damage. Complex work still follows the normal way.
+{% endcapture %}
+{% include explainer.html name="one-touch-make-ready" title="One-touch make-ready (OTMR)" caption="Three visits to one pole become one visit. 40 seconds, no sound." text=steps %}
+
 ## The problem it solves
 
 Make-ready is the work of moving existing cables so the new cable fits. Under the old rules, every attacher moves its own cable, in order, on its own schedule.

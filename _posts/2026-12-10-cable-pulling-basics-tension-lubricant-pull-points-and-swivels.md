@@ -22,6 +22,18 @@ Cable pulling is the time when a cable is most likely to get damaged. Often the 
 
 A normal pull looks like this: the cable drum is at one handhole and the winch is at another handhole a few hundred metres away. A rope runs through the duct between them. The team talks on radio, checking the tension reading, and one person puts lubricant gel on the cable as it goes into the duct.
 
+{% capture steps %}
+1. The cable drum is at one end. The winch is at the other end.
+2. A pull tape goes through the duct and pulls the cable.
+3. Tension grows along the way, and every bend multiplies it.
+4. So keep the bends near the drum, where tension is still low.
+5. Add lubricant at the feeding end, during the whole pull.
+6. A swivel stops the twist of the tape from entering the cable.
+7. A breakaway swivel breaks first, so the cable is saved.
+8. Pull slowly, with lubricant, and measure the tension. Bend radius while pulling: 20 × cable diameter. After installation: 10 × cable diameter.
+{% endcapture %}
+{% include explainer.html name="cable-pulling-basics" title="Cable pulling basics" caption="How to pull a cable through a duct without damage. 44 seconds, no sound." text=steps %}
+
 ## Pulling tension
 
 Every fiber cable has a maximum pulling tension in its data sheet. For outdoor loose-tube cable, the common figure is 600 lbf (about 2,700 N).
