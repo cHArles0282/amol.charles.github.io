@@ -30,7 +30,7 @@ When fiber must cross a highway or a railway line, the owner often asks for a me
 7. Compared with directional drilling, it stays straight and always has a steel pipe around the ducts. But it cannot be steered around a pipe, and it costs more.
 8. It is slow and costly, but it is the safest crossing. It is used under main railways and highways. Plan months for the approval.
 {% endcapture %}
-{% include explainer.html name="jack-and-bore-under-a-railway" title="Jack and bore" caption="How a steel pipe goes under a railway without stopping the trains. 42 seconds, no sound." text=steps %}
+{% include explainer.html name="jack-and-bore-under-a-railway" title="Jack and bore" caption="How a steel pipe goes under a railway without stopping the trains. 42 seconds, with calm music." text=steps %}
 
 ## How the method works
 

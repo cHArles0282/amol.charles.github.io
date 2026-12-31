@@ -34,7 +34,7 @@ In my experience, the duct you choose will stay in the ground much longer than t
 8. Each one takes its own cable, so you can add a cable later.
 9. For a straight open trench, use PVC. For drilling, ploughing and long routes, use HDPE. For one cable in a big pipe, add innerduct.
 {% endcapture %}
-{% include explainer.html name="pvc-hdpe-and-innerduct" title="PVC, HDPE and innerduct" caption="Three kinds of duct, and where each one is used. 48 seconds, no sound." text=steps %}
+{% include explainer.html name="pvc-hdpe-and-innerduct" title="PVC, HDPE and innerduct" caption="Three kinds of duct, and where each one is used. 48 seconds, with calm music." text=steps %}
 
 ## Rigid PVC
 

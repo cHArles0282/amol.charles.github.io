@@ -28,7 +28,7 @@ For aerial fiber, there are two main designs. In the first, the cable hangs belo
 5. In the power space, ADSS needs a special track-resistant jacket.
 6. If the route will keep growing, use lashed cable. With no strand, a long span or work in the power space, use ADSS. In India, self-supporting cable is common.
 {% endcapture %}
-{% include explainer.html name="adss-or-lashed-cable" title="ADSS or lashed cable" caption="Two ways to hang fiber between poles, side by side. 33 seconds, no sound." text=steps %}
+{% include explainer.html name="adss-or-lashed-cable" title="ADSS or lashed cable" caption="Two ways to hang fiber between poles, side by side. 33 seconds, with calm music." text=steps %}
 
 ## What is different about ADSS
 

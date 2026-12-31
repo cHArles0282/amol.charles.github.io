@@ -30,7 +30,7 @@ Horizontal directional drilling (HDD) lets us lay duct under roads and driveways
 7. Three things go wrong. In a utility strike, a pipe was not marked or its depth was guessed. In a frac-out, drilling fluid comes up through the ground. In a cross bore, the drill goes through a sewer pipe.
 8. The bore plan matters more than the machine. Expose every pipe on the path first, because paint does not show the depth.
 {% endcapture %}
-{% include explainer.html name="horizontal-directional-drilling" title="Horizontal directional drilling (HDD)" caption="How a duct goes under a road while the traffic keeps moving. 42 seconds, no sound." text=steps %}
+{% include explainer.html name="horizontal-directional-drilling" title="Horizontal directional drilling (HDD)" caption="How a duct goes under a road while the traffic keeps moving. 42 seconds, with calm music." text=steps %}
 
 ## How a bore works
 

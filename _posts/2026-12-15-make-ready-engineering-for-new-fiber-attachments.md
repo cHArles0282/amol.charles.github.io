@@ -33,7 +33,7 @@ This moving work is called make-ready. Make-ready engineering is the design work
 8. Who pays? Almost always the new company.
 9. Make-ready means making space on the pole. The order is power first, then telecom, from top to bottom. Measure every height before you design.
 {% endcapture %}
-{% include explainer.html name="make-ready-engineering" title="Make-ready engineering" caption="How space is made on a full pole for one more cable. 44 seconds, no sound." text=steps %}
+{% include explainer.html name="make-ready-engineering" title="Make-ready engineering" caption="How space is made on a full pole for one more cable. 44 seconds, with calm music." text=steps %}
 
 ## Why make-ready is needed
 

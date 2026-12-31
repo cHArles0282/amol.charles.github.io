@@ -31,7 +31,7 @@ Pole loading analysis is the check that stops this. Before a new fiber cable is 
 6. Other ways to pass the check: a lighter cable, a pole in the middle for a shorter span, or a taller or stronger pole. Never ignore a rotten pole.
 7. The answer is only as good as the data. Measure every cable, height and diameter. Note the pole class and any rot.
 {% endcapture %}
-{% include explainer.html name="pole-loading-analysis" title="Pole loading analysis" caption="Can this pole carry one more cable? The numbers are an example. 38 seconds, no sound." text=steps %}
+{% include explainer.html name="pole-loading-analysis" title="Pole loading analysis" caption="Can this pole carry one more cable? The numbers are an example. 38 seconds, with calm music." text=steps %}
 
 ## What the analysis checks
 

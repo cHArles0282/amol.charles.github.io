@@ -31,7 +31,7 @@ Restoration is also where money is lost. A trench that was cheap to dig becomes 
 6. Then close the permit: walk the route with the inspector, fix every point on the list, and send photos, test records and the as-built.
 7. Press every layer, and the ground stays flat. Follow the permit for roads and footpaths. The job ends when the owner says so.
 {% endcapture %}
-{% include explainer.html name="site-restoration-after-fiber-work" title="Site restoration" caption="How to repair lawns, roads and footpaths so the ground stays flat. 39 seconds, no sound." text=steps %}
+{% include explainer.html name="site-restoration-after-fiber-work" title="Site restoration" caption="How to repair lawns, roads and footpaths so the ground stays flat. 39 seconds, with calm music." text=steps %}
 
 ## Soft surfaces: lawns and grass areas
 

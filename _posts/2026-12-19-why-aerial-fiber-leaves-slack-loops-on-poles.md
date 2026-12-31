@@ -28,7 +28,7 @@ On an aerial fiber route, you will sometimes see a long oval of cable wound on t
 5. The bracket is curved, so the cable never bends too sharply. The smallest radius is 20 × the cable diameter while working, and 10 × at rest.
 6. Slack today saves a full span tomorrow. Leave enough cable to bring the closure down, and write the loop length on the drawing.
 {% endcapture %}
-{% include explainer.html name="slack-loops-on-poles" title="Slack loops on poles" caption="Why there is extra cable near a pole, and how it helps. 34 seconds, no sound." text=steps %}
+{% include explainer.html name="slack-loops-on-poles" title="Slack loops on poles" caption="Why there is extra cable near a pole, and how it helps. 34 seconds, with calm music." text=steps %}
 
 ## Why extra cable is important
 

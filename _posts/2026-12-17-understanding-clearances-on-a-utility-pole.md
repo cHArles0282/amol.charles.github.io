@@ -38,7 +38,7 @@ If clearances are wrong, either the permit is rejected or there is a safety haza
 7. Measure at the lowest point: hot day or heavy ice.
 8. These are minimums from the US code, the NESC. The pole owner or the road authority may ask for more. Get the heights correct first, then design.
 {% endcapture %}
-{% include explainer.html name="clearances-on-a-utility-pole" title="Clearances on a utility pole" caption="The three zones on a pole, and the minimum heights in the US. 42 seconds, no sound." text=steps %}
+{% include explainer.html name="clearances-on-a-utility-pole" title="Clearances on a utility pole" caption="The three zones on a pole, and the minimum heights in the US. 42 seconds, with calm music." text=steps %}
 
 ## Three zones on a pole
 

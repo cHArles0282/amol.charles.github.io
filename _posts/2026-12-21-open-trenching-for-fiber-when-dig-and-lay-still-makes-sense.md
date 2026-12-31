@@ -30,7 +30,7 @@ Open trenching is the method most people think of when they hear "laying cable u
 7. It is the right choice for many ducts together, a new area and soft soil. It is not the right choice for a busy road, a hard surface or the roots of big trees.
 8. You can see and check everything. Choose by the surface, not by the distance. For a busy or hard surface, think about drilling.
 {% endcapture %}
-{% include explainer.html name="open-trenching-for-fiber" title="Open trenching" caption="The six steps of an open trench, from marking to repair. 44 seconds, no sound." text=steps %}
+{% include explainer.html name="open-trenching-for-fiber" title="Open trenching" caption="The six steps of an open trench, from marking to repair. 44 seconds, with calm music." text=steps %}
 
 ## What open trenching involves
 

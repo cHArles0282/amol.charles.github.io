@@ -29,7 +29,7 @@ Micro-trenching is a method where a very narrow slot is cut in the road and smal
 6. Compared with an open trench, it is faster and does very little damage to the road. But the cable is shallow, so the risk is high when the road is repaired.
 7. It is fast to build, but shallow. Get the road owner's approval first. Seal it well, and plan for easy repair.
 {% endcapture %}
-{% include explainer.html name="micro-trenching-for-fiber" title="Micro-trenching" caption="A narrow slot, small ducts and a fast build, with one big risk. 38 seconds, no sound." text=steps %}
+{% include explainer.html name="micro-trenching-for-fiber" title="Micro-trenching" caption="A narrow slot, small ducts and a fast build, with one big risk. 38 seconds, with calm music." text=steps %}
 
 ## What micro-trenching is
 

@@ -33,7 +33,7 @@ An all-dielectric fiber cable has no metal inside. This is good for lightning pr
 8. Before digging, ask first: call 811 in the US.
 9. Fiber has no metal, so it gives no signal. Tracer wire helps to find the route. Warning tape stops the digger.
 {% endcapture %}
-{% include explainer.html name="tracer-wire-and-warning-tape" title="Tracer wire and warning tape" caption="How buried fiber is found again, and what stops the digger. 48 seconds, no sound." text=steps %}
+{% include explainer.html name="tracer-wire-and-warning-tape" title="Tracer wire and warning tape" caption="How buried fiber is found again, and what stops the digger. 48 seconds, with calm music." text=steps %}
 
 ## Tracer wire
 

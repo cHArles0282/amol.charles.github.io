@@ -31,7 +31,7 @@ In my experience, choosing the wrong cable type causes more rework than choosing
 6. One route often uses several types.
 7. For outdoor routes, use loose tube. Against rats or rock, use armoured. For many fibers, use ribbon. Indoors, use tight-buffered. For the last part to the house, use drop cable.
 {% endcapture %}
-{% include explainer.html name="fiber-cable-types" title="Fiber cable types" caption="Loose tube, ribbon, tight-buffered, armoured and drop cable, seen from the cut end. 35 seconds, no sound." text=steps %}
+{% include explainer.html name="fiber-cable-types" title="Fiber cable types" caption="Loose tube, ribbon, tight-buffered, armoured and drop cable, seen from the cut end. 35 seconds, with calm music." text=steps %}
 
 ## Loose tube cable
 

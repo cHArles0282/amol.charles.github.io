@@ -29,7 +29,7 @@ Cable ploughing is a method where a tractor pulls a steel blade through the grou
 6. Ploughing works well on long rural routes and in soft soil. It does not work in rocky or very wet ground, in streets full of other pipes, or on roads and footpaths.
 7. It is the fastest way on long, soft routes. Locate every pipe before you start. After a wrong cut, there is no undo.
 {% endcapture %}
-{% include explainer.html name="cable-ploughing-for-rural-routes" title="Cable ploughing" caption="How a tractor puts cable in the ground without an open trench. 38 seconds, no sound." text=steps %}
+{% include explainer.html name="cable-ploughing-for-rural-routes" title="Cable ploughing" caption="How a tractor puts cable in the ground without an open trench. 38 seconds, with calm music." text=steps %}
 
 ## How ploughing works
 

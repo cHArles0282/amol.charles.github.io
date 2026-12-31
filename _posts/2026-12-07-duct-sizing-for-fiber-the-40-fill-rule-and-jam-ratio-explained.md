@@ -31,7 +31,7 @@ Before laying a duct, we must decide its size. If the duct is too small for the 
 8. Here the duct is only 33% full, but it can still jam.
 9. Keep 3 or more cables under 40% fill. With 3 cables of the same size, stay out of the jam ratio from 2.8 to 3.2. Count the future cables too.
 {% endcapture %}
-{% include explainer.html name="duct-sizing-40-percent-fill-and-jam-ratio" title="Duct sizing: 40% fill and jam ratio" caption="Why a duct must not be full, and how three cables can jam. 49 seconds, no sound." text=steps %}
+{% include explainer.html name="duct-sizing-40-percent-fill-and-jam-ratio" title="Duct sizing: 40% fill and jam ratio" caption="Why a duct must not be full, and how three cables can jam. 49 seconds, with calm music." text=steps %}
 
 ## The 40% fill rule
 

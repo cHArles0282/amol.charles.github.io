@@ -28,7 +28,7 @@ There are two ways to put fiber cable inside a duct: pulling and blowing. Both d
 5. Both ways, these mistakes damage the cable: bending it too tightly at the entry, going over the tension or speed limit, and using a duct full of water or mud.
 6. Design the route for blowing. Pull when there is no other choice. In both cases the duct must be clean and dry.
 {% endcapture %}
-{% include explainer.html name="pulling-vs-blowing-fiber" title="Pulling vs blowing fiber" caption="Two ways to put a cable into a duct, side by side. 33 seconds, no sound." text=steps %}
+{% include explainer.html name="pulling-vs-blowing-fiber" title="Pulling vs blowing fiber" caption="Two ways to put a cable into a duct, side by side. 33 seconds, with calm music." text=steps %}
 
 ## Pulling
 

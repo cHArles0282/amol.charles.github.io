@@ -28,7 +28,7 @@ Depth of cover means the distance from the top of the ground to the top of the d
 5. Put warning tape about 1 foot (300 mm) above the duct.
 6. Deeper cable is safer cable. Follow the permit and the local rule. If you cannot go deep, protect the cable and record it.
 {% endcapture %}
-{% include explainer.html name="depth-of-cover-for-buried-fiber" title="Depth of cover" caption="Why depth protects the cable, and what to do when you cannot go deep. 35 seconds, no sound." text=steps %}
+{% include explainer.html name="depth-of-cover-for-buried-fiber" title="Depth of cover" caption="Why depth protects the cable, and what to do when you cannot go deep. 35 seconds, with calm music." text=steps %}
 
 ## Why depth is important
 

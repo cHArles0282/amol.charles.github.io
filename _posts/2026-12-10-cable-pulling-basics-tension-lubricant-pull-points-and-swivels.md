@@ -32,7 +32,7 @@ A normal pull looks like this: the cable drum is at one handhole and the winch i
 7. A breakaway swivel breaks first, so the cable is saved.
 8. Pull slowly, with lubricant, and measure the tension. Bend radius while pulling: 20 × cable diameter. After installation: 10 × cable diameter.
 {% endcapture %}
-{% include explainer.html name="cable-pulling-basics" title="Cable pulling basics" caption="How to pull a cable through a duct without damage. 44 seconds, no sound." text=steps %}
+{% include explainer.html name="cable-pulling-basics" title="Cable pulling basics" caption="How to pull a cable through a duct without damage. 44 seconds, with calm music." text=steps %}
 
 ## Pulling tension
 

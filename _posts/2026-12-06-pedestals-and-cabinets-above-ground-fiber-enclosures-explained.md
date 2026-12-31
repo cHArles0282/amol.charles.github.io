@@ -33,7 +33,7 @@ Underground boxes are safe from vehicles and they are hidden. But to work on the
 8. It also needs earthing, a lock and air flow.
 9. A pedestal is small, for splices and house ports. A cabinet is bigger, for splitters and patching. Place both where a technician can stand safely.
 {% endcapture %}
-{% include explainer.html name="pedestals-and-cabinets" title="Pedestals and cabinets" caption="What is inside the fiber boxes on the street, and where to put them. 47 seconds, no sound." text=steps %}
+{% include explainer.html name="pedestals-and-cabinets" title="Pedestals and cabinets" caption="What is inside the fiber boxes on the street, and where to put them. 47 seconds, with calm music." text=steps %}
 
 ## Pedestals
 
