@@ -22,6 +22,16 @@ On a pole at a busy junction, you can often count five or six different cables. 
 
 This is called joint use. It allows many users to share one pole, instead of everyone putting up their own poles. For a fiber designer, joint-use rules decide how long the project will take and how much it will cost. In this post I will explain how it works.
 
+{% capture steps %}
+1. Sharing one pole is cheaper than everybody building poles.
+2. One company owns the pole. The others are attachers.
+3. They sign an agreement and pay yearly rent for each pole.
+4. To add a new cable, follow these 6 steps.
+5. Avoid these costly mistakes.
+6. The pole owner's agreement decides both the schedule and the cost. Read it as carefully as the cable data.
+{% endcapture %}
+{% include explainer.html name="pole-attachments-and-joint-use" title="Pole attachments and joint use" caption="How many companies share one pole, and the steps to get on it. 33 seconds, no sound." text=steps %}
+
 ## How joint use works
 
 A pole has an owner. This is normally the electricity company or the old telephone company. Everyone else is an **attacher**.

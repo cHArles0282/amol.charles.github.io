@@ -20,6 +20,16 @@ queue_number: 8
 
 Depth of cover means the distance from the top of the ground to the top of the duct or cable. More depth means more digging, more soil to remove and more time. So on every project, people discuss how deep we really need to go. In this post I will explain why depth is important and what the common depths are.
 
+{% capture steps %}
+1. Depth of cover: from the ground level to the top of the duct.
+2. These are common US minimums. The local rule is always final.
+3. A shallow cable gets hit when somebody digs.
+4. Measure to the top of the duct, not to the trench bottom.
+5. Put warning tape about 1 foot (300 mm) above the duct.
+6. Deeper cable is safer cable. Follow the permit and the local rule. If you cannot go deep, protect the cable and record it.
+{% endcapture %}
+{% include explainer.html name="depth-of-cover-for-buried-fiber" title="Depth of cover" caption="Why depth protects the cable, and what to do when you cannot go deep. 35 seconds, no sound." text=steps %}
+
 ## Why depth is important
 
 Depth protects the cable in four ways:

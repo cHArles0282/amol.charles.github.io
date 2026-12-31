@@ -20,6 +20,16 @@ queue_number: 13
 
 For aerial fiber, there are two main designs. In the first, the cable hangs below a steel strand and is tied to it with lashing wire. In the second, the cable hangs on its own, held at each pole by a helical grip, with nothing above it. The second one is ADSS. Choosing between ADSS and lashed cable is one of the first decisions on an aerial project. In this post I will compare both.
 
+{% capture steps %}
+1. Two ways to hang fiber between poles.
+2. ADSS has no metal. Strong yarn inside carries the pull.
+3. Lashed: the steel strand carries the pull, not the cable.
+4. ADSS has no metal, can go in the power space and suits long spans. Lashed cable makes it easy to add a cable later, and the strand is often already there.
+5. In the power space, ADSS needs a special track-resistant jacket.
+6. If the route will keep growing, use lashed cable. With no strand, a long span or work in the power space, use ADSS. In India, self-supporting cable is common.
+{% endcapture %}
+{% include explainer.html name="adss-or-lashed-cable" title="ADSS or lashed cable" caption="Two ways to hang fiber between poles, side by side. 33 seconds, no sound." text=steps %}
+
 ## What is different about ADSS
 
 ADSS means **all-dielectric self-supporting**. The cable has no metal at all.

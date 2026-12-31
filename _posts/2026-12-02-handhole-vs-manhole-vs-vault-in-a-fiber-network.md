@@ -24,6 +24,17 @@ People often use the words handhole, manhole and vault as if they mean the same 
 
 A simple example: at a busy junction in the city, a team puts cones around a round cover, sets up a tripod and an air blower, and a technician wearing a harness goes down a ladder. On a small residential street, another technician sits on the grass, opens a rectangular lid and works with both hands inside the box. Same network, same fiber, but very different structures.
 
+{% capture steps %}
+1. Same network, same fiber, but three different structures.
+2. Handhole: a shallow box. Work from the top, nobody goes in.
+3. Manhole: an underground room. A person climbs down inside.
+4. Safety first: gas test, fresh air, a person on top, a rescue plan.
+5. Vault: a bigger room for equipment, often with steps.
+6. Cost goes up from left to right.
+7. Use the smallest one that is safe to work in. Where duct banks meet, use a manhole. For equipment, use a vault. Everywhere else, use a handhole.
+{% endcapture %}
+{% include explainer.html name="handhole-manhole-and-vault" title="Handhole, manhole and vault" caption="The same network and three structures, with the difference between them. 36 seconds, no sound." text=steps %}
+
 ## Handhole: work from the top
 
 A handhole is a shallow box, normally not more than about 36 inches (900 mm) deep. Nobody goes inside it. The technician opens the lid and works from the top.

@@ -22,6 +22,18 @@ In the US, most aerial telecom cables hang from a steel wire called the messenge
 
 On site, a lineman pulls a lashing machine along the strand with a rope. The machine wraps a thin stainless steel wire around the new cable and the strand. After the machine passes, the loose cable is tightly fixed to the steel strand above it.
 
+{% capture steps %}
+1. Fiber cable alone is not strong enough to hang between poles.
+2. So a steel wire carries the load: the messenger strand.
+3. The fiber cable is placed just below the strand.
+4. A lashing machine wraps a thin steel wire around both.
+5. Closer view: strand, cable and lashing wire.
+6. Later, one more cable is lashed to the same strand: overlashing.
+7. The strand is metal, so it must be bonded and earthed.
+8. The strand carries the load. The lashing wire ties the cable to it. Overlashing adds a cable without new strand.
+{% endcapture %}
+{% include explainer.html name="strand-and-lashing" title="Strand and lashing" caption="How a steel strand and a thin wire hold the fiber cable. 41 seconds, no sound." text=steps %}
+
 ## The messenger strand carries the load
 
 A fiber cable alone is not very strong in tension. So the messenger strand (or just "strand") carries the load.
