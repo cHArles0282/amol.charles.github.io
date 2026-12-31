@@ -1,0 +1,23 @@
+{%- comment -%}
+  Explainer video inside an article. The files are in /assets/video/: NAME.mp4 and NAME.webp (the still picture).
+  Nothing downloads until the visitor presses play. Use it in a post like this:
+
+    {% raw %}{% capture steps %}Text version of the video, in Markdown.{% endcapture %}
+    {% include explainer.html name="riser-conduit-on-a-utility-pole" title="Riser conduit on a utility pole"
+       caption="How buried cable goes up the pole. 30 seconds, no sound." text=steps %}{% endraw %}
+{%- endcomment -%}
+<figure class="video-resume explainer" id="video-{{ include.name }}">
+  <video controls muted playsinline preload="none" width="1920" height="1080"
+         poster="{{ '/assets/video/' | append: include.name | append: '.webp' | relative_url }}"
+         aria-label="Explainer video: {{ include.title | escape }}">
+    <source src="{{ '/assets/video/' | append: include.name | append: '.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/assets/video/' | append: include.name | append: '.mp4' | relative_url }}">Download the video</a>
+  </video>
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- if include.text %}
+  <details>
+    <summary>Read the video as text</summary>
+    {{ include.text | markdownify }}
+  </details>
+  {%- endif %}
+</figure>
