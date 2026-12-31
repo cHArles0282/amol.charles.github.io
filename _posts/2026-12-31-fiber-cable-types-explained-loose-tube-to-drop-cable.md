@@ -22,6 +22,17 @@ If you open a handhole on a new project, you will often see three or four differ
 
 In my experience, choosing the wrong cable type causes more rework than choosing the wrong fiber count. In this post I will explain the main cable types.
 
+{% capture steps %}
+1. Loose tube: fibers lie free inside small tubes.
+2. Ribbon: 12 fibers are joined flat, side by side.
+3. Tight-buffered: a thick coat on every fiber.
+4. Armoured: a steel layer under the outer jacket.
+5. Drop cable: the last part, up to the house.
+6. One route often uses several types.
+7. For outdoor routes, use loose tube. Against rats or rock, use armoured. For many fibers, use ribbon. Indoors, use tight-buffered. For the last part to the house, use drop cable.
+{% endcapture %}
+{% include explainer.html name="fiber-cable-types" title="Fiber cable types" caption="Loose tube, ribbon, tight-buffered, armoured and drop cable, seen from the cut end. 35 seconds, no sound." text=steps %}
+
 ## Loose tube cable
 
 Loose tube cable is the main cable for OSP (outside plant), the network that runs outdoors between cabinets, poles and homes.

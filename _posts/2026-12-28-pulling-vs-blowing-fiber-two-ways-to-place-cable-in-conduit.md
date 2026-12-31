@@ -20,6 +20,16 @@ queue_number: 28
 
 There are two ways to put fiber cable inside a duct: pulling and blowing. Both do the same job, getting the cable from one end of the duct to the other. But they are not the same, and you cannot always use one in place of the other. In this post I will compare both methods.
 
+{% capture steps %}
+1. Two ways to put a cable into a duct.
+2. Pulling: a winch pulls a rope. All the force is at the front.
+3. Blowing: a machine pushes, and moving air carries the cable.
+4. Blowing is better for many bends and small tubes, and the force on the cable is low. Pulling also works in a duct that is not sealed.
+5. Both ways, these mistakes damage the cable: bending it too tightly at the entry, going over the tension or speed limit, and using a duct full of water or mud.
+6. Design the route for blowing. Pull when there is no other choice. In both cases the duct must be clean and dry.
+{% endcapture %}
+{% include explainer.html name="pulling-vs-blowing-fiber" title="Pulling vs blowing fiber" caption="Two ways to put a cable into a duct, side by side. 33 seconds, no sound." text=steps %}
+
 ## Pulling
 
 Pulling is the older method.
