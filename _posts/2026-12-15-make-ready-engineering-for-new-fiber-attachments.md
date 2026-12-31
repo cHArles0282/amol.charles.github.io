@@ -22,6 +22,19 @@ Sometimes a survey team reaches a pole and finds three telecom cables very close
 
 This moving work is called make-ready. Make-ready engineering is the design work that finds out what must move, by how much, who will do it and what it will cost. All this must be done before a new attacher is allowed on the pole. In this post I will explain how it works.
 
+{% capture steps %}
+1. Sometimes a pole has no space left for a new cable.
+2. Rule 1: keep 40 inches below the lowest power wire.
+3. Rule 2: keep 12 inches between telecom cables.
+4. The new fiber cable does not fit anywhere.
+5. Make-ready: move the old cables up, one after another.
+6. Now there is space for the new cable.
+7. Simple work is easy. Complex work takes time and money.
+8. Who pays? Almost always the new company.
+9. Make-ready means making space on the pole. The order is power first, then telecom, from top to bottom. Measure every height before you design.
+{% endcapture %}
+{% include explainer.html name="make-ready-engineering" title="Make-ready engineering" caption="How space is made on a full pole for one more cable. 44 seconds, no sound." text=steps %}
+
 ## Why make-ready is needed
 
 Every pole has a fixed usable height. Clearance rules decide where cables can sit within that height.

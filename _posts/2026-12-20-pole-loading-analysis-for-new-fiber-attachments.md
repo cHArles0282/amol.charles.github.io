@@ -22,6 +22,17 @@ After an ice storm, cables on a rural road hang heavy and the poles lean more th
 
 Pole loading analysis is the check that stops this. Before a new fiber cable is added, an engineer checks that the pole, with everything already on it, still has enough extra strength. In this post I will explain how this check works.
 
+{% capture steps %}
+1. A pole must carry wind, ice and the pull of the cables.
+2. These forces bend the pole. The worst point is at the ground.
+3. The check gives one number: how much capacity is used. In this example the pole is at 85% today.
+4. One more cable can take it over the limit. In this example it goes to 108%.
+5. Then fix it. For example, a guy wire brings it down to 78%.
+6. Other ways to pass the check: a lighter cable, a pole in the middle for a shorter span, or a taller or stronger pole. Never ignore a rotten pole.
+7. The answer is only as good as the data. Measure every cable, height and diameter. Note the pole class and any rot.
+{% endcapture %}
+{% include explainer.html name="pole-loading-analysis" title="Pole loading analysis" caption="Can this pole carry one more cable? The numbers are an example. 38 seconds, no sound." text=steps %}
+
 ## What the analysis checks
 
 Think of a pole as a vertical beam fixed in the ground (a cantilever). Forces act on it:

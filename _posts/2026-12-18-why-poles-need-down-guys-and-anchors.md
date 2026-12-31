@@ -22,6 +22,18 @@ The pole at the end of a street often looks different from the poles in the midd
 
 This wire is called a down guy, and the steel rod it is tied to is called an anchor. Together, they balance the pull of the cables. In this post I will explain why poles need them and what types are used.
 
+{% capture steps %}
+1. On a straight line, the pull is equal on both sides.
+2. At the last pole, all the pull comes from one side.
+3. A steel wire pulls it back: the down guy.
+4. Lead is the distance from the pole to the anchor.
+5. Good: the lead is about equal to the height.
+6. At a corner, the two pulls do not cancel (view from above).
+7. Choose the anchor for the soil: a screw anchor for most soils, an expanding anchor for hard soil, a plate anchor for soft or sandy soil, and a rock anchor for rock.
+8. A guy carries the extra pull to the ground. Check every corner and every last pole. In India and Australia it is called a stay.
+{% endcapture %}
+{% include explainer.html name="down-guys-and-anchors" title="Down guys and anchors" caption="Why the last pole and the corner pole need a steel wire. 44 seconds, no sound." text=steps %}
+
 ## Why the tension must be balanced
 
 A messenger strand or self-supporting cable is tensioned between poles so it does not sag too much.
