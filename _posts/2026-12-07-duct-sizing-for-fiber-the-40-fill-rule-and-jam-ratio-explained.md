@@ -20,6 +20,19 @@ queue_number: 7
 
 Before laying a duct, we must decide its size. If the duct is too small for the cables, the cable gets stuck during pulling. If the duct is too big, we waste money. In this post I will explain the 40% fill rule and the jam ratio. Both are simple calculations.
 
+{% capture steps %}
+1. Too small: the cable gets stuck. Too big: money is wasted.
+2. Fill = area of all cables ÷ inside area of the duct.
+3. 6 cables fill about 38%. This is OK.
+4. 7 cables fill about 44%. Take a bigger duct.
+5. With 3 cables of the same size, also check the jam ratio.
+6. In a bend they can line up side by side and lock.
+7. Jam ratio = duct inside diameter ÷ cable diameter.
+8. Here the duct is only 33% full, but it can still jam.
+9. Keep 3 or more cables under 40% fill. With 3 cables of the same size, stay out of the jam ratio from 2.8 to 3.2. Count the future cables too.
+{% endcapture %}
+{% include explainer.html name="duct-sizing-40-percent-fill-and-jam-ratio" title="Duct sizing: 40% fill and jam ratio" caption="Why a duct must not be full, and how three cables can jam. 49 seconds, no sound." text=steps %}
+
 ## The 40% fill rule
 
 Fill ratio means: total area of all cables divided by the inside area of the duct.

@@ -23,6 +23,18 @@ On many footpaths you will see a rectangular cover fixed at ground level. It oft
 
 A handhole (HH) is a small underground box. It gives access to the cable and duct. Nobody goes inside it. The technician works from the top. The material, the size and the lid rating all depend on where the handhole is placed and what can drive over it.
 
+{% capture steps %}
+1. A handhole is a small underground box for cable and duct.
+2. Nobody goes inside. The technician works from the top.
+3. Job 1: it holds the splice closure, where fibers are joined.
+4. Job 2: it stores slack, so the closure can come out to the top.
+5. Job 3: it is a pull point, so one long pull becomes short pulls.
+6. The lid must be strong enough for whatever can go over it.
+7. Inside a road with traffic, use an H-20 rated concrete box.
+8. A handhole is a small box, and the work is done from the top. Size it for the slack loop, and rate the lid for the heaviest vehicle.
+{% endcapture %}
+{% include explainer.html name="what-is-a-fiber-handhole" title="What is a fiber handhole?" caption="What a handhole is, its three jobs, and why the lid rating matters. 47 seconds, no sound." text=steps %}
+
 ## What a handhole is used for
 
 A handhole does three jobs in a fiber network:
