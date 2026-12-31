@@ -7,7 +7,7 @@ description: "How amolcharles.com handles visitor data, cookies, analytics and a
 
 # Privacy Policy
 
-*Last updated: 22 December 2026*
+*Last updated: 1 January 2027*
 
 This page explains what information is collected when you visit **amolcharles.com** (the "site"), how it is used, and the choices you have. The site is run by Amol Charles, based in India.
 
@@ -27,7 +27,16 @@ If you email me, I use your email address and message only to reply to you. If y
 
 ## 3. Analytics
 
-The site may use an analytics service (such as Google Analytics or GoatCounter) to count page views and see which articles are useful. These services collect information like the pages visited, the time spent, the referring website, and your approximate location (country or city). They do not tell me who you are. Google Analytics uses cookies; GoatCounter does not.
+The site uses **Google Analytics** to count visits and to see which articles are useful. It collects information such as:
+
+- the pages you open and how long you stay on them
+- how far you scroll, and clicks on links to other websites
+- the website you came from, for example Google or LinkedIn
+- your device type, browser and approximate location (country or city)
+
+The reports show me totals and trends. They do not show me your name or email address.
+
+Google Analytics saves small cookies in your browser (their names start with `_ga`) so that it can tell a new visitor from a returning one. If you do not want to be counted, you can block cookies in your browser, or install Google's [Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout). Learn more in [How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## 4. Advertising and cookies
 
@@ -54,7 +63,7 @@ Depending on where you live, you may have the right to ask what data is held abo
 
 ## 8. Changes to this policy
 
-I may update this policy when the site changes, for example when analytics or ads are added. The date at the top shows the latest version.
+I may update this policy when the site changes, for example when ads are added. The date at the top shows the latest version.
 
 ## 9. Contact
 
