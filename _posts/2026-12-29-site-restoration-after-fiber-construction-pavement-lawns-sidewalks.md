@@ -22,6 +22,17 @@ People do not call the city to say the fiber is working. They call to say the fo
 
 Restoration is also where money is lost. A trench that was cheap to dig becomes costly when it has to be repaired twice. In this post I will explain how to restore lawns, roads and footpaths properly, and how to close the permit.
 
+{% capture steps %}
+1. People judge the project by how the ground looks later.
+2. Loose soil sinks after some months. Pressed soil stays flat.
+3. Lawn: keep the top soil apart, and put it back last.
+4. Road: cut the surface wider than the trench. This is a T-cut.
+5. Footpath: replace the full panel, not a small piece (from above).
+6. Then close the permit: walk the route with the inspector, fix every point on the list, and send photos, test records and the as-built.
+7. Press every layer, and the ground stays flat. Follow the permit for roads and footpaths. The job ends when the owner says so.
+{% endcapture %}
+{% include explainer.html name="site-restoration-after-fiber-work" title="Site restoration" caption="How to repair lawns, roads and footpaths so the ground stays flat. 39 seconds, no sound." text=steps %}
+
 ## Soft surfaces: lawns and grass areas
 
 Grass is the most common surface, and also the one most often done badly. The main problem is settlement (sinking).

@@ -20,6 +20,17 @@ queue_number: 23
 
 Micro-trenching is a method where a very narrow slot is cut in the road and small ducts are laid in it. After the work, you can see only a thin dark line in the road, about the width of a finger. Under that line are microducts carrying fiber for the whole street. Micro-trenching is popular because it is fast. Road owners often do not like it. Both views have a reason. In this post I will explain how it works and the risks.
 
+{% capture steps %}
+1. A special saw cuts a very narrow slot in the road.
+2. Small tubes go into the slot: microducts for fiber.
+3. Then the slot is sealed. Everything is done in one pass.
+4. Very fast: no soil to carry away, no open trench.
+5. But it is shallow. Road repair can cut the fiber.
+6. Compared with an open trench, it is faster and does very little damage to the road. But the cable is shallow, so the risk is high when the road is repaired.
+7. It is fast to build, but shallow. Get the road owner's approval first. Seal it well, and plan for easy repair.
+{% endcapture %}
+{% include explainer.html name="micro-trenching-for-fiber" title="Micro-trenching" caption="A narrow slot, small ducts and a fast build, with one big risk. 38 seconds, no sound." text=steps %}
+
 ## What micro-trenching is
 
 A micro-trench is a slot cut in the road surface with a special saw.

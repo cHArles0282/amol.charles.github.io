@@ -20,6 +20,17 @@ queue_number: 30
 
 An as-built is the record of what was actually built, not what was designed. These two are often different. For example, the drawing shows a handhole at the corner, but the team moved it a few metres down the side street to avoid a tree root, and nobody wrote it down. Two years later, a repair technician spends a long time searching for it. In this post I will explain what an as-built contains and how to collect it properly.
 
+{% capture steps %}
+1. The design shows a handhole at the corner (view from above).
+2. At site there is a tree root, so the team moves it.
+3. Nobody writes it down. Two years later, nobody can find it.
+4. An as-built shows what was really built, not the plan.
+5. Record it at site, on the same day: a photo with a measuring tape, the GPS position, the distance from a fixed point, and the splice sheet.
+6. Many people need this record later: to mark the cable, find a fault, find a free duct or close the project.
+7. A network is only as good as its records. Write every change, even a small one. Do it today, not at the end of the project.
+{% endcapture %}
+{% include explainer.html name="as-built-documentation-for-fiber" title="As-built documentation" caption="What happens when nobody writes down a change on site. 39 seconds, no sound." text=steps %}
+
 ## What an as-built is
 
 On a fiber project, the as-built is not one drawing. It is a set of records that lets someone who was not on site find and work on the network.
