@@ -20,6 +20,16 @@ queue_number: 5
 
 Microduct and air-blown fiber is a very common method to build FTTH networks now. In the old method, we pull the cable through a big duct using a rope. In this method, we lay small tubes in the ground one time. Later, we push the cable inside the tube using air pressure. We do it only when we need the cable.
 
+{% capture steps %}
+1. A microduct is a small plastic tube, about 5 to 16 mm wide.
+2. Old way: a rope pulls the front end, so all force is on one point.
+3. New way: wheels push the cable, and air carries it along.
+4. You dig only once. Empty tubes wait for new customers.
+5. Check every tube before blowing.
+6. Dig once, and add cable when customers come. Blowing works only if the tube is clean, dry and closed.
+{% endcapture %}
+{% include explainer.html name="microduct-and-air-blown-fiber" title="Microduct and air-blown fiber" caption="How air carries a cable through a small tube. 35 seconds, no sound." text=steps %}
+
 ## What is a microduct
 
 A microduct is a small plastic tube made of HDPE. The outside size is about 5 mm to 16 mm. The size is written as outside size / inside size. For example, 7/5.5 mm, 10/8 mm, 12/10 mm and 14/10 mm. These are the common sizes.

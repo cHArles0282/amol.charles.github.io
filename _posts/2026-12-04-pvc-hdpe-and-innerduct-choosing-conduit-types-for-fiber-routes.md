@@ -23,6 +23,19 @@ If you stand near an open trench in a city, you may see grey hard pipes stacked 
 
 In my experience, the duct you choose will stay in the ground much longer than the cable inside it. So choose carefully.
 
+{% capture steps %}
+1. Three kinds of pipe protect fiber cable underground.
+2. PVC: hard, straight pieces, joined with glue.
+3. It needs a straight open trench, or a concrete duct bank.
+4. HDPE: bends easily and comes on a reel in one long length.
+5. So it is used for drilling under roads, ploughing and long routes.
+6. SDR tells the wall thickness: a lower SDR is a thicker wall.
+7. Innerduct: small ducts inside one big duct.
+8. Each one takes its own cable, so you can add a cable later.
+9. For a straight open trench, use PVC. For drilling, ploughing and long routes, use HDPE. For one cable in a big pipe, add innerduct.
+{% endcapture %}
+{% include explainer.html name="pvc-hdpe-and-innerduct" title="PVC, HDPE and innerduct" caption="Three kinds of duct, and where each one is used. 48 seconds, no sound." text=steps %}
+
 ## Rigid PVC
 
 PVC conduit comes in straight pieces, normally 10 or 20 feet long. The pieces are joined with solvent cement (glue).

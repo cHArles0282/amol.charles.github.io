@@ -22,6 +22,19 @@ In a fiber network, some equipment is kept under the ground and some is kept abo
 
 Underground boxes are safe from vehicles and they are hidden. But to work on them, the technician has to open a heavy lid and sit in mud. Above-ground boxes are easy and fast to open. The problem is that they are open to damage. So in FTTH design, we must decide carefully which one to use and where.
 
+{% capture steps %}
+1. Some fiber boxes stand above the ground. They open fast.
+2. Pedestal: a small, knee-high box. Cable comes from below.
+3. Inside: a splice closure, or ready ports for the house cables.
+4. Put it on the plot boundary, away from cars and driveways.
+5. Cabinet: a bigger box on a concrete base, near the feeder cable.
+6. Inside, a splitter shares one feeder fiber between 32 homes.
+7. The base must keep the box above flood water.
+8. It also needs earthing, a lock and air flow.
+9. A pedestal is small, for splices and house ports. A cabinet is bigger, for splitters and patching. Place both where a technician can stand safely.
+{% endcapture %}
+{% include explainer.html name="pedestals-and-cabinets" title="Pedestals and cabinets" caption="What is inside the fiber boxes on the street, and where to put them. 47 seconds, no sound." text=steps %}
+
 ## Pedestals
 
 A pedestal is a small box, normally made of plastic or polymer. It is about knee height. It stands on a stake or a base fixed in the ground. The cables come up from the buried duct into the box from the bottom.
