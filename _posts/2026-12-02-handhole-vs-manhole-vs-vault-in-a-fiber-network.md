@@ -33,7 +33,7 @@ A simple example: at a busy junction in the city, a team puts cones around a rou
 6. Cost goes up from left to right.
 7. Use the smallest one that is safe to work in. Where duct banks meet, use a manhole. For equipment, use a vault. Everywhere else, use a handhole.
 {% endcapture %}
-{% include explainer.html name="handhole-manhole-and-vault" title="Handhole, manhole and vault" caption="The same network and three structures, with the difference between them. 36 seconds, no sound." text=steps %}
+{% include explainer.html name="handhole-manhole-and-vault" title="Handhole, manhole and vault" caption="The same network and three structures, with the difference between them. 36 seconds, with calm music." text=steps %}
 
 ## Handhole: work from the top
 

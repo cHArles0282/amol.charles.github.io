@@ -29,7 +29,7 @@ An as-built is the record of what was actually built, not what was designed. The
 6. Many people need this record later: to mark the cable, find a fault, find a free duct or close the project.
 7. A network is only as good as its records. Write every change, even a small one. Do it today, not at the end of the project.
 {% endcapture %}
-{% include explainer.html name="as-built-documentation-for-fiber" title="As-built documentation" caption="What happens when nobody writes down a change on site. 39 seconds, no sound." text=steps %}
+{% include explainer.html name="as-built-documentation-for-fiber" title="As-built documentation" caption="What happens when nobody writes down a change on site. 39 seconds, with calm music." text=steps %}
 
 ## What an as-built is
 

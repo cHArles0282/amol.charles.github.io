@@ -30,7 +30,7 @@ Potholing means digging a small hole to see an existing utility with your own ey
 7. Write it down, because the record is the real result: type and material, size, depth to the top, distance from the kerb, and a photo with the tape.
 8. Paint says maybe, a pothole says yes. Do it before drilling or ploughing, and put the record in the bore plan.
 {% endcapture %}
-{% include explainer.html name="potholing-with-vacuum-excavation" title="Potholing with vacuum excavation" caption="Why you must see a pipe with your own eyes before you drill. 45 seconds, no sound." text=steps %}
+{% include explainer.html name="potholing-with-vacuum-excavation" title="Potholing with vacuum excavation" caption="Why you must see a pipe with your own eyes before you drill. 45 seconds, with calm music." text=steps %}
 
 ## Why paint marks are not enough
 

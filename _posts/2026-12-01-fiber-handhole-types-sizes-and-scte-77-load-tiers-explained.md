@@ -33,7 +33,7 @@ A handhole (HH) is a small underground box. It gives access to the cable and duc
 7. Inside a road with traffic, use an H-20 rated concrete box.
 8. A handhole is a small box, and the work is done from the top. Size it for the slack loop, and rate the lid for the heaviest vehicle.
 {% endcapture %}
-{% include explainer.html name="what-is-a-fiber-handhole" title="What is a fiber handhole?" caption="What a handhole is, its three jobs, and why the lid rating matters. 47 seconds, no sound." text=steps %}
+{% include explainer.html name="what-is-a-fiber-handhole" title="What is a fiber handhole?" caption="What a handhole is, its three jobs, and why the lid rating matters. 47 seconds, with calm music." text=steps %}
 
 ## What a handhole is used for
 

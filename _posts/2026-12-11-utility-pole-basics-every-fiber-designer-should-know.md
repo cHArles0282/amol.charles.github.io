@@ -31,7 +31,7 @@ Before I design even one span of aerial fiber, I want to know four things about 
 6. Owner: gives the permission and takes yearly rent.
 7. Write four facts in your survey notes: class, height, material and owner. They decide what the pole can carry.
 {% endcapture %}
-{% include explainer.html name="utility-pole-basics" title="Utility pole basics" caption="Four things to know about a pole before you hang fiber on it. 36 seconds, no sound." text=steps %}
+{% include explainer.html name="utility-pole-basics" title="Utility pole basics" caption="Four things to know about a pole before you hang fiber on it. 36 seconds, with calm music." text=steps %}
 
 ## Pole class
 

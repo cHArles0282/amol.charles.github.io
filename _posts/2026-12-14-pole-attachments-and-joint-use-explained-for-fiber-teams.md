@@ -30,7 +30,7 @@ This is called joint use. It allows many users to share one pole, instead of eve
 5. Avoid these costly mistakes.
 6. The pole owner's agreement decides both the schedule and the cost. Read it as carefully as the cable data.
 {% endcapture %}
-{% include explainer.html name="pole-attachments-and-joint-use" title="Pole attachments and joint use" caption="How many companies share one pole, and the steps to get on it. 33 seconds, no sound." text=steps %}
+{% include explainer.html name="pole-attachments-and-joint-use" title="Pole attachments and joint use" caption="How many companies share one pole, and the steps to get on it. 33 seconds, with calm music." text=steps %}
 
 ## How joint use works
 

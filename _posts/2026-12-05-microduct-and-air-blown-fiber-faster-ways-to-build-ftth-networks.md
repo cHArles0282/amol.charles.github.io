@@ -28,7 +28,7 @@ Microduct and air-blown fiber is a very common method to build FTTH networks now
 5. Check every tube before blowing.
 6. Dig once, and add cable when customers come. Blowing works only if the tube is clean, dry and closed.
 {% endcapture %}
-{% include explainer.html name="microduct-and-air-blown-fiber" title="Microduct and air-blown fiber" caption="How air carries a cable through a small tube. 35 seconds, no sound." text=steps %}
+{% include explainer.html name="microduct-and-air-blown-fiber" title="Microduct and air-blown fiber" caption="How air carries a cable through a small tube. 35 seconds, with calm music." text=steps %}
 
 ## What is a microduct
 

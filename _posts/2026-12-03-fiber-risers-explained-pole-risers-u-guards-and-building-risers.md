@@ -40,7 +40,7 @@ At each change point, the cable comes out of the duct through a long-radius bend
 5. At the top, the cable comes out and hangs down in a drip loop. Rain water runs to the lowest point of the loop and drips off, so it does not run into the conduit.
 6. Then the cable joins the messenger strand. This is the steel wire that carries the cable from pole to pole.
 {% endcapture %}
-{% include explainer.html name="riser-conduit-on-a-utility-pole" title="Riser conduit on a utility pole" caption="How buried cable goes up the pole. 30 seconds, no sound." text=steps %}
+{% include explainer.html name="riser-conduit-on-a-utility-pole" title="Riser conduit on a utility pole" caption="How buried cable goes up the pole. 30 seconds, with calm music." text=steps %}
 
 The bottom few feet of the pole are the risky part. In the US, the NESC (National Electrical Safety Code) asks for mechanical protection of the cable on the pole where it can get damaged, normally up to about 8 feet (2.4 m) above ground. There are two common ways to protect it: U-guards and riser conduit.
 

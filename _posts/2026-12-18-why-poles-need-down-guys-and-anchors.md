@@ -32,7 +32,7 @@ This wire is called a down guy, and the steel rod it is tied to is called an anc
 7. Choose the anchor for the soil: a screw anchor for most soils, an expanding anchor for hard soil, a plate anchor for soft or sandy soil, and a rock anchor for rock.
 8. A guy carries the extra pull to the ground. Check every corner and every last pole. In India and Australia it is called a stay.
 {% endcapture %}
-{% include explainer.html name="down-guys-and-anchors" title="Down guys and anchors" caption="Why the last pole and the corner pole need a steel wire. 44 seconds, no sound." text=steps %}
+{% include explainer.html name="down-guys-and-anchors" title="Down guys and anchors" caption="Why the last pole and the corner pole need a steel wire. 44 seconds, with calm music." text=steps %}
 
 ## Why the tension must be balanced
 

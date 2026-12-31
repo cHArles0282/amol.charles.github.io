@@ -31,7 +31,7 @@ One-touch make-ready (OTMR) was made to stop this. One team touches the pole one
 6. It is a US rule. Some states and pole owners differ.
 7. One team and one visit can save months. The new company is responsible for damage. Complex work still follows the normal way.
 {% endcapture %}
-{% include explainer.html name="one-touch-make-ready" title="One-touch make-ready (OTMR)" caption="Three visits to one pole become one visit. 40 seconds, no sound." text=steps %}
+{% include explainer.html name="one-touch-make-ready" title="One-touch make-ready (OTMR)" caption="Three visits to one pole become one visit. 40 seconds, with calm music." text=steps %}
 
 ## The problem it solves
 

@@ -32,7 +32,7 @@ On site, a lineman pulls a lashing machine along the strand with a rope. The mac
 7. The strand is metal, so it must be bonded and earthed.
 8. The strand carries the load. The lashing wire ties the cable to it. Overlashing adds a cable without new strand.
 {% endcapture %}
-{% include explainer.html name="strand-and-lashing" title="Strand and lashing" caption="How a steel strand and a thin wire hold the fiber cable. 41 seconds, no sound." text=steps %}
+{% include explainer.html name="strand-and-lashing" title="Strand and lashing" caption="How a steel strand and a thin wire hold the fiber cable. 41 seconds, with calm music." text=steps %}
 
 ## The messenger strand carries the load
 
