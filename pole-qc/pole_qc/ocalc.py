@@ -168,7 +168,10 @@ def span_angle_checks(opoles, owires, tol_deg=2.0):
         if k not in used or abs(d) < abs(used[k][2]):
             used[k] = (a, pred, d, q)
     for (pid, a, sp), (a_, pred, d, q) in used.items():
-        if abs(d) >= tol_deg:
+        # field GPS is good to a couple of metres: on a short span that alone moves the bearing several degrees,
+        # so only an angle off by more than that (2 m across the span) is reported
+        gps = math.degrees(math.atan2(2.0, sp * 0.3048)) if sp else 0
+        if abs(d) >= max(tol_deg, gps):
             out.setdefault(pid, []).append((a_, pred, d, q, sp))
         mx = my = 0.0
     for pid in out:
@@ -220,7 +223,17 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
             ol = (_f(op.get("latitude")), _f(op.get("longitude")))
             if vl and None not in ol:
                 best.append(((vl[0] - ol[0]) ** 2 + (vl[1] - ol[1]) ** 2, pid))
-        return min(best)[1] if best else bytag.get(tag)
+        if not best:
+            return bytag.get(tag)
+        d, pid = min(best)
+        ol = (_f(opoles[pid].get("latitude")), _f(opoles[pid].get("longitude")))
+        for q in vital_poles:                     # another row with this tag sits nearer to the model: not ours
+            if q is p or str(q.pole or "").strip().upper() != tag:
+                continue
+            ql = _ll(q.v.get("latlon"))
+            if ql and (ql[0] - ol[0]) ** 2 + (ql[1] - ol[1]) ** 2 < d:
+                return None
+        return pid
 
     for p in vital_poles:
         tag = str(p.pole or "").strip().upper()
@@ -359,7 +372,9 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
             cand = o_by_type["wire"]
             if not cand:
                 add("PWR HOA MISMATCH WITH LOADING", f"Vital {a.label} {fmt(vh_)} - no MG&E wire modeled in O-Calc")
-            elif abs(min(cand) - vh_) > tol:
+            elif abs(min(cand) - vh_) > tol and not any(
+                    "DRIP" in b.label and abs(final_height(p, b) - min(cand)) <= tol for b in p.power() if b.kind != "midspan"):
+                # (O-Calc's lowest wire at the Vital's DRIP LOOP height = the drip loop / service modeled: no mismatch)
                 msg = f"Lowest PWR conductor Vital {fmt(vh_)} ({a.label}) vs O-Calc {fmt(min(cand))}"
                 lw = [x for x in p.power() if x.kind not in ("midspan", "guy") and str(x.raw).strip().upper().startswith("LOWEST")]
                 if lw and lw[0].inches > vh_ + tol:
@@ -395,6 +410,17 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 # several new guys at one height: pair each Vital guy with the O-Calc guy of the nearest lead
                 cands.sort(key=lambda a: abs((_f(a.get("lead_ft")) or 0) - g["lead"]) if g["lead"] is not None and _f(a.get("lead_ft")) is not None else 0)
                 hit = cands[0] if cands else None
+                other = [a for a in atts if str(a["type"]).lower() == "guy" and str(a["owner"]).upper() != "TDS"
+                         and g["h"] is not None and abs(_f(a["height_in"], 0) - g["h"]) <= tol
+                         and str(a["subtype"]).upper().startswith(g["sub"][:4])] if hit is None else []
+                if other:                       # the TDS guy is modeled, but under another owner
+                    a = other[0]
+                    lead = _f(a.get("lead_ft"))
+                    add("NEW GUY/ANCHOR NOT IN MR", f"Vital lists '{g['txt']}'; O-Calc models this guy ({a['guy_size']} {str(a['subtype']).title()} @ "
+                        f"{fmt(_f(a['height_in']))}" + (f", {lead:g}' lead" if lead else "") + f") as owned by {a['owner']} - set the owner to TDS"
+                        + (f" and the lead to {g['lead']:g}'" if g["lead"] is not None and lead is not None and abs(lead - g["lead"]) > 0.6 else "")
+                        + (f" and the size to {g['size']}" if str(a["guy_size"]).replace(" ", "").upper() != g["size"].upper() else ""))
+                    continue
                 if hit is None:
                     add("NEW GUY/ANCHOR NOT IN MR", f"Vital lists '{g['txt']}' but O-Calc has no new TDS {g['sub'].title()} guy at {fmt(g['h'])}"
                         + (f" (O-Calc new TDS guys: {', '.join(str(a['guy_size']) + ' ' + str(a['subtype']).title() + ' @ ' + fmt(_f(a['height_in'])) for a in new_tds_guys)})" if new_tds_guys else ""))
@@ -406,8 +432,16 @@ def run_ocalc_checks(vital_poles, ocalc_path, rules):
                 if g["lead"] is not None and lead is not None and abs(lead - g["lead"]) > 0.6:
                     add("NEW GUY/ANCHOR NOT IN MR", f"TDS guy @ {fmt(g['h'])}: Vital lead {g['lead']:.1f}' vs O-Calc lead {lead:.1f}'")
             if left:
-                add("NEW GUY/ANCHOR NOT IN MR", "O-Calc has new TDS " + ", ".join(
-                    f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(_f(a['height_in']))}" for a in left) + " - not listed in Vital notes (MG&E A9)")
+                parts = []
+                for a in left:
+                    h = _f(a["height_in"], 0)
+                    n_oc = sum(1 for b in new_tds_guys if abs(_f(b["height_in"], 0) - h) <= tol and b["subtype"] == a["subtype"])
+                    n_v = sum(1 for g in listed if g["h"] is not None and abs(g["h"] - h) <= tol and str(a["subtype"]).upper().startswith(g["sub"][:4]))
+                    lead = _f(a.get("lead_ft"))
+                    desc = f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(h)}" + (f" ({lead:g}' lead)" if lead else "")
+                    parts.append(desc + (f" - O-Calc has {n_oc} TDS {str(a['subtype']).lower()} guys at this height, the Vital lists {n_v}" if n_v else ""))
+                add("NEW GUY/ANCHOR NOT IN MR", "O-Calc has new TDS " + "; ".join(dict.fromkeys(parts))
+                    + " - add the extra guy(s) to the Vital notes, or remove them from O-Calc if not built (MG&E A9)")
         elif new_tds_guys and not re.search(r"(NEW|INSTALL|PLACE|ADD)\w*\s+(TDS\s+)?(DOWN\s+|SPAN\s+|SIDEWALK\s+)?(GUY|ANCHOR)", notes):
             add("NEW GUY/ANCHOR NOT IN MR", "O-Calc has new TDS " + ", ".join(
                 f"{a['guy_size']} {str(a['subtype']).title()} @ {fmt(_f(a['height_in']))}" for a in new_tds_guys) + " - not listed in Vital notes (MG&E A9)")

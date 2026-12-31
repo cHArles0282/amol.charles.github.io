@@ -72,7 +72,7 @@ KEEP = {"POLE SIZE MISMATCH", "TDS HOA MISMATCH WITH LOADING", "COMM HOA MISMATC
         "NEW GUY/ANCHOR NOT IN MR", "POLE OVERLOADED (>100%)", "TDS HEIGHT NOTE vs COLUMN I", "TDS NOT IN LOADING", "FLAG X/Z vs MAKE READY", "NO TDS ATTACHMENT", "TDS TENSION (MG&E A5)",
         "GUY/ANCHOR OVER THRESHOLD", "O-CALC STRESS INPUT", "CHECK OVERTURN", "VERTICAL / BUCKLING FAILS", "ANCHOR SOIL CLASS",
         "SPAN ANGLE vs COORDINATES", "RACK BOTTOM SPOOL < 40\" (MG&E 4c)", "VERIFY SETTING DEPTH / AGL HEIGHT",
-        "ATTACHMENT COUNT vs KATAPULT", "COMM HEIGHT vs KATAPULT", "OWNER vs KATAPULT"}
+        "ATTACHMENT COUNT vs KATAPULT", "COMM HEIGHT vs KATAPULT", "OWNER vs KATAPULT", "NO O-CALC ANALYSIS"}
 excluded = collections.Counter()
 byrow = {p.row: p for p in poles}
 for f in mine:
@@ -163,13 +163,19 @@ for p in poles:
         add(p, "DATA", "X/Y/Z flag column(s) blank - enter Y or N")
     nr = near.get(p.row)
     t = p.pole.strip()
-    if nr and nr[0] < 10 and nr[1].upper() != t.upper() and not nr[1].startswith("02_"):
-        add(p, "DATA", f"Pole # {t} matches O-Calc {nr[1]} by location - Vital pole # should read {nr[1]}" if nr[1].upper() == (t + "-OLD").upper()
-            else f"Pole # {t} but the O-Calc model at this location is {nr[1]} - make the Vital pole # and the O-Calc pole name agree")
     pid = match.get(p.row)
     vl = ll(v["latlon"])
+    own_ok = bool(pid and vl and pid in OLL and pid.upper() in (t.upper(), (t + "-OLD").upper()) and dist(vl, OLL[pid]) <= 25)
+    nt_name = t.upper() == "NT" and nr and nr[1].upper() == f"{S(v['item']).strip()}-NT".upper()
+    # the pole has its own O-Calc model here: a second model with copied GPS (e.g. 19G12-D6 at D7) is that model's error
+    if nr and nr[0] < 10 and nr[1].upper() != t.upper() and not nr[1].startswith("02_") and not own_ok and not nt_name and not t.upper().endswith("-OLD"):
+        add(p, "DATA", f"Pole # {t} matches O-Calc {nr[1]} by location - Vital pole # should read {nr[1]}" if nr[1].upper() == (t + "-OLD").upper()
+            else f"Pole # {t} but the O-Calc model at this location is {nr[1]} - make the Vital pole # and the O-Calc pole name agree")
     if pid and vl and pid in OLL and dist(vl, OLL[pid]) > 25:
-        add(p, "LOADING LOCATION", f"O-Calc {pid} lat/long is {dist(vl, OLL[pid]):.0f} m from Vital lat/long")
+        at = [q for q in poles if q is not p and ll(q.v["latlon"]) and dist(ll(q.v["latlon"]), OLL[pid]) < 5]
+        add(p, "LOADING LOCATION", f"O-Calc {pid} lat/long is {dist(vl, OLL[pid]):.0f} m from Vital lat/long"
+            + (f" - it is the GPS of item {S(at[0].v['item']).strip()} ({at[0].pole.strip()}), copied into this model; correct the O-Calc pole GPS"
+               if at else ""))
     # Y = Y without a violation
     if S(v["pre_flag"]).strip().upper() == "Y" and not _pre_existing_violations(p, T):
         add(p, "Y FLAG", "Y (pre-existing violation) = Y but no existing violation found in data")

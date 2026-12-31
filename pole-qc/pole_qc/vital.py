@@ -42,6 +42,7 @@ class Pole:
     v: dict
     atts: list = field(default_factory=list)
     mr: list = field(default_factory=list)       # (label, verb, n_in, to_in, raw)
+    typos: list = field(default_factory=list)    # make-ready height typos read anyway, reported as DATA
     mr2: list = field(default_factory=list)      # new format without amount: (verb, who, to_in, raw)
     pla: tuple = None                            # (existing %, proposed %, PASS/FAIL) from notes
     kind: str = "attach"
@@ -176,6 +177,11 @@ def load_vital(path, sheet="Sheet1"):
         in_mr = False
         for ln in notes.split("\n"):
             body = ln.strip().upper()
+            # a target height typed with " for ' ('LOWER 22" TO 16"10"') - read it as 16' 10" and report the typo
+            ty = re.search(r"\bTO\s+(\d{1,2})\"\s*(\d{1,2})\"", body)
+            if ty and int(ty.group(2)) < 12:
+                p.typos.append(f"Make-ready height typed '{ty.group(1)}\"{ty.group(2)}\"' - should read {ty.group(1)}' {ty.group(2)}\"")
+                body = body[:ty.start()] + f"TO {ty.group(1)}' {ty.group(2)}\"" + body[ty.end():]
             # the MAKE READY list starts at its header ("MAKE READY:" / "MAKE READY :") and runs on
             # over the next lines (one attacher per line) until another section starts
             if _MR_HDR.match(body):
@@ -237,6 +243,14 @@ def _resolve_mr_owner(p):
     taken = {lb for (lb, *_r) in p.mr if lb in labels}
     for i, (lb, verb, n, to, raw) in enumerate(p.mr):
         if lb in labels or lb.startswith("PWR"):
+            continue
+        if re.search(r"GUY\b", lb):              # a comm guy being moved: match the existing guy of that attacher
+            gown = {"CATV": "SPECTRUM", "TELEPHONE": "AT&T"}.get(comm_owner(lb), comm_owner(lb))
+            gc = [a for a in p.comm("guy") if comm_owner(a.label) in (comm_owner(lb), gown) and a.label not in taken]
+            if gc:
+                pick = min(gc, key=lambda a: _mr_dist(a, verb, n, to))
+                taken.add(pick.label)
+                p.mr[i] = (pick.label, verb, n, to, raw)
             continue
         cands = [a for a in p.comm("pole") if comm_owner(a.label) == comm_owner(lb) and a.label not in taken]
         if not cands:
@@ -440,6 +454,8 @@ def run_vital_checks(poles, rules):
             add(p, "TDS HEIGHT NOTE vs COLUMN I",
                 f"Note says TDS attaches at {fmt(parse_ft_in(m.group(1)))} but column {COLS['tds_h']} is {fmt(p.tds)}")
 
+        for t_ in p.typos:
+            add(p, "DATA", t_)
         # ---- Make-ready arithmetic / membership -------------------------------------------
         for (label, verb, n, to, raw) in p.mr:
             ex = _existing(p, label)
