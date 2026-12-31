@@ -22,6 +22,17 @@ Before designing aerial fiber, we must understand the pole. On a normal street p
 
 Before I design even one span of aerial fiber, I want to know four things about the pole: its class, its height, its material and its owner. In this post I will explain each one.
 
+{% capture steps %}
+1. Before you hang fiber, know 4 things about the pole.
+2. Class: a lower number is a thicker, stronger pole.
+3. Height: part of the pole is inside the ground.
+4. Setting depth = 10% of the length + 2 feet.
+5. Material: it changes from country to country.
+6. Owner: gives the permission and takes yearly rent.
+7. Write four facts in your survey notes: class, height, material and owner. They decide what the pole can carry.
+{% endcapture %}
+{% include explainer.html name="utility-pole-basics" title="Utility pole basics" caption="Four things to know about a pole before you hang fiber on it. 36 seconds, no sound." text=steps %}
+
 ## Pole class
 
 In the US, wood poles follow the ANSI O5.1 standard. Every pole has a length and a class.

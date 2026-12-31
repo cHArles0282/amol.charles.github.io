@@ -22,6 +22,19 @@ Fiber cable is made of glass and plastic. After it is buried, how will anyone fi
 
 An all-dielectric fiber cable has no metal inside. This is good for lightning protection. But it is bad for locating. Underground cable locating works like this: we put an AC signal on a metal wire, and a locator detects the signal from the top of the ground. If there is no metal, there is no signal, and we cannot locate the cable.
 
+{% capture steps %}
+1. Fiber cable is glass and plastic. A locator cannot see it.
+2. So we bury an orange metal wire with the duct: tracer wire.
+3. The wire comes up in a handhole, and a transmitter joins it.
+4. Now the wire sends a signal, and the locator finds the route.
+5. Warning tape goes about 1 foot (300 mm) above the duct.
+6. The digger should meet the tape before it meets the cable.
+7. Paint colours tell what is below (US colour code).
+8. Before digging, ask first: call 811 in the US.
+9. Fiber has no metal, so it gives no signal. Tracer wire helps to find the route. Warning tape stops the digger.
+{% endcapture %}
+{% include explainer.html name="tracer-wire-and-warning-tape" title="Tracer wire and warning tape" caption="How buried fiber is found again, and what stops the digger. 48 seconds, no sound." text=steps %}
+
 ## Tracer wire
 
 The solution is to bury a metal wire along with the duct. This is called tracer wire.
