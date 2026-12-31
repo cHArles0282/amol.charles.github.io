@@ -731,22 +731,6 @@ img {
   font-weight: 600;
 }
 
-.regions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.region-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
 /* Article Reader & About */
 .reading-progress {
   position: fixed;
@@ -1047,8 +1031,7 @@ img {
 
   .visual-gallery-grid,
   .tools-preview-grid,
-  .posts-grid,
-  .regions-grid {
+  .posts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1111,7 +1094,6 @@ img {
   .visual-gallery-grid,
   .tools-preview-grid,
   .posts-grid,
-  .regions-grid,
   .topology-nodes,
   .pipeline-strip {
     grid-template-columns: minmax(0, 1fr);
