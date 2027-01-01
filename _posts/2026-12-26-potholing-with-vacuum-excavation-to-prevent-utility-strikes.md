@@ -91,7 +91,7 @@ This record goes into the bore plan and later into the as-built drawing.
 
 - **US:** calling 811 before digging is required by law in every state. Potholing inside the tolerance zone is normal on drilling routes.
 - **Australia:** Before You Dig Australia gives the asset owners' plans, not marks on the ground. So potholing is even more important.
-- **India:** there is no single locating service, and records are often incomplete. Hand-dug trial pits are the normal way to confirm services. The design should include budget for them.
+- **India:** the government's Call Before u Dig (CBuD) app sends your digging plan to the owners of the cables and pipes, but records are often incomplete. Hand-dug trial pits are the normal way to confirm services. The design should include budget for them.
 
 ## Summary
 
