@@ -91,7 +91,7 @@ Excavation damage is the most costly fault.
 
 - In the US, calling **811** before digging is required, and all utilities come to mark their lines.
 - Australia has a similar service (Before You Dig Australia).
-- India does not have one national system yet. Dig-ins are common, so warning tape, marker posts and good route records are even more important.
+- India has the government's **Call Before u Dig (CBuD)** app, started in 2023. You enter the digging plan, and the cable owners get a message. Dig-ins are still common, so warning tape, marker posts and good route records are very important.
 
 ## Summary
 
