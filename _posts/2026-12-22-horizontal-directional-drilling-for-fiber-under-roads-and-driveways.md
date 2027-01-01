@@ -73,7 +73,7 @@ The locating process is different by country:
 
 - **US:** calling 811 gets utilities marked before digging.
 - **Australia:** a similar national service called Before You Dig Australia.
-- **India:** there is no single contact point. Teams depend on utility maps, local knowledge and trial pits. The schedule should include time for this.
+- **India:** enter the digging plan in the government's Call Before u Dig (CBuD) app, and the owners of the cables and pipes get a message. Teams still depend on utility maps, local knowledge and trial pits. The schedule should include time for this.
 
 ## When HDD is the right choice
 
