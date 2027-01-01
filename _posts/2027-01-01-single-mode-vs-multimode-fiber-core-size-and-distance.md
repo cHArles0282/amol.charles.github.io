@@ -1,4 +1,5 @@
 ---
+date: 2027-01-01 16:24:35 +0530
 title: "Single-Mode vs Multimode Fiber, Core Size and Distance"
 excerpt: "How single-mode and multimode fiber differ in core size, light source, reach and cost, and why outside plant networks use single-mode almost everywhere."
 categories:
