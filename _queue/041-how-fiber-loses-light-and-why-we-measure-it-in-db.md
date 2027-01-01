@@ -21,6 +21,19 @@ In this post I will explain how light is lost inside fiber, and why we use decib
 
 The basic idea is simple. Light goes in at one end. Less light comes out at the other end. We write the difference in dB. Once you understand this, OTDR (optical time domain reflectometer) traces, loss budgets and test sheets become easy to read.
 
+{% capture steps %}
+1. Light goes in at one end, and less light comes out.
+2. Scattering: tiny changes in the glass throw light around. This is the biggest loss in normal fiber.
+3. Absorption: water inside the glass takes some light. Modern fiber has very little of this problem.
+4. Bending: in a tight bend, the light leaks out.
+5. The loss also depends on the wavelength of the light. It is about 0.35 dB per km at 1310 nm and 0.2 dB per km at 1550 nm, so light at 1550 nm goes farther.
+6. We measure loss in dB (decibels). At 3 dB, half of the light is gone. At 10 dB, 10% is left, and at 20 dB, only 1% is left.
+7. DB is easy to use. You just add the losses: 10 km of fiber (3.5 dB), 6 splices (0.6 dB) and 2 connectors (0.6 dB) make 4.7 dB.
+8. DBm is a level. dB is the difference between two levels. If the source gives −2 dBm and the meter reads −20 dBm, the loss is 18 dB.
+9. Scattering, absorption and bending take the light. 3 dB less means half of the light is gone. If only 1550 nm is bad, look for a tight bend.
+{% endcapture %}
+{% include explainer.html name="how-fiber-loses-light" title="How fiber loses light" caption="Scattering, absorption and bending, and how we count the loss in dB. 56 seconds, with calm music." text=steps %}
+
 ## Why fiber loses light
 
 Glass fiber is very clear, but not perfect. Light is lost in three main ways.

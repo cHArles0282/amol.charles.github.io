@@ -23,6 +23,20 @@ The setup is simple. One technician stands at one end of the cable with a light 
 
 An OTDR (optical time domain reflectometer) calculates loss from backscatter. The power meter does not calculate anything. It puts a known amount of light in one end and measures what comes out at the other end. The difference is the **insertion loss** of the link. This is the number the loss budget predicted, and it is the number the equipment cares about.
 
+{% capture steps %}
+1. One person sends light. The other person measures it.
+2. First clean every connector, and your test jumpers also.
+3. Use the same wavelength on both instruments, and wait a few minutes until the source is stable.
+4. Set the reference: join them with one short jumper, and set zero. Now zero means that nothing is lost.
+5. Do not take this jumper out of the source after that.
+6. Now add the link. The meter shows the loss of the link.
+7. This way, both end connectors are also in the result. This is called the one-jumper method.
+8. Test at two wavelengths and compare with the loss budget. Example for 10 km of fiber, 6 splices and 2 connectors: 4.7 dB at 1310 nm (budget 5.1 dB) and 3.2 dB at 1550 nm (budget 3.6 dB). Both pass.
+9. Three mistakes to avoid: two instruments on different wavelengths, a green APC connector joined to a blue UPC, and dBm written on the sheet in place of dB.
+10. Set the reference first, then leave that jumper in. The reading must be lower than the loss budget. The OTDR shows where the problem is, and the meter shows how much light is lost.
+{% endcapture %}
+{% include explainer.html name="light-source-and-power-meter-test" title="Light source and power meter test" caption="The simplest end to end fiber test, step by step. 58 seconds, with calm music." text=steps %}
+
 ## What is a reference
 
 We do not know the exact power of the source, so first we measure it. This is called **setting the reference**:

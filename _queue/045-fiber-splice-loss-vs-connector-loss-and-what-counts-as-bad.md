@@ -20,6 +20,18 @@ In this post I will explain the difference between splice loss and connector los
 
 A splice and a connector both join two fibers end to end. The difference is that a splice is permanent. It is made once. A connector is made to be plugged and unplugged many times. That convenience costs some light.
 
+{% capture steps %}
+1. A splice is permanent. A connector can be unplugged.
+2. Common reasons for loss at a splice: the cores are not in line, a bad cut, or dirt.
+3. A connector can also have these three problems: an air gap, a scratch, or dirt.
+4. Remember these values. Fusion splice: good is 0.02 to 0.05 dB, bad is over 0.1 dB. Mechanical splice: good is 0.1 to 0.3 dB, bad is over 0.5 dB. Connector pair: good is 0.2 to 0.3 dB, bad is over 0.5 dB.
+5. A spike at a fusion splice means a gap or a crack. Splice it again.
+6. The splicing machine shows only an estimate. The average of the OTDR readings from both ends is the final value.
+7. High reading at a connector? Do not replace it first. Inspect it, clean it and test again. Replace it only if it is clean and still bad. Most bad connectors are only dirty.
+8. A fusion splice should have 0.1 dB or less, and no spike. For a connector pair, plan 0.5 dB. Inspect and clean before you replace.
+{% endcapture %}
+{% include explainer.html name="splice-loss-vs-connector-loss" title="Splice loss and connector loss" caption="Why each joint loses light, and which values are good or bad. 45 seconds, with calm music." text=steps %}
+
 ## How the loss happens
 
 **Fusion splice**

@@ -21,6 +21,21 @@ In this post I will explain OTDR testing and how to read an OTDR trace. OTDR mea
 
 An OTDR trace looks like a line going slowly down, with some small steps and spikes. To a new person it looks like a share market chart. To an experienced technician, it is a map of the fiber. It shows where the splices, connectors and faults are, and how far away they are.
 
+{% capture steps %}
+1. An OTDR (optical time domain reflectometer) sends a short pulse of light into the fiber.
+2. A little light comes back. The time shows the distance: a longer time means farther away.
+3. The line goes down slowly. This is the normal loss.
+4. A spike and a step down: this is a connector.
+5. A small step without a spike: a splice or a bend.
+6. A big spike, then only noise: the end, or a break.
+7. Splice or bend? Test at 1310 nm and at 1550 nm. A splice shows the same step. A bend shows a bigger step at 1550 nm.
+8. After a spike, the OTDR is blind for a short distance. This is called the dead zone, and a splice there is not seen.
+9. So we add an extra cable at both ends: a launch cable and a receive cable. Now both end connectors are measured.
+10. Pulse width is the main setting. A short pulse shows events that are close together. A long pulse sees very far.
+11. Slope means fiber, a step means a splice or a bend, and a spike means a connector or the end. Set the IOR (index of refraction) correctly, or the distances are wrong. A power meter test shows the total loss.
+{% endcapture %}
+{% include explainer.html name="how-to-read-an-otdr-trace" title="How to read an OTDR trace" caption="What the slope, the steps and the spikes on the screen mean. 57 seconds, with calm music." text=steps %}
+
 ## How an OTDR works
 
 An OTDR works like a radar. It sends a short laser pulse into the fiber and then listens for light coming back. Two types of light come back:

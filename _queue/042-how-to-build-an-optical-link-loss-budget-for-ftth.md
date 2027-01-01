@@ -21,6 +21,19 @@ In this post I will explain how to make an optical link loss budget for an FTTH 
 
 You cannot answer this question by looking at the map. You have to list every item between the transmitter and the receiver, write its loss in dB, add everything, and compare the total with what the equipment can handle. It is the most useful calculation in FTTH design, and it fits on one page.
 
+{% capture steps %}
+1. Will enough light reach the last house? The light starts at the OLT (optical line terminal), which is the equipment in the exchange.
+2. List every item on the way, and write its loss: 4 connectors 2.0 dB, 20 km of fiber 7.0 dB, a 1:32 splitter 17.5 dB, and 10 splices 1.0 dB.
+3. The splitter takes the most. It divides the light in 32, so each output gets only a small part.
+4. Add everything: 7.0 + 17.5 + 1.0 + 2.0. The total loss is 27.5 dB.
+5. Now the equipment: GPON optics of class B+ work from 13 to 28 dB.
+6. It fits, but only 0.5 dB is left. That is too close.
+7. Every repair of a cut cable adds two more splices.
+8. So keep a few dB free. There are three ways: make the route shorter, use a 1:16 splitter for that part, or use class C+ equipment, which works up to 32 dB.
+9. List every item, add the loss, and compare it with the equipment. Use 1310 nm, because the fiber loss is higher there. Keep a few dB free for future repairs.
+{% endcapture %}
+{% include explainer.html name="optical-link-loss-budget" title="Loss budget for a fiber link" caption="How to add up the loss of every item, and check if the last house gets enough light. 57 seconds, with calm music." text=steps %}
+
 ## What goes into the budget
 
 Every passive item in the path takes away some light. The planning values below are commonly used in the industry. They are kept a little worse than what a good installer achieves, because the budget should still pass on a bad day.

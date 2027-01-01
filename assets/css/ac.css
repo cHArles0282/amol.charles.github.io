@@ -865,6 +865,10 @@ img {
   background: var(--surface);
 }
 
+/* formulas: wrap on small screens, so the page does not slide sideways */
+.article-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 1.4em 0; }
+.article-prose pre code { white-space: inherit; }
+
 .article-prose table {
   width: 100%;
   border-collapse: collapse;
