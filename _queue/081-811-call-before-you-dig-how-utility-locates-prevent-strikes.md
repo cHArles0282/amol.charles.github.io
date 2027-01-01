@@ -51,7 +51,7 @@ Locates mark position, not depth. A conduit may be shallower than drawings sugge
 
 The system also depends on utility records. Abandoned cables and unmapped service drops appear on nobody's map, so a careful crew still watches for warning tape, changes in backfill and the smell of gas.
 
-Australia runs a comparable service, Before You Dig Australia, which was long known as Dial Before You Dig. In India there is no single national one-call number. Designers coordinate directly with municipal bodies and the owners of each utility, and trial pits before trenching are standard practice.
+Australia runs a comparable service, Before You Dig Australia, which was long known as Dial Before You Dig. In India, the government launched the Call Before u Dig (CBuD) app in March 2023. The excavator enters the digging plan, and the utility owners get an alert. Designers also coordinate directly with municipal bodies and the owners of each utility, and trial pits before trenching are standard practice.
 
 ## Final thoughts
 

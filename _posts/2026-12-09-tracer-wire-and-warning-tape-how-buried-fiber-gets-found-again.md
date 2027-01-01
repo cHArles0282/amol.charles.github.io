@@ -83,7 +83,7 @@ In the US, the APWA (American Public Works Association) colour code is used for 
 
 But all of this works only if people ask before digging. In the US, calling 811 before digging makes every utility come and mark its lines. Australia has a similar service called Before You Dig Australia (earlier called Dial Before You Dig).
 
-India does not have one national "call before you dig" system yet. So operators depend on marker posts at regular distances, correct route records and regular route patrolling.
+India also has a service now. The government started the **Call Before u Dig (CBuD)** app in March 2023. The person who wants to dig enters the digging plan, and the owners of the cables and pipes get a message. But not everybody checks before digging. So operators still depend on marker posts at regular distances, correct route records and regular route patrolling.
 
 ## Summary
 
