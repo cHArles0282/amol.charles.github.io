@@ -20,6 +20,18 @@ In this post I will explain bend radius, macrobends and microbends, and what ben
 
 On site you often see drop cables tied so tightly to a bracket that they turn a sharp corner. Inside cabinets you see patch cords trapped under a door hinge, or extra fiber coiled into a very small loop. These bends usually do not break the fiber. But they lose light, and sometimes enough to take a customer offline. The problem usually shows first at the longer wavelength.
 
+{% capture steps %}
+1. In a straight fiber, light stays inside the core, because it reflects at the edge of the core.
+2. In a tight bend, some light leaks out. The fiber is not broken, but the signal gets weak.
+3. Cable limit: measure the radius, not the full width. A cable 12 mm wide needs a radius of 120 mm after installation, and 240 mm while pulling.
+4. The fiber inside has its own limit, by its type: G.652.D 30 mm, G.657.A1 10 mm, G.657.A2 7.5 mm and G.657.B3 5 mm.
+5. Check these four places first: a tight cable tie, a cabinet door, a very small coil, and the edge of a duct.
+6. How to find a bend: test at two wavelengths. With a bend, the loss grows at 1550 nm. With a splice, the loss is the same.
+7. Bend-insensitive fiber protects the light, not the cable. Under a tight staple, it can still crack after some years.
+8. Installed cable needs 10 times the cable diameter, and 20 times while pulling. More loss at 1550 nm means a bend. Most bends are in the last few metres.
+{% endcapture %}
+{% include explainer.html name="fiber-bend-radius" title="Fiber bend radius" caption="Why tight bends lose light, the limits, and where to look for bends. 46 seconds, with calm music." text=steps %}
+
 ## Why a bend loses light
 
 Light stays inside the fiber because it hits the core and cladding boundary at a shallow angle and reflects back into the core. When the fiber is bent, some light on the outside of the curve hits the boundary at a steep angle. It is not reflected. It leaks into the cladding and is lost.

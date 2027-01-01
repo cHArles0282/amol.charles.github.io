@@ -20,6 +20,21 @@ In this post I will explain why connector cleaning is so important, and the simp
 
 Ask any experienced fiber engineer what the most common fault is. The answer is not a cable break. It is **dirt** on the connector end face. Many times a fault is chased for two days with an OTDR, and in the end the problem is a dirty connector that nobody looked at.
 
+{% capture steps %}
+1. Light passes through a core of only 9 microns.
+2. One dust particle can be bigger than the core.
+3. Dirt also keeps a gap between the two connectors.
+4. And dirt moves. Now both connectors are dirty.
+5. Inspect the end with a fiber scope. Even a connector with a cap can be dirty.
+6. Dry clean: wipe in one direction only. Do not rub back and forth.
+7. Inspect again. Still dirty? Use a little IPA (isopropyl alcohol), then dry it.
+8. Check inside the port also. Most dirt is there.
+9. The centre must be the cleanest. On the core, almost no marks are allowed. On the cladding, small scratches are OK. On the glue ring, marks are mostly OK. In the contact area, few marks are allowed.
+10. Three things you should not do: use canned air, leave ports open without a cap, or join green APC to blue UPC.
+11. Inspect, clean, inspect again, then connect. Clean the plug and the port. A scope costs less than one more site visit.
+{% endcapture %}
+{% include explainer.html name="fiber-connector-cleaning" title="Clean before you connect" caption="Why dust is a big problem, and the steps to inspect and clean a connector. 56 seconds, with calm music." text=steps %}
+
 ## Why small dirt is a big problem
 
 - The core of single-mode fiber is only about **9 micrometres** wide. A human hair is about 70 to 100 micrometres.

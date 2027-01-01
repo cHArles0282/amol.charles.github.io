@@ -21,6 +21,21 @@ In this post I will explain the common fiber faults, how each one looks on an OT
 
 Some faults are easy to find. If an excavator has cut the duct, everyone can see it. But most faults are hidden inside a closure, under a cable tie, or in a patch panel. The only clue is a number on the instrument screen. It helps to think of fault finding as a short list of suspects, and each suspect has its own signature.
 
+{% capture steps %}
+1. A break: a big spike, and then only noise.
+2. A bend: a step that is bigger at 1550 nm.
+3. A bad splice: the same step at both wavelengths.
+4. A dirty connector: a spike with a high loss.
+5. The OTDR shows the distance along the fiber.
+6. The coils are extra length. Do not dig at the OTDR distance, because you can be wrong by tens of metres.
+7. So measure from the nearest closure that you know.
+8. And check the metre marks printed on the cable.
+9. Three more tools help you at site. A red laser (VFL, visual fault locator) makes a near break glow red. A fiber identifier shows if the fiber is in use. A power meter shows if there is enough light at the house.
+10. Digging causes the most costly faults. Warning tape, marker posts and good records help to prevent it.
+11. A bend has more loss at 1550 nm, and a splice has the same loss. Measure from the nearest closure, not from the office. Confirm the fiber before you cut it.
+{% endcapture %}
+{% include explainer.html name="common-fiber-faults" title="How to find fiber faults" caption="What each fault looks like on the OTDR, and how to find the place on the road. 56 seconds, with calm music." text=steps %}
+
 ## Common faults and their signatures
 
 | Fault | How it looks on the OTDR | Usual cause |

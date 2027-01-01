@@ -20,6 +20,19 @@ In this post I will explain what a QC (quality control) reviewer checks in an OS
 
 Mistakes are cheap to fix on a computer screen and very costly to fix on the street. For example: the drawing shows a new terminal on a pole that has no space, the homes are actually fed from the next street, and two of the addresses are empty plots. The crew calls the office, the office calls the designer, and the work stops. A good QC review catches these problems before the drawings leave the office.
 
+{% capture steps %}
+1. QC (quality control) finds mistakes before the crew does. They are cheap to fix on the screen and costly to fix at site.
+2. All the documents must agree with each other: the route map, the splice diagram, the BOM (bill of materials), the photos and the permits.
+3. Counts: every house needs a port. Here there are 9 houses, but only 8 ports.
+4. Splitter: not more customers than outputs. Spare ports follow the operator's rule.
+5. Loss budget: the farthest house must also pass.
+6. Splice diagram: every fiber must go somewhere.
+7. Slack: the cable loop must fit in the handhole.
+8. Then check these points also: heights on poles and space in ducts, a permit for every road and railway crossing, the title, scale, legend and revision, the survey photos, and a complete BOM.
+9. Use the same checklist every time. Most mistakes are simple counts and locations. Good QC needs discipline more than expertise.
+{% endcapture %}
+{% include explainer.html name="what-a-qc-reviewer-checks" title="What a QC reviewer checks" caption="The main checks on a fiber design before it goes to the crew. 49 seconds, with calm music." text=steps %}
+
 ## What is in a design package
 
 A typical package has:

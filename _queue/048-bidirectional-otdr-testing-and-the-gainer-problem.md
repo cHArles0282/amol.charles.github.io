@@ -22,6 +22,19 @@ Sometimes the OTDR (optical time domain reflectometer) shows a splice that seems
 
 The upward step is called a **gainer**.
 
+{% capture steps %}
+1. Sometimes the OTDR line goes up at a splice. This is called a gainer. A splice cannot add light, so what happens?
+2. The reason: the two fibers are a little different. Less light comes back from one, and more light from the other. The OTDR compares these two levels.
+3. From end A, the line goes up: minus 0.08 dB.
+4. From end B, the same splice looks bad: 0.25 dB.
+5. The true loss is the average of the two readings: (−0.08 + 0.25) ÷ 2 = 0.085 dB. The limit is 0.1 dB, so the splice passes.
+6. Test from end A, then from end B, with the same wavelength, pulse width and IOR (index of refraction).
+7. Only one person? Join two fibers at the far end with a short jumper. This is the loopback method.
+8. Where do we need it? Feeder, backbone and long routes are usually tested from both ends. Distribution and drops are often tested from one end, with a power meter test.
+9. A gainer is not real gain. The true loss is the average of both ends. Name each file with the fiber number and the direction.
+{% endcapture %}
+{% include explainer.html name="bidirectional-otdr-and-the-gainer" title="The gainer and the test from both ends" caption="Why an OTDR sometimes shows a splice that adds light, and how to find the true loss. 52 seconds, with calm music." text=steps %}
+
 ## Why one direction can give a wrong result
 
 An OTDR does not measure the light passing through a splice. It compares the backscatter level **before** and **after** the splice, and calls the drop "loss". This works only when the fiber on both sides is the same.
