@@ -1,4 +1,5 @@
 ---
+date: 2027-01-02 15:40:46 +0530
 title: "Fiber Color Code, the TIA-598 Twelve Color Sequence"
 excerpt: "Learn the standard 12-color order for fibers and buffer tubes under TIA-598, how to find fiber number 87 in a cable, and where the code varies."
 categories:
